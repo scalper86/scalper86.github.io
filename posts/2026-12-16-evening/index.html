@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.16] 저녁 오픈소스 — GemBridge · droidpod, 내 PC와 공기계를 웹 AI에 잇는 2선 (+/rc 비교) | 정리함</title>
+<meta name="description" content="웹 Claude·Gemini에 내 PC의 코드·테스트·MCP를 열어 주는 GemBridge(★664, MIT), 남는 안드로이드 공기계를 원격 MCP 서버로 바꾸는 droidpod(★415, MIT). Claude Code /rc와의 현실 비교까지 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-16-evening/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.16] 저녁 오픈소스 — GemBridge · droidpod, 내 PC와 공기계를 웹 AI에 잇는 2선 (+/rc 비교)">
+<meta property="og:description" content="uvx gembridge up 한 줄로 웹 AI에게 로컬 코드·테스트·MCP를 열어 주고, APK 하나로 공기계를 원격 MCP 서버로. 새 장비 없이 이미 있는 PC와 폰을 AI 작업 공간으로 바꾸는 2선과 /rc 비교.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-16-evening/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-16-evening/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-16T20:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.16] 저녁 오픈소스 — GemBridge · droidpod, 내 PC와 공기계를 웹 AI에 잇는 2선">
+<meta name="twitter:description" content="웹 AI에 내 PC를 열어 주는 GemBridge(★664), 공기계를 원격 MCP 서버로 바꾸는 droidpod(★415). /rc와의 비교까지.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-16-evening/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.16] 저녁 오픈소스 — GemBridge · droidpod, 내 PC와 공기계를 웹 AI에 잇는 2선 (+/rc 비교)</h1>
+
+    <div class="post-meta">
+      <span>2026.12.16 (수) 저녁 오픈소스</span>
+      <span class="sep">·</span>
+      <span>오픈소스 2선</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#오픈소스</span>
+        <span class="tag">#MCP</span>
+        <span class="tag">#자동화</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="2026년 12월 16일 저녁 오픈소스 표지 — 내 환경과 웹 AI를 잇는 MCP 브리지 2선" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>오늘 저녁에는 평소엔 그냥 지나치던 장비 두 대를 AI 작업 공간으로 바꿔 주는 오픈소스 2개를 골랐어요.</p>
+
+      <p>하나는 내 PC와 웹 AI를 이어 주는 다리, 다른 하나는 서랍 속 안드로이드 공기계를 미니 단말기로 만들어 주는 앱이에요. 둘 다 MIT 라이선스에, 별이 수백 개 붙은 실제 사용자가 있는 프로젝트고요.</p>
+
+      <h2 class="section first" id="issue-1">
+        <span class="num">①</span>
+        <span class="t">GemBridge — 웹에서 쓰는 AI에게 내 PC 작업실을 열어 주기</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_gembridge.png" alt="GemBridge 카드 — ★664, MIT, uvx gembridge up으로 웹 Claude·Gemini에 로컬 코드·테스트·MCP 연결" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Claude 웹이나 Gemini 웹은 똑똑하지만, 내 맥북 안에 있는 코드는 볼 수 없어요. 코드를 채팅창에 복사해 붙이는 방식으로는 테스트를 돌릴 수도, 파일을 고칠 수도 없고요.</p>
+
+      <p>GemBridge는 이 간격을 <code>uvx gembridge up</code> 한 줄로 메워 줘요. PC에서 실행하면 로컬 코드와 테스트, 이미 연결해 둔 MCP 서버를 HTTPS 터널(Tailscale Funnel이나 cloudflared)로 열어 주고, 웹 쪽 AI는 OAuth 2.1 인증을 거쳐 그 작업실로 들어와요.</p>
+
+      <blockquote class="quote">
+        <p>결국 웹 AI에게 내 컴퓨터 열쇠를 잠깐 빌려주는 셈이라, 무엇을 열어 줄지 정하는 안전장치가 이 툴의 핵심이에요.</p>
+        <span class="who">한 줄 정리</span>
+      </blockquote>
+
+      <p>고마운 건 안전장치예요. 파일을 고치기 전에 자동으로 스냅샷을 남기고, 결과가 이상하면 1클릭으로 되돌릴 수 있어요. <code>.env</code>나 <code>.ssh</code>처럼 절대 넘기면 안 되는 파일은 처음부터 격리돼 있고요.</p>
+
+      <p>예를 들어 회사 밖이나 이동 중에 웹 Claude를 쓰다가, 집에 두고 온 맥북 프로젝트 테스트를 급히 돌려 보고 싶어질 때가 있어요. 그럴 때는 처음부터 전체 권한을 주는 대신 <code>uvx gembridge up --standard</code>나 <code>--read-only</code>로 셸을 막아 붙이면, 파일을 읽고 상황을 확인하는 것부터 안전하게 시작할 수 있어요.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">GitHub — mingzi206-gh/GemBridge (★ 664 · MIT · Python)</span> — <a href="https://github.com/mingzi206-gh/GemBridge" target="_blank" rel="noopener">github.com/mingzi206-gh/GemBridge</a></li>
+      </ul>
+
+      <h2 class="section" id="issue-2">
+        <span class="num">②</span>
+        <span class="t">droidpod — 서랍 속 안드로이드 공기계를 원격 MCP 서버로</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_droidpod.png" alt="droidpod 카드 — ★415, MIT, APK 1개 설치로 남는 안드로이드 폰을 원격 MCP 서버로 전환" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>집에 한 대쯤 굴러다니는 안드로이드 공기계 있으시죠. droidpod는 그 폰에 APK 하나만 설치하면, PC나 ADB, 루팅 없이 폰 자체를 원격 MCP 서버로 바꿔 줘요.</p>
+
+      <p>연결은 Tailscale 위에 OAuth 2.0 HTTPS로 이뤄져요. 붙은 쪽에서는 알림을 요약해서 읽고, 알림에 그 자리에서 답장을 달고, 특정 앱을 실행시키는 일까지 시킬 수 있어요. 폰에서는 1탭으로 일시정지(Pause)나 권한 회수(Revoke All)가 되니까, 안 쓸 때는 문을 닫아 두면 돼요.</p>
+
+      <p>예를 들어 집 Wi-Fi에 물려 둔 공기계에게, 밖에 있을 때 알림 요약이나 특정 앱 화면 확인만 대신 시키는 미니 단말기로 쓸 수 있어요. 무거운 작업은 맡기지 않고 확인만 시키는 용도라, PC를 계속 켜 둘 필요도 없고요.</p>
+
+      <p>다만 접근성과 알림 권한을 넘겨주는 구조예요. 그래서 금융·인증 앱이 없는 전용 보조폰에 설치하고, Tailnet Only 설정으로 두는 걸 권해요. 민감한 계정이 없는 폰에서 먼저 테스트해 보세요.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">GitHub — HyunSeob/droidpod (★ 415 · MIT · Go / Java)</span> — <a href="https://github.com/HyunSeob/droidpod" target="_blank" rel="noopener">github.com/HyunSeob/droidpod</a></li>
+      </ul>
+
+      <h2 class="section" id="compare">
+        <span class="num">💡</span>
+        <span class="t">그래서 개발에 실제로 언제 쓰나 — /rc와의 현실 비교</span>
+      </h2>
+
+      <p>먼저 Claude Code의 <code>/rc</code>(Remote Control)와 견줘 볼게요. 이미 <code>/rc</code>를 쓰고 있다면 로컬 코딩 작업은 <code>/rc</code>만으로 충분해요. 내 PC에서 돌고 있는 Claude Code 세션을 그대로 이어 받는 ‘전용 리모컨’이라 맥락이 끊기지 않거든요. 다만 <code>/rc</code>는 Claude Code 세션 전용 리모컨이라, Gemini Web이나 일반 웹 AI 채팅에도 내 PC 폴더와 로컬 MCP 도구를 물려 쓰고 싶을 때 비로소 GemBridge가 빛을 발해요.</p>
+
+      <ul class="plain">
+        <li><strong>로컬 코딩 세션 이어받기</strong> — Claude Code <code>/rc</code>만으로 충분합니다.</li>
+        <li><strong>웹 AI에 내 PC 폴더·로컬 MCP를 물리기</strong> — GemBridge. <code>--read-only</code>로 작게 시작하세요.</li>
+        <li><strong>공기계를 확인·조작용 원격 손으로</strong> — droidpod. 민감한 계정이 없는 보조폰에서 먼저.</li>
+      </ul>
+
+      <p>droidpod은 어떨까요? 서버나 웹 백엔드가 주력이라면, 솔직히 개발 도구보다는 ‘공기계를 활용한 개인 생활 자동화’에 가까워요. 대신 안드로이드 앱이나 모바일 웹 UI QA를 USB 케이블(ADB) 없이 AI에게 시키거나, API가 없는 모바일 전용 앱의 알림을 웹훅으로 받아 테스트할 때는 확실히 쓸모가 있어요. 손이 닿지 않는 폰 화면을 대신 눌러 주는 ‘원격 손’ 같은 역할이죠.</p>
+
+      <p>결국 ‘내 PC를 다른 웹 AI에 열 것인가(GemBridge)’와 ‘남는 스마트폰을 원격 도구로 붙일 것인가(droidpod)’의 차이예요. 지금 내 작업 흐름에 꼭 필요한 쪽만 골라 쓰시면 돼요.</p>
+
+      <div class="callout">
+        오늘 고른 둘의 공통점은 <strong>새 장비 없이 이미 있는 PC와 폰을 AI 작업 공간으로 바꾼다</strong>는 점이에요. GemBridge는 <code>--read-only</code>로 작게 시작해 보고, droidpod는 민감한 계정이 없는 보조폰에서 먼저 붙여 보시길 권해요.
+      </div>
+
+      <p class="article-end">2026.12.16 네이버 블로그에 먼저 올린 저녁 오픈소스를 이 블로그로 옮긴 글입니다. 내일 아침에도 개발자·빌더에게 쓸모 있는 이슈로 찾아올게요.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 3</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: 'assets/01_cover.png',     alt: '표지 — 내 환경과 웹 AI를 잇는 MCP 브리지 2선' },
+    { src: 'assets/02_gembridge.png', alt: '오픈소스 1 — GemBridge, 웹 AI에 내 PC 작업실 열기' },
+    { src: 'assets/03_droidpod.png',  alt: '오픈소스 2 — droidpod, 공기계를 원격 MCP 서버로' }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  // swipe on mobile
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

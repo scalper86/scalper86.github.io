@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.16] 아침 AI 브리핑 — OpenAI Agents SDK alpha.7 · Claude Code MCP 이벤트 · Claude Agent SDK · Codex 24h Persistent Mode | 정리함</title>
+<meta name="description" content="OpenAI Agents SDK alpha.7의 승인 캐시·10턴 제한 변경, Claude Code MCP 이벤트 구독 베타, Claude Agent SDK 0.2.194·0.3.347, Codex 24시간 Persistent Mode와 DeepSeek V4.1-Flash까지 — 장애·비용·보안·워크플로우 기준으로 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-16-morning/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.16] 아침 AI 브리핑 — OpenAI Agents SDK alpha.7 · Claude Code MCP 이벤트 · Claude Agent SDK · Codex 24h Persistent Mode">
+<meta property="og:description" content="승인 캐시가 재시도에서 재사용되지 않게 바뀌었고, 기본 10턴 제한이 사라졌습니다. MCP는 폴링 대신 이벤트 구독으로, Codex는 24시간 자율 실행으로 — 실무에서 먼저 손볼 지점만 골랐습니다.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-16-morning/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-16-morning/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-16T07:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.16] 아침 AI 브리핑 — OpenAI Agents SDK alpha.7 · Claude Code MCP 이벤트 · Claude Agent SDK · Codex 24h Persistent Mode">
+<meta name="twitter:description" content="Agents SDK 승인 캐시·10턴 제한 변경, MCP 이벤트 구독 베타, Claude Agent SDK 0.2.194, Codex 24시간 모드 — 실무 판단 기준까지.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-16-morning/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.16] 아침 AI 브리핑 — OpenAI Agents SDK alpha.7 · Claude Code MCP 이벤트 · Claude Agent SDK · Codex 24h Persistent Mode</h1>
+
+    <div class="post-meta">
+      <span>2026.12.16 (수) 아침 브리핑</span>
+      <span class="sep">·</span>
+      <span>이슈 4건</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI이슈</span>
+        <span class="tag">#코딩에이전트</span>
+        <span class="tag">#MCP</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="2026년 12월 16일 아침 AI 브리핑 표지 — 에이전트·MCP·SDK 핵심 4선" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>오늘 아침 개발자·빌더 사이에서 눈에 띈 AI 이슈 네 가지를 골라봤어요. 커피 한 잔 옆에 두고 가볍게 읽으실 수 있게, 실무에 바로 걸리는 지점 위주로 짧게 정리했습니다.</p>
+
+      <p>어제의 업데이트가 오늘 우리 코드에 어떤 영향을 주는지 — 장애·비용·보안·워크플로우 단축 기준으로 봤습니다. 오늘 가장 먼저 손볼 곳은 첫 번째 소식이에요.</p>
+
+      <h2 class="section first" id="issue-1">
+        <span class="num">①</span>
+        <span class="t">OpenAI Agents SDK v1.0.0-alpha.7 — 승인 캐시와 10턴 제한이 바뀌었어요</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_issue1.png" alt="OpenAI Agents SDK v1.0.0-alpha.7 카드 — approval_id 재발급과 max_turns 명시" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p><code>openai-agents-python</code> v1.0.0-alpha.7에서 명령 재시도 때마다 <code>approval_id</code>를 새로 발급하도록 바뀌었어요. 기존처럼 <code>call_id</code>·명령어 텍스트로 승인을 캐시하면 재사용되지 않습니다. Codex MCP 출력 스키마 검증(2,048노드·64KiB·32레벨)이 강화됐고, Temporal 어댑터에는 병렬 자식 에이전트가 추가됐어요. 또 Codex의 <code>run()</code>/<code>stream()</code>에 있던 기본 10턴 제한이 사라졌습니다.</p>
+
+      <blockquote class="quote">
+        <p>아까 받은 출입증으로 건물 전체를 열던 구멍이 막혔어요.</p>
+        <span class="who">한 줄 비유</span>
+      </blockquote>
+
+      <p>가장 위험한 건 승인 캐시예요. 재시도 때 권한이 <code>use_default</code>에서 <code>require_escalated</code>로 넓어져도 예전 승인을 그대로 재사용하면 보안 구멍이 생기죠. 여기에 기본 10턴 제한까지 없어지면서 끝없이 모델을 호출하는 루프를 SDK가 막아주지 않아요. 밤사이 돌린 에이전트가 예산을 다 써버릴 수 있습니다.</p>
+
+      <p>그래서 승인 결정을 명령어나 <code>call_id</code>로 캐시하는 팀은 코드를 <code>approval_id</code> 단위로 바꾸기 전까지 버전업을 보류하세요. 그 외 팀은 모든 <code>run()</code>/<code>stream()</code> 호출에 <code>max_turns</code>를 명시하고 alpha.7로 올리시면 됩니다. POSIX 샌드박스 게이트웨이는 Python을 격리 모드(<code>-I</code>)로 재시작하니, 그 가상환경에 SDK를 다시 설치해야 해요.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">RADAR — OpenAI Agents SDK alpha.7 changes command approval retry behavior and MCP validation</span> — <a href="https://radar.trulysovereign.com/items/870b75a9-6db2-4647-9491-ecbb0c550614" target="_blank" rel="noopener">radar.trulysovereign.com</a></li>
+      </ul>
+
+      <h2 class="section" id="issue-2">
+        <span class="num">②</span>
+        <span class="t">Claude Code, MCP 이벤트 구독 베타 — 폴링은 이제 그만</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_issue2.png" alt="Claude Code MCP 이벤트 구독 베타 카드 — 서버 푸시 알림으로 폴링 대체" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Claude Code v2.1.345 이상에서 환경변수 <code>CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1</code>을 켜면, MCP 서버가 보내는 이벤트(빌드 완료·워커 종료 등)를 구독해 Claude가 자동으로 반응하는 기능이 베타로 열렸어요. Pro·Max·Ultra 플랜에서 로컬 터미널에서 켜는 opt-in 방식이고, 아직 실험 단계입니다.</p>
+
+      <blockquote class="quote">
+        <p>카운터에 계속 물어보던 일을 호출벨 하나로 바꾼 셈이에요.</p>
+        <span class="who">한 줄 비유</span>
+      </blockquote>
+
+      <p>기존 MCP는 에이전트가 툴을 직접 불러 결과를 확인하는 ‘당겨오기(Pull)’ 방식이었죠. 이제는 서버가 이벤트를 밀어주는 ‘Push’ 방식이라, 빌드가 끝났는지 몇 초마다 다시 묻는 폴링 코드를 줄이고 비동기 워크플로우·워커 알림을 바로 연결할 수 있어요. 다만 실험 기능이라 이벤트 형식이 베타 중 바뀔 수 있으니, 환경변수 하나로 끌 수 있게 배포해 두는 게 안전합니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">Claude — MCP event subscriptions in Claude Code</span> — <a href="https://claude.com/changelog/mcp-event-subscriptions-in-claude-code" target="_blank" rel="noopener">claude.com/changelog/mcp-event-subscriptions-in-claude-code</a></li>
+      </ul>
+
+      <h2 class="section" id="issue-3">
+        <span class="num">③</span>
+        <span class="t">Claude Agent SDK 업데이트 — Python 0.2.194 · TypeScript 0.3.347</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_issue3.png" alt="Claude Agent SDK Py 0.2.194 · TS 0.3.347 카드 — wait_for_background_agents와 Bash 자동 통과 차단" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Python 0.2.194에 <code>wait_for_background_agents</code>와 <code>ask_when_auto_mode_cannot_check</code> 옵션이 추가됐어요. TypeScript 0.3.347은 <code>$</code>·괄호·변수 할당·주석·줄바꿈·비ASCII 문자가 들어간 Bash 명령의 자동 통과를 막고 <code>canUseTool</code> 확인을 거치게 바꿨어요. 두 SDK 모두 Claude Code 2.1.347 기준입니다.</p>
+
+      <blockquote class="quote">
+        <p>메인 응답이 끝나면서 서브에이전트 결과가 사라지던 문제를 막아줘요.</p>
+        <span class="who">한 줄 비유</span>
+      </blockquote>
+
+      <p><code>wait_for_background_agents</code>를 켜면 메인 응답이 끝난 뒤에도 백그라운드 서브에이전트가 끝날 때까지 결과를 이어서 받아요. 안 켜면 메인 응답이 끝나는 순간 disconnect되면서 작업이 통째로 유실될 수 있었죠. <code>ask_when_auto_mode_cannot_check</code>는 자동 안전 검사가 닿지 않는 호출을 그냥 거부하는 대신 사람 승인 콜백(<code>can_use_tool</code>)으로 넘겨줘서, 자동 모드가 중간에 멈춰버리는 일을 줄여줍니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">AI Digest — Claude Agent SDK (Python) v0.2.194 and TypeScript v0.3.347</span> — <a href="https://ai-digest.fjgarciahurtado.com/sources/2026/12/2026-12-15-claude-agent-sdk-py-0-2-194/" target="_blank" rel="noopener">ai-digest.fjgarciahurtado.com</a></li>
+      </ul>
+
+      <h2 class="section" id="issue-4">
+        <span class="num">④</span>
+        <span class="t">Codex 24h Persistent Mode &amp; DeepSeek V4.1-Flash-1214</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_issue4.png" alt="Codex 24h Persistent Mode와 DeepSeek V4.1-Flash 카드 — 장기 자율 실행 예산 상한 vs 경량 워커" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>GPT-6.3 Astra에 요청 하나를 최대 24시간까지 자율 검증·재시도하는 Persistent Mode(베타)가 들어왔어요. 토큰 가격은 6.2와 같은 $8/$40(100만 토큰당)입니다. DeepSeek은 MIT 오픈웨이트 V4.1-Flash-1214에 병렬 툴 호출과 컴퓨터 유즈를 붙여 Terminal-Bench 4.1을 39.2%에서 61.1%로 끌어올렸고, 가격은 100만 토큰당 $0.15/$0.60(off-peak)이에요.</p>
+
+      <blockquote class="quote">
+        <p>24시간 모드는 상한을 걸지 않으면 그대로 비용 폭탄이 됩니다.</p>
+        <span class="who">한 줄 비유</span>
+      </blockquote>
+
+      <p>Persistent Mode는 장기 리팩터링처럼 사람이 계속 붙어 있기 힘든 작업에 유리하지만, OpenAI도 ‘토큰을 상당히 더 쓸 수 있다’고 경고할 만큼 비용이 열려 있어요. 토큰·달러 상한과 최소 권한을 걸어두지 않으면 그대로 비용 폭탄이죠. DeepSeek V4.1은 가격 대비 체급이 확 올라가 경량 워커·보조 에이전트 후보로 매력적이에요. 다만 자체 발표 벤치마크라 실코드베이스 검증이 필수고, 기존 API 이름(<code>deepseek-v4-flash</code>)이 새 모델로 자동 라우팅돼 동작이 바뀐 점도 챙겨야 해요.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">AI Tool Briefing — GPT-6.3 Astra: Is 24-Hour Persistent Mode Worth It?</span> — <a href="https://aitoolbriefing.com/reviews/gpt-6-3-astra-24-hour-persistent-mode-review-2026/" target="_blank" rel="noopener">aitoolbriefing.com</a></li>
+        <li><span class="src-name">AI Briefing — DeepSeek V4.1-Flash-1214 (MIT 오픈웨이트, Terminal-Bench 39.2 → 61.1)</span> — <a href="https://aibriefing.io/models/deepseek-v4-1-flash-1214-open-weights-mit-terminal-bench-39-2-to-61-1-osworld-83-3-0-15-0-60-per-million-parallel-tool-calls-computer-use-what-to-test/" target="_blank" rel="noopener">aibriefing.io</a></li>
+      </ul>
+
+      <div class="callout">
+        정리하면 오늘의 우선순위는 <strong>① Agents SDK 승인 캐시·max_turns 점검 ② Claude Agent SDK 백그라운드 결과 유실 옵션 ③ MCP 이벤트 구독 베타 테스트</strong> 순이에요. 그럼 오늘도 장애 없이!
+      </div>
+
+      <p class="article-end">2026.12.16 네이버 블로그에 먼저 올린 아침 브리핑을 이 블로그로 옮긴 글입니다. 오늘 저녁 오픈소스 2선과 점심 인사이트도 함께 옮겨 두었어요.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: 'assets/01_cover.png',  alt: '표지 — 에이전트·MCP·SDK 핵심 4선' },
+    { src: 'assets/02_issue1.png', alt: '이슈 1 — OpenAI Agents SDK v1.0.0-alpha.7' },
+    { src: 'assets/03_issue2.png', alt: '이슈 2 — Claude Code MCP 이벤트 구독 베타' },
+    { src: 'assets/04_issue3.png', alt: '이슈 3 — Claude Agent SDK Py 0.2.194 · TS 0.3.347' },
+    { src: 'assets/05_issue4.png', alt: '이슈 4 — Codex 24h Persistent Mode & DeepSeek V4.1-Flash' }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  // swipe on mobile
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

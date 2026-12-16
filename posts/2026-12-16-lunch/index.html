@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.16] 점심 AI 인사이트 — MCP Code Mode &amp; 서브에이전트 912세션: 에이전트 토큰·비용이 새는 두 지점 | 정리함</title>
+<meta name="description" content="Thoughtworks의 MCP Code Mode 실측(비용 75%↓·툴 호출 73%↓)과 AIMacMini의 Claude Code 912세션 분석(서브에이전트 첫 요청 중앙값 42,000토큰) — 우리 워크플로우가 어디서 새는지, 언제 무엇을 쓸지 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-16-lunch/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.16] 점심 AI 인사이트 — MCP Code Mode &amp; 서브에이전트 912세션: 에이전트 토큰·비용이 새는 두 지점">
+<meta property="og:description" content="툴을 수십 번 부르는 대신 스크립트 한 번으로 — 비용 75%·툴 호출 73%·컨텍스트 유입 98%가 줄었습니다. 서브에이전트는 시작부터 42,000토큰. 반복 조회는 Code Mode로 묶고, 서브에이전트는 정말 필요할 때만.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-16-lunch/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-16-lunch/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-16T12:10:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.16] 점심 AI 인사이트 — MCP Code Mode &amp; 서브에이전트 912세션">
+<meta name="twitter:description" content="MCP Code Mode로 비용 75%·툴 호출 73%↓, 서브에이전트는 첫 요청 중앙값 42,000토큰. 어디서 새는지부터.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-16-lunch/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.16] 점심 AI 인사이트 — MCP Code Mode &amp; 서브에이전트 912세션: 에이전트 토큰·비용이 새는 두 지점</h1>
+
+    <div class="post-meta">
+      <span>2026.12.16 (수) 점심 인사이트</span>
+      <span class="sep">·</span>
+      <span>인사이트 2건</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#인사이트</span>
+        <span class="tag">#MCP</span>
+        <span class="tag">#토큰비용</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="2026년 12월 16일 점심 AI 인사이트 표지 — 서브에이전트 막 띄우면 시작부터 4만 토큰?" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>점심시간 가볍게 읽을 개발자 AI 인사이트예요. 오늘은 에이전트를 쓸 때 토큰이 새는 두 지점 — MCP 툴 호출 방식과 서브에이전트 시작 비용 — 을 Thoughtworks와 AIMacMini가 각각 실측한 내용으로 골라봤습니다.</p>
+
+      <p>둘 다 ‘돈 아끼는 팁’이라기보다는, 우리 워크플로우가 어디서 새고 있는지 알려주는 이야기라 같이 보면 판단이 쉬워요.</p>
+
+      <h2 class="section first" id="issue-1">
+        <span class="num">①</span>
+        <span class="t">툴 30번 부르는 대신, 스크립트 한 번 — MCP Code Mode over SDK</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_codemode.png" alt="MCP Code Mode 카드 — 툴 하나씩 부르지 말고 스크립트 한 번으로, 비용 75% 절감" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Thoughtworks의 AI/Works 팀이 에이전트에게 MCP 툴을 수십 개 하나씩 열어주는 대신, <code>search</code>와 <code>execute</code> 두 개만 주고 파이썬 스크립트로 SDK를 샌드박스에서 한 번에 돌리는 방식을 실험했어요.</p>
+
+      <p>다중 조회 질문 3개로 비교했더니 일반 MCP 대비 비용은 약 75%, 툴 호출은 약 73%, 대화로 다시 들어오는 데이터는 약 98%가 줄었습니다. MCP 서버 위에서 같은 코드 모드를 돌린 경우보다도 비용이 46%가량 적었어요.</p>
+
+      <blockquote class="quote">
+        <p>핵심은 중간 데이터를 메인 대화창에 들이지 않는 것.</p>
+        <span class="who">한 줄 정리</span>
+      </blockquote>
+
+      <p>창고에서 물건을 집을 때마다 전체 목록을 다시 보고하던 일을, 장바구니 메모 한 번으로 바꾼 셈입니다. 다만 호출이 한두 번뿐인 단순 질문은 오히려 비용이 80% 더 들었어요. 스크립트를 짜고 샌드박스를 띄우는 오버헤드가 있으니까요. 반복 조회·필터·집계가 많은 워크플로우에만 골라서 쓰는 게 좋겠습니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">Thoughtworks — From calling tools to writing scripts: MCP Code Mode over an SDK</span> — <a href="https://www.thoughtworks.com/insights/blog/generative-ai/from-calling-tools-to-writing-scripts--mcp-code-mode-over-an-sdk" target="_blank" rel="noopener">thoughtworks.com</a></li>
+      </ul>
+
+      <h2 class="section" id="issue-2">
+        <span class="num">②</span>
+        <span class="t">서브에이전트, 시작부터 42,000토큰 — 912세션 실측</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_subagent.png" alt="서브에이전트 시작 고정비 카드 — 중앙값 42,000토큰, 912세션 실측" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>AIMacMini가 30일 동안의 Claude Code 세션 912개, 서브에이전트 1,794개 로그를 분석했어요. 일반 서브에이전트 하나는 일을 시작하기도 전에 시스템 프롬프트·툴 설명·<code>CLAUDE.md</code>·git 상태를 읽느라 첫 요청 중앙값이 42,000토큰이었습니다.</p>
+
+      <p>Fork는 대화 전체를 안고 시작해 125,000토큰, Explore는 약 20,000토큰, web-fetch(Haiku)는 4,300토큰이었어요. 서브에이전트를 쓴 세션의 중앙 비중은 25%, 전체 사용량은 61%까지 올라갔습니다(내부 멀티에이전트 프로젝트 포함).</p>
+
+      <blockquote class="quote">
+        <p>새 직원을 부를 때마다 회사 매뉴얼을 처음부터 다시 읽히는 구조.</p>
+        <span class="who">한 줄 비유</span>
+      </blockquote>
+
+      <p>그래서 작은 수정이나 짧은 질문까지 서브에이전트에 맡기면 시작 비용만으로 손해입니다. 대신 대량 로그 요약, 병렬 작업, 독립적인 코드 리뷰처럼 많이 읽고 짧게 돌려받는 일에는 확실히 남는 장사예요. 내 서브에이전트에 <code>omitClaudeMd: true</code>로 <code>CLAUDE.md</code> 읽기를 건너뛰게 하고, Explore 같은 탐색은 Haiku로 분리하는 것만으로도 꽤 아낄 수 있습니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">AIMacMini — Claude Code subagents (912 세션·1,794 워커 분석)</span> — <a href="https://aimacmini.com/en/blog/claude-code-subagents" target="_blank" rel="noopener">aimacmini.com/en/blog/claude-code-subagents</a></li>
+      </ul>
+
+      <p>정리하면, 반복 조회·집계는 Code Mode로 묶고 서브에이전트는 정말 필요할 때만 꺼내 쓰는 게 오늘의 결론입니다.</p>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_cta.png" alt="실무 판단 기준표 카드 — 단순 질문은 메인 세션, 반복 조회는 Code Mode, 대량 로그·병렬·독립 리뷰는 서브에이전트" loading="lazy">
+        <figcaption>오늘 인사이트를 내 작업에 적용하는 3줄 기준</figcaption>
+      </figure>
+
+      <p class="article-end">2026.12.16 네이버 블로그에 먼저 올린 점심 인사이트를 이 블로그로 옮긴 글입니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 4</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: 'assets/01_cover.png',    alt: '표지 — 서브에이전트 막 띄우면 시작부터 4만 토큰?' },
+    { src: 'assets/02_codemode.png', alt: '인사이트 1 — MCP Code Mode, 스크립트 한 번으로 처리' },
+    { src: 'assets/03_subagent.png', alt: '인사이트 2 — 서브에이전트 시작 고정비 42,000토큰' },
+    { src: 'assets/04_cta.png',      alt: '실무 판단 기준표 — 언제 무엇을 쓸까' }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  // swipe on mobile
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
