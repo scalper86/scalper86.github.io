@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.17] 아침 AI 브리핑 — Cline 크레딧 종료 대비 · Uber 자체 벤치마크 · Arm MHS · Cognition 보안 인수 | 정리함</title>
+<meta name="description" content="Cline 크레딧·ClinePass가 2027년 1월 15일 종료됩니다. Uber가 자사 PR 1,075건으로 만든 벤치마크, Anthropic × Arm의 물리 장비 표준 MHS, Cognition의 Zellic 인수까지 — 실무 판단 기준과 함께 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/scalper86/posts/2026-12-17-morning/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.17] 아침 AI 브리핑 — Cline 크레딧 종료 대비 · Uber 자체 벤치마크 · Arm MHS · Cognition 보안 인수">
+<meta property="og:description" content="Cline 크레딧이 2027년 1월 15일 종료됩니다. Uber 자체 벤치마크는 동점 모델의 작업당 비용이 5배 벌어진다는 걸 보여줬고, 에이전트 권한은 프롬프트가 아니라 장비·서버에서 잠그는 흐름이 왔습니다.">
+<meta property="og:url" content="https://scalper86.github.io/scalper86/posts/2026-12-17-morning/">
+<meta property="og:image" content="https://scalper86.github.io/scalper86/posts/2026-12-17-morning/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-17T07:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.17] 아침 AI 브리핑 — Cline 크레딧 종료 대비 · Uber 자체 벤치마크 · Arm MHS · Cognition 보안 인수">
+<meta name="twitter:description" content="Cline 크레딧 종료(2027-01-15), Uber 자체 벤치마크, Anthropic × Arm MHS, Cognition × Zellic — 실무 판단 기준까지.">
+<meta name="twitter:image" content="https://scalper86.github.io/scalper86/posts/2026-12-17-morning/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.17] 아침 AI 브리핑 — Cline 크레딧 종료 대비 · Uber 자체 벤치마크 · Arm MHS · Cognition 보안 인수</h1>
+
+    <div class="post-meta">
+      <span>2026.12.17 (목) 아침 브리핑</span>
+      <span class="sep">·</span>
+      <span>이슈 4건</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI이슈</span>
+        <span class="tag">#코딩에이전트</span>
+        <span class="tag">#보안</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="2026년 12월 17일 아침 AI 브리핑 표지 — 개발자·빌더를 위한 오늘의 AI 이슈 4선" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>오늘 아침 가장 먼저 챙길 건 Cline입니다. Replit에 합류하면서 자체 크레딧과 ClinePass가 <strong>2027년 1월 15일</strong>에 문을 닫아요. 오픈소스 본체는 그대로 남으니, 크레딧으로 쓰던 팀만 API 키를 미리 옮기면 됩니다.</p>
+
+      <p>이어서 모델 고르는 기준을 다시 세우게 하는 소식이 있습니다. Uber가 자사 PR 1,075건으로 만든 벤치마크의 결론은 “리더보드 1등이 우리 코드의 1등은 아니다”였어요. 3번은 Anthropic이 Arm과 미는 물리 장비 표준, 4번은 공격자도 에이전트를 쓰는 시대의 방어 이야기입니다.</p>
+
+      <h2 class="section first" id="issue-1">
+        <span class="num">①</span>
+        <span class="t">Cline, 2027년 1월 15일에 크레딧·계정이 닫힙니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_issue1.png" alt="Cline 1월 15일 크레딧 종료 대비 체크리스트 카드" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Cline은 VS Code·JetBrains 사이드바에 붙여 쓰는 <strong>오픈소스 AI 코딩 에이전트</strong>예요. 특정 회사 모델에 묶이지 않고 원하는 API 키(Claude, GPT, OpenRouter, 로컬 모델 등)를 연결해 쓸 수 있어서 누적 다운로드 1,500만 건, 하루 활성 개발자 10만 명 이상이 쓰는 대표적인 도구입니다.</p>
+
+      <p>12월 16일 Replit 합류 발표와 함께 계정·결제 서비스가 단계적으로 문을 닫아요. 12월 16일부터 신규 가입이 막히고, 크레딧·ClinePass 신규 구매와 자동 갱신이 중지됩니다. Cline Cloud 작업은 폐지되고, 활성 Teams 구매는 자동으로 환불돼요.</p>
+
+      <p>진짜 분기점은 <strong>2027년 1월 15일</strong>입니다. 보유 크레딧과 ClinePass가 종료되고, 앱 provider 목록에서 Cline/ClinePass가 사라져요. 로그인·계정 대시보드·데스크톱 커넥터(Gmail 같은 것)도 같이 멈춥니다. 2027년 2월 12일에는 계정 데이터가 삭제돼요.</p>
+
+      <p>그대로 남는 것도 분명합니다. 내 컴퓨터에 저장된 작업·히스토리·설정·API 키, 그리고 GitHub의 Apache 2.0 오픈소스 코드와 문서예요. 결국 사라지는 건 ‘관리형 결제’ 쪽입니다.</p>
+
+      <p>크레딧 결제로 Cline을 쓰는 팀은 1월 15일에 작업이 멈춥니다. 그날 provider를 다시 고르라는 메시지가 뜨면서 중단되는데, 연말·연초 일정과 겹치면 대응이 늦어지기 쉬워요. 구버전 확장은 더 조용합니다. 종료 안내를 모르는 옛 버전은 1월 15일 이후 크레딧 요청이 설명 없이 에러로 떨어져요. 에디터 확장부터 최신으로 올려 두세요.</p>
+
+      <p>오늘 해 둘 일은 네 가지입니다.</p>
+
+      <ol class="steps">
+        <li><strong>확장 버전 최신화</strong> — VS Code·JetBrains의 Cline 확장을 최신으로 올립니다.</li>
+        <li><strong>provider 점검</strong> — 팀·개인 설정에서 Cline / ClinePass 크레딧을 provider로 쓰고 있는지 확인해요.</li>
+        <li><strong>API 키·게이트웨이 교체</strong> — OpenRouter, Vercel AI Gateway, 자체 API 키, 로컬 모델 중 하나로 바꿉니다.</li>
+        <li><strong>대표 작업 1건 재실행</strong> — 새 키로 실제 작업을 한 번 돌려 MCP 서버 목록과 규칙 파일이 그대로 붙는지 봐요.</li>
+      </ol>
+
+      <p>예를 들어 10명 팀이 IDE 확장에서 ClinePass(월 $9.99)로 쓰고 있다면, 이번 주에 팀 공용 게이트웨이 키를 발급해 provider 설정을 문서로 통일해 두세요. 1월 첫 주에는 크레딧 provider 설정이 남아 있는 팀원이 없는지 한 번 더 훑으면 됩니다.</p>
+
+      <p>이미 자체 API 키나 로컬 모델로 돌리고 있다면 설정 변경 없이 계속 쓰면 돼요.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">Cline 공지 “Cline is joining Replit”</span> — <a href="https://docs.cline.bot/joining-replit" target="_blank" rel="noopener">docs.cline.bot/joining-replit</a></li>
+        <li><span class="src-name">Replit 공식 발표 (PR Newswire, 2026-12-16)</span> — <a href="https://www.prnewswire.com/news-releases/replit-acquires-cline-to-accelerate-enterprise-ai-software-development-302968607.html" target="_blank" rel="noopener">prnewswire.com</a></li>
+        <li><span class="src-name">ClinePass 안내 ($9.99/월)</span> — <a href="https://docs.cline.bot/getting-started/clinepass" target="_blank" rel="noopener">docs.cline.bot/getting-started/clinepass</a></li>
+      </ul>
+
+      <h2 class="section" id="issue-2">
+        <span class="num">②</span>
+        <span class="t">Uber가 자사 코드로 벤치마크를 만들었습니다 — “리더보드 1등”은 우리 코드의 1등이 아닙니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_issue2.png" alt="Uber 사내 SWE 벤치마크 카드 — 동점 모델 11개, 작업당 비용 5배 차이" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Uber가 12월 16일 블로그에서 자체 코딩 에이전트 벤치마크를 공개했습니다. 3개 모노레포(Go·Java·Python), 과제 1,075개, 5개 벤더 19개 모델이에요. go-code에서는 모델·추론강도 조합 60가지 이상을 돌렸고, 결과는 12월 15일 대시보드 기준입니다.</p>
+
+      <p>배경 수치가 더 인상적입니다. Uber PR의 <strong>70% 이상이 로컬·클라우드 코딩 에이전트 산출</strong>이고, 주간 에이전트 요청은 2026년 2월에서 10월 사이 15배로 늘었어요. 그런데 공개 리더보드는 ‘우리 코드에서 무엇이 나은지’를 말해주지 못합니다. 공개 과제는 모노레포보다 훨씬 작고, 사내 빌드 시스템을 안 쓰고, 대개 테스트 통과 여부만 봐요.</p>
+
+      <p>과제의 무게도 다릅니다. 과제당 평균 약 35턴, 입력 토큰 70만~900만, 소요 2.5~23분. go-code 작업 트리만 40GB가 넘고, go-code 과제 절반 이상이 100줄 넘는 변경이에요.</p>
+
+      <p>핵심 발견은 네 가지입니다.</p>
+
+      <ul class="plain">
+        <li>내 과제로 재야 합니다.</li>
+        <li><strong>1등 모델은 없습니다.</strong> go-code 상위권에 11개 모델이 동점인데, 그 안에서 Uber 내부 작업당 비용은 5배 넘게 벌어져요.</li>
+        <li><strong>리스트 가격은 작업당 비용을 알려주지 않습니다.</strong> 단가가 2배인 모델이 토큰을 절반만 읽어 작업당으로는 더 싼 사례가 있었어요.</li>
+        <li>측정 속도가 중요합니다. 모델마다 3일 걸리던 측정이 2시간 이내로 줄었습니다.</li>
+      </ul>
+
+      <p>‘토큰 단가 $1 vs $8’로 모델을 고르던 방식이 흔들립니다. 실제 지출은 성공 1건당 비용, 즉 <strong>작업당 토큰 × 단가 ÷ 성공률</strong>로 결정돼요. 단가가 싼 모델이 헛돌면 더 비쌉니다. 점수 차이가 ‘구분 불가’인 구간도 넓어서, 그 구간에서는 비용과 속도로 결정하는 게 합리적이에요.</p>
+
+      <p>모델이 몇 주마다 갈아치워지니 한 번 정한 라우팅은 반기마다 재검증해야 합니다. 측정이 3일 걸리면 아무도 안 하지만, 2시간이면 CI에 붙일 수 있죠.</p>
+
+      <p>우리 저장소에서 반복되는 작업 20~30개를 골라 보세요. “이 API 응답에 필드 추가”, “실패하는 테스트 수정” 같은 것들입니다. base commit에서 샌드박스로 돌려 성공·실패와 토큰 사용량을 남기고, 성공률 × 작업당 비용으로 후보를 2~3개로 줄여요. 실패한 로그 5건만 읽어도 “모델이 멍청한 건지, 컨텍스트를 못 줘서인지”가 바로 갈립니다.</p>
+
+      <p>작업 종류가 한두 개로 고정돼 있고 실패 비용이 작다면(문서 수정, 포맷팅, 로그 요약) 굳이 만들 필요 없어요. 최저가 모델로 고정하고 주 1회 샘플만 눈으로 보면 됩니다. 판단 기준은 두 가지예요. 실패가 배포 사고로 이어지는가, 월 지출이 사람 판단 비용을 넘는가. 둘 중 하나면 자체 측정이고, 아니면 단가·속도로 결정하세요.</p>
+
+      <blockquote class="quote">
+        <p>남들이 좋다는 모델을 그대로 쓰기보다, 내가 자주 돌리는 작업 20개만 뽑아 ‘한 번 성공할 때 얼마 드는지’ 직접 재보는 게 결국 가장 싸게 먹힙니다.</p>
+        <span class="who">실무자 한 줄 평</span>
+      </blockquote>
+
+      <ul class="sources">
+        <li><span class="src-name">Uber Engineering, “Uber SWE Benchmark” (2026-12-16)</span> — <a href="https://www.uber.com/us/en/blog/uber-swe-benchmark/" target="_blank" rel="noopener">uber.com/us/en/blog/uber-swe-benchmark</a></li>
+      </ul>
+
+      <h2 class="section" id="issue-3">
+        <span class="num">③</span>
+        <span class="t">Anthropic × Arm, 에이전트용 물리 장비 표준 MHS — 권한을 장비 쪽 잠금장치로</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_issue3.png" alt="Anthropic × Arm MHS 표준 카드 — 장비별 허용 동작과 안전 한계 강제" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Anthropic이 Arm을 <strong>MHS(Model Hardware Standard)</strong> 공동 개발자로 공식화했습니다. MCP가 소프트웨어·데이터의 표준이었다면, MHS는 로봇·센서·공장 설비를 에이전트에게 열어주는 표준이에요. 12월 16일 발표이고, HHMI Janelia 연구소와는 1년째 협업 중입니다. 지금은 research preview 단계예요.</p>
+
+      <p>Arm이 넣은 조각은 Device Connect입니다. 장비 능력을 표준 방식으로 기술하고, 네트워크에서 장비를 발견해 여러 대를 조정하고, 장비 소유자가 ‘어떤 에이전트가 어떤 동작을 요청할 수 있는지’ 지정할 수 있어요. 메모리·전력이 적은 칩에서도 돌아서, 온도 센서 칩 안에서 바로 계측값을 읽는 식도 됩니다.</p>
+
+      <p>통합은 진행 중입니다. Infineon 칩 호환, NXP 검토, Universal Robots의 로봇 프로그래밍 적용, AWS가 오픈소스 툴킷 Strands Agents에 MHS 지원 추가, Oracle 검토까지 이어지고 있어요. 표준은 오픈소스로 공개할 준비 중이고, Arm은 2027년 상반기에 더 알리겠다고 했습니다.</p>
+
+      <p>지금까지 로봇팔·계측기를 에이전트로 제어하려면 장비마다 몇 주씩 커스텀 통합을 짰습니다. MHS는 그 반복을 표준 커넥터로 바꾸려는 시도예요. 더 중요한 건 <strong>권한 설계</strong>입니다. 허용 여부를 프롬프트 지시문이 아니라 장비 쪽에서 강제하고, 장비가 자기 안전 한계를 지키고, 에이전트 동작이 감사 로그로 남아요. ‘모델이 착하게 굴 것’에 기대지 않는 구조죠.</p>
+
+      <p>아직 preview입니다. 지금 도입 대상은 아니고, 설계 참고자료로 읽는 게 맞아요.</p>
+
+      <p>사내 랩 장비 자동화를 준비하는 팀이라면 MHS의 네 단계를 그대로 우리 MCP 서버 설계에 옮겨 보세요. 툴마다 능력을 선언하고, <code>allowed_actions</code> 허용 목록을 두고, 서버 쪽에서 <code>limits</code>(범위·횟수·시간)를 강제하고, 모든 호출을 감사 로그로 남깁니다. 배포 MCP에 deploy 동작을 두더라도 “staging만, 하루 3회”를 프롬프트가 아니라 서버 코드에서 막는 식이에요.</p>
+
+      <p>클라우드 SaaS만 다루고 물리 장비가 없다면 이번 소식은 지금 업무와 직접 관계없습니다. 다만 승인 게이트를 프롬프트 문장으로만 만들고 있다면, 서버 측 강제로 옮기는 일이 먼저예요. 판단 기준은 하나입니다. “에이전트가 실수했을 때 물리적·금전적 피해가 0인가?” 답이 아니라면, 표준 채택 여부와 무관하게 서버 측 한계 강제가 우선입니다.</p>
+
+      <blockquote class="quote">
+        <p>당장 로봇을 안 다루더라도 핵심은 같습니다. ‘모델이 실수 안 하길 바라는 프롬프트’보다 ‘아예 못 하게 막는 코드·권한 잠금’이 훨씬 안전합니다.</p>
+        <span class="who">실무자 한 줄 평</span>
+      </blockquote>
+
+      <ul class="sources">
+        <li><span class="src-name">Anthropic, “Advancing the Model Hardware Standard with Arm” (2026-12-16)</span> — <a href="https://www.anthropic.com/news/model-hardware-standard-arm" target="_blank" rel="noopener">anthropic.com/news/model-hardware-standard-arm</a></li>
+        <li><span class="src-name">SiliconANGLE 정리 (2026-12-16)</span> — <a href="https://siliconangle.com/2026/12/16/anthropic-brings-arm-onboard-to-advance-the-model-hardware-standard-for-physical-ai-devices/" target="_blank" rel="noopener">siliconangle.com</a></li>
+      </ul>
+
+      <h2 class="section" id="issue-4">
+        <span class="num">④</span>
+        <span class="t">Cognition, Zellic 인수 — 공격자도 이제 ‘에이전트 군단’을 씁니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_issue4.png" alt="Cognition의 Zellic 인수 카드 — Devin Red Team과 AI 공격 에이전트 시대" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Devin을 만든 Cognition이 보안 회사 <strong>Zellic</strong>을 인수했습니다(조건 비공개). Zellic은 ZCash·Solana Foundation·Polymarket 같은 프로젝트를 맡아온 보안 회사이고, 자율 애플리케이션 보안 에이전트 V12도 함께 넘어와요. 두 달 전 Corridor Security 인수에 이은 두 번째 보안 인수이고, Alex Stamos가 CSO로 있습니다.</p>
+
+      <p>제품은 이미 나와 있습니다. 이번 달 초 공개한 Devin Red Team은 에이전트 군단을 여러 권한 수준에서 풀어 취약점을 찾고, Security Bot이 그 취약점을 분류해 고치는 일을 맡아요. 사람이 하는 레드팀과 비슷하지만 속도와 범위가 다릅니다.</p>
+
+      <p>배경이 무겁습니다. 12월에만 AI 기반 공격으로 DoorDash 침해(2억 7,300만 건 규모의 주소 유출), 보험사 Athene 침해, 미국 정부 사이트 연쇄 공격이 있었어요. FBI는 11월에 Artex 같은 오픈소스 공격 도구로 3시간 안에 네트워크에 침투한 사례를 경고했습니다. Cognition 공동창업자 Steve Hao의 표현이 정확해요. “AI는 방어 비용을 낮추지만, 공격 비용을 더 크게 낮춘다.”</p>
+
+      <p>방어 쪽도 병렬 에이전트로 옮겨갑니다. 취약점 스캔 → 분류 → 수정 PR까지 자동화되면 리뷰 병목이 줄어요. 반대로 공격 속도는 더 빨라집니다. 우리 서비스에서 진짜 위험은 ‘에이전트가 무엇을 할 수 있는가’예요. 에이전트가 쥔 시크릿, 토큰 권한, 접근 가능한 데이터가 곧 공격 표면이고, 에이전트 로그와 승인 기록이 사고 때 유일한 근거가 됩니다.</p>
+
+      <p>시크릿이 프롬프트·로그·에이전트 출력에 섞여 나오는 것도 흔한 구멍이에요. ‘에이전트가 읽은 것을 그대로 밖으로 보낼 수 있다’는 전제로 설계해야 합니다.</p>
+
+      <p>CI에 시크릿 스캔, 의존성 스캔, 에이전트가 만든 PR에도 동일한 리뷰 게이트를 겁니다. 에이전트용 토큰은 읽기 전용·짧은 만료로 발급하고, 주 1회 ‘에이전트가 접근 가능한 것’ 목록(레포·버킷·DB·MCP 툴)을 눈으로 확인하세요. 목록이 길어지면 그게 곧 위험 신호입니다.</p>
+
+      <p>내부 프로토타입 단계라면 유료 레드팀 에이전트는 과해요. 최소 권한, 시크릿 분리, 호출 로그 남기기 — 이 세 가지가 먼저입니다. 판단 기준은 ‘에이전트가 외부 입력(웹훅, 메일, 외부 MCP 툴, 사용자 업로드)을 받는가?’예요. 그렇다면 프롬프트 인젝션과 권한 탈취를 전제로 방어 자동화를 우선순위에 올리세요.</p>
+
+      <blockquote class="quote">
+        <p>에이전트에게 권한을 많이 줄수록 편해지지만 사고 났을 때 피해도 같이 커집니다. 읽기 전용·짧은 만료 토큰, 사람 리뷰 이 세 가지는 타협하지 않는 게 좋아요.</p>
+        <span class="who">실무자 한 줄 평</span>
+      </blockquote>
+
+      <div class="callout">
+        오늘 점심 인사이트에서는 이 흐름과 맞물려 <strong>AI로 보안을 뚫는 사례(DRM·리버싱)와 AI 도구 자체가 뚫리는 사례, 그리고 실무 대응 기준</strong>을 더 깊게 정리해 드릴 예정입니다.
+      </div>
+
+      <ul class="sources">
+        <li><span class="src-name">TechCrunch, “Cognition acquires Zellic” (2026-12-16)</span> — <a href="https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/" target="_blank" rel="noopener">techcrunch.com</a></li>
+        <li><span class="src-name">DoorDash 침해 보도 (2026-12-07)</span> — <a href="https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/" target="_blank" rel="noopener">techcrunch.com</a></li>
+        <li><span class="src-name">FBI의 Artex 경고 (2026-11-16)</span> — <a href="https://techcrunch.com/2026/11/16/fbi-says-artex-ai-open-source-hacking-tool-used-to-breach-networks-in-under-three-hours/" target="_blank" rel="noopener">techcrunch.com</a></li>
+      </ul>
+
+      <p class="article-end">내일 아침에도 개발자·빌더에게 실제로 영향 있는 이슈만 골라 정리해서 올리겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: 'assets/01_cover.png',  alt: '표지 — 개발자·빌더를 위한 오늘의 AI 이슈 4선' },
+    { src: 'assets/02_issue1.png', alt: '이슈 1 — Cline, 1/15 크레딧 종료 대비' },
+    { src: 'assets/03_issue2.png', alt: '이슈 2 — Uber, 사내 PR 벤치마크 공개' },
+    { src: 'assets/04_issue3.png', alt: '이슈 3 — Anthropic × Arm, MHS 표준' },
+    { src: 'assets/05_issue4.png', alt: '이슈 4 — Cognition, Zellic 인수' }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  // swipe on mobile
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
