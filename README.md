@@ -1,7 +1,7 @@
 # 정리함 · Dev AI Brief
 
 개발자·빌더를 위한 매일 아침 AI 브리핑 아카이브.
-GitHub Pages: <https://scalper86.github.io/scalper86/> · X: <https://x.com/DevScalper>
+GitHub Pages: <https://scalper86.github.io/> · X: <https://x.com/DevScalper>
 
 ## 구조
 
@@ -18,7 +18,7 @@ posts/<YYYY-MM-DD>-<slot>/      글 한 편 = 폴더 하나
 
 1. `posts/YYYY-MM-DD-morning/` 폴더를 만들고 `index.html`의 본문·소제목·이미지 경로·OG 메타태그를 새 내용으로 바꿉니다.
 2. 카드 이미지는 `posts/YYYY-MM-DD-morning/assets/`에 넣고 상대 경로(`assets/…`)로 연결합니다.
-3. 글의 `og:image`는 절대 URL(`https://scalper86.github.io/scalper86/posts/…/assets/….png`)로 지정해야 X 미리보기가 뜹니다.
+3. 글의 `og:image`는 절대 URL(`https://scalper86.github.io/posts/…/assets/….png`)로 지정해야 X 미리보기가 뜹니다.
 4. 홈 `index.html`의 `.posts` 안에 `.post-card` 하나를 추가합니다. `data-category`는 `ai` / `insight` / `oss` 중 하나입니다.
 
 ## 로컬 확인
