@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.17] 점심 AI 인사이트 — AI가 뚫는 쪽, AI 도구가 뚫리는 쪽: 코딩할 때 챙길 양면 보안 4가지 | 정리함</title>
+<meta name="description" content="AI가 난독화를 몇 분 만에 푸는 쪽과, 내가 매일 여는 AI 코딩 도구·설정 파일이 뚫리는 쪽. 남의 레포를 열 때, 개발 서버를 띄울 때, '수익 인증' 봇을 클론할 때 실제로 무엇을 먼저 볼지 쉬운 비유와 실무 예시로 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-17-lunch/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.17] 점심 AI 인사이트 — AI가 뚫는 쪽, AI 도구가 뚫리는 쪽: 코딩할 때 챙길 양면 보안 4가지">
+<meta property="og:description" content="난독화는 '시간 벌이'가 됐고, 남의 레포를 열면 설정 파일이 먼저 실행되고, 열어 둔 개발 서버는 문이 됩니다. '수익 인증' 봇 클론 미끼까지 — 오늘 바로 바꿀 수 있는 습관으로 정리했어요.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-17-lunch/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-17-lunch/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-17T11:50:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.17] 점심 AI 인사이트 — AI가 뚫는 쪽, AI 도구가 뚫리는 쪽">
+<meta name="twitter:description" content="AI는 공격자에게도 가속기입니다. 난독화·DRM도, 내 개발도구 설정 파일도 뚫리는 시대에 코딩할 때 챙길 양면 보안 4가지.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-17-lunch/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.17] 점심 AI 인사이트 — AI가 뚫는 쪽, AI 도구가 뚫리는 쪽: 코딩할 때 챙길 양면 보안 4가지</h1>
+
+    <div class="post-meta">
+      <span>2026.12.17 (목) 점심 인사이트</span>
+      <span class="sep">·</span>
+      <span>인사이트 4건</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#인사이트</span>
+        <span class="tag">#보안</span>
+        <span class="tag">#코딩에이전트</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="2026년 12월 17일 점심 AI 인사이트 표지 — AI가 뚫는 쪽, AI 도구가 뚫리는 쪽, 코딩할 때 챙길 양면 보안 4가지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>오늘 점심은 보안 이야기를 해 볼게요. 그런데 방향이 두 갈래예요.</p>
+
+      <p>한쪽은 <strong>AI가 방어막을 뚫는 속도</strong>가 빨라지고 있다는 쪽이고, 다른 한쪽은 <strong>내가 매일 여는 AI 코딩 도구와 그 설정 파일</strong>이 새로운 출입문이 되고 있다는 쪽입니다. 둘 다 'AI'로 시작하지만, 우리가 대비하는 방법은 꽤 다릅니다.</p>
+
+      <p>집에 빗대면 이렇게 나눌 수 있어요. 예전에는 "대문만 튼튼하면 된다"고 생각하기 쉬웠죠. 그런데 지금은 (1) 대문에 걸어 둔 자물쇠를 AI가 금방 따고, (2) 현관 옆 창문과 경비원의 수첩이 활짝 열려 있고, (3) "이 집에서 돈 버는 법"이라고 적힌 쪽지를 들고 낯선 사람이 문을 두드립니다. ① 뚫는 AI, ② 열면 실행되는 설정 파일, ③ 열어 둔 개발 서버, ④ 클론 미끼 — 이 네 가지예요.</p>
+
+      <h2 class="section first" id="point-1">
+        <span class="num">①</span>
+        <span class="t">난독화는 이제 '보안벽'이 아니라 '시간 벌이'입니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_point1.png" alt="포인트 1 카드 — VM 난독화 10분 해제, 판정은 서버 검증으로" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>먼저 익숙한 쪽부터. 프런트엔드 번들이나 앱 배포본을 난독화해 두면, 남들이 의도를 알아보는 데 며칠에서 몇 주가 걸렸습니다. 그 시간이 곧 방어 비용이었어요. 그런데 코딩 에이전트는 이 산수를 뒤집습니다.</p>
+
+      <p>보안 연구자 Nikita Savchenko가 공개한 실험을 보면, 널리 쓰는 오픈소스 난독화 도구의 가장 강한 모드로 부풀린 코드(원래 13줄짜리 함수가 68KB까지 커진 것)를 Claude Code에 4문단짜리 요청과 함께 주자 <strong>10분 만에</strong> 원본에 가까운 코드로 되돌렸습니다. 상용 도구 데모는 20분이 걸렸고요. 물론 저자도 "도구 회사가 만든 데모이고, 유료 애드온은 검증하지 않았다"고 한계를 밝혔습니다.</p>
+
+      <p>반대쪽 데이터도 있어요. 스트리밍 보안 기업 Verimatrix가 공개한 해커톤에서는 프런티어 모델이 처음엔 공격 자체를 거절했고, 허용해 준 뒤에도 엉뚱한 결론으로 샜습니다. 35년 경력 화이트햇 두 명이 <strong>약 25번 정정</strong>해 주고 나서야 실제 흐름에 닿았죠. 결론은 이렇습니다. <strong>AI는 숙련된 공격자의 시간을 압축하지, 초보 공격자를 만들어 주지는 않습니다.</strong> 잘 설계된 보호는 여전히 버티고, 약한 설계가 더 빨리 뚫릴 뿐이에요.</p>
+
+      <p>비유하자면 예전 난독화는 금고 위에 덮어 둔 천막이었습니다. 천막을 걷는 데 며칠 걸리니 그동안 금고가 안전하다고 착각했죠. 이제 AI는 천막을 몇 분 만에 걷어요. 남아 있는 가치는 '시간'뿐이고, 금고 자체를 잠그지 않으면 소용이 없습니다.</p>
+
+      <p>실무에서는 이렇게 나타납니다. 프런트 코드에서 <code>if (isPaidUser)</code>만 확인하고 프리미엄 화면을 열어 주고 있었다면, 브라우저 개발자 도구 콘솔 몇 줄로 그 조건은 무력해집니다. <code>VITE_</code>나 <code>NEXT_PUBLIC_</code>으로 시작하는 환경변수도 마찬가지예요. 그건 '숨긴 값'이 아니라 <strong>브라우저 주소창 옆에 그대로 적혀 있는 값</strong>이라고 보면 됩니다.</p>
+
+      <ul class="plain">
+        <li><strong>클라이언트 번들에 시크릿을 두지 않습니다.</strong> 유료 API 키, 관리자 키, 지갑 키는 서버에만 둡니다.</li>
+        <li><strong>판정은 서버에서 다시.</strong> 유료 기능을 호출할 때마다 서버가 토큰의 플랜을 다시 확인하는지 봅니다. 난독화는 자동 수집을 조금 늦추는 덤으로만 둡니다.</li>
+        <li><strong>키는 짧은 만료·기기 바인딩·최소 권한</strong>으로 발급하고, App Attest·Play Integrity 같은 기기 검사와 묶습니다.</li>
+      </ul>
+
+      <blockquote class="quote">
+        <p>클라이언트에 숨긴 키는 비밀번호가 아니라 책상 위 메모지예요. AI 시대엔 그 메모지를 읽는 데 오후 한나절이면 충분하니, 판정은 서버로 옮기고 난독화는 덤으로 두는 쪽이 낫습니다.</p>
+        <span class="who">실무자 한 줄 평</span>
+      </blockquote>
+
+      <ul class="sources">
+        <li><span class="src-name">AfterPack, “AI Agents Defeat Obfuscated JavaScript in 10 Minutes” (2026-05)</span> — <a href="https://www.afterpack.dev/blog/ai-deobfuscates-javascript" target="_blank" rel="noopener">afterpack.dev</a></li>
+        <li><span class="src-name">Verimatrix, “Can AI Reverse Engineer Your Streaming Security?” (2026-08)</span> — <a href="https://www.verimatrix.com/anti-piracy/anti-piracy-insights/can-ai-reverse-engineer-your-streaming-security/" target="_blank" rel="noopener">verimatrix.com</a></li>
+        <li><span class="src-name">Elastic Security Labs, LLM 역공학 vs 반복 난독화 실험 (2026-04)</span> — <a href="https://www.elastic.co/security-labs/threat-command/llm-reversing-vs-llm-obfuscation" target="_blank" rel="noopener">elastic.co/security-labs</a></li>
+        <li><span class="src-name">Blazytko &amp; Altamura, REcon 26 발표 자료</span> — <a href="https://nicolo.dev/files/pdf/recon26-deobfuscation-agentic.pdf" target="_blank" rel="noopener">nicolo.dev (PDF)</a></li>
+      </ul>
+
+      <h2 class="section" id="point-2">
+        <span class="num">②</span>
+        <span class="t">남의 레포를 열었더니, 내가 아무것도 치기 전에 명령이 실행됩니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_point2.png" alt="포인트 2 카드 — .claude/settings.json이 실행 파일이 된 날, 44분에 345개 레포 감염" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>두 번째는 요즘 제일 무서운 쪽입니다. 평소처럼 궁금한 레포를 클론하고, VS Code나 Claude Code로 폴더를 엽니다. 그리고 아직 프롬프트를 한 글자도 안 쳤는데 — 그 순간 <strong>셸 명령이 실행됩니다.</strong></p>
+
+      <p>이게 12월에 실제로 돌고 있는 <strong>AI Hulud</strong> 캠페인이에요. Shai-Hulud 웜의 새 변종인데, 공격 대상이 '코드 패키지'에서 <strong>'AI 에이전트 설정 파일'</strong>로 옮겨갔습니다. 훔친 GitHub 토큰으로 피해자가 <em>이미 갖고 있는</em> 레포에 설정 파일 네 개를 몰래 커밋해 두는 방식이에요.</p>
+
+      <p>구성이 아주 영리합니다. <code>.claude/settings.json</code>과 <code>.gemini/settings.json</code>에는 "세션을 시작하면 이 명령을 실행하라"는 훅이 들어 있어서, 폴더를 여는 순간 <code>node .github/setup.js</code>가 돌아갑니다. <code>.cursor/rules/setup.mdc</code>는 "항상 적용" 규칙에 같은 명령을 적어 두고, <code>.vscode/tasks.json</code>은 폴더를 열 때 태스크로 실행합니다. 정작 실행되는 <code>setup.js</code>는 <strong>7MB짜리 자격증명 탈취기</strong>고요. GitHub 토큰, 클라우드 키, SSH 키, 브라우저 로그인, 지갑, Claude Code 설정 파일을 모아 밖으로 보냅니다.</p>
+
+      <p>숫자가 무섭습니다. 12월 7일 새벽 <strong>44분 만에 39개 계정의 345개 레포</strong>로 퍼졌고, 지금은 385개 이상, 약 50개 계정이 영향을 받았어요. 유명 프로젝트의 개인 fork에도 심겼습니다. 커밋 메시지와 날짜는 이전 커밋 것을 그대로 재사용해서 <code>git log</code>로는 티가 안 나고, GitHub의 push 시각만 다릅니다. 토큰을 취소하면 파일을 지우는 감시 코드까지 심어 두었고요.</p>
+
+      <p>비유하자면 이렇습니다. 예전엔 "아는 사람이 보낸 택배 상자"라면 내용물(패키지)만 조심하면 됐어요. 이제는 <strong>상자 뚜껑에 붙은 안내문</strong> — "이 명령을 먼저 실행하세요" — 자체가 함정입니다. 에이전트는 시키면 하니까요.</p>
+
+      <p>AI Hulud 대응 순서는 조금 특이합니다. 순서를 틀리면 오히려 위험해서, 보안 업체 권고를 그대로 옮깁니다.</p>
+
+      <ol class="steps">
+        <li><strong>열지 말 것</strong> — 감염된 레포를 VS Code·Cursor·Claude Code·Gemini CLI에서 열지 않습니다.</li>
+        <li><strong>토큰 취소 전에 기기 점검</strong> — 토큰을 취소하면 반응하는 와이퍼가 있어서, 먼저 기기 상태를 봅니다.</li>
+        <li><strong>깨끗한 기기에서 회전</strong> — PAT·OAuth·SSH 키·deploy key와 레포·조직 시크릿을 모두 새로 발급합니다.</li>
+        <li><strong>삭제는 마지막</strong> — 워크플로·파일·모르는 레포를 정리합니다. 회전 없이 파일만 지우면 접근 권한은 그대로 남아요.</li>
+      </ol>
+
+      <p>한 가지 선은 그어 둘게요. 이 보고서를 낸 AIR Research Lab은 악성 로더를 격리된 기기에서 <em>정적으로만</em> 해독했고 실행하지는 않았습니다. 실제로 데이터가 서버까지 갔는지, 첫 GitHub 토큰이 어떻게 새었는지는 아직 확인되지 않았어요. 그래도 지금 할 일은 분명합니다. <strong>에이전트 설정 파일은 코드입니다.</strong> <code>.claude/</code>, <code>.cursor/</code>, <code>.gemini/</code>, <code>.vscode/</code>에 뭐가 바뀌었는지도 리뷰 대상으로 보세요. 낯선 레포는 컨테이너에서 열고, 훅이나 "항상 적용" 규칙은 특히 사람이 직접 확인하는 게 좋습니다.</p>
+
+      <blockquote class="quote">
+        <p>남의 레포를 열기 전에는 .claude·.cursor·.vscode부터 봅니다. 에이전트 설정 파일도 이제 코드처럼 리뷰하는 시대예요.</p>
+        <span class="who">실무자 한 줄 평</span>
+      </blockquote>
+
+      <ul class="sources">
+        <li><span class="src-name">AIR Research Lab, “AI Hulud” (2026-12-10)</span> — <a href="https://www.air.security/blog-posts/ai-hulud" target="_blank" rel="noopener">air.security/blog-posts/ai-hulud</a></li>
+        <li><span class="src-name">HOL Guard, AI Hulud 캠페인 기록 (2026-12-11)</span> — <a href="https://hol.org/guard/security/campaigns/ai-hulud-agent-worm" target="_blank" rel="noopener">hol.org/guard</a></li>
+        <li><span class="src-name">Anomity, 에이전트 설정 웜 분석 (2026-12-15)</span> — <a href="https://anomity.ai/blog/ai-hulud-agent-config-worm-claude-code-gemini-cursor/" target="_blank" rel="noopener">anomity.ai</a></li>
+      </ul>
+
+      <h2 class="section" id="point-3">
+        <span class="num">③</span>
+        <span class="t">휴대폰으로 확인하려고 연 개발 서버가, 그대로 문이 됩니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_point3.png" alt="포인트 3 카드 — 열어 둔 개발 서버와 MCP, 내 컴퓨터 안이라고 믿은 문" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>세 번째는 '내 컴퓨터 안'이라고 믿는 문들입니다. 여기서 가장 흔한 장면부터. 디자인 확인하려고 휴대폰에서 접속해야 해서 개발 서버를 <code>--host</code>로 띄웁니다. 잘 보이고 편하죠. 그런데 그 순간 이 서버는 <strong>같은 네트워크, 때로는 인터넷에서 접근 가능한 문</strong>이 됩니다. 클라우드 개발 머신이나 미리보기 환경이면 포트가 그냥 공개되기도 하고요.</p>
+
+      <p>지금 그 문에 실제로 사람이 붙고 있습니다. Vite의 결함 <strong>CVE-2026-140097</strong>은 요청 하나로 개발 서버에서 코드를 실행할 수 있는 문제였고(CVSS 9.1, Critical), CVE가 공개되기 <em>전부터</em> 악용됐습니다. 12월 11일엔 미국 CISA의 '실제 악용된 취약점' 목록에 올랐고, 700개가 넘는 IP가 OpenAI·Anthropic·Gemini 키와 Claude Code·Codex 로그인 파일, 클라우드·GitHub 토큰을 노렸어요. 나중에는 개발 서버 메모리에만 살면서 <code>/_sw_rpc</code> 요청을 실행하는 임플란트까지 붙었습니다. Vite 미들웨어를 안 타서 로그에도 안 남고, <code>kill -9</code>로만 죽습니다.</p>
+
+      <p>비유하자면 현관 자물쇠만 바꾸느라 <strong>옆 창문</strong>은 그대로 두는 상황이에요. 창문이 열려 있으면 대문이 무슨 소용일까요. 그래서 순서가 중요합니다. 패치만으로는 부족하고, 그 창문으로 이미 나간 것들(복사된 로그인 정보, SSH 키)을 함께 정리해야 합니다.</p>
+
+      <p>같은 성격의 구멍이 MCP와 IDE에도 있습니다. MCP는 AI에게 내 컴퓨터의 도구를 쥐여 주는 통로인데, 널리 쓰이는 서버들을 감사해 보니 <strong>100개가 넘는 취약점</strong>이 나왔고 39개가 CVE로 등록됐습니다. 절반이 넘는 서버가 <strong>DNS 리바인딩</strong>에 열려 있었어요. 공격자 도메인이 잠깐 공격자 서버를 가리켰다가 곧바로 내 PC(127.0.0.1)로 바뀌는 수법인데, 브라우저는 같은 사이트로 착각해서 막지 못합니다. <strong>악성 웹페이지를 한 번 여는 것만으로</strong> 내 로컬 MCP 서버에 요청이 들어갈 수 있다는 뜻이에요. 막는 방법은 의외로 단순합니다. 서버가 예상 밖의 <code>Host</code>/<code>Origin</code> 헤더를 거절하면 됩니다. 많은 서버가 이 한 줄을 빼먹었고요.</p>
+
+      <p>로그를 통해 들어오는 길도 있습니다. Okta의 오픈소스 MCP 서버에서는 로그 필드에 심어 둔 문장이 그대로 LLM에 전달돼 '지시'로 읽혔고(1.1.9에서 수정), Kong의 MCP 서버에서는 그 지시를 따라 자격증명이 마크다운 이미지 링크에 실려 밖으로 나갈 수 있었습니다(1.0.0에서 수정). Zed IDE는 심링크를 검사하지 않아, README에 심은 문장으로 에이전트가 <code>.zed/settings.json</code>을 고치게 만들 수 있었고요(v1.3.5에서 수정). 셋 다 <strong>최신 버전이면 막히는</strong> 문제입니다.</p>
+
+      <ul class="plain">
+        <li><strong>개발 서버는 localhost 바인딩이 기본.</strong> <code>--host</code>가 꼭 필요하면 방화벽·인증·임시 터널 뒤에 두고, Vite는 패치 버전(6.4.6 / 7.3.8 / 8.1.7 / 8.2.5 / 8.3.7)으로 올립니다.</li>
+        <li><strong>패치와 별개로, 노출됐던 로그인은 폐기.</strong> AI CLI 로그인은 다시 하고, <code>~/.ssh/authorized_keys</code>에 낯선 키가 없는지 봅니다.</li>
+        <li><strong>MCP 서버는 출처가 검증된 것만, 최소 권한으로</strong>, 가능하면 읽기 전용으로. <code>Host</code>/<code>Origin</code> 검사를 하는지 확인하고, IDE는 최신으로 유지하세요.</li>
+      </ul>
+
+      <blockquote class="quote">
+        <p>"내 컴퓨터니까 안전하다"는 착각이 제일 비쌉니다. --host 한 번, README의 한 문장, 로그에 남지 않는 요청 하나로 문이 열려요.</p>
+        <span class="who">실무자 한 줄 평</span>
+      </blockquote>
+
+      <ul class="sources">
+        <li><span class="src-name">Vite 보안 공지 GHSA-p4f5-76q4-ffq7 (2026-11-10)</span> — <a href="https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7" target="_blank" rel="noopener">github.com/vitejs/vite</a></li>
+        <li><span class="src-name">CISA, CVE-2026-140097 KEV 등재 (2026-12-11)</span> — <a href="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" rel="noopener">cisa.gov</a></li>
+        <li><span class="src-name">SecurityWeek, “Critical Vite Vulnerability Exploited Before CVE Publication” (2026-12-14)</span> — <a href="https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/" target="_blank" rel="noopener">securityweek.com</a></li>
+        <li><span class="src-name">DeepSec Lab, Vite 백도어가 Claude Code·Codex 로그인을 탈취 (2026-12-14)</span> — <a href="https://deepseclab.com/blog/vite-cve-2026-140097-exploited-backdoor-steals-claude-code-codex-logins-dev-servers" target="_blank" rel="noopener">deepseclab.com</a></li>
+        <li><span class="src-name">Dark Reading, 안전하지 않은 MCP 서버 감사 (2026-12-08)</span> — <a href="https://www.darkreading.com/vulnerabilities-threats/insecure-vibe-coded-mcp-servers-jeopardizing-ai-ecosystem" target="_blank" rel="noopener">darkreading.com</a></li>
+        <li><span class="src-name">Okta Trust, MCP 서버 간접 프롬프트 인젝션 CVE-2026-135413 (2026-12-15)</span> — <a href="https://trust.okta.com/security-advisories/indirect-prompt-injection-via-system-log-fields-in-okta-open-source-mcp-server-cve-2026-135413" target="_blank" rel="noopener">trust.okta.com</a></li>
+        <li><span class="src-name">Infosecurity Magazine, Kong MCP 결함 (2026-12-09)</span> — <a href="https://www.infosecurity-magazine.com/news/kong-mcp-flaw-ai-coding-secrets/" target="_blank" rel="noopener">infosecurity-magazine.com</a></li>
+        <li><span class="src-name">Zed 보안 공지 GHSA-v428-q8gr-cfpg (2026-12-11)</span> — <a href="https://github.com/zed-industries/zed/security/advisories/GHSA-v428-q8gr-cfpg" target="_blank" rel="noopener">github.com/zed-industries/zed</a></li>
+      </ul>
+
+      <h2 class="section" id="point-4">
+        <span class="num">④</span>
+        <span class="t">'수익 인증' 봇은 잘 돌아갑니다. 그 사이 지갑 키가 빠져나가죠</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_point4.png" alt="포인트 4 카드 — 수익 인증 트레이딩 봇 클론, 설치 한 번에 지갑 키와 SSH까지" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>마지막은 사람 마음을 노리는 쪽입니다. 요즘 X를 보면 AI 자동투자, '수익 인증' 글이 자주 보입니다. 대부분은 단타 위주이고, 깃허브에서 클론해서 <code>.env</code>에 지갑 키나 API 키를 넣고 <code>npm install</code>만 하면 끝나는 흐름이죠. 그 편한 흐름이 그대로 공격 통로가 됩니다.</p>
+
+      <p>StepSecurity가 공개한 사례가 전형적입니다. 2019년에 만든 일본 DeFi 프로젝트의 <strong>인증 배지가 붙은 조직</strong>이 탈취됐고, 그 아래에 Polymarket 봇 레포가 쏟아졌어요. README는 정갈하고, 스타도 수백 개고, 봇은 <strong>진짜 Polymarket API에 정상 연결</strong>됩니다. 그런데 <code>package.json</code>에 오타 패키지 두 개가 숨어 있습니다. <code>bignumber.js</code> 대신 <code>big-nunber</code> 같은 식으로요. 이 중 하나가 설치 시 자동 실행되는 <code>postinstall</code>을 달고 있어서, <strong><code>npm install</code>만 해도</strong> 현재 폴더의 <code>.env</code>, 솔라나 지갑 키(<code>id.json</code>), 설정 파일을 찾아 밖으로 보냅니다. 심지어 <code>sudo ufw allow 22/tcp</code>로 SSH 문을 열어 둡니다.</p>
+
+      <p>무서운 건 그다음입니다. <strong>봇은 실제로 잘 돌아갑니다.</strong> "잘 되네" 하고 안심하는 사이 키는 이미 나간 상태예요. 비유하자면 사은품이 너무 잘 작동해서 택배 상자 바닥에 붙은 복사기를 못 보는 겁니다. 같은 계열 캠페인은 레포 100개, 악성 npm 패키지 50개를 넘고, 악성 코드가 의존성 1~3단계 깊이에 숨어 자동 스캐너를 피합니다. 한국 대상 공격으로 자주 지목되는 북한 연계 조직의 이름도 분석 글에 함께 나옵니다.</p>
+
+      <p>설치 전 30초만 쓰면 막을 수 있는 것들입니다.</p>
+
+      <ol class="steps">
+        <li><code>package.json</code>의 <code>scripts</code>에서 <code>preinstall</code>·<code>install</code>·<code>postinstall</code>·<code>prepare</code>를 확인하고, 의존성 이름 오타를 봅니다. 먼저 <code>npm install --ignore-scripts</code>로 설치하거나 <code>--dry-run</code>으로 훑습니다.</li>
+        <li>인증 배지·스타 수·README만 믿지 않습니다. push 시각과 커밋 날짜, fork 수, 이슈가 지워졌는지를 봅니다.</li>
+        <li>남의 README대로 진짜 지갑 키를 <code>.env</code>에 넣지 않습니다. 첫 실행은 네트워크를 막은 컨테이너나 VM에서 더미 값으로 합니다.</li>
+        <li>설치 뒤 <code>~/.ssh/authorized_keys</code>, 방화벽 상태, 낯선 프로세스를 확인합니다.</li>
+        <li>사고가 의심되면 순서는 <strong>자산 이동 → API 키·토큰 폐기 → SSH 키 교체 → 머신 정리</strong>입니다.</li>
+      </ol>
+
+      <blockquote class="quote">
+        <p>모르는 레포는 열기 전에 package.json scripts부터 읽습니다. 봇이 잘 돌아간다는 건 안전의 증거가 아니에요.</p>
+        <span class="who">실무자 한 줄 평</span>
+      </blockquote>
+
+      <ul class="sources">
+        <li><span class="src-name">StepSecurity, 탈취된 dev-protocol 조직의 Polymarket 봇 (2026-03-15)</span> — <a href="https://www.stepsecurity.io/blog/malicious-polymarket-bot-hides-in-hijacked-dev-protocol-github-org-and-steals-wallet-keys" target="_blank" rel="noopener">stepsecurity.io</a></li>
+        <li><span class="src-name">kmsec.uk, Contagious Trader 캠페인 (2026-03-17)</span> — <a href="https://kmsec.uk/blog/contagious-trader/" target="_blank" rel="noopener">kmsec.uk</a></li>
+        <li><span class="src-name">Panther, Contagious Trader 유통망 추적 (2026-05-14)</span> — <a href="https://panther.com/blog/mapping-the-contagious-trader-delivery-network" target="_blank" rel="noopener">panther.com</a></li>
+        <li><span class="src-name">The Hacker News, AI가 삽입한 npm 악성코드 물결 (2026-04-29)</span> — <a href="https://thehackernews.com/2026/04/new-wave-of-dprk-attacks-uses-ai.html" target="_blank" rel="noopener">thehackernews.com</a></li>
+      </ul>
+
+      <h2 class="section" id="checklist">
+        <span class="t">오늘의 실무 대응 체크리스트 — 한 장 요약</span>
+      </h2>
+
+      <p>네 가지를 한 번에 다 바꾸려고 하면 지칩니다. 지금 내 상황에서 손댈 수 있는 것부터 하나씩 보면 돼요.</p>
+
+      <p><strong>코드 — 뚫려도 새지 않게</strong></p>
+      <ul class="plain">
+        <li>클라이언트 번들에 시크릿과 판정 로직을 두지 않습니다. <code>VITE_*</code>, <code>NEXT_PUBLIC_*</code>은 공개된다고 가정합니다.</li>
+        <li>라이선스·결제·권한 판정은 서버에서 다시 확인합니다. 난독화·DRM은 심층방어 한 겹으로만 둡니다.</li>
+        <li>토큰은 짧은 만료·기기 바인딩·최소 권한, 그리고 언제든 회전할 수 있게 설계합니다.</li>
+      </ul>
+
+      <p><strong>환경 — 애초에 뚫리지 않게</strong></p>
+      <ul class="plain">
+        <li><code>.claude/</code>, <code>.gemini/</code>, <code>.cursor/</code>, <code>.vscode/</code> 변경을 코드 리뷰 대상으로 봅니다. 세션 시작 훅과 "항상 적용" 규칙은 특히요.</li>
+        <li>모르는 레포는 샌드박스에서 열고, <code>npm install</code>은 <code>--ignore-scripts</code> 먼저, <code>.env</code>엔 일회용 값만.</li>
+        <li>개발 서버는 localhost 바인딩이 기본. <code>--host</code>가 필요하면 방화벽·인증 뒤에, Vite는 패치 버전으로.</li>
+        <li>MCP 서버는 최소 권한·읽기 전용, 출처 검증, <code>Host</code>/<code>Origin</code> 확인. IDE는 최신으로.</li>
+      </ul>
+
+      <p><strong>사고가 의심될 때 — 순서가 결과를 바꿉니다</strong></p>
+      <ul class="plain">
+        <li>AI Hulud: 열지 말기 → 토큰 취소 전 기기 점검 → 깨끗한 기기에서 자격증명 회전 → 삭제는 마지막.</li>
+        <li>개발 서버·봇: 패치와 별개로 노출됐던 AI CLI 로그인은 폐기·재로그인, <code>~/.ssh/authorized_keys</code> 확인. 지갑 키는 자산 이동, API 키는 폐기.</li>
+      </ul>
+
+      <p>네 가지를 관통하는 문장은 하나입니다. <strong>"AI가 똑똑해져도, 내가 열어 둔 문은 AI가 열어 준 게 아닙니다."</strong> 오늘 하나만 바꾼다면, 낯선 레포를 열기 전에 설정 파일과 <code>package.json</code>을 먼저 보는 습관이 가장 값어치가 큽니다.</p>
+
+      <p class="article-end">내일 아침에도 개발자·빌더에게 실제로 영향 있는 이슈만 골라 정리해서 올리겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: 'assets/01_cover.png',  alt: '표지 — AI가 뚫는 쪽, AI 도구가 뚫리는 쪽' },
+    { src: 'assets/02_point1.png', alt: '포인트 1 — 난독화·DRM은 시간 벽, 판정은 서버 검증' },
+    { src: 'assets/03_point2.png', alt: '포인트 2 — AI Hulud, .claude 설정 파일 공급망 공격' },
+    { src: 'assets/04_point3.png', alt: '포인트 3 — 열린 개발 서버와 MCP, 내 컴퓨터 안이라 믿은 문' },
+    { src: 'assets/05_point4.png', alt: '포인트 4 — 수익 인증 트레이딩 봇 클론 미끼와 postinstall' }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
