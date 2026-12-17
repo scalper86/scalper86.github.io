@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.17] 번외편 — AI 시대 개발자 등급표, 결국 주니어 때 들은 두 마디 | 정리함</title>
+<meta name="description" content="AI 시대 개발자 등급표를 읽다가 주니어 때 선배에게 들은 두 마디가 떠올랐습니다. 도구는 바뀌어도 원리는 같고, 먼저 사라지는 건 '틀려 볼 기회'입니다. 책상 밖에서 만들어지는 힘과 교육이 먼저인 이유, 그리고 등급별로 쥐고 있어야 할 기준까지.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-17-dev-essence/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.17] 번외편 — AI 시대 개발자 등급표, 결국 주니어 때 들은 두 마디">
+<meta property="og:description" content="도구가 통째로 바뀐 지금, 새 등급표 대신 꺼내 든 지도. 주니어 -64% 시대에 '틀려 볼 기회'는 어디로 갔고, 무엇을 쥐고 있어야 하는지 정리했습니다.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-17-dev-essence/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-17-dev-essence/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-17T15:00:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.17] 번외편 — 결국 주니어 때 들은 두 마디">
+<meta name="twitter:description" content="도구는 바뀌어도 원리는 같고, 먼저 사라지는 건 '틀려 볼 기회'. 책상 밖의 힘과 등급별 기준까지 한 번에 정리했습니다.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-17-dev-essence/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  /* 이 글 전용 — 읽기 흐름을 끊지 않는 선에서만 구조를 세운다 */
+  .toc { margin: 6px 0 34px; padding: 18px 20px 16px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.45); }
+  .toc .toc-t { display: block; margin-bottom: 10px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--cyan); }
+  .toc ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+  .toc li { counter-increment: toc; position: relative; padding-left: 30px; font-size: 15px; line-height: 1.55; margin-bottom: 7px; color: #C8D5E6; }
+  .toc li:last-child { margin-bottom: 0; }
+  .toc li::before { content: "0" counter(toc); position: absolute; left: 0; top: 2px; font-size: 11.5px; font-weight: 800; color: rgba(56, 189, 248, 0.75); letter-spacing: 0.02em; }
+  .toc a { color: inherit; }
+  .toc a:hover { color: #fff; }
+
+  .duo { margin: 30px 0; padding: 0; border: 0; }
+  .duo p { margin: 0; padding: 4px 0 4px 20px; border-left: 3px solid rgba(56, 189, 248, 0.7); font-size: 19px; font-weight: 700; line-height: 1.6; color: #EAF3FB; letter-spacing: -0.01em; }
+  .duo p + p { margin-top: 10px; }
+  .duo figcaption { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+
+  .body .mini { margin: 26px 0 30px; padding: 16px 18px; border-left: 3px solid rgba(251, 191, 36, 0.85); background: rgba(251, 191, 36, 0.07); border-radius: 0 12px 12px 0; font-size: 15px; color: #E4E9F0; }
+  .body .mini strong { color: #FDE68A; }
+  .body .mini p { margin: 0; }
+  .body .mini p + p { margin-top: 8px; }
+
+  .tiers { display: grid; gap: 14px; margin: 24px 0 30px; }
+  .tier { padding: 18px 18px 20px; border: 1px solid var(--line-soft); border-top: 3px solid var(--cyan); border-radius: 4px 4px 14px 14px; background: rgba(15, 23, 42, 0.6); }
+  .tier .lv { display: inline-block; padding: 3px 10px; margin-bottom: 10px; border-radius: 7px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; }
+  .tier h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.45; color: #fff; letter-spacing: -0.01em; }
+  .tier p { margin: 0; font-size: 14.5px; line-height: 1.72; color: #C3D2E4; }
+  .tier.jr { border-top-color: #34D399; }
+  .tier.jr .lv { color: #34D399; background: rgba(52, 211, 153, 0.12); }
+  .tier.md { border-top-color: #FBBF24; }
+  .tier.md .lv { color: #FBBF24; background: rgba(251, 191, 36, 0.12); }
+  .tier.sr { border-top-color: #A78BFA; }
+  .tier.sr .lv { color: #A78BFA; background: rgba(167, 139, 250, 0.13); }
+  .tiers-note { margin: -18px 0 30px; font-size: 13px; color: var(--muted); }
+  @media (min-width: 760px) {
+    .tiers { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .tier { padding: 16px 15px 18px; }
+    .tier h3 { font-size: 15px; }
+    .tier p { font-size: 14px; }
+  }
+
+  .body .pull { margin: 34px 0 30px; padding: 22px 0 0; border-top: 1px solid var(--line-soft); font-size: 19px; font-weight: 700; line-height: 1.65; color: #E7EFFA; letter-spacing: -0.01em; }
+  .body .pull strong { color: var(--cyan); }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[번외편] AI 시대 개발자 등급표를 보다가, 주니어 때 들은 두 마디가 떠올랐습니다</h1>
+
+    <div class="post-meta">
+      <span>2026.12.17 (목) 번외편</span>
+      <span class="sep">·</span>
+      <span>인사이트 · 읽는 데 약 8분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#인사이트</span>
+        <span class="tag">#개발자성장</span>
+        <span class="tag">#AI시대</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="번외편 표지 — AI 시대 개발자 등급표, 결국 주니어 때 들은 두 마디" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>요즘 개발자 커뮤니티에는 AI 시대의 개발자 등급표 비슷한 글이 하루에도 몇 편씩 올라옵니다. "이제 주니어는 없다", "AI를 못 다루는 시니어는 끝났다" 같은 이야기까지요. 저도 그 글들을 읽다가, 문득 주니어 때 선배들에게 반복해서 들었던 두 마디가 떠올랐습니다.</p>
+
+      <figure class="duo">
+        <p>"개발자는 언어에 국한돼선 안 된다."</p>
+        <p>"개발은 책상에서만 하는 게 아니다."</p>
+        <figcaption>— 주니어 때 선배들에게 반복해서 들은 두 마디</figcaption>
+      </figure>
+
+      <p>그때는 그냥 선배들이 해 주는 덕담처럼 들렸어요. 그런데 몇 년이 지나 도구가 통째로 바뀐 지금, 이 두 문장을 다시 읽어 보면 지금 벌어지는 일이 거의 다 설명됩니다. 새 등급표를 외울 필요 없이, 이미 갖고 있던 지도였던 셈이에요.</p>
+
+      <div class="toc">
+        <span class="toc-t">이 글의 순서</span>
+        <ol>
+          <li><a href="#p1">도구가 바뀐 게 아니라, 이름만 바뀌었습니다</a></li>
+          <li><a href="#p2">지금 현장에서는 '틀려 볼 기회'가 먼저 사라지고 있습니다</a></li>
+          <li><a href="#p3">책상 밖에서 만들어지는 힘</a></li>
+          <li><a href="#p4">사내 AI 플랫폼보다 먼저 바뀌어야 하는 것</a></li>
+          <li><a href="#p5">지금 등급별로 염두에 둘 기준</a></li>
+        </ol>
+      </div>
+
+      <h2 class="section first" id="p1">
+        <span class="num">01</span>
+        <span class="t">도구가 바뀐 게 아니라, 이름만 바뀌었습니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_point1.png" alt="포인트 1 카드 — 도구가 바뀐 게 아니라 이름만 바뀌었습니다, 판단 기준은 '의도에 맞는 구현인가'" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>개발자를 처음 배울 때 가장 많이 나눈 대화는 "자바 하세요, 파이썬 하세요?"였습니다. 요즘은 그 자리에 "Cursor 쓰세요, Claude Code 쓰세요?"가 들어왔어요. 질문의 형태는 똑같고 답만 바뀌었습니다.</p>
+
+      <p>돌아가는 원리도 크게 다르지 않아요. 요구사항을 받아서 → 설계하고 → 구현하고 → 테스트하고 → 배포하고 → 장애를 받아내는 흐름. AI는 이 중에서 <strong>'구현' 칸을 엄청나게 압축</strong>했을 뿐, 나머지 칸을 지운 게 아닙니다. 오히려 구현이 빨라지니까 그 앞뒤 칸이 병목이 되기 시작했어요. 올리브영 김환 CTO 인터뷰에 이 장면이 아주 선명하게 나옵니다.</p>
+
+      <blockquote class="quote">
+        <p>여러 팀이 같이 손대야 해서 6개월 넘게 밀려 있던 SDK 패치를 당일 안에 끝내야 하는 상황이 생겼습니다. 한 개발자가 각 팀에 "이렇게 프롬프팅하면 여러분 코드 안에서 고칠 곳을 찾을 수 있습니다"라고 프롬프트를 나눠 줬고, 검증하는 프롬프트까지 함께 줬습니다. 예전 같으면 최소 일주일 걸릴 일을 6시간 만에 끝냈습니다.</p>
+        <span class="who">올리브영 CTO 인터뷰 · 요즘IT</span>
+      </blockquote>
+
+      <p>여기서 빨라진 이유는 코드를 빨리 친 게 아닙니다. <strong>일이 어떻게 흘러가야 하는지, 어디를 고쳐야 하고 무엇으로 확인해야 하는지를 아는 사람이 있었기 때문</strong>이에요. 그 개발자가 각 팀에 나눠 준 건 "코드 좀 짜 주세요"가 아니라 "이 순서로, 이 기준으로 확인하세요"였습니다. AI가 구현을 대신할수록 값이 오르는 건 결국 이쪽입니다. 전체 흐름을 보고 기획하고 설계하는 힘.</p>
+
+      <p>실무에서도 차이가 금방 갈립니다. "로그인 기능 만들어 줘"라고 하면 그럴듯한 코드가 나오지만, "우리 세션은 Redis에 있고 만료는 30분, 로그인 실패는 3회 제한, 실패 로그는 이 포맷으로 남아야 하고, 기존 계정 마이그레이션은 이번 배포에서 제외"까지 적어 주면 결과물의 완성도가 모델을 바꾸는 것보다 크게 달라져요. 이건 프롬프트 잘 쓰는 요령이 아니라 <strong>요구사항을 구조로 바꾸는 능력</strong>입니다.</p>
+
+      <p>더 현실적인 지점도 있어요. 솔직히 AI가 한 번에 쏟아내는 코드의 정합성을 사람이 줄마다 다 따라가며 검증하기는 쉽지 않습니다. 그래서 개발자가 쥐고 있어야 할 역할도 <strong>"코드가 얼마나 매끈하게 짜였나(구현 수준)"</strong>가 아니라 <strong>"이게 내가 의도한 조건과 흐름대로 돌아가나(의도에 맞는 구현인가)"</strong>를 판단하는 쪽으로 옮겨가고 있어요. 그러니까 "언어에 국한되지 마라"는 말은 지금 "손코딩이냐 AI냐에 국한되지 마라"로 번역되는 거예요.</p>
+
+      <h2 class="section" id="p2">
+        <span class="num">02</span>
+        <span class="t">지금 현장에서는 '틀려 볼 기회'가 먼저 사라지고 있습니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_point2.png" alt="포인트 2 카드 — 틀려 볼 기회가 먼저 사라지고 있습니다, 주니어 -64%와 생산적 분투의 상실" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>이 이야기가 힘을 얻는 이유는 시장이 실제로 그렇게 움직이고 있어서입니다.</p>
+
+      <p><a href="https://stackoverflow.blog/2026/10/22/is-ai-really-reshaping-the-developer-market/" target="_blank" rel="noopener">Stack Overflow가 2026년 10월에 정리한 자료</a>를 보면, 미국 소프트웨어 개발 공고에서 <strong>주니어(0~2년) 자리가 2022년 대비 64% 줄었고 전체 채용에서 차지하는 비중도 15%에서 7%로</strong> 반토막 났습니다. 반대로 시니어·리드 공고는 11% 늘어 43%를 차지해요. 국내도 방향은 같습니다. <a href="https://www.snu.ac.kr/research/highlights?bbsidx=175475&amp;md=v" target="_blank" rel="noopener">서울대 연구팀이 인용한 자료</a>에서는 국내 IT 공고가 2023년에서 2024년 사이 43% 줄었고, 전체 공고 가운데 신입 대상은 4.4%에 그쳤어요.</p>
+
+      <p>숫자보다 더 인상적인 건 그 안에서 벌어지는 일입니다. 서울대 문태섭 교수팀이 현업 시니어 6명과 취업을 앞둔 주니어 8명을 깊게 인터뷰한 논문(AIES 2026, 'Who Will Become the Next Senior?')이 정확히 이 지점을 짚어요. 논문의 요지를 한 문단으로 옮기면 이렇습니다.</p>
+
+      <blockquote class="quote">
+        <p>과거 주니어가 맡던 단순 구현과 디버깅, 문서 작성을 '시니어+AI'가 처리하면서, 주니어가 실패하고 고쳐 보는 기회까지 함께 사라졌다. 연구팀은 이걸 '생산적 분투(productive struggle)'라고 부른다.</p>
+        <span class="who">서울대 문태섭 교수팀, AIES 2026</span>
+      </blockquote>
+
+      <p>인터뷰에 나온 말들이 오래 남습니다. "이전보다 적은 노력으로 좋은 결과를 얻지만, 내가 무엇을 모르는지를 모르겠다." "시니어가 되는 이유는 무엇을 하면 안 되는지를 경험으로 알기 때문인데, 이제 주니어들은 나쁜 사례로부터 배울 수가 없다." 한 스타트업 창업자는 주니어를 크게 줄였는데 생산성에는 측정할 만한 영향이 없었다며 "월 10만 원짜리 AI 구독보다 주니어가 나은 게 무엇이냐"고 되물었다고 해요.</p>
+
+      <p>시니어도 편하지 않습니다. <a href="https://www.jobkorea.co.kr/goodjob/tip/view?News_No=22613" target="_blank" rel="noopener">잡코리아가 개발자 1,000명을 설문한 2026년 하반기 리포트</a>에서 8년차 이상 응답을 보면, 준비 중인 공부 1위가 <strong>AI·LLM 스킬 학습(51.6%)</strong>으로 포트폴리오(48.8%)를 앞질렀고, <strong>90.2%가 직무 전환을 고민한 적 있다</strong>고 답했어요. 응답 중 "기존에는 우대사항이었던 것이 자격요건으로 바뀌었다"는 한 줄이 이 시장의 온도를 잘 보여줍니다.</p>
+
+      <div class="mini">
+        <p><strong>그래서 결론은 "주니어는 끝났다"가 아닙니다.</strong> 틀려 볼 기회를 누가 어떻게 만들어 주느냐가 개인과 팀의 성장 속도를 가른다는 쪽이 더 정확해요. 그리고 그 기회는 책상 위에서 저절로 생기지 않습니다.</p>
+      </div>
+
+      <h2 class="section" id="p3">
+        <span class="num">03</span>
+        <span class="t">책상 밖에서 만들어지는 힘</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_point3.png" alt="포인트 3 카드 — 무엇을 만들지는 책상 밖에서 정해집니다, 올리브영 FDE 사례" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>코딩은 책상에서 합니다. 그런데 무엇을 만들지는 회의실에서, 고객센터 녹취에서, 매장에서, 운영 로그에서 정해져요. "개발은 책상에서만 하는 게 아니다"라는 말이 지금은 이렇게 들립니다.</p>
+
+      <p><a href="https://yozm.wishket.com/magazine/detail/4086/" target="_blank" rel="noopener">올리브영 CTO 인터뷰</a>에 나오는 FDE(Forward Deployed Engineer) 이야기가 좋은 예입니다. 이 역할은 요구사항을 받아 개발만 하는 대신 매장과 물류센터를 다니며 현장 인터뷰로 문제를 직접 찾습니다. 몇 년째 남아 있던 재고 이슈가 있었는데, 어느 팀 일인지 경계가 애매해서 시스템으로는 손을 못 대고 있었대요. FDE는 시스템을 하나로 표준화하려 들지 않고 <strong>매입하는 조직과 운영하는 조직이 각자 자기 관점으로 재고를 볼 수 있는 화면을 먼저 만들고</strong>, 상위 리더들과 "이런 걸 만들어야 서로 각자의 일을 할 수 있겠다"는 합의를 끌어냈습니다.</p>
+
+      <p>이게 코드 실력의 문제일까요. 그 전에 필요한 건 <strong>생각을 정리해서 말이 되게 만들고, 상대가 이해하는 형태로 구체화하는 능력</strong>입니다. 흩어진 요구사항을 세 줄로 줄이는 일, 회의에서 "그래서 뭘 하면 되는데요"를 "이 셋 중 하나면 됩니다"로 바꾸는 일. AI에게 일을 시킬 때도 똑같아요. 지시가 흐리면 결과도 흐리고, 지시가 구조를 가지면 결과도 구조를 가집니다. 책상 밖 경험이 쌓일수록 AI에게 던지는 지시의 밀도가 올라가는 이유예요.</p>
+
+      <p>올리브영 CTO가 주니어에게 기대한다는 것도 같은 맥락입니다. 편견 없이 <strong>"이건 왜 안 돼요?"</strong>라고 묻는 힘. 좋은 질문은 즉흥적으로 나오지 않아요. 그 일이 어떻게 돌아가는지 한 번 정리해 본 사람에게서 나옵니다. 그래서 책상 밖의 경험은 AI를 잘 쓰기 위한 사치가 아니라, AI에게 제대로 일을 시키기 위한 기본기입니다.</p>
+
+      <h2 class="section" id="p4">
+        <span class="num">04</span>
+        <span class="t">사내 AI 플랫폼보다 먼저 바뀌어야 하는 것</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_point4.png" alt="포인트 4 카드 — 사내 AI 플랫폼보다 교육이 먼저입니다, 검증·정의·전체 흐름 3초점" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>회사가 AI 툴을 사 주는 건 빠릅니다. 예산만 있으면 다음 주에 전 직원 계정이 생겨요. 그런데 보안과 결재 때문에 회사 계정이 늦게 나와서, 개인이 자기 카드로 결제해 일을 먼저 끝내는 경우도 여전히 적지 않다고 느낍니다. 도구를 쥐여 주는 속도는 이렇게 빠른데, 정작 그 도구로 어떻게 일해야 하는지 가르치는 속도는 훨씬 느려요. 그 격차가 그대로 주니어의 성장 격차가 됩니다.</p>
+
+      <p>서울대 연구팀이 기업에 제안한 것도 도구가 아니라 경험이었습니다. 신입에게 실제 제품의 작은 수정 업무를 맡기고 <strong>커밋, 코드 리뷰, 배포까지 전 과정을 직접 경험하게 하라</strong>는 거예요. AI가 다 해 주니까 굳이 싶지만, 바로 그 과정에서 "이 코드가 왜 이렇게 생겼는지"를 몸으로 아는 사람이 나중에 AI 결과물을 판단할 수 있습니다.</p>
+
+      <p>대기업이 사내 강의와 워크숍을 열심히 돌리는 것도 결국 같은 이유예요. 도구는 사면 끝나지만 <strong>사람 머릿속의 일하는 순서를 바꾸는 건 사서 안 됩니다.</strong> 실제로 이런 일이 벌어지고 있고요.</p>
+
+      <ul class="plain">
+        <li><a href="https://www.joongang.co.kr/article/25485269" target="_blank" rel="noopener">두산에너빌리티는 임직원 1,500명을 대상으로 12개월 동안 170회의 코파일럿 에이전트 워크숍</a>을 돌렸습니다.</li>
+        <li><a href="https://kakao.github.io/ai-native-showcase/ko/part-03/ch02-collab-culture/internal-education/" target="_blank" rel="noopener">카카오는 테크직군의 60% 이상이 AI 기초 과정을 수료</a>했고, 트렌드 세미나에는 2023년 이후 약 1만 5천 명이 참여했어요.</li>
+        <li><a href="https://www.skax.co.kr/ax-services/ai-talent-lab" target="_blank" rel="noopener">SK AX는 'AI 리터러시 → 비개발자용 에이전트 제작 → 개발자 부트캠프'로 이어지는 3단계 교육 트랙</a>을 운영합니다.</li>
+      </ul>
+
+      <p>물론 현장에서는 이수 시간을 채우는 숙제처럼 돌아가는 교육도 적지 않습니다. 그래서 교육이 "AI로 더 빨리"에서 멈추지 않으려면 초점이 세 가지로 가야 한다고 생각해요.</p>
+
+      <ol class="steps">
+        <li><strong>AI 결과를 검증하는 법</strong> — 테스트, 로그, 재현 절차. "이게 왜 맞는데?"를 설명할 수 있게.</li>
+        <li><strong>문제를 정의하는 법</strong> — 흐릿한 요구사항을 구조와 조건으로 바꾸는 연습.</li>
+        <li><strong>전체 흐름을 끝까지 굴려 보는 경험</strong> — 작은 서비스 하나를 기획부터 배포·운영까지 혼자 끝내 보기.</li>
+      </ol>
+
+      <h2 class="section" id="p5">
+        <span class="num">05</span>
+        <span class="t">지금 등급별로 염두에 둘 기준</span>
+      </h2>
+
+      <figure class="card" data-gallery="5">
+        <img src="assets/06_point5.png" alt="포인트 5 카드 — 지금 등급별로 염두에 둘 기준, 주니어·미들·시니어 한눈에" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>결국 각자의 위치에서 챙겨야 할 포인트도 다르지 않습니다. AI가 구현 속도를 끌어올린 만큼, <strong>어디에 시야를 두고 무엇을 쥐고 있어야 하는지</strong>만 선명하게 잡으면 돼요.</p>
+
+      <div class="tiers">
+        <div class="tier jr">
+          <span class="lv">주니어</span>
+          <h3>코드 바깥의 '왜'와 전체 흐름부터</h3>
+          <p>AI가 짠 코드를 한 줄씩 검사하는 데만 매달리기보다, 이 기능이 누구의 어떤 불편을 푸는지, 버튼을 누른 뒤 화면 밖에서 데이터가 어떻게 흐르는지 큰 그림부터. 구현에 쓰던 시간이 줄어든 만큼 기획 의도를 직접 물어보고, 작은 서비스 하나를 처음부터 끝까지 세상에 내보내며 '왜 만드는가'의 감각을 넓히기.</p>
+        </div>
+        <div class="tier md">
+          <span class="lv">미들</span>
+          <h3>'구현자'에서 '연결·조율자'로</h3>
+          <p>단순 기능 구현 속도는 더 이상 무기가 아닙니다. 성능 병목, 보안, 데이터 흐름, 배포와 운영처럼 코드 바깥의 연결 부위를 잡고, "이 기능을 왜 만들지?"라는 비즈니스 관점과 팀의 반복 작업을 AI 워크플로우로 묶어 내는 경험이 몸값을 가릅니다.</p>
+        </div>
+        <div class="tier sr">
+          <span class="lv">시니어</span>
+          <h3>'가드레일과 의도 검증'을 설계</h3>
+          <p>AI 코딩 도구를 직접 깊게 써 봐야 AI가 어디서 헛발질하는지(보안 구멍, 과잉 설계, 불필요한 비용) 감으로 잡을 수 있습니다. 특정 기술 자랑보다 팀이 안전하게 AI를 쓸 수 있는 권한·검증 기준을 세우고, "이 구조로 시간과 비용이 얼마나 줄어드는가"를 숫자로 말할 수 있어야 합니다.</p>
+        </div>
+      </div>
+      <p class="tiers-note">연차 숫자는 뺐습니다. 같은 자리에 있어도 사람마다 쥐고 있는 게 다르니까요.</p>
+
+      <h2 class="section" id="close">
+        <span class="num">¶</span>
+        <span class="t">결국 그 두 마디로 돌아옵니다</span>
+      </h2>
+
+      <p>"언어에 국한되지 마라"는 지금 "손코딩이냐 AI냐에 국한되지 마라"로 이름이 바뀌었습니다. "개발은 책상에서만 하는 게 아니다"는 "회의실과 매장과 로그까지 보라"로 조금 넓어졌고요. 새 등급표를 외울 필요는 없습니다. AI는 개발자를 대신하는 게 아니라, 오랫동안 말로만 강조되던 것들을 실제로 하게 만든 도구에 가까워요.</p>
+
+      <p class="pull">글을 닫기 전에 하나만 여쭤보고 싶습니다. 요즘 내 업무에서 <strong>'구현'</strong>이 차지하는 비중은 몇 퍼센트인가요. 그리고 나머지 칸에는 이번 주에 몇 시간을 쓰셨나요.</p>
+
+      <p class="article-end">읽어 주셔서 고맙습니다. 이런 이야기는 앞으로도 초안을 먼저 보여 드리고, 같이 정리한 다음에 올리겠습니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="num">¶</span>
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Stack Overflow Blog, “Is AI really reshaping the developer market?” (2026-10-22)</span> — 주니어 -64%·15%→7%, 시니어 +11% — <a href="https://stackoverflow.blog/2026/10/22/is-ai-really-reshaping-the-developer-market/" target="_blank" rel="noopener">stackoverflow.blog</a></li>
+        <li><span class="src-name">서울대학교 연구성과, “AI가 대신하는 개발 업무, 초보 개발자의 성장 기회도 줄어든다” (2026-09-10)</span> — 생산적 분투, 국내 IT 공고 -43%, 신입 4.4% — <a href="https://www.snu.ac.kr/research/highlights?bbsidx=175475&amp;md=v" target="_blank" rel="noopener">snu.ac.kr</a></li>
+        <li><span class="src-name">논문: “Who Will Become the Next Senior?” (AIES 2026)</span> — <a href="https://arxiv.org/abs/2607.17067" target="_blank" rel="noopener">arxiv.org/abs/2607.17067</a></li>
+        <li><span class="src-name">잡코리아, “2026 하반기 개발자 취업 현황 리포트 · 시니어 편” (2026-08-04)</span> — AI·LLM 학습 51.6%, 직무 전환 고민 90.2% — <a href="https://www.jobkorea.co.kr/goodjob/tip/view?News_No=22613" target="_blank" rel="noopener">jobkorea.co.kr</a></li>
+        <li><span class="src-name">요즘IT, “코딩은 AI가, 그럼 개발자의 일은? 올리브영 CTO의 답”</span> — SDK 패치 6시간, FDE, “이건 왜 안 돼요?” — <a href="https://yozm.wishket.com/magazine/detail/4086/" target="_blank" rel="noopener">yozm.wishket.com</a></li>
+        <li><span class="src-name">중앙일보, “삼성·SK 사장단부터 실무자까지… AX LABS, 교육생 10만명 돌파” (2026-12-07)</span> — 두산에너빌리티 1,500명·170회 워크숍 — <a href="https://www.joongang.co.kr/article/25485269" target="_blank" rel="noopener">joongang.co.kr</a></li>
+        <li><span class="src-name">카카오 AI Native Showcase, “전사 AI 역량 강화를 위한 맞춤형 내부 교육 프로그램”</span> — 테크직군 60% 이상 AI Basic 수료 — <a href="https://kakao.github.io/ai-native-showcase/ko/part-03/ch02-collab-culture/internal-education/" target="_blank" rel="noopener">kakao.github.io</a></li>
+        <li><span class="src-name">SK AX, “AI Talent Lab”</span> — 3단계 교육 트랙 — <a href="https://www.skax.co.kr/ax-services/ai-talent-lab" target="_blank" rel="noopener">skax.co.kr</a></li>
+      </ul>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 6</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: 'assets/01_cover.png',  alt: '표지 — AI 시대 개발자 등급표, 결국 주니어 때 들은 두 마디' },
+    { src: 'assets/02_point1.png', alt: '포인트 1 — 도구가 바뀐 게 아니라 이름만 바뀌었습니다' },
+    { src: 'assets/03_point2.png', alt: '포인트 2 — 틀려 볼 기회가 먼저 사라지고 있습니다' },
+    { src: 'assets/04_point3.png', alt: '포인트 3 — 무엇을 만들지는 책상 밖에서 정해집니다' },
+    { src: 'assets/05_point4.png', alt: '포인트 4 — 사내 AI 플랫폼보다 교육이 먼저입니다' },
+    { src: 'assets/06_point5.png', alt: '포인트 5 — 지금 등급별로 염두에 둘 기준' }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
