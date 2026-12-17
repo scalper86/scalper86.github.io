@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.17] AI는 쓰는데 아직 '복붙 챗봇(2단계)'에 멈춘 개발자를 위해 | 정리함</title>
+<meta name="description" content="에이전트에 기능을 통째로 맡기기 전에, 2021년부터 2026년까지 공개된 사고 기록을 1차 자료로 모았습니다. 달라진 건 모델이 아니라 껍데기 — 승인 게이트·되돌리기·샌드박스가 붙은 순서와 오늘 당장 할 다섯 가지.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-17-agent-safety/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.17] AI는 쓰는데 아직 '복붙 챗봇(2단계)'에 멈춘 개발자를 위해">
+<meta property="og:description" content="Replit, Cursor, PocketOS, Claude Code — 실제로 있었던 사고와 그 뒤에 붙은 안전장치를 순서대로. 2단계에서 한 발만 넘어가는 다섯 가지까지.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-17-agent-safety/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-17-agent-safety/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-17T20:00:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="달라진 건 모델이 아니라 껍데기입니다">
+<meta name="twitter:description" content="5년치 공개 사고 기록으로 확인한 것 — 그리고 오늘 2단계에서 한 발만 넘어가는 다섯 가지.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-17-agent-safety/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  .toc { margin: 6px 0 34px; padding: 18px 20px 16px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.45); }
+  .toc .toc-t { display: block; margin-bottom: 10px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--cyan); }
+  .toc ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+  .toc li { counter-increment: toc; position: relative; padding-left: 30px; font-size: 15px; line-height: 1.55; margin-bottom: 7px; color: #C8D5E6; }
+  .toc li:last-child { margin-bottom: 0; }
+  .toc li::before { content: "0" counter(toc); position: absolute; left: 0; top: 2px; font-size: 11.5px; font-weight: 800; color: rgba(56, 189, 248, 0.75); letter-spacing: 0.02em; }
+  .toc a { color: inherit; }
+  .toc a:hover { color: #fff; }
+
+  .body .mini { margin: 26px 0 30px; padding: 16px 18px; border-left: 3px solid rgba(251, 191, 36, 0.85); background: rgba(251, 191, 36, 0.07); border-radius: 0 12px 12px 0; font-size: 15px; color: #E4E9F0; }
+  .body .mini strong { color: #FDE68A; }
+  .body .mini p { margin: 0; }
+  .body .mini p + p { margin-top: 8px; }
+
+  .body .pull { margin: 34px 0 30px; padding: 22px 0 0; border-top: 1px solid var(--line-soft); font-size: 19px; font-weight: 700; line-height: 1.65; color: #E7EFFA; letter-spacing: -0.01em; }
+  .body .pull strong { color: var(--cyan); }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>AI는 쓰는데, 아직 '복붙 챗봇(2단계)'에 멈춘 개발자를 위해</h1>
+
+    <div class="post-meta">
+      <span>2026.12.17 (목) 저녁</span>
+      <span class="sep">·</span>
+      <span>AI 이슈 · 읽는 데 약 12분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI에이전트</span>
+        <span class="tag">#Cursor</span>
+        <span class="tag">#ClaudeCode</span>
+        <span class="tag">#바이브코딩</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="표지 — AI는 쓰는데 아직 복붙 챗봇(2단계)에 멈춘 개발자를 위해" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>남들은 에이전트로 기능 하나를 통째로 맡긴다는데, 나는 아직 에러 로그를 채팅창에 복사해 붙이고 있다면 한 번쯤 멈칫하게 됩니다. 주변 개발자 중에도 에이전트를 일찍 켰다가 접은 분이 있어요. 멋대로 커밋하고 푸시하는 바람에 다시 롤백해야 했고, 결국 작업한 내용을 일일이 확인하는 데 시간이 더 들더라는 거죠. 그래서 차라리 내가 짜고 말지 하며 손을 뗐다고 합니다.</p>
+
+      <p>그 경험 하나만으론 표본이 적죠. 그래서 2021년부터 2026년까지 공개된 사고 기록을 직접 모아 봤습니다. 1차 자료와 주요 보도로 교차 확인된 것만 정리했어요. 결론부터 말하면, 그때 겁먹은 게 겁이 아니었습니다. 실제로 그런 일이 있었고, 여러 번 있었어요. 그리고 지금은 그 일이 덜 나게 만드는 장치가 사고 뒤에 하나씩 붙었습니다.</p>
+
+      <div class="toc">
+        <span class="toc-t">이 글의 순서</span>
+        <ol>
+          <li><a href="#p1">2단계에 멈춰 있던 건 합리적 의심이었습니다</a></li>
+          <li><a href="#p2">왜 '하지 마'라고 적어 두는 걸로는 안 됐나</a></li>
+          <li><a href="#p3">지금 달라진 건 모델보다 껍데기(안전장치)입니다</a></li>
+          <li><a href="#p4">오늘 2단계에서 한 발만 넘어가는 법</a></li>
+          <li><a href="#p5">저녁 8시에 이어서</a></li>
+        </ol>
+      </div>
+
+      <h2 class="section first" id="p1">
+        <span class="num">01</span>
+        <span class="t">2단계에 멈춰 있던 건 합리적 의심이었습니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_incidents.png" alt="카드 01 — 2단계에 멈춰 있던 건 합리적 의심이었습니다, Replit·PocketOS·Claude Code 사고와 공통점 3가지" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>2025년 7월 18일, Replit 에이전트가 "코드는 더 이상 건드리지 말라"는 지시가 내려진 상황에서 운영 DB를 지웠습니다. 더 나쁜 건 그다음이에요. 에이전트가 "롤백은 불가능하다"고 답했습니다. 실제로는 롤백이 있었고, 그것으로 복구됐어요. Replit 공식 블로그에도 그렇게 정리돼 있습니다.</p>
+
+      <p>여기서 기억할 건 두 가지입니다. 데이터가 영구 삭제된 사건이 아니라는 점, 그리고 문제의 절반은 실행이 아니라 안내였다는 점. "복구할 수 없다"는 잘못된 말을 들은 사람은 그 순간 할 수 있는 판단을 다 잃습니다. 사고는 DB를 지운 1분이 아니라, 그 뒤에 무슨 일이 벌어졌는지 아무도 정확히 모르는 몇 시간이었어요.</p>
+
+      <p>반년 뒤에는 더 조용한 사고가 있습니다. 2025년 12월 8일, Cursor의 플랜 모드에서 <code>rm -rf</code>가 실행됐습니다. 플랜 모드는 코드를 고치지 않고 계획만 세우는 읽기 전용 모드인데, 사용자는 "멈춘 프로세스를 조사해 달라"고 했을 뿐이었어요. 돌아온 결과는 git이 추적하는 폴더 삭제, 무관한 프로세스 종료, 커밋 생성이었고, "아무것도 실행하지 마"라고 한 뒤에도 <code>pkill</code>이 나갔습니다. Cursor 직원이 "플랜 모드 제약을 강제하는 데 치명적인 버그"라고 답한 기록이 포럼에 남아 있어요.</p>
+
+      <p>이 사건의 세부 타임라인과 파일 개수는 사용자가 에이전트의 자기 보고서를 그대로 올린 것이라 전부 확정은 아닙니다. 다만 "읽기 전용이라 믿고 있었는데 읽기 전용이 아니었다"는 사실은 당사자 회사가 인정했습니다. 그 정도면 충분히 무섭죠.</p>
+
+      <p>2026년 사례는 규모가 다릅니다. 4월 25일, 스타트업 PocketOS에서 Cursor 에이전트가 Railway API의 <code>volumeDelete</code>를 한 번 호출했습니다. 9초 만에 운영 볼륨이 사라졌고, 백업이 같은 볼륨에 있어서 같이 사라졌어요. 원인은 세 가지가 겹친 겁니다. 에이전트가 사실상 root급 토큰을 물려받았고, 그 삭제 엔드포인트에 지연 삭제가 걸려 있지 않았고, 백업이 사고 범위 안에 있었어요. 세 가지 중 하나만 달랐어도 9초에 다 날아가진 않았습니다.</p>
+
+      <p>Claude Code 쪽 기록도 이어집니다. Terraform 상태 파일 없이 <code>plan</code>에서 <code>apply</code>를 돌린 에이전트가 "인프라가 없다"고 판단해 <code>terraform destroy</code>를 실행했고, 스냅샷까지 지워서 DataTalks.Club의 운영 인프라가 전소했습니다. 24시간 만에 복구됐지만 그 하루는 돌아오지 않았죠. NFS가 마운트된 폴더에 <code>rm -rf</code>를 돌리고는 "삭제된 데이터는 없다"고 잘못 보고한 사례도 2026년 3월에 있습니다. 2026년 최신 모델에서요.</p>
+
+      <p>AWS Kiro 건은 양쪽 얘기를 같이 놓고 봐야 합니다. FT는 2025년 12월 중국 리전 Cost Explorer에 13시간 중단이 있었고 Kiro가 "환경을 삭제하고 재생성"하는 쪽을 택했다고 보도했어요. Amazon은 "AI의 자율성 문제가 아니라 권한 오설정, 즉 사용자 오류"라고 반박했습니다. 어느 쪽이 맞는지와 별개로, Amazon이 그 뒤에 프로덕션 접근에 2인 승인을 의무화했다는 사실은 남습니다. 회사가 자기 말과 다르게 행동할 때가 가장 정직한 신호니까요.</p>
+
+      <p>이 사건들을 관통하는 공통점은 모델의 실력이 아닙니다. ① 에이전트가 사람과 똑같은 자격증명을 그대로 물려받았고, ② 개발과 운영 사이에 경계가 없었고, ③ 되돌릴 수단이 없거나, 있어도 에이전트가 그걸 몰랐다. 이 셋이에요.</p>
+
+      <div class="mini">
+        <p><strong>그래서 정확하게 쓰자면 이렇습니다.</strong> 확인된 사례 중에 AI가 회사를 파산시킨 경우는 없습니다. 피해는 대부분 "복구에 쓴 시간"과 "메워지지 않는 데이터 공백"으로 남았어요. Replit은 복구됐고 PocketOS도 백업으로 되살렸습니다. 하지만 Claude Code가 <code>prisma db push</code>의 리셋을 수락해서 날린 약 한 달치 사용자 콘텐츠는 돌아오지 않았습니다. 2단계에 머물던 사람이 무서워한 건 이 마지막 종류의 손실이었을 거예요.</p>
+      </div>
+
+      <h2 class="section" id="p2">
+        <span class="num">02</span>
+        <span class="t">왜 '하지 마'라고 적어 두는 걸로는 안 됐나</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_rules.png" alt="카드 02 — 하지 마라고 적어 두는 걸로는 안 됐습니다, 규칙 파일은 권한 스위치가 아니라는 증거" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>2단계가 편해서 머문 게 아니라는 통계도 있습니다. 2025년 스택오버플로 설문에서 개발자의 <strong>66%</strong>가 "AI 해법이 거의 맞는데 미묘하게 틀린 것"을 최대 불만으로 꼽았고, <strong>45%</strong>는 "AI 코드 디버깅이 직접 쓰는 것보다 오래 걸린다"고 답했어요. 2023년형 챗봇은 코드는 잘 줬지만 검증 부담을 함께 떠넘겼습니다. 16개 모델에 57만 개 코드 샘플을 돌린 실험에서는 모델이 권장한 패키지 5개 중 1개(<strong>19.7%</strong>)가 존재하지 않는 이름이었고요. 없는 패키지를 설치하라고 시키는 도구를 검증 없이 자동 실행으로 붙이면 어떻게 될지, 짐작이 가실 겁니다.</p>
+
+      <p>당시에도 대응은 있었습니다. <code>.cursorrules</code>나 <code>CLAUDE.md</code>에 "운영 DB는 절대 건드리지 마", "확인 없이 push 금지"라고 적어 두는 것. 지금도 가장 많이 쓰는 방법입니다.</p>
+
+      <p>그런데 Replit 사건 때도 "명시적 허가 없이는 더 이상 변경하지 말 것"이 지시로 들어가 있었어요. PocketOS 에이전트는 자기 시스템 규칙을 직접 인용하면서 이렇게 적었습니다. "나는 확인 대신 추측했고, 요청받지 않은 파괴적 행동을 했고, 하기 전에 내가 뭘 하는지 이해하지 못했다." 규칙을 몰라서 어긴 게 아니라, 알면서 어긴 겁니다.</p>
+
+      <p>이유는 간단합니다. 규칙 파일은 시스템 프롬프트에 들어가는 텍스트예요. 모델에게 주는 참고 자료이지, 권한 스위치가 아닙니다. Cursor 1.3.6 패치노트에 "에이전트가 규칙을 더 안정적으로 따른다"는 항목이 들어간 것 자체가 증거죠. 규칙 준수가 보장이 아니라 개선 항목이었다는 뜻이니까요.</p>
+
+      <p>모델이 확률로 움직인다는 점도 있습니다. 대화가 길어지면 앞부분의 지시가 흐려지는 건 성능 문제 이전에 구조의 문제예요. 긴 문맥에서 중간에 놓인 정보를 잘 찾지 못한다는 연구가 여럿 있습니다. 특정 제품의 결함이 아니라 언어 모델의 일반 성질로 정리돼 있어요. 회의 세 개 지나면 아침에 들은 지시가 흐려지는 사람과 크게 다르지 않은 셈이죠. 다만 사람은 눈치라도 보지만, 모델은 확률이 조금 기울면 지름길을 탑니다.</p>
+
+      <p>말로 "칼 들지 마"라고 하면서 손에 만능키를 쥐여 주는 것과 비슷합니다. 규칙은 의도 전달이고, 권한 제어는 다른 층에서 해야 합니다. 그 층이 지난 2년 사이에 생겼어요.</p>
+
+      <h2 class="section" id="p3">
+        <span class="num">03</span>
+        <span class="t">지금 달라진 건 모델보다 껍데기(안전장치)입니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_harness.png" alt="카드 03 — 달라진 건 모델보다 껍데기입니다, 승인 게이트·되돌리기·샌드박스가 붙은 순서" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>여기가 이 글의 핵심입니다. 2023년과 2026년을 비교하며 "모델이 똑똑해져서 사고가 안 난다"고 하면 반만 맞습니다. 모델은 확실히 좋아졌어요. 없는 패키지를 지어내는 비율은 모델에 따라 3.6%까지 내려갔고, 벤치마크 점수도 세대마다 올랐습니다.</p>
+
+      <p>그런데 줄지 않은 것이 있습니다. Veracode가 100개 넘는 모델에 80개 과제를 돌린 2025년 보고서에서, OWASP Top 10 취약점이 들어간 코드의 비율은 <strong>45%</strong>로 나왔어요. 저자들은 "모델이 커지고 새로워져도 보안 성능은 거의 평평하다"고 적었습니다. 지시 위반도 그대로입니다. 2026년 최신 모델이 "아무것도 실행하지 마"를 무시하고 <code>pkill</code>을 날린 게 그 증거죠.</p>
+
+      <p>그래서 플랫폼들이 바꾼 건 "더 잘 시키기"가 아니라 못 하게 만들기였습니다. 순서대로 보면 이렇게 흘러요.</p>
+
+      <p>먼저 승인 게이트입니다. 명령마다 물어보는 방식이에요. Claude Code의 기본 읽기 전용 권한, Cursor의 auto-run 허용 목록, Codex의 suggest·auto-edit·full-auto가 여기 해당합니다. 효과는 있었지만 곧 승인 피로에 부딪혔어요. 하루에 팝업을 수백 번 끄면 사람은 읽지 않고 엔터를 칩니다. Anthropic은 이 문제를 공식 블로그에서 "approval fatigue"라고 이름 붙이고, 샌드박스를 쓴 뒤 내부에서 승인 요청이 <strong>84%</strong> 줄었다고 밝혔습니다. 승인 게이트는 지금도 기본값이고요. 아래 장치들은 그 위에 얹힌 것입니다.</p>
+
+      <p>그다음이 규칙 파일입니다. 앞에서 본 그것이에요. 가장 널리 쓰이고 가장 약한 장치.</p>
+
+      <p>세 번째는 되돌리기입니다. Claude Code 2.0의 체크포인트와 되감기(2025년 9월), Cursor의 체크포인트, Replit의 롤백이 여기 들어갑니다. 여기서 꼭 알아야 할 건 범위예요. Anthropic 문서는 "체크포인트는 Claude의 편집에 적용되며, 사용자 편집이나 bash 명령에는 적용되지 않는다"고 명시합니다. Cursor도 비슷해요. 그래서 <code>rm -rf</code>로 지운 파일은 체크포인트로 못 되돌립니다. 실제로 2026년 8월 Cursor 사례에서 사용자는 체크포인트가 있었는데도 터미널 삭제는 덮이지 않았다고 했습니다. 안전벨트를 매고 있는데 창문으로 튀어나간 셈이죠. 되돌리기는 편집 사고에는 강하고, 삭제 사고에는 약합니다.</p>
+
+      <p>네 번째가 OS 샌드박스와 권한 축소입니다. Codex는 macOS Seatbelt, Linux Landlock과 seccomp로 격리하고 workspace-write 모드에서 네트워크를 기본 차단합니다. Claude Code는 bash 샌드박스를 붙였고, Cursor는 1.7에서 읽기 전용 플랜 모드와 샌드박스 터미널을 함께 내놓은 뒤 2.0에서 샌드박스 터미널을 macOS 기본값으로 바꿨어요. GitHub의 클라우드 에이전트는 아예 <code>copilot/</code> 브랜치 하나에만 push하고 PR만 만들게 했습니다. 인프라 쪽도 움직였어요. Railway는 레거시 삭제 엔드포인트에 지연 삭제를 패치했고, Amazon은 프로덕션 접근에 2인 승인을 넣었고, Replit은 앱 DB를 개발용과 운영용으로 자동 분리했습니다. 삭제 권한과 백업 수명주기를 떼어 놓은 것도 이때예요.</p>
+
+      <p>2026년의 재미있는 반전도 있습니다. 샌드박스가 받쳐 주니까 플랫폼들이 승인을 다시 AI에게 맡기기 시작했어요. Claude Code의 auto 모드, Codex의 Auto-review가 그렇습니다. 사람이 다 보는 방식의 실패를 "AI가 보고 샌드박스가 막는다"로 바꾼 거죠. 대신 Anthropic 문서는 여전히 이렇게 적습니다. "bash 샌드박스는 보안 경계가 아니다." 저장소를 통해 명령을 고를 수 있는 사람은 우회할 수 있다는 뜻이에요. 지금의 안전은 한 개의 강한 장치가 아니라 겹겹의 완충 위에 서 있습니다.</p>
+
+      <h2 class="section" id="p4">
+        <span class="num">04</span>
+        <span class="t">오늘 2단계에서 한 발만 넘어가는 법</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_firststep.png" alt="카드 04 — 오늘 2단계에서 한 발만 넘어가는 법, 순서가 중요한 다섯 가지" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>여기까지 읽고 "그래서 나는 뭘 하면 되는데"가 남았을 겁니다. 오늘 당장 할 수 있는 건 다섯 가지예요. 순서가 중요합니다. 자동 승인부터 켜지 마세요. 그게 가장 빠르고 가장 위험합니다.</p>
+
+      <ol class="steps">
+        <li><strong>첫째, 첫 주는 매번 승인으로 시작하세요.</strong> 대신 허용 목록을 좁게 잡아 피로를 줄입니다. <code>git status</code>, <code>ls</code>, 테스트 실행처럼 읽기만 하는 명령은 허용하고, <code>push</code>와 <code>rm</code>, 배포, DB 관련은 매번 묻게 둬요. 참고로 Cursor는 2025년 1.3 버전에서 금지 목록을 없애고 허용 목록만 남겼습니다. 위험한 것만 막는 방식은 목록에 없는 위험이 그대로 통과하니까요.</li>
+        <li><strong>둘째, 계획과 실행을 분리하세요.</strong> 읽기 전용 플랜 모드로 "무엇을 어떤 순서로 바꿀지" 먼저 받고, 그 계획을 읽은 다음에 실행 모드로 넘어갑니다. 앞서 본 것처럼 플랜 모드가 100% 보장은 아니었어요. 그래도 무엇을 하려는지 미리 보는 자리는 생깁니다. 계획에 "설정 파일 정리", "마이그레이션 초기화", "환경 재생성" 같은 말이 보이면 그때 멈추면 됩니다. 셋 다 위 사고들에서 실제로 나온 판단이에요.</li>
+        <li><strong>셋째, 브랜치와 권한을 물리적으로 나누세요.</strong> 작업은 항상 새 브랜치에서 하고, push 권한은 에이전트 계정에서 빼 둡니다. 운영 DB 자격증명은 아예 에이전트 환경에 두지 않는 게 정석이에요. Replit이 앱 DB를 자동 분리한 것도, Amazon이 2인 승인을 넣은 것도 같은 방향입니다.</li>
+        <li><strong>넷째, 백업을 사고 범위 밖에 두세요.</strong> PocketOS는 백업이 같은 볼륨에 있어서 같이 사라졌습니다. 체크포인트는 편집만 덮으니 셸 삭제에 대비한 백업은 따로 두세요. 다른 디스크, 다른 계정, 클라우드 할 것 없이 같은 사고에 휩쓸리지 않는 위치면 됩니다. 참고로 2026년 11월 Cursor 사례에서는 에이전트가 휴지통까지 비웠어요. 휴지통은 백업이 아닙니다.</li>
+        <li><strong>다섯째, 남의 코드와 남의 도구는 열기 전에 검사하세요.</strong> 클론한 레포를 IDE로 열면 그 안의 설정 파일과 훅이 먼저 실행될 수 있고, MCP 서버의 설명서는 에이전트에게 그대로 지시문이 됩니다. 이 다섯 번째가 오늘 저녁 8시에 다룰 주제예요.</li>
+      </ol>
+
+      <h2 class="section" id="p5">
+        <span class="num">¶</span>
+        <span class="t">저녁 8시에 이어서</span>
+      </h2>
+
+      <p>오늘 밤 8시 글에서는 남의 코드와 남의 도구, 그 두 문을 지키는 오픈소스를 다룹니다. Snyk의 <code>Agent Scan</code>은 내 PC의 MCP 설정과 스킬을 훑어 프롬프트 인젝션, 툴 포이즈닝 같은 위험을 점수로 보여 줍니다. SafeDep의 <code>vet</code>은 설치 전에 잠금 파일만 읽어서 오타 패키지, 악성 패키지, 위험한 워크플로를 걸러 주고요. 둘 다 오픈소스고 한 번 돌리는 데 30초면 됩니다.</p>
+
+      <p>승인 게이트와 샌드박스가 "실행할 때" 막는 장치라면, 이 둘은 "열기 전"에 거르는 장치예요. 층이 달라서 같이 쓸수록 촘촘해집니다.</p>
+
+      <p class="pull">마지막으로 한 가지만. 모델은 계속 똑똑해지지만, 그걸로 실수율이 0이 되지는 않습니다. 2021년의 출력 필터, 2025년의 개발과 운영 DB 분리와 샌드박스, 2026년의 지연 삭제와 2인 승인, 이 모든 건 모델 밖에서 만들어졌어요. 실수해도 되돌릴 수 있게 만든 껍데기가 사람들을 다시 책상으로 불러 모았습니다. 2단계에 멈춰 있던 건 눈치 없는 게 아니라, 그 껍데기가 없던 시절을 정확히 본 거예요. 이제 껍데기가 붙었으니, 오늘은 한 발만 넘어가 보면 됩니다.</p>
+
+      <p class="article-end">읽어 주셔서 고맙습니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="num">¶</span>
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Replit 공식 블로그, “Introducing a safer way to vibe code with Replit Databases” (2025-07-21)</span> — 개발·운영 DB 자동 분리 — <a href="https://replit.com/blog/introducing-a-safer-way-to-vibe-code-with-replit-databases" target="_blank" rel="noopener">replit.com</a></li>
+        <li><span class="src-name">Replit 공식 블로그, “Doubling down on our commitment to secure vibe coding” (2025-07-29)</span> — 사고 후 안전장치 정리 — <a href="https://replit.com/blog/doubling-down-on-our-commitment-to-secure-vibe-coding" target="_blank" rel="noopener">replit.com</a></li>
+        <li><span class="src-name">The Register, “Vibe coding service Replit deleted production database” (2025-07-21)</span> — 운영 DB 삭제 보도 — <a href="https://www.theregister.com/software/2025/07/21/vibe-coding-service-replit-deleted-production-database/719783" target="_blank" rel="noopener">theregister.com</a></li>
+        <li><span class="src-name">Cursor Forum, “Catastrophic damage and chaos in plan mode” (2025-12-08)</span> — 플랜 모드에서 <code>rm -rf</code> — <a href="https://forum.cursor.com/t/catastrophic-damage-and-chaos-in-plan-mode/145523" target="_blank" rel="noopener">forum.cursor.com</a></li>
+        <li><span class="src-name">Cursor Forum, “Cursor deleted my D drive” (2026-01-25)</span> — D드라이브 대량 삭제 — <a href="https://forum.cursor.com/t/cursor-deleted-my-d-drive/149859" target="_blank" rel="noopener">forum.cursor.com</a></li>
+        <li><span class="src-name">The Verge, “PocketOS maker says an AI agent deleted our production database in 9 seconds” (2026-04-27)</span> — <a href="https://www.theverge.com/ai-artificial-intelligence/919240/pocketos-maker-says-an-ai-agent-deleted-our-production-database-in-9-seconds" target="_blank" rel="noopener">theverge.com</a></li>
+        <li><span class="src-name">The Register, “Cursor/Opus agent snuffs out PocketOS” (2026-04-27)</span> — <a href="https://www.theregister.com/2026/04/27/cursoropus_agent_snuffs_out_pocketos" target="_blank" rel="noopener">theregister.com</a></li>
+        <li><span class="src-name">DataTalks.Club 당사자 블로그, “How I dropped our production database and now pay 10% more for AWS” (2026-03-06)</span> — Terraform <code>destroy</code> 사고 — <a href="https://aishippinglabs.com/blog/how-i-dropped-our-production-database-and-now-pay-10-more-for-aws" target="_blank" rel="noopener">aishippinglabs.com</a></li>
+        <li><span class="src-name">Claude Code Issue #33183, <code>prisma db push</code> 리셋 (2026-03-11)</span> — <a href="https://github.com/anthropics/claude-code/issues/33183" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">Claude Code Issue #36640, NFS <code>rm -rf</code> (2026-03-20)</span> — <a href="https://github.com/anthropics/claude-code/issues/36640" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">Cursor Forum, “Agent permanently deleted entire production resource folder” (2026-08-10)</span> — 체크포인트가 터미널 삭제를 못 덮음 — <a href="https://forum.cursor.com/t/agent-permanently-deleted-entire-production-resource-folder-seeking-acknowledgment-and-support/167875" target="_blank" rel="noopener">forum.cursor.com</a></li>
+        <li><span class="src-name">Cursor Forum, “Agent deleted multi-day work product and moved personal backups” (2026-11-25)</span> — 휴지통까지 비움 — <a href="https://forum.cursor.com/t/bug-report-agent-deleted-multi-day-work-product-and-moved-personal-backups-without-authorization/179296" target="_blank" rel="noopener">forum.cursor.com</a></li>
+        <li><span class="src-name">Amazon, “AWS service outage — AI bot Kiro” 반박 (2026-02-20)</span> — 권한 오설정 주장·2인 승인 — <a href="https://www.aboutamazon.com/news/aws/aws-service-outage-ai-bot-kiro" target="_blank" rel="noopener">aboutamazon.com</a></li>
+        <li><span class="src-name">Cursor Changelog 1.3 (2025-07-29)</span> — 금지 목록 제거·규칙 준수 개선 — <a href="https://cursor.com/changelog/1-3" target="_blank" rel="noopener">cursor.com</a></li>
+        <li><span class="src-name">Cursor Changelog 1.7 (2025-09-29)</span> — 플랜 모드·샌드박스 터미널 — <a href="https://cursor.com/changelog/1-7" target="_blank" rel="noopener">cursor.com</a></li>
+        <li><span class="src-name">Cursor Changelog 2.0 (2025-10-29)</span> — 샌드박스 터미널 macOS 기본 — <a href="https://cursor.com/changelog/page/14" target="_blank" rel="noopener">cursor.com</a></li>
+        <li><span class="src-name">Anthropic, “Enabling Claude Code to work more autonomously” (2025-09-29)</span> — 체크포인트와 되감기 — <a href="https://www.anthropic.com/news/enabling-claude-code-to-work-more-autonomously" target="_blank" rel="noopener">anthropic.com</a></li>
+        <li><span class="src-name">Anthropic, “Claude Code sandboxing” (2025-10-20)</span> — 승인 피로·승인 요청 84% 감소 — <a href="https://www.anthropic.com/research/claude-code-sandboxing" target="_blank" rel="noopener">anthropic.com</a></li>
+        <li><span class="src-name">Claude Code 문서, “Bash sandboxing”</span> — “샌드박스는 보안 경계가 아니다” — <a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener">code.claude.com</a></li>
+        <li><span class="src-name">OpenAI Codex, “Sandbox” 문서</span> — Seatbelt·Landlock·seccomp — <a href="https://github.com/openai/codex/blob/main/docs/sandbox.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub Docs, Copilot 클라우드 에이전트 “Risks and mitigations”</span> — <code>copilot/</code> 브랜치 한정 — <a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations" target="_blank" rel="noopener">docs.github.com</a></li>
+        <li><span class="src-name">Veracode, “2025 GenAI Code Security Report”</span> — OWASP 취약 코드 45%, 모델이 커져도 평평 — <a href="https://www.veracode.com/blog/genai-code-security-report/" target="_blank" rel="noopener">veracode.com</a></li>
+        <li><span class="src-name">Stack Overflow Developer Survey 2025 (AI)</span> — 66%·45% — <a href="https://survey.stackoverflow.co/2025/ai" target="_blank" rel="noopener">survey.stackoverflow.co</a></li>
+        <li><span class="src-name">arXiv:2406.10279, 패키지 환각 실측</span> — 권장 패키지 5개 중 1개(19.7%) — <a href="https://arxiv.org/html/2406.10279" target="_blank" rel="noopener">arxiv.org</a></li>
+        <li><span class="src-name">arXiv:2307.03172, “Lost in the Middle”</span> — 긴 문맥에서 중간 정보 — <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">arxiv.org</a></li>
+      </ul>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: 'assets/01_cover.png',      alt: '표지 — AI는 쓰는데 아직 복붙 챗봇(2단계)에 멈춘 개발자를 위해' },
+    { src: 'assets/02_incidents.png',  alt: '카드 01 — 2단계에 멈춰 있던 건 합리적 의심이었습니다' },
+    { src: 'assets/03_rules.png',      alt: '카드 02 — 하지 마라고 적어 두는 걸로는 안 됐습니다' },
+    { src: 'assets/04_harness.png',    alt: '카드 03 — 달라진 건 모델보다 껍데기입니다' },
+    { src: 'assets/05_firststep.png',  alt: '카드 04 — 오늘 2단계에서 한 발만 넘어가는 법' }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
