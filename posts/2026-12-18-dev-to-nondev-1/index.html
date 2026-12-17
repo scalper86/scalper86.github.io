@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.18] 개발팀에 말 꺼내기 전, 세 줄만 정하면 된다 | 정리함</title>
+<meta name="description" content="비품 신청 페이지 하나 만들려다 기획안 앞에서 막막하다면, 넘기기 전에 정할 세 가지만 있으면 됩니다. 지금 업무 흐름(신청자·결재자·참조자), 이번에 안 할 것 한 줄, 눈으로 확인되는 끝의 기준 — 그리고 AI로 빠진 조건 5개 질문받기·한 장 요약·회색 목업까지, 기획군·선배군 대화로 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-18-dev-to-nondev-1/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.18] 개발팀에 말 꺼내기 전, 세 줄만 정하면 된다">
+<meta property="og:description" content="지금 업무 흐름 · 안 할 것 한 줄 · 끝의 기준 — 넘기기 전에 정할 세 가지와, AI로 빠진 조건 찾기·여섯 줄 요약·회색 목업까지. 기획군·선배군 EP.01.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-18-dev-to-nondev-1/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-18-dev-to-nondev-1/poster.png">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-18T08:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="개발팀에 말 꺼내기 전, 세 줄만 정하면 된다">
+<meta name="twitter:description" content="신청자·결재자·참조자, 안 할 것 한 줄, 눈으로 보이는 끝의 기준. 이 셋만 정하면 개발팀이 시작할 수 있습니다.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-18-dev-to-nondev-1/poster.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  /* ---------- 지문 ---------- */
+  .body .narration {
+    margin: 0 0 28px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ---------- 대화 말풍선 ---------- */
+  .dialog { margin: 0 0 8px; }
+  .said {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 14px;
+  }
+  .said:last-child { margin-bottom: 0; }
+  .said .av {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 32%;
+    border: 2px solid var(--line-soft);
+    background: var(--surface);
+  }
+  .said .bubble {
+    max-width: 78%;
+    padding: 12px 16px 13px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+  }
+  .said .who {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .said .bubble p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: #E3EBF6;
+  }
+  .said .bubble p + p { margin-top: 8px; }
+
+  .said.gihoek .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.gihoek .who { color: #FBBF24; }
+  .said.gihoek .bubble {
+    background: rgba(251, 191, 36, 0.06);
+    border-color: rgba(251, 191, 36, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  .said.seonbae { flex-direction: row-reverse; }
+  .said.seonbae .av { border-color: rgba(56, 189, 248, 0.55); }
+  .said.seonbae .who { color: var(--cyan); }
+  .said.seonbae .bubble {
+    background: rgba(56, 189, 248, 0.08);
+    border-color: rgba(56, 189, 248, 0.22);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* ---------- 소제목 ---------- */
+  h3.step {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 38px 0 14px;
+    font-size: 17.5px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+    color: #F1F6FC;
+  }
+  h3.step .step-no {
+    flex: none;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+  h2.section + .dialog,
+  h3.step + .dialog { margin-top: 0; }
+
+  /* ---------- 장표(슬라이드 요약 카드) ---------- */
+  .slide {
+    margin: 30px 0 36px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background:
+      linear-gradient(180deg, rgba(24, 38, 62, 0.92), rgba(13, 21, 36, 0.94));
+    box-shadow: 0 24px 54px -34px rgba(56, 189, 248, 0.7);
+    overflow: hidden;
+  }
+  .slide-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0));
+    border-bottom: 1px solid var(--line);
+  }
+  .slide-head .tag-no {
+    flex: none;
+    padding: 3px 10px 4px;
+    border-radius: 999px;
+    background: var(--cyan);
+    color: #04121F;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .slide-head .tag-t {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .slide-body { padding: 18px 20px 20px; }
+  .slide-group {
+    display: block;
+    margin: 0 0 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+  }
+  .slide-group + .slide-list { margin-bottom: 16px; }
+  .slide-group:not(:first-child) { margin-top: 16px; }
+  .slide-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .slide-list:last-child { margin-bottom: 0; }
+  .slide-list li {
+    position: relative;
+    padding-left: 22px;
+    margin: 0 0 7px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #DCE7F5;
+  }
+  .slide-list li:last-child { margin-bottom: 0; }
+  .slide-list li .mk {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 800;
+  }
+  .slide-list li.num .mk { color: var(--cyan); }
+  .slide-list li.arw .mk { color: var(--cyan); }
+  .slide-list li.no .mk { color: #F87171; }
+  .slide-list li.no { color: #B9C6D8; }
+  .slide-list li.ok .mk { color: #34D399; }
+  .slide-list li.kv { padding-left: 0; }
+  .slide-list li.kv b {
+    color: var(--cyan);
+    font-weight: 800;
+    margin-right: 2px;
+  }
+  .slide-note {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-soft);
+    font-size: 14px;
+    line-height: 1.6;
+    color: #A9BAD0;
+  }
+
+  /* ---------- 다음 편 예고 ---------- */
+  .series-next {
+    margin: 34px 0 0;
+    padding: 16px 18px;
+    border: 1px dashed var(--line-soft);
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.5);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .series-next b { color: var(--cyan); font-weight: 800; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 720px) {
+    .said { gap: 9px; margin-bottom: 12px; }
+    .said .av { width: 36px; height: 36px; }
+    .said .bubble { max-width: 83%; padding: 11px 13px 12px; }
+    .said .bubble p { font-size: 15px; line-height: 1.7; }
+    .said .who { font-size: 11.5px; }
+    h3.step { margin-top: 32px; font-size: 16.5px; }
+    .slide { margin: 26px 0 30px; }
+    .slide-body { padding: 16px 15px 17px; }
+    .slide-head { padding: 11px 15px; }
+    .slide-list li { font-size: 14.5px; }
+    .narration { font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>개발팀에 말 꺼내기 전, 세 줄만 정하면 된다</h1>
+
+    <div class="post-meta">
+      <span>2026.12.18 (금)</span>
+      <span class="sep">·</span>
+      <span>비개발자 AI 기획 · 기획군·선배군 EP.01</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 8분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#비개발자AI</span>
+        <span class="tag">#기획</span>
+        <span class="tag">#개발협업</span>
+        <span class="tag">#회색목업</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="poster.png" alt="표지 — 퇴근 후 카페에서 마주 앉은 기획군(여우)과 선배군(부엉이), 개발팀에 말 꺼내기 전 세 줄만 정하면 된다" width="1344" height="756">
+    </figure>
+
+    <div class="body">
+
+      <p class="narration">퇴근 후, 다른 회사에서 개발자로 일하는 친구 선배군과 카페에서 만난 자리입니다.</p>
+
+      <div class="dialog">
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>메신저로 비품 신청받아 엑셀로 옮기고 결재 올리는 게 너무 불편해서. 우리 회사 개발팀에 페이지 하나 만들어 달라고 하려는데, 막상 기획안을 쓰려니까 어렵네.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그림은 있는데 말이 안 나오는 거지? 보통 그린 사람만 아는 부분이 많아서 그래.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>“비품 신청 페이지 만들어 주세요”라고 하면 안 되나?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그 한 줄이면 개발팀은 바로 물어봐. 목록은 어떤 순서로 보여 주고, 결재는 누가 하고, 참조는 누구한테 가냐고.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>…그건 아직 안 정했어.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>야, 지금 당장 완벽하게 다 정할 필요는 없어. 세 개만 대충 짚고 AI를 쓰면 기획도 생각보다 훨씬 쉬워져.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>세 개?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>지금 그 일이 회사에서 어떻게 굴러가는지, 이번에 안 할 것, 뭐가 되면 끝인지.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그럼 말로 정리해서 넘기면 되겠네.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그게 안 넘어가서 문제지. 그래서 중간에 AI를 써. 기획서를 대신 써 달라는 게 아니라, 내가 비워 둔 자리를 찾아 달라는 거야.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 1</span>
+          <span class="tag-t">오늘 볼 것</span>
+        </div>
+        <div class="slide-body">
+          <span class="slide-group">1부 · 넘기기 전에 정할 세 가지</span>
+          <ul class="slide-list">
+            <li class="num"><span class="mk">①</span>지금 업무 흐름 — 신청자 · 결재자 · 참조자</li>
+            <li class="num"><span class="mk">②</span>이번에 안 할 것 한 줄</li>
+            <li class="num"><span class="mk">③</span>눈으로 확인되는 끝의 기준</li>
+          </ul>
+          <span class="slide-group">2부 · AI로 세 단계</span>
+          <ul class="slide-list">
+            <li class="num"><span class="mk">④</span>빠진 조건 5개 질문받기 → ⑤ 한 장 요약 → ⑥ 회색 목업</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section first" id="part1">
+        <span class="num">1부</span>
+        <span class="t">개발팀에 넘기기 전, 세 가지만</span>
+      </h2>
+
+      <div class="dialog">
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>방금 말한 비품·장비 신청 페이지로 바로 해 볼게.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>응, 이번엔 진짜 만들어야 할 것 같아.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <h3 class="step" id="s1">
+        <span class="step-no">①</span>
+        <span class="step-t">지금 이 업무는 누구 손을 거쳐 굴러가나</span>
+      </h3>
+
+      <div class="dialog">
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>첫 번째는 지금 그 업무가 회사에서 실제로 어떻게 돌아가는지야. 누가 신청하고, 누가 결재하고, 누가 참조로 받는지.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>응. 엑셀에 옮기고, 팀장님한테 결재 올리는 거지.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>하나씩 말해 봐. 신청은 누가 해?</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>우리 팀 사람들 거의 다. 스무 명쯤.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>결재는?</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>팀장님.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>금액이 크면?</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>아, 30만 원이 넘으면 대표님한테까지 올라가.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>거기서 끝이야? 결재 끝나면 누가 알아?</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>총무팀이 참고로 봐. 발주를 넣어야 하니까.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그럼 참조자도 있는 거네. 이 세 줄이 첫 번째야. 그리고 이게 개발을 막는 진짜 이유야. 신청이 누구한테서 오고, 결재는 누가 하고, 참조는 어디로 가고, 금액에 따라 결재선이 달라지는지 — 이런 건 우리 회사만의 업무 정책이잖아. 개발팀은 짐작을 못 해.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>아, 그럼 “결재는 팀장”이라고만 보내면 30만 원짜리도 팀장에서 끝나겠네.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. 총무팀에서 “대표님 결재가 빠졌는데요?” 하고 와.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>이런 자잘한 정책이 기획안에 들어가야 개발팀이 손을 댈 수 있구나.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>맞아. 화면은 그다음이야. 정책이 없으면 화면도 못 그려. 결재선 조건도 지금 실제로 갈리는 것만, 30만 원처럼 숫자 하나면 충분해.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 2</span>
+          <span class="tag-t">지금 업무 흐름 세 줄</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list kv">
+            <li class="kv"><b>신청자</b> — 우리 팀 직원 20명 (지금은 메신저로 요청)</li>
+            <li class="kv"><b>결재자</b> — 팀장 (30만 원이 넘으면 대표까지)</li>
+            <li class="kv"><b>참조자</b> — 총무팀 (결재 끝나면 알림, 발주용)</li>
+          </ul>
+          <div class="slide-note">이 세 줄은 개발팀이 절대 짐작할 수 없다</div>
+        </div>
+      </div>
+
+      <h3 class="step" id="s2">
+        <span class="step-no">②</span>
+        <span class="step-t">이번에 안 할 것 한 줄</span>
+      </h3>
+
+      <div class="dialog">
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>두 번째는 안 할 것. 넣고 싶은 걸 있는 대로 다 말해 봐.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>신청받고, 팀장님 결재받고, 총무팀에 알림 가고, 월별 통계 보고, 엑셀 다운로드도 하고.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그럼 그것들 다 적어서 보내면 어떻게 될까?</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>다 되면 좋지.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>개발팀은 일정을 못 잡아. 다섯 개가 얽혀 있으면 어디서부터 손댈지가 안 보이거든.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>뭘 빼? 다 필요한데.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>빼자는 게 아니라 순서를 정하자는 거야. “이번엔 PC에서 신청과 팀장 결재만. 통계랑 엑셀 내보내기는 2차.”</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>팀장님은 통계까지 꼭 보셔야 한다고 하셨는데.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그럼 1차는 신청·결재·참조 알림으로 쓰고, 통계는 2차로 따로 적어. 그러고 나서 개발팀한테 다 넣었을 때랑 1차만 넣었을 때 일정이 얼마나 차이 나는지 물어보는 거야.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>아, 개발팀 일정을 먼저 받아 보는구나.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. “다 넣으면 두 달 걸리고, 신청·결재만 먼저 하면 2주 안에 열립니다” 하면 팀장님도 1차부터 가자고 하시지.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 3</span>
+          <span class="tag-t">1차 범위 한 줄</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="no"><span class="mk">✗</span>다 적기 — 신청·결재·참조 알림·월별 통계·엑셀</li>
+            <li class="ok"><span class="mk">○</span>1차 — PC에서 신청과 팀장 결재, 총무팀 참조 알림까지</li>
+            <li class="ok"><span class="mk">○</span>2차 — 월별 통계, 엑셀 내보내기</li>
+          </ul>
+          <div class="slide-note">나눠 적고 개발팀에 일정 차이를 물어봐야 설득할 수 있다</div>
+        </div>
+      </div>
+
+      <h3 class="step" id="s3">
+        <span class="step-no">③</span>
+        <span class="step-t">눈으로 확인되는 끝의 기준</span>
+      </h3>
+
+      <div class="dialog">
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>마지막은 끝의 기준이야. “잘 돌아가면”이 아니라, 남이 봐도 확인되는 장면으로.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>아, 내 생각엔 그냥 신청 넣고 결재 버튼 누르면 다 끝나는 줄 알았는데.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>개발팀 입장에선 어디까지 확인해야 끝인지가 안 보여.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그럼 어떤 걸 확인하자고 적어?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>실무에서 제일 자주 터지는 것부터. 예를 들어 신청이 한꺼번에 몰려도 빠지는 건이 없는지, 알림은 제때 제대로 오는지 같은 거.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>“월초에 신청이 한꺼번에 몰려도 누락되는 건이 없고, 팀장님이 결재를 누르면 신청자와 총무팀에 알림이 빠짐없이 간다.” 이렇게?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>딱 그거야. 확인이 안 되는 기준은 끝나지 않아. 개발팀도 계속 고치면서 일정이 밀리고.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>대표님 결재까지 가는 건?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그것도 한 줄이면 돼. “30만 원이 넘는 건은 대표 결재로 넘어간다.” 확인이 돼야 끝이야.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 4</span>
+          <span class="tag-t">끝의 기준</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="no"><span class="mk">✗</span>대충 잘 돌아가면 끝</li>
+            <li class="ok"><span class="mk">○</span>신청이 몰려도 누락되는 건이 없다</li>
+            <li class="ok"><span class="mk">○</span>팀장이 결재하면 신청자와 총무팀에 알림이 빠짐없이 간다</li>
+            <li class="ok"><span class="mk">○</span>30만 원이 넘으면 대표 결재로 넘어간다</li>
+          </ul>
+          <div class="slide-note">확인이 안 되는 기준은 끝나지 않는다</div>
+        </div>
+      </div>
+
+      <h2 class="section" id="part2">
+        <span class="num">2부</span>
+        <span class="t">AI로 세 단계</span>
+      </h2>
+
+      <div class="dialog">
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>여기서부터는 AI가 기획을 대신 써 주는 게 아니야. 내 빈칸을 빨리 찾아 주는 용도지.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <h3 class="step" id="s4">
+        <span class="step-no">④</span>
+        <span class="step-t">머릿속 메모 던지고 빠진 조건 질문받기</span>
+      </h3>
+
+      <div class="dialog">
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>기획서 양식부터 찾아야 하나?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그럴 필요 없어. 머릿속에 있는 아이디어 메모랑, 지금 업무에서 쓰는 양식만 일단 넘겨주면 돼.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>지금 쓰는 엑셀을 그대로?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응, 비품명·수량·사유·희망일 같은 항목 이름은 그대로 쓰되, 대신 개인정보나 실제 사내 내역이 노출되지 않게 꼭 <strong>빈 양식</strong>으로만 넣어. 거기에 아까 말한 세 줄 — 누가 신청하고, 누가 결재하고, 누가 참조받는지 흐름을 같이 적어 주고. 그다음에 AI한테 “내가 아직 안 정한 조건이 뭔지 질문 5개만 뽑아 줘”라고 시키는 거야.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>아, 내가 질문을 하는 게 아니라 AI한테 질문을 받는 거구나.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. 그러면서 “이걸 안 정하면 나중에 뭐가 어긋나는지도 한 줄씩 붙여 줘” 하면, 내가 결정해야 할 빈칸만 딱 추려져.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>근데 막상 물어보면 답을 못 하는 질문이 절반일 것 같은데?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그게 정상이지. 답을 정하는 게 기획이고, 그 자리는 원래 비어 있던 자리야.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그럼 못 채운 건 어떻게 해?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>회의 안건으로 들고 가면 돼. 빈칸을 채운 척하는 게 제일 위험해. 나중에 그 빈칸이 다 나한테 돌아오거든.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>아, 예를 들어 30만 원 말고 다른 기준이 또 있는지 같은 건 나도 지금 못 정하겠는데.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>바로 그런 두세 개가 이번 회의 안건이 되는 거야. 그걸 들고 가면 회의가 훨씬 짧아져.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 5</span>
+          <span class="tag-t">1단계: 빈칸 질문받기</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li>아이디어 메모 + 업무용 빈 양식(개인정보 제외) + 흐름 세 줄을 AI에게 넘긴다</li>
+            <li class="arw"><span class="mk">→</span>내가 아직 안 정한 질문 5개 받기</li>
+            <li class="arw"><span class="mk">→</span>채운 답은 기획 뼈대, 못 채운 건 회의 안건</li>
+          </ul>
+          <div class="slide-note">빈칸을 채운 척하면 나중에 두 배로 돌아온다</div>
+        </div>
+      </div>
+
+      <h3 class="step" id="s5">
+        <span class="step-no">⑤</span>
+        <span class="step-t">한 장 요약으로 압축하기</span>
+      </h3>
+
+      <div class="dialog">
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그렇게 빈칸을 채우고 나면, 이제 AI한테 한 장으로 줄여 달라고 해. 여섯 줄이면 충분해.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>여섯 줄로 되나?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>지금 흐름 세 줄, 1차 범위, 안 할 것, 끝의 기준. 딱 이 여섯 줄이야.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>흐름 세 줄이 신청자·결재자·참조자고.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. 이 한 장이 있으면 회의가 내 얘기로 시작돼. 없으면 개발팀 질문부터 시작하고.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>이 한 장부터 보내면 돼?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>보내기 전에 화면 흐름을 한번 그려 봐야지. 그게 마지막 순서야.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 6</span>
+          <span class="tag-t">2단계: 여섯 줄 요약</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="kv"><b>신청자</b> — 우리 팀 직원 20명, 메신저 대신 화면으로</li>
+            <li class="kv"><b>결재자</b> — 팀장 (30만 원이 넘으면 대표)</li>
+            <li class="kv"><b>참조자</b> — 총무팀 (결재 끝나면 메일)</li>
+            <li class="kv"><b>1차</b> — PC에서 신청·결재·참조 알림까지</li>
+            <li class="kv"><b>2차</b> — 월별 통계, 엑셀 내보내기</li>
+            <li class="kv"><b>끝</b> — 신청 몰려도 누락 없음 · 결재 시 신청자·총무팀 알림</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="step" id="s6">
+        <span class="step-no">⑥</span>
+        <span class="step-t">예쁜 시안 말고, 눌러지는 회색 목업 그려 보기</span>
+      </h3>
+
+      <div class="dialog">
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>이 여섯 줄만 적어 가도 깔끔하긴 한데, 글만 보고는 개발팀이랑 내 머릿속 화면이 다를 수 있잖아. 나 디자인할 줄도 모르는데… 화면은 PPT로 다 그려 가야 하나?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>직접 그릴 필요 없어. 화면 배치 추천도 AI가 먼저 해 주니까 걱정 말고, “지금 정리한 여섯 줄대로 눌러서 화면이 넘어가는 회색 목업 하나 만들어 줘”라고 시키면 돼. 예쁜 시안 말고.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>아, 예쁘게 꾸밀 필요는 없고?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>오히려 예쁘면 예쁜 것만 봐. 회색 박스여야 “여기서 뭘 누르지?”가 먼저 나오거든.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>아, 그게 지금 필요한 질문이구나. 그럼 나온 화면을 내가 직접 손봐야 해?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>아니, 만들어진 목업을 네가 직접 눌러 보면서 “이 부분은 이렇게 바뀌었으면 좋겠다”, “이 버튼은 오른쪽으로 옮겨 줘” 하고 말로 고쳐 나가면 돼.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>오, 내가 직접 그리는 게 아니라 고쳐 달라고 말만 하면 되는 거네.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. 신청 목록, 신청서 작성, 결재 대기, 승인·참조 완료 — 이 네 화면이 어떻게 이어지는지만 보이면 돼. 30만 원이 넘었을 때 결재자가 대표로 바뀌는 흐름까지.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>기능도 다 되게 해야 하나?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>저장은 안 되도 돼. 눌러서 화면만 넘어가면 충분해. 그렇게 뽑아 놓고 볼 건 예쁜지가 아니라, 신청이 결재로 넘어가고 참조로 끝나는 흐름이 한눈에 보이는지야.</p>
+          </div>
+        </div>
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>목업이랑 실제가 달라지면?</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그 차이를 지금 발견하는 게 목적이야. 오픈하고 나서 발견하면 훨씬 비싸고.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 7</span>
+          <span class="tag-t">3단계: 회색 목업</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="no"><span class="mk">✗</span>예쁜 시안, 다 되는 데모</li>
+            <li class="ok"><span class="mk">○</span>화면 추천부터 AI에게 맡기고, 눌러 보며 말로 수정하기</li>
+            <li class="ok"><span class="mk">○</span>신청 목록 → 작성 → 결재 대기 → 승인·참조 완료</li>
+            <li class="ok"><span class="mk">○</span>30만 원 기준으로 결재자가 바뀌는 것까지 확인</li>
+          </ul>
+          <div class="slide-note">색과 글꼴은 필요 없다</div>
+        </div>
+      </div>
+
+      <h2 class="section" id="wrap-up">
+        <span class="num">정리</span>
+        <span class="t">외울 건 여섯 줄</span>
+      </h2>
+
+      <div class="dialog">
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>정리하면, 넘기기 전에 정할 게 세 개고 AI한테 시킬 게 세 단계네.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. 개발자도 바로 개발부터 들어가기보다 이렇게 여섯 줄로 먼저 정리하고 시작하면, 중간에 다시 뜯어고치는 일이 확 줄어서 훨씬 편해.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 8</span>
+          <span class="tag-t">외울 건 여섯 줄</span>
+        </div>
+        <div class="slide-body">
+          <span class="slide-group">말 꺼내기 전에 정한다 (1부)</span>
+          <ul class="slide-list">
+            <li class="num"><span class="mk">①</span>지금 업무 흐름 — 신청자 · 결재자 · 참조자</li>
+            <li class="num"><span class="mk">②</span>이번에 안 할 것 한 줄</li>
+            <li class="num"><span class="mk">③</span>눈으로 확인되는 끝의 기준</li>
+          </ul>
+          <span class="slide-group">AI로 만든다 (2부)</span>
+          <ul class="slide-list">
+            <li class="num"><span class="mk">④</span>빠진 조건 5개 질문</li>
+            <li class="num"><span class="mk">⑤</span>한 장 요약 여섯 줄</li>
+            <li class="num"><span class="mk">⑥</span>회색 목업 한 장</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dialog">
+
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>생각보다 할 만하네? 오늘 저녁에 네가 말한 대로 업무 정책 정리하고 목업 한번 뽑아 볼게! 그거 들고 개발팀에 가 볼게.</p>
+          </div>
+        </div>
+
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응, 어렵게 생각할 거 없어. 잘 안 풀리면 또 얘기하자!</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="series-next">
+        <b>기획군·선배군 EP.01</b> — 다음 편은 이 회색 목업을 들고 실제로 개발팀 미팅에 가는 이야기입니다.
+      </div>
+
+      <p class="article-end">읽어 주셔서 고맙습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <img id="lb-img" src="" alt="">
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 1</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+
+  function open() {
+    lbImg.src = 'poster.png';
+    lbImg.alt = '표지 — 개발팀에 말 꺼내기 전, 세 줄만 정하면 된다';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open();
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
+</body>
+</html>
