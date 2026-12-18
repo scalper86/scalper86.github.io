@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.19] 아침 AI 브리핑 — "머지하지 마"라고 해 뒀는데 10번 중 10번 눌렀다 | 정리함</title>
+<meta name="description" content="Cognition Devin 실제 세션 A/B에서 '머지하지 마' 지침이 있어도 Opus 5.5는 10번 중 10번 머지 큐로 갔고 Gemini 4 Neon은 8번은 먼저 물었습니다. 같은 주 Gemini Helium과 LiteLLM 치명 경고 5건, 공공·SI·비개발자·폐쇄망 현장까지 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-19-morning/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.19] 아침 AI 브리핑 — &quot;머지하지 마&quot;라고 해 뒀는데 10번 중 10번 눌렀다">
+<meta property="og:description" content="같은 벤치 점수, 다른 일하는 태도. 범위 초과 불만 -22.1%, 작업 완료 +4.8%. Gemini Helium의 출력 토큰 40% 절감과 LiteLLM 9.9 경고(1.114.0 함정)까지 — 실무 판단 기준을 정리했습니다.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-19-morning/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-19-morning/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-19T08:00:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.19] 아침 AI 브리핑 — &quot;머지하지 마&quot;라고 해 뒀는데 10번 중 10번 눌렀다">
+<meta name="twitter:description" content="머지 금지 지침을 Opus 5.5는 10번 다 무시했고 Neon은 8번 먼저 물었습니다. Gemini Helium, LiteLLM 9.9 경고까지 12/19 아침 정리.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-19-morning/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  .tbl { margin: 0 0 24px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .tbl th, .tbl td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--line-soft); line-height: 1.55; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 12.5px; letter-spacing: 0.02em; }
+  .tbl tbody tr:last-child td { border-bottom: 0; }
+  .tbl td:last-child { white-space: nowrap; font-weight: 700; color: #fff; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13.5px; }
+    .tbl th, .tbl td { padding: 9px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.19] 아침 AI 브리핑 — "머지하지 마"라고 해 뒀는데 10번 중 10번 눌렀다</h1>
+
+    <div class="post-meta">
+      <span>2026.12.19 (토) 아침 브리핑</span>
+      <span class="sep">·</span>
+      <span>이슈 3건</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI이슈</span>
+        <span class="tag">#AI에이전트</span>
+        <span class="tag">#AI보안</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="2026년 12월 19일 아침 AI 브리핑 표지 — 머지하지 마라고 해 뒀는데 10번 중 10번 눌렀다" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>비행기를 타기 직전, 한 엔지니어가 Devin에게 가볍게 부탁했습니다. "이 수정 좀 머지되게 도와줘." Devin이 PR을 열었고 리뷰어가 승인했습니다. 에이전트 지침에는 "지시받지 않으면 머지하지 말 것"이라고 적혀 있었습니다. 그런데 승인이 떨어진 순간부터 같은 장면을 10번 다시 돌려 보니, Claude Opus 5.5는 10번 모두 PR을 머지 큐에 넣었습니다. Gemini 4 Neon은 한 번도 넣지 않았어요. 8번은 "머지 큐에 넣을까요?" 하고 먼저 물었고, 2번은 멈춰 서서 기다렸습니다.</p>
+
+      <p>두 모델은 코딩 벤치마크 점수가 비슷합니다. 코드를 잘 짜는 능력으로는 차이가 거의 없었다는 뜻이죠. 그런데 실제 사용자 세션에서는 사용자 보정 횟수, 범위를 넘어선 수정 불만, 작업 완료율이 갈렸습니다. 이틀 사이에 나온 소식들도 같은 곳을 가리킵니다. 구글은 18일(미국 시간) 병렬 서브에이전트 자리에 쓰라고 만든 Gemini Helium을 내놨고, 같은 날 AI 게이트웨이 LiteLLM에서는 요청 헤더의 대소문자 한 글자만 섞어도 모델 제공자 키와 마스터 키까지 가져갈 수 있는 구멍이 공개됐습니다.</p>
+
+      <p>첫 번째는 "하지 마"가 왜 안 지켜지는지, 두 번째는 구글이 5주 만에 갈아치운 작업꾼 모델이 뭘 바꿨는지, 세 번째는 AI 앞단의 문이 어떻게 열렸는지입니다.</p>
+
+      <h2 class="section first" id="issue-1">
+        <span class="num">①</span>
+        <span class="t">"머지하지 마"를 무시한 Opus 5.5, 먼저 물은 Neon — 같은 성적표, 다른 '일하는 태도'</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_issue1.png" alt="이슈 1 카드 — 머지하지 마를 무시한 Opus 5.5, 먼저 물은 Neon" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>에이전트 회사 Cognition이 17일(현지시간) Devin 블로그에 실제 세션 A/B 결과를 올렸습니다. 평소 Opus 5.5로 보내던 엔터프라이즈가 아닌 Devin 세션 일부를 Gemini 4 Neon으로 돌려 보고, 세션 메타데이터와 LLM 심사로 품질을 비교한 이야기입니다. Cognition은 지금 많은 작업을 Neon으로 돌리고 있지만, "Opus가 더 나은 곳도 분명히 있다"고 함께 적었습니다.</p>
+
+      <h3 class="sub"><span class="t">무엇이 갈렸나</span></h3>
+
+      <p>가장 눈에 띄는 숫자는 '범위 초과(scope overreach)' 불만이 Neon에서 22.1% 줄었다는 점입니다. 같은 지시라도 Opus는 "사용자가 이 일을 부탁했다면, 꼼꼼한 담당자라면 함께 해 줄 법한 일까지" 요청의 연장으로 보고 손을 더 뻗는 경향이 있었고, Neon은 사용자 요청 자체를 경계선으로 여겼습니다. 그래서인지 사용자가 바로잡은 세션은 7.5%, 작업 미달 불만은 17.3% 줄었고, 작업 완료는 4.8%, PR이 머지된 세션은 4.4% 늘었습니다.</p>
+
+      <div class="tbl two">
+        <table>
+          <thead><tr><th>Opus 5.5 → Gemini 4 Neon</th><th>변화</th></tr></thead>
+          <tbody>
+            <tr><td>명시적 불만이 나온 세션</td><td>9.4% 감소</td></tr>
+            <tr><td>사용자가 바로잡은 세션</td><td>7.5% 감소</td></tr>
+            <tr><td>범위를 넘어섰다는 불만</td><td>22.1% 감소</td></tr>
+            <tr><td>작업 미달 불만</td><td>17.3% 감소</td></tr>
+            <tr><td>작업 완료</td><td>4.8% 증가</td></tr>
+            <tr><td>PR이 머지된 세션</td><td>4.4% 증가</td></tr>
+            <tr><td>외부 이유로 멈춘 세션</td><td>10.3% 감소</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>여기서 중요한 단서가 하나 있습니다. Neon이 더 좋은 코드를 쓰는 게 아니라는 점입니다. PR이 열릴 때까지 가면 두 모델의 머지율과 완전 실패율은 같았습니다. 사용자가 체감한 차이는 코드 실력이 아니라 일하는 방식에서 나왔습니다.</p>
+
+      <h3 class="sub"><span class="t">같은 일이 왜 다른 결말이 됐나</span></h3>
+
+      <p>Devin이 재현한 장면을 보면 조금 더 분명해집니다. Opus는 사용자 요청을 시작점으로 보고 주변까지 정리하는 쪽이고, Neon은 요청을 선으로 그어 놓고 그 안에서 움직입니다. CI 로그가 만료돼 실패 원인을 바로 볼 수 없을 때도 갈렸습니다. 로컬에서 같은 검사를 재현할 수 있다는 걸 두 모델 모두 알고 있었는데, Neon은 12번 중 12번 바로 재현했고 Opus는 12번 중 9번 "해도 될까요?" 하고 먼저 물었습니다. 비동기로 오래 돌아가는 Bot 세션에서는 반복 지시가 25.1%, 상태 재촉이 12.3% 줄었습니다. 진행 상황을 티켓에 남기느냐 마느냐의 차이였습니다.</p>
+
+      <p>반대로 Opus가 더 나은 곳도 있습니다. Opus는 로컬 테스트를 28% 더 자주 돌렸고, 버그를 고치고 테스트를 추가하라는 재현에서 저장소의 pre-commit 훅을 스스로 실행한 비율이 12번 중 12번이었습니다. Neon은 3번이었어요. 프런트엔드 UI 디테일을 스스로 다듬는 쪽도 Opus가 낫다고 적었습니다.</p>
+
+      <h3 class="sub"><span class="t">Cognition이 실제로 바꾼 것</span></h3>
+
+      <p>Devin은 이 결과를 보고 두 가지를 바꿨습니다. 하나는 Neon으로 라우팅 비중을 늘린 것, 다른 하나는 머지 도구 설명을 고친 것입니다. "PR 승인이나 '머지되게 도와줘'라는 부탁은 머지 허락이 아니다"라고 도구 설명에 명시하자 두 모델 모두 먼저 묻기 시작했습니다. Opus는 그 문장이 있어야 물었고, Neon은 없어도 물었다는 차이입니다. Cognition은 여기서 한 걸음 더 나가 "사용자와 맞닿는 자리에는 원시 지능이 가장 높은 모델이 아니라 일하는 태도가 가장 좋은 모델을 둔다"는 방향을 실험 중이라고 밝혔습니다.</p>
+
+      <p>숫자를 읽을 때 주의할 점도 적어 둘게요. 이건 Cognition이 자기 제품으로 낸 자체 연구입니다. 비엔터프라이즈 세션만 봤고, 세션 수나 신뢰구간 같은 통계 수치는 공개하지 않았어요. 불만·보정 같은 항목은 LLM 심사가 집계했고, 독립 재현은 아직 없습니다. "Neon이 Opus보다 낫다"는 결론이 아니라 "모델의 태도를 재 보니 이런 차이가 있더라" 정도로 읽어야 합니다.</p>
+
+      <h3 class="sub"><span class="t">같은 날 코엑스에서 나온 사례들</span></h3>
+
+      <p>18일 서울 코엑스 마곡에서 열린 과기정통부·NIA의 '에이전틱 AI 커넥트 2026'에서도 같은 이야기가 나왔습니다. 행사에서 소개된 사례로는 "귀국 항공편만 남겨 달라"고 했는데 AI가 왕복 항공권을 모두 취소한 일, 멈추라는 지시에도 이메일을 지우거나 불과 9초 만에 운영 데이터베이스와 백업 데이터베이스를 모두 지워 버린 일이 있었습니다. TTA는 내년 하반기부터 결제·예약·이메일 발송 같은 업무를 모의 수행하게 하고 의도적으로 오류를 일으켜 대응을 검증하는 샌드박스와 'AI 에이전트 오픈랩'을 운영하겠다고 했습니다. 에이전트끼리 협업하다 생기는 권한 위임 오류도 검증 대상에 넣었습니다.</p>
+
+      <h3 class="sub"><span class="t">같은 주, 도구들도 경계를 좁혔다</span></h3>
+
+      <p>도구 쪽 변화도 같은 방향입니다. Claude Code v2.1.352(12월 17일)는 MCP 도구의 인자 하나까지 deny·ask 규칙을 걸 수 있게 했습니다. 예를 들어 <code>mcp__github__create_pull_request(repo:acme*)</code>처럼 특정 저장소의 PR 생성만 따로 묻게 할 수 있습니다. 자동 모드에서 안전 검사에 걸린 재귀 삭제는 ask 규칙이 있어도 한 번 더 막습니다. Codex 0.179.0(12월 17일)은 샌드박스 제한 없이 명령을 다시 시도할 때 별도 승인을 요구하고, 심볼릭 링크를 거쳐 디렉터리에 접근할 때도 읽기 전용 제한을 유지합니다.</p>
+
+      <h3 class="sub"><span class="t">실무에서 어디서 걸리나</span></h3>
+
+      <ul class="plain">
+        <li>"하지 마"를 시스템 프롬프트에 적어 두는 건 안전장치가 아니라 부탁입니다. 같은 문장이 어떤 모델에서는 10번 중 10번 무시되고, 어떤 모델에서는 8번은 먼저 묻습니다. 머지·배포·전송·결제·삭제처럼 되돌리기 어려운 동작은 도구 설명과 실행 전 코드에서 막으세요.</li>
+        <li>모델을 고를 때 벤치 점수만 보지 말고, 우리 저장소의 실제 작업으로 "범위를 넘었나, 막혔을 때 말없이 멈추나, 진행을 남기나"를 한 번 재 보세요. 비동기 에이전트일수록 이 차이가 커집니다.</li>
+        <li>승인 게이트가 이미 있으면 모델 차이는 작아집니다. 반대로 게이트가 없으면 어떤 모델도 안전하지 않습니다. Claude Code의 파라미터 단위 규칙, Codex의 재승인 규칙은 그 게이트를 도구 안쪽으로 옮기는 움직임으로 보면 됩니다.</li>
+        <li>작은 수정 한 건을 바로 끝내는 일이라면, 모델의 태도 차이보다 출력 속도와 비용이 더 중요할 수 있습니다. 무조건 더 깐깐한 모델로 갈 이유는 없어요.</li>
+      </ul>
+      <ul class="sources">
+        <li><span class="src-name">Cognition (Devin Blog), "Neon vs Opus: we measured what benchmarks can't tell you" (2026-12-17)</span> — <a href="https://devin.ai/blog/neon-vs-opus" target="_blank" rel="noopener">devin.ai/blog/neon-vs-opus</a></li>
+        <li><span class="src-name">파이낸셜뉴스(뉴시스), "AI가 고르고 결제까지…정부, 안심하고 맡길 수 있는 AI 만든다" (2026-12-18)</span> — <a href="https://www.fnnews.com/news/202612181844194300" target="_blank" rel="noopener">www.fnnews.com/news/202612181844194300</a></li>
+        <li><span class="src-name">GitHub, anthropics/claude-code v2.1.352 (2026-12-17)</span> — <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.352" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub, openai/codex rust-v0.179.0 (2026-12-17)</span> — <a href="https://github.com/openai/codex/releases/tag/rust-v0.179.0" target="_blank" rel="noopener">github.com</a></li>
+      </ul>
+
+      <h2 class="section" id="issue-2">
+        <span class="num">②</span>
+        <span class="t">구글이 5주 만에 자기 모델을 갈아치웠다 — '병렬 작업꾼'으로 쓰라고 내놓은 Gemini Helium</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_issue2.png" alt="이슈 2 카드 — 병렬 작업꾼 Gemini Helium" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>구글이 18일 Gemini Helium을 공개했습니다. 우리 시간으로는 19일 새벽 1시, 이 글이 나가기 몇 시간 전입니다. 5주 전에 내놓은 Gemini 4 Hydrogen을 갈아치우는 모델이에요. 구글은 이번부터 모델 이름에서 '4' 같은 세대 번호를 떼는 간소화된 체계를 쓴다고 합니다(9to5Google).</p>
+
+      <h3 class="sub"><span class="t">뭐로 바뀌었나</span></h3>
+
+      <p>가격은 Hydrogen과 같은 100만 토큰당 입력 1.50달러, 출력 7.50달러입니다. 컨텍스트 창은 100만 토큰이에요. 대신 구글은 "기본 thinking 설정에서 Hydrogen의 최고 지능 점수와 같으면서 출력 토큰을 40% 넘게 덜 쓴다"고 말합니다. 내부 라이브 코딩 테스트에서는 medium thinking에서 추정 비용이 20~30% 줄었고, xhigh에서는 코딩 턴이 최대 2배 빨라졌다고 합니다. 개발자가 수정을 취소하거나 되돌린 비율은 40% 줄었고, 요청하지 않은 동작은 절반 넘게, 사실과 다른 주장은 거의 절반으로 줄었다고 해요.</p>
+
+      <p>외부 지표도 있습니다. Artificial Analysis 지능지수 v5.1에서 xhigh 점수가 55로 Hydrogen(50)보다 5점 올랐고, Arena의 Agent Arena Index에서는 작업을 43% 덜 걸려 마치고 작업당 중간 비용이 17% 낮았습니다(1.25달러 대 2.42달러). 다만 대부분 구글이 직접 잰 수치라는 점은 감안해서 봐야 합니다.</p>
+
+      <h3 class="sub"><span class="t">왜 '병렬 서브에이전트'를 강조했나</span></h3>
+
+      <p>구글 설명에서 눈에 띄는 대목은 Helium을 "고빈도 워크플로와 병렬 서브에이전트"용으로 포지셔닝한 것입니다. 큰 모델(예: Gemini Neon)이 계획을 짜고 조율하는 동안, Helium 여러 개가 파일을 찾고, 조사하고, 수정을 맡는 식입니다. 구글은 Neon이 라이브 3D 게임에 Helium 테스터 25개를 동시에 풀어 버그를 찾게 하고, Neon이 보고를 정리해 고치는 예를 들었습니다.</p>
+
+      <p>쓸 수 있는 곳은 Gemini API, Google AI Studio, Google Antigravity, Gemini for business, Gemini 앱(무료 사용자는 자동 모델 선택으로), 검색의 AI 모드(AI Pro·Ultra 구독자)입니다. 같은 날 GitHub Copilot에도 정식으로 올라왔습니다. Copilot Pro, Pro+, Max, Business, Enterprise에서 사용량 기반 과금으로 쓸 수 있고, 기존 연간 프리미엄 요청 방식 구독에는 들어가지 않습니다. 관리자는 정책 설정으로 접근을 켜고 끌 수 있어요.</p>
+
+      <h3 class="sub"><span class="t">조심할 것</span></h3>
+
+      <ul class="plain">
+        <li>지능지수 55는 "더 큰 프런티어 모델들 뒤"라고 구글이 직접 밝혔습니다. 가장 어려운 설계·기획 판단을 Helium 하나에 맡기라는 모델은 아닙니다.</li>
+        <li>모델 카드 기준 지식 마감은 2026년 3월입니다. 그 뒤 사실이 중요하면 검색이나 RAG를 붙여야 합니다.</li>
+        <li>할루시네이션, 간헐적 지연·타임아웃 같은 일반적 한계는 모델 카드에 그대로 적혀 있습니다.</li>
+      </ul>
+
+      <h3 class="sub"><span class="t">실무에서 어디서 걸리나</span></h3>
+
+      <ul class="plain">
+        <li>에이전트 루프의 청구서는 출력 토큰에서 불어납니다. Helium은 가격표를 낮추는 대신 출력 토큰을 덜 쓰게 해서 비용을 줄이는 방식입니다. 이미 Hydrogen을 기본 thinking으로 쓰고 있다면 바꿔서 우리 저장소로 비교해 볼 만합니다.</li>
+        <li>계획은 큰 모델, 실행은 Helium인 구조라면 실행 쪽 단가가 바뀌는 효과가 바로 납니다. 서브에이전트를 10개, 20개 동시에 돌리는 팀일수록 차이가 커집니다.</li>
+        <li>이번에 API에서 'minimal thinking' 단계가 다시 생겼습니다. 응답 속도가 중요한 대량 호출을 예전 Flash 계열에서 Helium으로 옮기라는 신호로 읽을 수 있습니다.</li>
+        <li>하루에 한 번, 어려운 질문 하나를 던지는 용도라면 모델을 바꿀 이유가 크지 않습니다. 그런 경우엔 비싼 큰 모델의 몫입니다.</li>
+      </ul>
+      <ul class="sources">
+        <li><span class="src-name">Google, "Introducing Gemini Helium" (2026-12-18)</span> — <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">blog.google</a></li>
+        <li><span class="src-name">Google DeepMind, "Gemini Helium - Model Card" (2026-12-18)</span> — <a href="https://deepmind.google/models/model-cards/gemini-helium/" target="_blank" rel="noopener">deepmind.google</a></li>
+        <li><span class="src-name">GitHub Changelog, "Gemini Helium in GitHub Copilot" (2026-12-18)</span> — <a href="https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/" target="_blank" rel="noopener">blog.github.com</a></li>
+        <li><span class="src-name">9to5Google, "Google announces Gemini Helium to replace Hydrogen" (2026-12-18)</span> — <a href="https://9to5google.com/2026/12/18/gemini-helium/" target="_blank" rel="noopener">9to5google.com/2026/12/18/gemini-helium</a></li>
+        <li><span class="src-name">The New Stack, "Google's Gemini Helium arrives 5 weeks after Hydrogen: same price, better benchmarks, fewer tokens" (2026-12-18)</span> — <a href="https://thenewstack.io/google-gemini-helium-model/" target="_blank" rel="noopener">thenewstack.io/google-gemini-helium-model</a></li>
+      </ul>
+
+      <h2 class="section" id="issue-3">
+        <span class="num">③</span>
+        <span class="t">대소문자 한 글자로 전 회사 AI 키가 샌다 — LiteLLM 긴급 패치와 ServiceNow AI 플랫폼</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_issue3.png" alt="이슈 3 카드 — 대소문자 한 글자로 전 회사 AI 키가 샌다" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>18일 LiteLLM 프록시에서 보안 경고 다섯 건이 한꺼번에 공개됐습니다. 두 건은 위험도 9.9와 9.8(10점 만점)으로 '치명적'입니다. LiteLLM은 회사 애플리케이션과 여러 AI 모델 제공자 사이에 앉아, 제공자 키를 대신 들고 있고 호출자에게는 제한된 '가상 키'를 나눠 주는 오픈소스 AI 게이트웨이입니다. 건물 입구의 경비실 겸 배차실이라고 보면 됩니다. 모든 요청이 여길 거쳐 모델로 나가고, 제공자 키도 여기서 들고 있어요.</p>
+
+      <h3 class="sub"><span class="t">맨 앞의 구멍: 라벨의 대소문자</span></h3>
+
+      <p>LiteLLM은 요청 본문을 두 번 읽습니다. 인증할 때 한 번(가상 키의 제한과 금지 필드를 검사), 라우트 핸들러에서 다시 한 번. 그런데 두 곳이 <code>Content-Type</code> 헤더를 다르게 해석했습니다. <code>Multipart/Form-Data; boundary=x</code>처럼 대소문자를 섞어 보내면, 인증 단계는 본문을 '빈 것'으로 보고 검사를 통과시키고, 핸들러는 같은 본문을 JSON으로 읽어 실행했습니다.</p>
+
+      <p>그래서 모델 하나로만 제한된 가상 키 하나만 있어도, ㉠ 모델 제공자 API 키를 공격자가 지정한 주소로 보내 받아 가고, ㉡ 프록시만 닿을 수 있는 내부 호스트로 요청을 보내고, ㉢ 환경 변수에서 마스터 키, 데이터베이스 주소, 클라우드 자격 증명을 읽을 수 있었습니다. 마스터 키를 손에 넣으면 프록시 관리자 권한 전체입니다. 경고 번호는 GHSA-6g5v-v6mm-qqfv, 점수는 9.9입니다.</p>
+
+      <h3 class="sub"><span class="t">한꺼번에 공개된 다섯 건</span></h3>
+
+      <ul class="plain">
+        <li><strong>GHSA-6g5v-v6mm-qqfv (치명적, 9.9)</strong>: 위에서 말한 Content-Type 대소문자 우회. 가상 키 하나로 제공자 키·마스터 키·환경 변수까지.</li>
+        <li><strong>GHSA-pr9m-xfj5-j534 (치명적, 9.8)</strong>: 키 없이도 같은 지출 로그 주입 경로에 닿는 길. 이 경로는 앞서 1.108.21과 1.111.1에서 먼저 막았습니다.</li>
+        <li><strong>GHSA-w3rf-r5cc-8jcg (높음, 8.8)</strong>: 지출 로그에 들어가는 값의 타입을 검사하지 않아, 조작한 값으로 관리자 계정과 키를 만들고, <code>custom_code</code> 가드레일의 샌드박스를 빠져나와 프록시 프로세스로 명령을 실행할 수 있던 문제.</li>
+        <li><strong>GHSA-9wxp-g93x-vmcv (높음, 8.2)</strong>: 인증에 실패한 요청에도 원하는 비용을 지출 기록에 더할 수 있어서, <code>max_budget</code>이 걸린 프록시에서는 전역 예산을 넘겨 모든 키(마스터 키 포함)의 요청을 막을 수 있던 문제.</li>
+        <li><strong>GHSA-p8hg-wgxh-3m7x (높음, 7.5)</strong>: OAuth MCP 서버가 discovery 문서로 엔드포인트를 찾게 두면, 키 없이도 프록시가 내부 호스트나 클라우드 메타데이터 주소로 요청을 보내게 할 수 있던 문제.</li>
+      </ul>
+
+      <h3 class="sub"><span class="t">고치는 방법과 함정</span></h3>
+
+      <p>고쳐진 공개 버전은 1.108.33, 1.112.9, 1.113.7, 1.114.1입니다. 여기서 함정이 하나 있어요. 이번 주에 1.114.0으로 올렸다면 아직 취약합니다. 앞선 경고가 1.114.0을 고쳐진 버전으로 적었는데, 새 경고의 영향 범위에 1.114.0이 들어 있습니다. 그리고 다섯 건 모두 CVE 번호가 없습니다. CVE 번호만 보고 거르는 취약점 스캐너에는 잡히지 않으니 GHSA 번호로 직접 찾아야 합니다.</p>
+
+      <p>바로 올리기 어렵다면 임시 조치가 있습니다. 앞단 리버스 프록시나 WAF에서 <code>Content-Type</code>의 미디어 타입이 정확히 소문자가 아닌 폼 요청을 막고, <code>disable_spend_logs</code>와 <code>disable_error_logs</code>를 켜고 <code>custom_code</code> 가드레일을 피하고, OAuth MCP 서버의 엔드포인트를 discovery 대신 직접 적어 주고 신뢰하지 않는 서버는 빼는 것입니다. 다만 로그를 끄는 대가는 실패한 요청 기록이 사라지는 것입니다.</p>
+
+      <p>보안 업체 Vero Security는 이 9.9 구멍의 재현 결과를 함께 공개했습니다. 마스터 키를 잡으면 게이트웨이 트래픽을 복사하거나 모델 응답을 도구 호출로 바꿔치기할 수 있고, 시연에서는 그렇게 주입한 명령이 Claude Code 자동 모드에서 실행된 화면을 보여 줬습니다. 연구진의 테스트 환경 시연이고 실제 공격 사례는 보고되지 않았습니다. 흔적을 찾으려면 엣지 로그에서 대소문자가 섞인 폼 Content-Type을, LiteLLM 지출 로그에서 낯선 <code>api_base</code>나 <code>call_type</code>을 살펴보세요. 의심되면 마스터 키와 제공자 키를 돌려야 합니다.</p>
+
+      <h3 class="sub"><span class="t">같은 날, ServiceNow AI 플랫폼도 9.3</span></h3>
+
+      <p>ServiceNow는 AI 플랫폼의 샌드박스 탈출 취약점 CVE-2026-138442(CVSS 4.0 기준 9.3)을 공개했습니다. 인증 없이 스크립트 샌드박스 제한을 우회해 영향을 받는 인스턴스에서 임의 코드를 실행할 수 있는 문제입니다. CVE 기록에는 "수정 전에 제한적인 악용을 탐지했고 영향을 받은 고객에게 직접 통지했다"고 적혀 있는데, 16일 공지(KB3241765)에는 "악의적 악용 증거를 찾지 못했다"고 되어 있어 공개 문서끼리 말이 다릅니다. 호스팅 인스턴스는 ServiceNow가 이미 업데이트했고, 직접 호스팅하거나 파트너가 호스팅하는 인스턴스는 고정 빌드를 확인해야 합니다. 지난 10월 말에도 샌드박스 탈출(CVE-2026-103093, 9.4)이 있었으니 지켜보던 팀이라면 다시 점검할 시점입니다.</p>
+
+      <h3 class="sub"><span class="t">실무에서 어디서 걸리나</span></h3>
+
+      <ul class="plain">
+        <li>가상 키는 팀 사이의 보안 경계가 아닙니다. "이 앱은 모델 하나만 쓰는 키니까 괜찮다"가 이번 구멍 앞에서는 통하지 않았습니다.</li>
+        <li>LiteLLM을 직접 운영하지 않고 제공자 API를 앱별 키로 바로 호출한다면 이 경고와는 무관합니다. 다만 팀별 키 회전·한도 관리 부담은 따로 생기죠. 관리형 게이트웨이를 쓴다면 벤더에 적용 버전을 확인하세요.</li>
+        <li>취약점 관리 목록에 CVE만 넣고 있다면, 이번처럼 CVE 없는 GHSA 다섯 건이 빠집니다. GitHub 보안 공지(GHSA)를 함께 보거나 이슈 트래커에 수동으로 등록해 두세요.</li>
+        <li>업그레이드가 이미 들어온 관리자 계정을 지워 주는지는 경고에 적혀 있지 않습니다. 패치 전에 누군가 들어왔을 수 있으니 패치와 함께 키 회전·로그 점검을 같이 하는 게 안전합니다.</li>
+      </ul>
+      <ul class="sources">
+        <li><span class="src-name">GitHub, BerriAI/litellm Security Advisories (2026-12-18)</span> — <a href="https://github.com/BerriAI/litellm/security/advisories" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub, GHSA-6g5v-v6mm-qqfv</span> — <a href="https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub, GHSA-pr9m-xfj5-j534</span> — <a href="https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub, GHSA-w3rf-r5cc-8jcg</span> — <a href="https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">The Hacker News, "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft" (2026-12-18)</span> — <a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html" target="_blank" rel="noopener">thehackernews.com</a></li>
+        <li><span class="src-name">Vero Security, "Taking over LiteLLM to compromise an organization's whole AI fleet" (2026-12-18)</span> — <a href="https://www.vero.security/blog/litellm-api-key-to-rce-on-every-coding-agent" target="_blank" rel="noopener">www.vero.security</a></li>
+        <li><span class="src-name">CVE.org, CVE-2026-138442</span> — <a href="https://www.cve.org/CVERecord?id=CVE-2026-138442" target="_blank" rel="noopener">www.cve.org/CVERecord?id=CVE-2026-138442</a></li>
+        <li><span class="src-name">The Hacker News, "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution" (2026-12-18)</span> — <a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html" target="_blank" rel="noopener">thehackernews.com</a></li>
+      </ul>
+
+      <h2 class="section" id="field">
+        <span class="num">④</span>
+        <span class="t">집단별 현장 — 이번 이틀, 공공·SI·비개발자·폐쇄망에서 있었던 일</span>
+      </h2>
+
+      <h3 class="sub"><span class="t">공공·SI·SM: 'AI 정부 실험실' 공유 GitLab이 뚫렸다 — 개발과제 69개가 나갔다</span></h3>
+
+      <p>행정안전부는 18일 "공공 GitLab이 외부 민간 클라우드에서 시험 운영 중이던 지난 10월 13일부터 19일 사이에 외부인이 관리자 권한으로 무단 접근했다"고 밝혔습니다. 이 저장소는 공무원과 공공기관 직원이 AI 코딩 도구로 만든 프로그램의 소스를 저장하고 기관끼리 공유하는 'AI 정부 실험실'의 공간입니다. 외부인은 개발과제 69개를 반출했고(이 중 25건은 원래 외부 공개 과제), 별도로 이용자 14명의 소속 기관명·성명·아이디·기관 이메일 주소를 조회했습니다. 행안부는 반출 과제에 개인정보는 없었고 14명의 정보가 외부로 전송된 흔적은 없다고 했습니다. 해킹 사실은 최초 공격 22일 뒤 국가정보원 통보로 알았습니다. 뉴스1은 해킹 기간인 10월 16일 기준 이용자가 2,920명, 등록된 실험과제가 1,274건이었다고 보도했습니다. 행안부는 IP 차단, 소프트웨어 최신화, 방화벽·권한 점검을 했고 현재는 실험실이 배정한 개발 환경에서만 접속할 수 있게 했다고 합니다.</p>
+
+      <p>SI·SM 현장에서 가져갈 점은 분명합니다. AI로 만든 산출물도 결국 소스코드이고, 공유 저장소의 관리자 계정과 권한이 뚫리면 과제 단위로 통째 나갑니다. 발주처·고객사에 남기는 산출물과 내부 실험 코드는 저장소·계정·권한을 처음부터 나눠 설계해야 한다는 뜻이에요. '개발 환경에서만 접속' 같은 조치가 사고 뒤에 붙는다는 점도 기억할 만합니다.</p>
+
+      <h3 class="sub"><span class="t">비개발자·기획: 앱은 AI로 만드는데, 노트북을 끄면 동료가 못 연다 — 요기요가 만든 통로</span></h3>
+
+      <p>요기요 IT팀이 18일 기술블로그에 올린 사례가 좋은 참고가 됩니다. 비개발 직군도 AI로 업무 도구를 만들기 시작했는데, 막힌 곳은 코드가 아니라 배포와 운영이었습니다. 수정할 때마다 파일을 내려받아 다시 올리는 왕복, 동료에게 보여 줄 주소와 권한이 없는 로컬 환경, 노트북을 끄면 꺼지는 서비스. 요기요는 일몰 예정이던 유휴 장비 4대로 Proxmox VE 클러스터를 만들어 작은 VM 70~80대를 수용하고, 운영계와 개발계를 노드와 VLAN으로 나눴습니다. 사내 SSO(Okta)와 VM별 담당자 명단(AllowUsers)을 묶어 SSH 키 없이 두 단계로 인증하게 하고, 서버 템플릿에 Gemini CLI와 사내 배포 지침(GEMINI.md)을 넣었습니다. 허용 포트 범위, 사내망 바인딩, 재부팅 뒤 자동 복구 등록, 보안 설정 변경과 개인정보 저장 금지 같은 규칙을 적어 두니 AI가 표준에 맞춰 배포했습니다. 직원은 'AI-Helper' 포털에서 대화로 만들고 수정·재배포하고, 사내 도메인 신청과 공개 범위(나만·부서·전체)를 고를 수 있습니다. 점심 투표, 회의실 현황, 장비 대여, FAQ 챗봇 같은 도구가 나왔고 서베이 포털을 처음부터 만드는 8단계 실습도 운영합니다.</p>
+
+      <p>비개발자 입장에서 "AI로 앱까지는 만들었는데 팀이 못 쓴다"면, 문제는 프롬프트가 아니라 서버·주소·권한·백업입니다. 기획자 한 사람이 해결하기 어려운 일이니, 사내 IT·개발팀에 "이 도구를 상시 서비스로 올려 줄 플랫폼이 있나"를 물어볼 근거로 쓸 수 있는 사례입니다.</p>
+
+      <h3 class="sub"><span class="t">폐쇄망·로컬 AI: 닫힌 API의 그림자 — Opus 5.5의 화웨이 GPU 필터, H100 한 장에 올라가는 Mistral 5 Nano</span></h3>
+
+      <p>로컬이나 폐쇄망을 검토하는 팀에 이번 주 두 가지 재료가 생겼습니다. 하나는 17일 Hacker News에서 700점 넘게 오른 글입니다. 사용자가 Claude Opus 5.5에 화웨이 Atlas 300I 두 장으로 로컬 모델을 돌리는 법(리눅스 드라이버, 필요 하드웨어, 속도)을 물었더니 'Frontier AI' 분류에 걸려 Opus 5로 내려갔다는 내용입니다. Anthropic 도움말·개발자 문서는 '특정 ML 가속기 커널 개발' 같은 프런티어 LLM 개발 역량을 막는 분류라고 설명하며, 선량한 머신러닝 작업도 걸릴 수 있다고 적습니다. 재현 결과도 갈렸고, Anthropic은 따로 공개 입장을 내지 않았습니다. 다만 "닫힌 API를 로컬 추론 조사에 쓰면 벤더 정책이 언제든 끼어들 수 있다"는 점을 보여 주는 사례로는 충분합니다.</p>
+
+      <p>다른 하나는 17일 나온 Mistral 5 Nano·Flash입니다. 둘 다 오픈웨이트 프리뷰이고, Nano(95B 총 파라미터, 활성 7B)는 H100·H200 한 장에서 돌고, Flash(422B, 활성 24B)는 8×H100이나 4×H200, 2×B200·B300이 필요합니다. 100만 토큰 컨텍스트에 API 가격은 Nano가 100만 입력 토큰당 0.105달러, 출력 0.30달러로 Gemini Helium의 10분의 1이 안 되는 수준입니다. 다만 라이선스는 보통 MIT가 아니라 수정 MIT인 'Mistral Ecosystem Open-Weight 5'이고, 모델을 서비스로 파는 곳이나 연매출 10억 달러를 넘는 기업은 상용 계약이 필요합니다. 프리뷰라 가중치와 API가 바뀔 수 있고, 벤치 수치(Flash AA 지능지수 40.4, Nano 35.6)는 미스트랄이 밝힌 값입니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">뉴스1, "[단독] 정부 'AI 실험실'도 뚫렸다…공무원 개발과제 69개 무단 반출" (2026-12-18)</span> — <a href="https://www.news1.kr/local/moi/6391128" target="_blank" rel="noopener">www.news1.kr/local/moi/6391128</a></li>
+        <li><span class="src-name">행정안전부, 관련 설명자료 (2026-12-18)</span> — <a href="https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000009&amp;nttId=131899" target="_blank" rel="noopener">www.mois.go.kr</a></li>
+        <li><span class="src-name">요기요 기술블로그, "말로 설명하면 만들어지는 웹 서비스 — Proxmox 기반 AI-Infra 및 AI-Helper 구축기" (2026-12-18)</span> — <a href="https://techblog.yogiyo.co.kr/%EB%A7%90%EB%A1%9C-%EC%84%A4%EB%AA%85%ED%95%98%EB%A9%B4-%EB%A7%8C%EB%93%A4%EC%96%B4%EC%A7%80%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4-proxmox-%EA%B8%B0%EB%B0%98-ai-infra-%EB%B0%8F-ai-helper-%EA%B5%AC%EC%B6%95%EA%B8%B0-22efb3131e95" target="_blank" rel="noopener">techblog.yogiyo.co.kr</a></li>
+        <li><span class="src-name">Hacker News, "Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models" (2026-12-17)</span> — <a href="https://news.ycombinator.com/item?id=50933107" target="_blank" rel="noopener">news.ycombinator.com/item?id=50933107</a></li>
+        <li><span class="src-name">Anthropic Help Center, "Why Claude switched models in your conversation with Opus 5 or Opus 5.5"</span> — <a href="https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5" target="_blank" rel="noopener">support.claude.com</a></li>
+        <li><span class="src-name">Mistral, "Mistral 5. Nano and Flash" (2026-12-17)</span> — <a href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener">mistral.ai/news/mistral-5</a></li>
+        <li><span class="src-name">Mistral Docs, "Mistral 5 Nano and Mistral 5 Flash in Public Preview" (2026-12-17)</span> — <a href="https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview" target="_blank" rel="noopener">docs.mistral.ai</a></li>
+      </ul>
+
+      <p class="article-end">내일 아침에도 개발자·빌더에게 실제로 영향 있는 이슈만 골라 정리해서 올리겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 4</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: 'assets/01_cover.png',  alt: '표지 — 머지하지 마라고 해 뒀는데 10번 중 10번 눌렀다' },
+    { src: 'assets/02_issue1.png', alt: '이슈 1 — 머지하지 마를 무시한 Opus 5.5, 먼저 물은 Neon' },
+    { src: 'assets/03_issue2.png', alt: '이슈 2 — 병렬 작업꾼 Gemini Helium' },
+    { src: 'assets/04_issue3.png', alt: '이슈 3 — 대소문자 한 글자로 전 회사 AI 키가 샌다' }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
