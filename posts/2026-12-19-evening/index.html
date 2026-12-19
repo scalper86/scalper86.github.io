@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.19] 저녁 오픈소스·툴 — API·MCP 없는 사이트, AI는 어떻게 뚫을까 | 정리함</title>
+<meta name="description" content="Playwright로는 403 차단과 토큰 벽에 막히는 사이트. NTXM Browser Mini·Webrail·Stealthbox가 로그인 창 유지, HTTP 직통, 봇 검사 핸드오프로 우회하는 세 가지 방향과 선택 기준, 한계를 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-19-evening/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.19] 저녁 오픈소스·툴 — API·MCP 없는 사이트, AI는 어떻게 뚫을까">
+<meta property="og:description" content="Playwright 그대로는 차단 정책과 토큰 비용에 막힙니다. 내 로그인 창에 붙고(NTXM), 반복 경로는 HTTP로 직통하고(Webrail), 막히는 검문소만 전용 AI에게 넘기는(Stealthbox) 세 갈래 비교.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-19-evening/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-19-evening/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-19T20:00:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.19] 저녁 오픈소스·툴 — API·MCP 없는 사이트, AI는 어떻게 뚫을까">
+<meta name="twitter:description" content="NTXM Browser Mini·Webrail·Stealthbox — API·MCP 없는 사이트에서 에이전트 브라우저가 막히는 지점을 뚫는 세 가지 방향과 선택 기준.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-19-evening/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 10, 32, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 14px; }
+  .tbl th, .tbl td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(139, 92, 246, 0.11); color: #fff; font-size: 14px; line-height: 1.4; white-space: nowrap; font-weight: 700; }
+  .tbl thead th .co { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+  .tbl tbody th { white-space: nowrap; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .tbl tbody tr:last-child th, .tbl tbody tr:last-child td { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; border-color: rgba(139, 92, 246, 0.35); }
+  .callout.sel strong { color: #C4B5FD; }
+  @media (max-width: 640px) {
+    .tbl table { font-size: 12.5px; min-width: 620px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+    .tbl thead th { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.19] 저녁 오픈소스·툴 — API·MCP 없는 사이트, AI는 어떻게 뚫을까</h1>
+
+    <div class="post-meta">
+      <span>2026.12.19 (토) 저녁 오픈소스·툴</span>
+      <span class="sep">·</span>
+      <span>에이전트 브라우저 3파 비교 + 선택 기준</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#오픈소스</span>
+        <span class="tag">#에이전트브라우저</span>
+        <span class="tag">#웹자동화</span>
+        <span class="tag">#AI에이전트</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="2026년 12월 19일 저녁 오픈소스·툴 표지 — API·MCP 없는 사이트, AI는 어떻게 뚫을까. Playwright 차단 403과 우회하는 3가지 방향(NTXM·Webrail·Stealthbox)" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>AI 자율 에이전트에게 예매, 사내 어드민 조회, 폼 입력 같은 웹 작업을 시키다 보면 금방 벽에 부딪힙니다. 공식 API나 MCP를 지원하지 않는 사이트는 결국 사람이 보는 웹 브라우저를 직접 조작할 수밖에 없고, 그 중심에 서 있는 도구가 원래 웹 테스팅용으로 만들어진 <strong>Playwright</strong>예요.</p>
+
+      <p>그런데 테스팅 도구인 Playwright를 실전 비서 손발로 돌리면 문제가 바로 터집니다. <strong>일부 사이트는 봇 차단 정책으로 아예 문을 걸어 잠그고</strong>, 겨우 들어가도 새 창에서 <strong>로그인이 풀리거나 매번 화면 구조를 통째로 읽느라 토큰과 시간이 쏜살같이 빠져나가요.</strong> 마지막 화면에 <strong>"Access denied"</strong>가 뜨면 그 턴에 쓴 비용은 그대로 허공으로 날아갑니다.</p>
+
+      <p>지난 열흘 동안 Hacker News의 Show HN에는 바로 이 벽을 서로 다른 방향으로 우회하려는 브라우저 도구 세 개가 나란히 올라왔어요. 12월 6일 <strong>NTXM Browser Mini</strong>, 10일 <strong>Webrail</strong>, 16일 <strong>Stealthbox</strong>입니다. 추천 점수는 각각 1~2점이고 댓글은 없거나 하나뿐이라 화제작이라고 부르긴 이릅니다. 트렌드 집계 사이트 RankShark를 보면 최근 14일 브라우저 자동화 관련 HN 런치가 7건으로 그 직전 14일의 6건보다 조금 늘어난 정도예요. 대신 세 팀이 "Playwright 기반 자율 에이전트가 웹사이트에서 막히는 지점"을 각기 다른 각도로 뚫고 있어서, 요즘 브라우저 도구가 어느 방향으로 갈라지는지 견줘 보기 좋았습니다.</p>
+
+      <p>셋 다 기본은 내 PC에서 돌아가고, 로그인 세션을 클라우드 브라우저에 맡기지 않는다는 공통점이 있어요. 그리고 숫자는 모두 제작자가 직접 잰 값입니다. 세 프로젝트 모두 11~12월에 갓 나온 신생 프로젝트라, 그 점은 먼저 말씀드릴게요.</p>
+
+      <blockquote class="quote">
+        <p>큰 그림을 비유로 먼저 잡아 보면요. 지금까지의 에이전트는 매번 건물을 한 바퀴 돌며 사진을 다 찍어 와 "여기서 뭘 누르면 되나요?"라고 묻는 방식이었어요. 오늘 세 도구는 각자 다른 쪽을 고칩니다. NTXM은 <strong>작은 안내 지도만</strong> 건네주고, Webrail은 <strong>한 번 걸어 본 길을 지름길 메모로</strong> 접어 두고, Stealthbox는 <strong>검문소에서 막히면 옆자리 동승자를</strong> 불러 통과시킵니다.</p>
+      </blockquote>
+
+      <h2 class="section first" id="tool-1">
+        <span class="num">①</span>
+        <span class="t">NTXM Browser Mini — 로그인된 브라우저는 그대로 두고, 800토큰짜리 '페이지 지도'만 건넵니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_ntxm.png" alt="NTXM Browser Mini 카드 — 로그인 창 그대로, 800토큰 지도만 건넨다. 로그인 브라우저 옆에 붙기 → observe 번호 지도(800토큰 상한) → act·extract" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>NTXM Browser Mini는 내 컴퓨터에서 돌아가는 크로미움 기반 브라우저예요. 내가 평소처럼 로그인해 두면 그 쿠키와 로그인이 그대로 남습니다. 에이전트는 새 창을 띄우는 대신 이 브라우저 옆에 붙어서, 127.0.0.1의 HTTP 창구로 세 가지 일만 시켜요. 페이지를 살펴보는 <strong>observe</strong>, 짚은 것을 누르는 <strong>act</strong>, 원하는 형식으로 값을 뽑는 <strong>extract</strong>입니다.</p>
+
+      <blockquote class="quote">
+        <p>💡 쉽게 말하면? — 매번 건물 사진을 전부 찍어 보여 주는 대신, 손님이 "3번은 문, 5번은 검색창"이라고 적힌 작은 안내 지도를 받아 들고 "3번 눌러"라고 말하는 방식이에요. 지도가 아무리 커도 800토큰을 넘지 않습니다.</p>
+        <span class="who">쉽게 말하면</span>
+      </blockquote>
+
+      <p>보통의 스크린샷·DOM 방식과 갈리는 지점은 observe가 돌려주는 게 화면이 아니라 <strong>짧은 번호가 붙은 컨트롤 목록</strong>이라는 거예요. 누를 수 있는 것들을 우선순위대로 줄 세워 주고, 그 목록 전체의 크기를 <strong>하드 캡 800토큰</strong>으로 묶는다고 제품 페이지에 적혀 있습니다. act가 끝나면 새 지도를 다시 돌려주고, extract는 내가 건넨 JSON 형식에 맞춰 페이지 값을 채워요. 추출 과정에 NTXM 자체 모델이 끼어들지 않는다는 점도 내세우고 있고요. 덕분에 Playwright도, CDP(브라우저를 원격 조종하는 통로)도, 스크린샷도 필요 없습니다.</p>
+
+      <p><strong>사내 대시보드를 매일 읽는다면</strong> 이 도구가 맞습니다. 로그인이 필요한 관리 화면에서 매일 아침 같은 표를 가져오는 일이 대표적이에요. 새 창을 띄울 때마다 로그인부터 다시 해야 했던 자동화가, 이미 로그인해 둔 내 브라우저에 그대로 붙으니 훨씬 덜 끊깁니다. 비개발자에게는 "평소 브라우저에서 손으로 하던 클릭 몇 번을, 옆자리 비서가 대신 누르게 하는 것"에 가까워요. 화면을 지켜보다가 중간에 멈추고 직접 가져갈 수도 있습니다.</p>
+
+      <p><strong>걸리는 점</strong>도 있어요. 지금은 Windows와 macOS 설치 파일만 있고, 제품 페이지에는 0.1.6이 올라와 있지만 Show HN 당시에는 0.1.4였습니다. 소스 공개 여부는 페이지에 따로 밝혀져 있지 않아요. 에이전트에 붙이는 MCP(에이전트가 외부 도구를 부르는 표준 창구) 연결은 "실험적"으로 표시돼 있고, 안정판 안내는 HTTP 창구 쪽입니다. 800토큰 상한도 제품 페이지의 설명이지 바깥에서 검증된 수치는 아니에요. 봇 검사 우회 기능은 내세우지 않으니, Cloudflare 같은 보호벽이 서 있는 사이트는 이 도구로 안 뚫립니다.</p>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://www.ntxm.org/products/techxcelerate/browser-mini/" target="_blank" rel="noopener">NTXM Browser Mini</a> · <a href="https://news.ycombinator.com/item?id=50788709" target="_blank" rel="noopener">Show HN 스레드 (2026-12-06)</a> · <a href="https://www.ntxm.org/" target="_blank" rel="noopener">ntxm.org</a></p>
+
+      <h2 class="section" id="tool-2">
+        <span class="num">②</span>
+        <span class="t">Webrail — 한 번 가 본 길은 '약도'로 접어 두고, 두 번째부터는 HTTP로 직통합니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_webrail.png" alt="Webrail 카드 — 두 번째부터는 브라우저를 안 연다. 1회 브라우저 녹화 → JSON 블루프린트 → 2회차~ HTTP 직통(토큰 0)" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Webrail은 사이트에서 한 번 해 본 작업을 선언적인 JSON '블루프린트'로 기록해 두고, 그다음부터는 브라우저를 거치지 않고 HTTP로 바로 처리하는 도구입니다. 첫 방문에는 페이지에 따라 JSON, Shopify, Next.js, RSS 같은 공개 자료를 먼저 살펴요. 자바스크립트를 꼭 돌려야 하는 페이지나 로그인 페이지일 때만 로컬 크로미움을 열어 <strong>작은 접근성 트리(AX-Tree)</strong> 단위로 읽은 뒤 HTTP 호출로 바꿔 둡니다. 스크린샷은 쓰지 않고요. 만든이는 Show HN에서 이렇게 설명했어요. 처음 보는 공개 사이트에서도 브라우저를 열기 전에 JSON, Shopify, Next.js, RSS 같은 걸 먼저 확인하고, SPA나 로그인 앱은 첫 회에 로컬 크롬을 가벼운 AX-Tree로 한 번 돌린 뒤 HTTP 호출로 컴파일한다는 겁니다. 두 번째부터는 0.2초면 끝난다고 했고요.</p>
+
+      <blockquote class="quote">
+        <p>💡 쉽게 말하면? — 처음 한 번만 브라우저로 따라가 보고, 그 경로를 종이 약도로 뽑아 둡니다. 다음부터는 약도를 보고 직접 걸어가니 길 안내원(LLM)을 부를 필요가 없어요.</p>
+        <span class="who">쉽게 말하면</span>
+      </blockquote>
+
+      <p>공개 카탈로그에는 <strong>1,070개 사이트, 3,363개 액션</strong>이 들어 있고, 기록된 직접 HTTP 응답 시간의 중앙값은 약 227ms예요. 제작자가 같은 기기, 같은 네트워크에서 잰 벤치마크(12월 16일, macOS arm64)를 보면 반복 실행은 LLM 토큰 0개, 브라우저 메모리 0MB로 끝납니다. 도구 호출 비용만 비교하면 Playwright와 Claude Sonnet 기준으로 약 11.4만 토큰, 0.36달러가 들던 작업이 0토큰, 0.0006달러가 됐다고 해요. 세 가게에서 구매하는 시나리오도 1분 25초에서 25초로 줄었다는 측정값을 내놨습니다. 다만 토큰 수는 실제 청구 기준이 아니라 글자 수를 4로 나눈 추정치이고, 전부 제작자 자가 측정이라는 점은 감안하셔야 해요.</p>
+
+      <p><strong>같은 폼을 하루에도 몇 번씩 쓴다면</strong> 이쪽이 잘 맞습니다. 매번 같은 경로를 도는 사내 주문 폼, 배송·재고 조회, 반복 예약, 여러 상점의 같은 항목 비교 같은 일이죠. 처음 한 번만 작업 경로를 만들어 두면 그다음부터는 값싼 HTTP 조회로 끝나니, 반복 횟수가 많을수록 절감폭이 커집니다. 이미 쓰는 Playwright 코드에 감싸 끼우는 방식과, Claude Code·Codex·Cursor 같은 에이전트에 MCP로 붙이는 방식, CI에서 블루프린트가 깨졌는지 오프라인으로 검사하는 기능도 있어요. 사이트가 바뀌면 다시 학습하면 됩니다.</p>
+
+      <p><strong>한계와 안 쓸 이유.</strong> 우선 이 도구는 "반복"에서만 이득입니다. 처음 한 번은 어차피 에이전트가 브라우저로 해 본 뒤에야 경로가 생겨요. CAPTCHA는 우회하지 않습니다. 만나면 로컬 브라우저에서 사용자가 직접 풀고, 에이전트가 그다음부터 이어받는 방식입니다. 카드 번호 입력과 실제 결제도 하지 않으며 결제 관련 필드는 아예 막아 둬요. 공개 카탈로그 1,070개 사이트에 없는 사내 시스템은 내가 직접 경로를 만들어야 하고, 사이트가 개편되면 다시 학습이 필요합니다. 라이선스는 MIT 오픈코어로 로컬 실행은 무료고, 팀 동기화나 호스팅 쪽은 유료와 사용 한도가 붙어요. 저장소는 12월 9일에 생겼고 확인 시점 스타 0개, Show HN 점수 1점인 갓 시작한 프로젝트입니다.</p>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://webrail.dev/" target="_blank" rel="noopener">Webrail</a> · <a href="https://news.ycombinator.com/item?id=50838745" target="_blank" rel="noopener">Show HN 스레드 (2026-12-10)</a> · <a href="https://github.com/webrail-dev/webrail" target="_blank" rel="noopener">GitHub — webrail-dev/webrail (MIT)</a></p>
+
+      <h2 class="section" id="tool-3">
+        <span class="num">③</span>
+        <span class="t">Stealthbox — 봇 검사에 막히면, 옆자리 동승자가 대신 풀고 배턴을 돌려줍니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_stealthbox.png" alt="Stealthbox 카드 — 막히면 동승자에게 배턴을 넘긴다. 패치한 크롬 도커 실행 → 봇 검사에 막히면 → 동승자 AI 핸드오프" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>셋 중 Stealthbox만 결이 다릅니다. 토큰을 아끼는 도구가 아니라, 봇 검사에 막혀 끝나 버리는 일을 끝나게 만들어 주는 도구예요. 사람처럼 보이도록 손본 크롬을 내 PC의 컨테이너(Docker) 안에 띄워 두고 로그인 상태를 유지합니다. 평소처럼 에이전트가 CDP로 클릭하고 입력하다가 핑거프린트 검사, 퍼즐, 눌러서 잡기 같은 확인에 막히면 그때 Stealthbox 안의 자체 에이전트(기본은 DeepSeek 모델, OpenRouter 키로 과금)가 나서서 확인을 통과시키고 페이지를 원래 에이전트에게 돌려줘요. 폰에서 지켜보다 직접 들어가 처리할 수도 있고요.</p>
+
+      <blockquote class="quote">
+        <p>💡 쉽게 말하면? — 내비가 목적지를 못 찾아 검문소에 걸리면, 옆자리 동승자가 창문을 내리고 직접 길을 묻고 와서 운전대를 다시 넘겨주는 셈이에요.</p>
+        <span class="who">쉽게 말하면</span>
+      </blockquote>
+
+      <p>제작자 측정으로는 Browser Use가 공개한 <strong>Stealth Bench V1</strong>(Cloudflare, PerimeterX, DataDome, Akamai 등 뒤에 있는 80개 사이트)에서 <strong>240번 중 224번(93%)</strong> 작업을 끝냈고, 80개 사이트 중 76곳을 통과했으며 72곳은 세 번 모두 통과했습니다. 봇 검사 에이전트가 개입한 건 240번 중 42번, 총비용 1.24달러였어요. 이 결과는 v2.1.8로 12월 11일, 제작자 집 컴퓨터와 집 인터넷에서 측정한 값입니다. 이어 12월 17일 같은 컴퓨터, 같은 회선에서 일반 크롬으로 같은 목록을 돌려 봤더니 223번 중 61번, 27%만 성공했다는 비교도 함께 올려 두었습니다. 단, 다른 상용 브라우저 수치들은 Browser Use가 2026년 3월에 다른 네트워크에서 측정해 공개한 값이고, Browser Use는 경쟁사이면서 이 벤치마크의 발행자입니다. 제작자 스스로 "같은 날 같은 조건 비교가 아니라 참고용"이라고 못 박고 있어요.</p>
+
+      <p><strong>막힌 사이트에서 끝까지 가야 한다면</strong> 이 도구를 봅니다. 제작자는 로그인과 봇 차단이 겹치는 사이트에서 예약 자리 확인, 가격 추적, 교육 과정 이수, 도서관 연장, 급여명세 내려받기 같은 일을 예로 들어요. 다만 이 지점에서 반드시 짚어야 할 게 있습니다.</p>
+
+      <p><strong>쓰기 전에 확인할 것: 이용약관과 계정.</strong> 봇 차단을 우회하는 도구는 사이트 약관이 자동 접근이나 차단 우회를 금지하는 곳에 쓰면 계정이 제한되거나 법적 분쟁이 될 수 있어요. "내가 웹에서 손으로 할 수 있는 일"이라는 말이 "그 사이트가 자동화를 허락한다"는 뜻은 아닙니다. 내 소유이거나 자동화를 허용한 사이트에서만 쓰셔야 합니다. 기술적으로도 오픈소스는 에이전트와 콘솔 부분(MIT)이고 봇 검사를 뚫는 핵심 모듈은 비공개예요. 제작자는 "공개하면 동작하지 않게 된다"고 설명했지만, 그 부분이 블랙박스라는 점은 알고 쓰셔야 하지요. 컨테이너 환경이 필요하고, Show HN 점수 1점·댓글 1개, 저장소는 11월 29일에 생긴 새 프로젝트입니다.</p>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://wooten-labs.com/stealthbox/" target="_blank" rel="noopener">Stealthbox</a> · <a href="https://news.ycombinator.com/item?id=50920259" target="_blank" rel="noopener">Show HN 스레드 (2026-12-16)</a> · <a href="https://github.com/jonclegg/stealthbox" target="_blank" rel="noopener">GitHub — jonclegg/stealthbox</a> · <a href="https://github.com/browser-use/benchmark/tree/main/stealth_bench/official_results" target="_blank" rel="noopener">Browser Use Stealth Bench 결과</a></p>
+
+      <h2 class="section" id="compare">
+        <span class="t">💡 셋을 나란히 놓으면 — 각자 막히는 자리가 다릅니다</span>
+      </h2>
+
+      <p>실무 필터로 보면 NTXM과 Webrail은 <strong>토큰·API 비용</strong>과 <strong>워크플로우 단축</strong>에 걸리고, Stealthbox는 <strong>워크플로우 단축</strong>에 걸립니다. 대신 Stealthbox는 <strong>권한·약관 리스크</strong>를 함께 안고 있고요.</p>
+
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th><span class="co">1파</span>NTXM Browser Mini</th>
+              <th><span class="co">2파</span>Webrail</th>
+              <th><span class="co">3파</span>Stealthbox</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">줄이려는 것</th>
+              <td>페이지를 읽는 토큰</td>
+              <td>반복 작업의 토큰·시간</td>
+              <td>막혀서 실패하는 비율</td>
+            </tr>
+            <tr>
+              <th scope="row">핵심 구조</th>
+              <td>로그인된 로컬 크로미움 + 800토큰 페이지 지도</td>
+              <td>JSON 블루프린트 컴파일 → 직접 HTTP</td>
+              <td>패치한 크롬 + 봇 검사 핸드오프 에이전트</td>
+            </tr>
+            <tr>
+              <th scope="row">잘 맞는 일</th>
+              <td>로그인 필요한 대시보드 매일 조회</td>
+              <td>같은 사이트의 반복 조회·입력</td>
+              <td>봇 차단이 센 사이트에서 끝까지 마쳐야 할 일</td>
+            </tr>
+            <tr>
+              <th scope="row">비용 구조</th>
+              <td>모델이 읽는 지도가 작음</td>
+              <td>두 번째부터 LLM 토큰 0</td>
+              <td>평소엔 일반 브라우저 비용, 막힐 때만 소액 과금</td>
+            </tr>
+            <tr>
+              <th scope="row">약한 곳</th>
+              <td>Windows·macOS만, 0.1.x 초기</td>
+              <td>첫 회와 사이트 개편 때 재학습, CAPTCHA는 사람 몫</td>
+              <td>약관·계정 리스크, 핵심 모듈 비공개, 컨테이너 필요</td>
+            </tr>
+            <tr>
+              <th scope="row">라이선스</th>
+              <td>무료 앱(소스 공개 여부 미표기)</td>
+              <td>MIT 오픈코어</td>
+              <td>에이전트·콘솔 MIT, 봇 검사 모듈 비공개</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout sel">
+        <strong>그래서 내 상황엔 뭘 고르나</strong> 같은 사이트에서 같은 일을 자주 반복한다면 <strong>Webrail</strong>, 로그인이 걸린 사내 대시보드를 매일 읽는다면 <strong>NTXM Browser Mini</strong>, 약관상 자동화가 허용된 사이트인데 봇 검사에 막혀 있다면 <strong>Stealthbox</strong>입니다.
+      </div>
+
+      <p>이 표는 막히는 자리에 따라 고르는 순서를 정리한 거예요. 보통은 아래 순서로 걸러 봅니다.</p>
+
+      <p>먼저, <strong>공식 API나 RSS가 이미 있는 사이트라면 그걸 먼저 쓰세요.</strong> 에이전트 브라우저 도구는 화면밖에 문이 없는 사이트를 위해 존재합니다. API가 있는데도 브라우저로 긁으면 더 느리고 더 깨지기 쉬워요. 한 번만 읽고 마는 정적 페이지도 마찬가지입니다. 그 정도는 평범한 수집기나 HTTP 요청 한 번으로 충분해요.</p>
+
+      <p><strong>같은 사이트에서 같은 일을 자주 반복한다면</strong> Webrail부터 봅니다. 반복이 많을수록 이득이 커지는 구조라 사내 주문 폼이나 매일 아침 조회 같은 업무에 잘 맞아요. 반대로 일회성 작업이거나 매번 다른 사이트를 떠도는 용도라면 경로가 쌓일 틈이 없어 이점이 줄어듭니다.</p>
+
+      <p><strong>로그인이 걸린 사내 대시보드를</strong> 에이전트가 조금 더 싸게 읽게 하려면 NTXM입니다. 화면 전체가 아니라 작은 지도만 넘기니 토큰이 덜 들고, 이미 로그인해 둔 프로필을 그대로 써서 세션이 잘 안 끊깁니다. 다만 아직 Windows·macOS용 0.1.x 초기 버전이고 소스 공개 여부도 분명치 않아, 사내 승인을 받아야 하는 환경이라면 그 부분부터 확인하셔야 합니다.</p>
+
+      <p><strong>정말로 봇 검사가 일을 막고 있고</strong>, 그 사이트에서 자동화해도 된다고 확인했다면 Stealthbox를 봅니다. 그게 아니라면 굳이 쓸 이유가 없어요. 막히지도 않는데 우회 도구를 깔면 약관 리스크와 관리 부담만 늘어납니다.</p>
+
+      <p><strong>셋 다 해당되는 주의 하나.</strong> 이 도구들은 내 로그인 프로필로 사이트를 만지니, 에이전트가 볼 수 있는 범위가 곧 내 계정의 권한입니다. 웹페이지 안에 적힌 문장은 데이터여야 하는데 에이전트에게는 지시처럼 읽힐 수 있어요(프롬프트 인젝션). 회사 계정으로 로그인된 브라우저를 자동화에 넘길 때는 그 계정으로 할 수 있는 일의 범위와 밖으로 나가는 데이터가 무엇인지 먼저 정해 두시는 게 좋습니다.</p>
+
+      <h2 class="section" id="closing">
+        <span class="t">오늘 하나만 바꾼다면</span>
+      </h2>
+
+      <p>도구 셋을 다 깔 필요는 없어요. <strong>오늘 반복하는 웹 작업 하나</strong>를 떠올려 보시고, 같은 사이트에서 같은 순서를 돈다면 Webrail의 반복 경로를, 로그인된 대시보드를 매일 읽는 일이라면 NTXM의 페이지 지도를 짧게 시험해 보는 정도면 충분합니다. Stealthbox는 "약관상 자동화가 허용된 사이트인데 봇 검사에 막혀 있다"가 확인될 때 꺼내 드는 카드로 남겨 두세요.</p>
+
+      <p>API나 MCP 없는 사이트를 자율 에이전트가 다루려면 브라우저는 피할 수 없지만, 테스팅 도구 방식 그대로는 차단 정책과 토큰 비용에 부딪힙니다. 그래서 <strong>내 로그인 창에 그대로 붙고(NTXM), 반복 경로는 브라우저 없이 직통하고(Webrail), 막히는 검문소만 전용 AI에게 넘기는(Stealthbox)</strong> 세 갈래 우회 방향이 나타나고 있어요. 세 프로젝트 모두 아직 갓 태어난 초기 도구라 내일 사라질 수도 있지만, 앞으로 에이전트 브라우저가 어디로 진화하는지는 이 열흘의 목록만 봐도 읽히네요.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">NTXM Browser Mini</span> — <a href="https://www.ntxm.org/products/techxcelerate/browser-mini/" target="_blank" rel="noopener">ntxm.org/products/techxcelerate/browser-mini</a> · <a href="https://www.ntxm.org/" target="_blank" rel="noopener">ntxm.org</a> · <a href="https://news.ycombinator.com/item?id=50788709" target="_blank" rel="noopener">Show HN (2026-12-06)</a></li>
+        <li><span class="src-name">Webrail</span> — <a href="https://webrail.dev/" target="_blank" rel="noopener">webrail.dev</a> · <a href="https://github.com/webrail-dev/webrail" target="_blank" rel="noopener">github.com/webrail-dev/webrail</a> · <a href="https://news.ycombinator.com/item?id=50838745" target="_blank" rel="noopener">Show HN (2026-12-10)</a></li>
+        <li><span class="src-name">Stealthbox</span> — <a href="https://wooten-labs.com/stealthbox/" target="_blank" rel="noopener">wooten-labs.com/stealthbox</a> · <a href="https://github.com/jonclegg/stealthbox" target="_blank" rel="noopener">github.com/jonclegg/stealthbox</a> · <a href="https://news.ycombinator.com/item?id=50920259" target="_blank" rel="noopener">Show HN (2026-12-16)</a></li>
+        <li><span class="src-name">Browser Use Stealth Bench V1 결과</span> — <a href="https://github.com/browser-use/benchmark/tree/main/stealth_bench/official_results" target="_blank" rel="noopener">github.com/browser-use/benchmark/tree/main/stealth_bench/official_results</a></li>
+        <li><span class="src-name">RankShark — Browser automation tools 트렌드(2026-12-17 갱신)</span> — <a href="https://rankshark.pro/trends/browser-automation-tools" target="_blank" rel="noopener">rankshark.pro/trends/browser-automation-tools</a></li>
+      </ul>
+
+      <p class="article-end">내일 아침에도 개발자·빌더에게 실제로 영향 있는 이슈만 골라 정리해서 올리겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 4</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: 'assets/01_cover.png', alt: '표지 — API·MCP 없는 사이트, AI는 어떻게 뚫을까' },
+    { src: 'assets/02_ntxm.png', alt: 'NTXM Browser Mini — 로그인 창 그대로, 800토큰 지도만 건넨다' },
+    { src: 'assets/03_webrail.png', alt: 'Webrail — 두 번째부터는 브라우저를 안 연다' },
+    { src: 'assets/04_stealthbox.png', alt: 'Stealthbox — 막히면 동승자에게 배턴을 넘긴다' }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
