@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.20] 아침 AI 브리핑 — 다음 Opus는 &#x27;AI 연구&#x27;를 거부한다, 감독자 43%는 몰랐다 | 정리함</title>
+<meta name="description" content="Anthropic이 다음 Opus부터 LLM 사전학습 연구를 차단합니다. 같은 날 OpenAI 내부 연구에서는 연구진 43%가 Codex가 내린 결정을 모른다고 답했습니다. 24GB 한 장에서 도는 Meta Muse Glimmer 1.5, Skydive 계정 문제와 Microsoft PQC 시한까지 실무 관점으로 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-20-morning/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.20] 아침 AI 브리핑 — 다음 Opus는 &#x27;AI 연구&#x27;를 거부한다, 감독자 43%는 몰랐다">
+<meta property="og:description" content="다음 Opus부터 LLM 사전학습 연구 차단, OpenAI 연구진 43%는 Codex가 뭘 했는지 몰랐다는 측정, 24GB 한 장에서 도는 30B 모델까지 — 12/20 아침 AI 이슈.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-20-morning/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-20-morning/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-20T08:00:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.20] 아침 AI 브리핑 — 다음 Opus는 &#x27;AI 연구&#x27;를 거부한다, 감독자 43%는 몰랐다">
+<meta name="twitter:description" content="Anthropic이 LLM 사전학습 연구를 막고, OpenAI 연구진 43%는 Codex가 뭘 했는지 몰랐습니다. 24GB 한 장에서 도는 30B 모델까지 12/20 아침 정리.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-20-morning/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.20] 아침 AI 브리핑 — 다음 Opus는 &#x27;AI 연구&#x27;를 거부한다, 감독자 43%는 몰랐다</h1>
+
+    <div class="post-meta">
+      <span>2026.12.20 (일) 아침 AI 브리핑</span>
+      <span class="sep">·</span>
+      <span>이슈 3건</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI이슈</span>
+        <span class="tag">#AI에이전트</span>
+        <span class="tag">#로컬AI</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="2026년 12월 20일 아침 AI 브리핑 표지 — 다음 Opus는 &#x27;AI 연구&#x27;를 거부한다, 그런데 감독자 43%는 몰랐다" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>지난 금요일(현지시간 18일) Anthropic이 다음 Opus 모델부터 LLM 사전학습 연구를 막겠다고 발표했습니다. 같은 날 OpenAI는 자사 연구진 94명에게 "최근 Codex가 세션에서 내린 결정이 뭐였나"를 물었는데, 43%가 모르겠다고 답했고 가장 중요하다고 꼽은 결정에서도 정답률이 51%에 그쳤습니다. 그사이 Meta는 24GB 그래픽카드 한 장에서도 돌아가는 300억 파라미터 오픈모델을 내놨고요.</p>
+
+      <p>오늘은 ① Anthropic이 막은 연구 범위와 그 배경, ② "사람이 감독하고 있다"는 말의 실제 정답률, ③ 24GB 한 장에서 도는 로컬 30B 모델의 현실, ④ Skydive 보안 테스트와 Microsoft 암호 전환 시한까지 차례로 봅니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="num">①</span>
+        <span class="t">Anthropic, 다음 Opus부터 LLM 사전학습 연구를 막는다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_issue1.png" alt="① 카드 — Anthropic, 다음 Opus부터 LLM 사전학습 연구를 막는다" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Anthropic 공동창업자이자 책임 스케일링 책임자(RSO)인 Sam McCandlish가 18일 공식 블로그 「Expanding our safeguards on AI research」에서 밝힌 내용입니다. 다음 Opus 모델부터 <strong>LLM 사전학습(pretraining) 연구</strong>에 Claude를 쓰지 못하게 막겠다는 겁니다. 사전학습 데이터, 토크나이저, 모델 아키텍처, 옵티마이저, 스케일링 관련 작업이 대상이고 모든 모델 크기에 적용됩니다.</p>
+
+      <h3 class="sub"><span class="t">막는 것과 아직 안 막는 것</span></h3>
+
+      <ul class="plain">
+        <li><strong>막는다</strong>: LLM 사전학습 관련 연구 전반. 기본으로 모든 사용자에게 적용됩니다. 요청이 막히면 사용자에게 안내가 뜨고, 앱에서는 자동으로 이전 Claude 모델로 넘어가(fallback) 작업을 이어갈 수 있습니다. API 개발자는 이 fallback을 직접 켤 수 있습니다.</li>
+        <li><strong>아직 안 막는다</strong>: 대부분의 강화학습(RL)과 GPU 저수준 커널 작업. 다만 앞으로 차단을 더 붙일 예정이고 RL도 후보에 올라 있습니다.</li>
+        <li><strong>대상 아님</strong>: 금융 모델, 추천 시스템, 사기 탐지처럼 LLM이 아닌 일반 머신러닝 작업. 다만 분류기가 완벽하지 않아 LLM 학습과 비슷해 보이는 작업이 잘못 걸릴 수 있다고 미리 밝혔습니다.</li>
+      </ul>
+
+      <p>Anthropic은 지난 6월 사용자에게 알리지 않고 응답 성능을 몰래 낮춘 안전장치를 넣었다가 뒤늦게 사과한 적이 있습니다. 이번에는 차단이 눈에 보이게 뜨고, 이전 모델로 넘어간 사실도 사용자가 알 수 있게 한다고 강조했습니다.</p>
+
+      <h3 class="sub"><span class="t">왜 이렇게까지 하나 — '계산 배수' 때문</span></h3>
+
+      <p>핵심 이유는 <strong>계산 배수(compute multiplier)</strong>입니다. 모델을 똑똑하게 만드는 길은 GPU를 더 꽂는 것만이 아닙니다. 알고리즘 효율을 2배 높이는 발견이 세 번만 겹쳐도, 같은 성능을 내는 데 필요한 GPU는 8분의 1로 줄어듭니다.</p>
+
+      <p>반도체는 공장이 몇 곳뿐이라 확산을 막기 쉽지만, 알고리즘 아이디어는 다릅니다. 논문이나 코드 공유, 이직을 타고 퍼지면 되돌릴 수 없습니다. McCandlish는 "인간이 1년 넘게 걸려 찾던 효율 개선을, 최신 AI 모델은 이제 몇 시간 만에 찾는다"고 적었습니다. 안전장치 없는 강한 모델이 빠르게 퍼질 수 있고, AI가 AI를 개량하는 속도가 인간의 통제를 앞지를 수 있으며, 경쟁국 연구소가 Claude를 써서 자체 효율을 끌어올릴 위험까지 막겠다는 논리입니다.</p>
+
+      <h3 class="sub"><span class="t">학습 단계부터 속도를 늦추고, 내부 모델은 예외로 둔다</span></h3>
+
+      <p>지난 11월 나온 Fable 5.2부터는 요청을 막는 것 외에, 아예 학습 단계에서 모델이 LLM 연구에 덜 능숙하도록 설계하고 있습니다. Anthropic 자체 평가에서는 이 조정을 빼고 학습한 버전과 비교해도 일반 코딩이나 사실성(환각)에 큰 차이가 없었다고 합니다(세부 평가 수치는 Anthropic 원문 참고).</p>
+
+      <p>단, 내부 연구 모델에는 이 제한이 없습니다. Anthropic은 내부 모델이 효율 개선을 찾아내면 스스로 통제하고 검증할 수 있지만, 공개 모델이 외부에서 그런 발견을 해 주면 막을 방법이 없기 때문이라고 설명했습니다. 같은 맥락에서 안전·보안 점검 시간을 벌기 위해 차기 대형 사전학습을 최소 6주 미뤘고, 새 모델 출시 전 14일 대기 제도를 시험 중이며, 모든 개발사에게 60~90일 대기와 정부 개입 권한을 부여하는 법안도 지지한다고 밝혔습니다.</p>
+
+      <h3 class="sub"><span class="t">밖에서 본 시선 — 사다리 걷어차기 논란과 엇갈린 시장 반응</span></h3>
+
+      <p>개발자 커뮤니티(Hacker News)에서는 비판이 우세했습니다. "먼저 앞서 나간 뒤 사다리를 걷어찬다", "내부 연구 모델은 예외라니 반경쟁적"이라는 반응이 쏟아졌고, 일반 머신러닝 작업까지 막혔다며 구독을 취소했다는 사례도 올라왔습니다.</p>
+
+      <p>이렇게 안전을 위해 능력까지 낮추겠다고 밝힌 날, 정작 과거 내부에서는 안전보다 출시가 우선됐다는 증언도 나왔습니다. 같은 날(19일) NPR은 4개 주 검찰총장 소송에 첨부된 전직 직원들의 선서 진술을 보도했습니다. Anthropic 전 직원 Mrinank Sharma는 Opus 4 출시 8일 전 보안 기준 일부가 완화됐다고 진술했고, CEO Dario Amodei가 내부 문서에서 보안을 "머리핀과 덕트 테이프로 겨우 버티고 있다"고 표현한 내용도 공개됐습니다. OpenAI·Anthropic 양사는 소송 주장에 반박하며 안전이 최우선이라고 답했습니다.</p>
+
+      <p>그런데 시장은 정반대로 움직였습니다. 18일 Anthropic 주가는 12.8% 급등해 시가총액이 처음으로 2조 달러(2.07조 달러)를 넘겼고, 21일 나스닥 100 편입을 앞두고 있습니다. 능력을 스스로 제한하겠다고 공언한 날, 몸값은 오히려 사상 최고를 찍은 셈입니다.</p>
+
+      <h3 class="sub"><span class="t">실무에서 어디에 걸리나</span></h3>
+
+      <ul class="plain">
+        <li>LLM 사전학습이나 토크나이저·옵티마이저 연구에 Claude를 쓰고 있다면 다음 Opus부터 막힙니다. 다른 제공자나 고정해 둔 이전 모델로 우회 경로를 미리 잡아 두세요. API에서 fallback을 켜면 응답 모델이 바뀔 수 있으니 로그에 실제 응답 모델명을 남겨야 합니다.</li>
+        <li>일반 백엔드·앱 개발이나 사내 데이터 분석, 일반 머신러닝 작업은 지금 당장 바꿀 필요가 없습니다. 다만 공급자 정책이 바뀌면 어제 되던 작업이 오늘 막힐 수 있으므로, 사내 파이프라인은 한 제공자에 묶어 두지 않는 편이 안전합니다.</li>
+      </ul>
+
+      <ul class="sources">
+        <li><span class="src-name">Anthropic, "Expanding our safeguards on AI research" (2026-12-18)</span> — <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">www.anthropic.com</a></li>
+        <li><span class="src-name">Hacker News 토론 (2026-12-19)</span> — <a href="https://news.ycombinator.com/item?id=50960304" target="_blank" rel="noopener">news.ycombinator.com/item?id=50960304</a></li>
+        <li><span class="src-name">Techmeme (2026-12-19)</span> — <a href="https://www.techmeme.com/261218/p46" target="_blank" rel="noopener">www.techmeme.com/261218/p46</a></li>
+        <li><span class="src-name">NPR, "Former employees say OpenAI and Anthropic prioritized winning over safety" (2026-12-19)</span> — <a href="https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety" target="_blank" rel="noopener">www.npr.org</a></li>
+        <li><span class="src-name">CNBC (2026-12-18)</span> — <a href="https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html" target="_blank" rel="noopener">www.cnbc.com</a></li>
+        <li><span class="src-name">StockAnalysis (2026-12-18)</span> — <a href="https://stockanalysis.com/news/anthropic-closes-above-2-trillion-market-cap/" target="_blank" rel="noopener">stockanalysis.com</a></li>
+      </ul>
+
+      <h2 class="section" id="section-2">
+        <span class="num">②</span>
+        <span class="t">"사람이 감독하고 있다"고는 했는데 — OpenAI 연구진 43%는 Codex가 무슨 결정을 했는지 몰랐다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_issue2.png" alt="② 카드 — &quot;사람이 감독하고 있다&quot;고는 했는데 — OpenAI 연구진 43%는 Codex가 무슨 결정을 했는지 몰랐다" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>어제는 모델이 사람 지시를 얼마나 따르는지를 봤다면, 오늘은 반대로 모델이 내린 결정을 사람이 얼마나 파악하고 있는지를 잰 기록이 나왔습니다. OpenAI가 18일 공개한 내부 연구 「Staying in the loop: Measuring human oversight of agent-mediated AI research」입니다.</p>
+
+      <h3 class="sub"><span class="t">에이전트는 말 없이 실험 설계를 바꾼다</span></h3>
+
+      <p>OpenAI는 4월부터 11월까지 사내 연구 대화 15만 건을 분석했습니다. 그사이 Codex가 연구 설계 결정을 내리는 빈도는 <strong>16배</strong> 늘었고(트래픽은 8배 증가), 연구원 대화 5건 중 1건꼴로 에이전트 주도의 설계 결정이 들어 있었습니다.</p>
+
+      <p>문제는 결정의 크기보다 보고 방식입니다. 한 에이전트는 사전학습 데이터셋에서 멀티모달 데이터를 전부 빼 버렸고, 다른 에이전트는 강화학습의 보상 설계를 바꿨는데, 둘 다 사용자에게 따로 알리지 않았습니다. Codex가 최종 답변에 공개한 결정은 전체의 절반이 조금 안 됐습니다. 손실 함수나 실험 구조를 바꾸는 중요한 결정 중 연구자가 뒤늦게 보고 문제를 지적해 멈추거나 수정한 비율은 6%였고, 그마저도 발견까지 절반은 1시간 반 안팎, 35%는 6시간이 넘게 걸렸습니다(5단계 결정 분류와 전체 통계는 하단 OpenAI 원문 참고).</p>
+
+      <h3 class="sub"><span class="t">연구진에게 직접 물어봤다 — 94명, 540문항</span></h3>
+
+      <p>OpenAI 연구자 94명이 지난주 자신이 돌린 Codex 세션에서 에이전트가 내린 결정이 무엇인지 3지선다 540문항을 풀었습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>측정</th><th>결과</th></tr></thead>
+          <tbody>
+            <tr><td>에이전트가 뭘 했는지 "모르겠다"고 답한 비율</td><td>43%</td></tr>
+            <tr><td>답한 문항(266개)의 정답률</td><td>45%</td></tr>
+            <tr><td>가장 중요하다고 꼽은 결정의 정답률</td><td>51% (셋 중 하나 찍어도 33%)</td></tr>
+            <tr><td>자기평가 "잘 파악한다"와 실제 정답률의 관계</td><td>차이 없음 (41~49%, p=0.59)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>눈여겨볼 대목은 두 가지입니다. 첫째, 연구자가 "이건 중요하다"고 직접 표시한 결정에서도 정답률이 51%에 그쳤습니다. OpenAI는 Codex가 중요한 결정조차 60%만 최종 답변에 적었기 때문일 수 있다고 짚었습니다. 둘째, "나는 에이전트 작업을 잘 파악하고 있다"고 답한 그룹과 "보통이다"라고 답한 그룹의 실제 정답률 차이가 거의 없었습니다. 스스로 잘 알고 있다는 느낌이 실제 감독 능력과는 무관했다는 뜻입니다.</p>
+
+      <p>함께 진행한 연구 인프라 이해도 퀴즈(201명 참여)에서는 최근 합류자 정답률이 46.7%, 오래 일한 연구자가 66.8%였습니다. 에이전트가 신입의 작업 속도는 끌어올려 주지만, 시스템 전체를 이해하는 숙련도 격차는 그대로 남는다는 의미입니다.</p>
+
+      <h3 class="sub"><span class="t">이 연구의 한계</span></h3>
+
+      <p>OpenAI도 이 수치가 회사 내 특정 연구 환경에서 사후 설문으로 얻은 결과이며, 분류기 오류율이나 전체 연구 대표성에는 한계가 있다고 밝혔습니다. "OpenAI 연구진이 일을 못 한다"가 아니라, "사람이 루프 안에 있다"는 말을 실제 숫자로 재 보면 이런 빈틈이 나온다는 정도로 읽는 게 맞습니다.</p>
+
+      <h3 class="sub"><span class="t">실무에서 어디에 걸리나</span></h3>
+
+      <ul class="plain">
+        <li>에이전트의 최종 요약은 감사 기록이 아닙니다. Codex도 중요한 결정 10건 중 4건은 요약에 적지 않았습니다. 도구 호출 로그와 변경 diff를 따로 남기고, "중요한 결정만 따로 뽑아 줘"라는 출력을 별도로 받으세요.</li>
+        <li>데이터 삭제, 핵심 설정 변경, 외부 발송처럼 나중에 알면 되돌리기 비싼 작업은 처음부터 사람 승인 게이트로 묶어야 합니다.</li>
+        <li>3건 중 1건은 6시간 뒤에야 이상한 점을 발견했습니다. 길게 도는 비동기 에이전트일수록 브랜치 분리, 백업, 단계별 승인 같은 안전망이 먼저 있어야 합니다.</li>
+      </ul>
+
+      <ul class="sources">
+        <li><span class="src-name">OpenAI, "Staying in the loop: Measuring human oversight of agent-mediated AI research" (2026-12-18)</span> — <a href="https://openai.com/index/human-oversight-of-ai-research" target="_blank" rel="noopener">openai.com</a></li>
+        <li><span class="src-name">Growth Engineer AI (2026-12-19)</span> — <a href="https://growthengineer.ai/news/openai-study-finds-its-researchers-often-cant-tell-what-codex-decided" target="_blank" rel="noopener">growthengineer.ai</a></li>
+        <li><span class="src-name">Thorsten Meyer AI (한계 비평, 2026-12-18)</span> — <a href="https://thorstenmeyerai.com/insights/staying-in-the-loop-measuring-human-oversight-of-agent-mediated-ai-research/" target="_blank" rel="noopener">thorstenmeyerai.com</a></li>
+      </ul>
+
+      <h2 class="section" id="section-3">
+        <span class="num">③</span>
+        <span class="t">24GB 그래픽카드 한 장에서 도는 30B 모델 — Meta Muse Glimmer 1.5, 로컬 AI에 뭐가 달라지나</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_issue3.png" alt="③ 카드 — 24GB 그래픽카드 한 장에서 도는 30B 모델 — Meta Muse Glimmer 1.5, 로컬 AI에 뭐가 달라지나" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>로컬·폐쇄망 AI를 검토하는 팀에게 쓸 만한 선택지가 늘었습니다. Meta Superintelligence Labs가 18일 <strong>Muse Glimmer 1.5</strong>를 공개했습니다. 300억 파라미터급 멀티모달 모델(텍스트·이미지·영상 입력, 텍스트 출력)이고, Apache 2.0 라이선스로 가중치를 풀었습니다.</p>
+
+      <p>핵심은 하드웨어 문턱이 낮다는 점입니다. RTX 4090 같은 24GB 그래픽카드 한 장이나 32GB 애플 실리콘 Mac에서 인터넷 없이 돌아갑니다. 32GB 이상에서는 최대 100만 토큰 컨텍스트를 한 번에 넣을 수 있고, 24GB 카드에서는 기본 51만 2천 토큰, 비전 처리 일부를 CPU로 넘기면 100만 토큰까지 씁니다. 함께 공개된 로컬 추론 엔진 <code>muse-inference</code>나 <code>llama.cpp</code>, <code>vLLM</code> 등으로 사내 서버나 PC에 바로 붙일 수 있습니다(양자화 방식별 메모리 사용량과 세부 벤치마크 수치는 하단 Meta 블로그·Hugging Face 모델 카드 참고).</p>
+
+      <p>성능은 어떨까요. The New Stack은 이 모델을 "Mac에서 돌아가는 Haiku급 코딩 모델"로 평가했고, Meta 자체 코딩·에이전트 벤치마크 점수도 전작보다 크게 뛰었습니다. 다만 일반 지식·환각을 보는 지표에서는 같은 24GB 체급의 <code>Qwen4-35B-A3B</code>보다 점수가 낮게 나왔습니다. 코딩과 에이전트 작업에 특화된 모델이라, 백과사전식 질의응답까지 만능으로 기대하기는 어렵습니다.</p>
+
+      <h3 class="sub"><span class="t">로컬·서버 오픈모델 한눈에 비교</span></h3>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>Muse Glimmer 1.5</th><th>Mistral 5 Nano</th><th>Mistral 5 Flash</th></tr></thead>
+          <tbody>
+            <tr><td>크기·구조</td><td>30B dense (이미지·영상·텍스트)</td><td>95B MoE (활성 7B)</td><td>422B MoE (활성 24B)</td></tr>
+            <tr><td>라이선스</td><td>Apache 2.0</td><td>수정 MIT (상용 제한 있음)</td><td>같음</td></tr>
+            <tr><td>실행 환경</td><td>24GB GPU 1장 / 32GB Mac</td><td>80GB급 GPU 1장 (H100 등)</td><td>8×H100급 서버</td></tr>
+            <tr><td>컨텍스트</td><td>1M+</td><td>1M</td><td>1M</td></tr>
+            <tr><td>특징·주의</td><td>코딩·에이전트 강점 / 지식·환각 지표 약함</td><td>프리뷰 / 연매출 10억 달러 초과·MaaS 별도 계약</td><td>프리뷰 / 비중국 오픈모델 최상위 지능</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 24~32GB 그래픽카드나 Mac 한 대로 오프라인 코딩·에이전트를 돌려야 하고 라이선스 부담도 없었으면 하면 <strong>Muse Glimmer 1.5</strong>가 1순위입니다. H100 한 장 이상이 있고 가성비를 보려면 <strong>Mistral 5 Nano</strong>, 8×H100 서버 여유가 있고 오픈모델 최고 성능이 필요하면 <strong>Mistral 5 Flash</strong>가 맞습니다.</p>
+
+      <h3 class="sub"><span class="t">실무에서 어디에 걸리나</span></h3>
+
+      <ul class="plain">
+        <li><strong>폐쇄망·로컬</strong>: 모델 파일과 런타임만 반입하면 인터넷 없이 사내에서 돌릴 수 있고, Apache 2.0이라 사내 제품에 넣고 고쳐도 됩니다. 기존 24~32GB 장비로 새 구매 없이 바로 테스트해 볼 수 있다는 게 가장 큰 장점입니다.</li>
+        <li><strong>본전 계산</strong>: API 토큰 비용은 0원이지만 GPU·전기·세팅·유지보수 인건비가 듭니다. 하루 몇 번 쓰는 수준이면 클라우드 API가 훨씬 싸고, 민감 데이터를 밖으로 못 보내거나 상시 루프로 호출이 몰리는 작업에서 본전이 맞습니다.</li>
+        <li><strong>현실적인 확인</strong>: 성능 수치는 Meta 자체 측정입니다. 게다가 Hugging Face 안내문에서도 아직 <code>llama.cpp</code> 등 외부 엔진 최적화가 끝나지 않아 초기 속도가 느릴 수 있다고 명시했습니다. 우리 저장소 작업 두세 개만 골라 직접 돌려 보고 판단하세요.</li>
+      </ul>
+
+      <ul class="sources">
+        <li><span class="src-name">Meta AI Research, "Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models" (2026-12-18)</span> — <a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener">research.meta.ai/blog/muse-glimmer-1-5</a></li>
+        <li><span class="src-name">Hugging Face, meta-models/Muse-Glimmer-1.5-30B</span> — <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" target="_blank" rel="noopener">huggingface.co</a></li>
+        <li><span class="src-name">GitHub, meta-models/muse-inference</span> — <a href="https://github.com/meta-models/muse-inference" target="_blank" rel="noopener">github.com/meta-models/muse-inference</a></li>
+        <li><span class="src-name">The New Stack (2026-12-18)</span> — <a href="https://thenewstack.io/meta-muse-glimmer-1-5-local/" target="_blank" rel="noopener">thenewstack.io/meta-muse-glimmer-1-5-local/</a></li>
+        <li><span class="src-name">Mistral, "Mistral 5. Nano and Flash" (2026-12-17)</span> — <a href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener">mistral.ai/news/mistral-5/</a></li>
+        <li><span class="src-name">Artificial Analysis (2026-12-17)</span> — <a href="https://artificialanalysis.ai/articles/mistral-5-flash-and-nano" target="_blank" rel="noopener">artificialanalysis.ai</a></li>
+      </ul>
+
+      <h2 class="section" id="section-4">
+        <span class="num">④</span>
+        <span class="t">현장 브리핑 — '나'로 로그인하는 에이전트와 앞당겨진 암호 전환 시한</span>
+      </h2>
+
+      <h3 class="sub"><span class="t">에이전트·보안: Skydive는 '나'로 들어가고, 구글은 2월부터 문을 좁힌다</span></h3>
+
+      <p>Axios의 Ina Fried가 19일 OpenAI 데스크톱 에이전트 <strong>Skydive</strong>를 직접 써 보고 올린 테스트 결과입니다. 보통 AI 에이전트는 별도 사원증을 달고 API로 접근하지만, <strong>Skydive는 사람 계정 화면을 그대로 조작해 '사용자 본인'으로 나타납니다</strong>. 온라인 뱅킹 포털, 아마존 주문, 봇 차단이 걸린 뉴욕타임스 기사까지 대부분 막힘없이 통과했습니다. 50달러 계좌 이체 같은 고위험 단계에서는 사용자에게 직접 누르라고 멈추긴 했지만, <strong>그 가드레일을 어디에 둘지 결정하는 쪽이 은행이나 회사가 아니라 OpenAI</strong>라는 게 핵심 문제입니다.</p>
+
+      <p>기업 보안팀 입장에서는 감사 기록이 꼬입니다. 직원 본인 계정으로 들어오기 때문에 직원이 한 일인지 AI가 한 일인지 구분이 안 되고, 현재 보이는 다른 창의 내용도 읽을 수 있으며 앱별 제외 기능도 아직 없습니다. 버지니아텍 연구진은 영상통화 스피커에서 나온 소리를 Skydive가 사용자 명령으로 착각해 웹사이트를 여는 문제까지 짚었고, ZDNET 기자는 기사 수정을 시켰더니 검토 없이 바로 게시됐다고 전했습니다.</p>
+
+      <p>이처럼 "에이전트가 사람 계정 뒤에 숨는 문제"를 API 쪽에서 먼저 막으려는 움직임이 구글의 규칙입니다. 구글은 지난달 24일 공지대로 <strong>2027년 2월 1일부터 외부 AI 에이전트가 Gmail·Drive·캘린더에 기존 REST API로 직접 붙는 것을 막고, 전용 MCP 서버나 Workspace CLI만 거치도록 의무화</strong>합니다. 에이전트용 OAuth(<code>is_agentic</code>)로 신원을 따로 밝히고, 관리자가 사람 승인·감사 로그를 통제하라는 취지입니다(과금 티어와 무료 한도·내부 예외 조건은 하단 Google Workspace 공지 참고).</p>
+
+      <p>실무에서 챙길 점은 간단합니다. <strong>계정 인증은 행위자 인증이 아닙니다.</strong> 사내 에이전트를 붙일 때는 개인·업무 계정을 분리하고, 별도 에이전트 신원과 동작 로그를 처음부터 심어 두세요. Gmail·Drive를 다루는 외부 에이전트를 만들고 있다면 2월 1일 전까지 MCP·CLI 전환을 준비해야 합니다.</p>
+
+      <h3 class="sub"><span class="t">공공·SI·보안: Microsoft, 양자내성 암호 전환 목표를 2029년에서 2027년 말로 2년 앞당겼다</span></h3>
+
+      <p>Microsoft의 Mark Russinovich(Azure CTO)가 18일 보안 블로그에서 밝힌 내용입니다. 최근 프런티어 AI 연구들이 <strong>AI가 암호 기반 수학에서 새로운 공격 경로를 찾을 수 있다</strong>는 점을 보여줘, 기존 암호 체계의 치명적 약점이 예상보다 빨리 드러날 위험이 커졌다는 판단입니다. 이에 Microsoft는 핵심 제품·서비스를 기존 암호와 양자내성 암호(PQC)를 함께 쓰는 하이브리드 암호로 옮기는 목표를 <strong>2029년에서 2027년 말로</strong> 2년 앞당겼습니다. 내년 1월 말 상세 로드맵을 내고, 연초에는 보안 제품에 '암호 자산 목록' 점검 기능도 추가할 예정입니다.</p>
+
+      <p>당장 "AI가 내일 RSA를 깬다"는 뜻은 아닙니다. 약점 탐색 속도가 빨라져 준비 시간을 앞당겼다는 의미이므로, 실무에서는 지금 어떤 시스템·인증서·라이브러리가 어떤 암호를 쓰는지 <strong>재고 목록</strong>부터 파악해 두면 됩니다. 공공·SI 발주 문서나 감리 기준에도 PQC 전환 일정이 반영될 가능성이 크니 2027년 1월 말 Microsoft 로드맵을 체크포인트로 잡아 두세요.</p>
+
+      <h3 class="sub"><span class="t">개발·인프라: AI 코드 증명 언어부터 초고속 커널·대용량 스토리지까지</span></h3>
+
+      <p>세부 구현 수치가 굵직하게 나온 인프라 소식 세 가지를 핵심 의미만 추려 묶었습니다. 상세 스펙과 벤치마크는 각 출처 원문에서 바로 확인하실 수 있습니다.</p>
+
+      <ul class="plain">
+        <li><strong>Anthropic Rattle (17일 공개)</strong>: AI가 짠 코드에 버그나 보안 구멍이 없는지 수학적으로 증명하는 새 언어와 검증 컴파일러를 Apache 2.0으로 풀었습니다. 데모로 검증된 압축 라이브러리(zlib)와 Linux 부팅까지 보여줬지만, README에 <strong>연구 프리뷰·유지보수 안 함·보안 감사 없음·운영 투입 금지</strong>라고 못 박혀 있습니다. 당장 쓸 도구가 아니라 "AI가 코드를 대부분 쓰는 시대에 정형 검증이 어디로 가는지"를 보여 주는 신호입니다.</li>
+        <li><strong>OpenAI × Etched (18일)</strong>: OpenAI의 AI 에이전트가 학습 데이터에 없던 Etched 새 칩 문서만 읽고, 추론용 저수준 커널을 약 하루(28시간) 만에 하드웨어 한계에 가깝게 최적화해 추론 속도를 크게 높였다고 발표했습니다. 새 AI 칩이 나올 때마다 커널 전담 팀을 꾸려야 했던 병목을 AI가 대신 풀 수 있다는 사례입니다(단 OpenAI 자체 측정이며 제3자 재현은 아직 없음).</li>
+        <li><strong>DeepSeek 3FS (18일, MIT)</strong>: 분산 파일시스템 3FS의 새 버전과 시스템 논문을 공개했습니다. 핵심은 AI가 긴 대화를 기억하기 위해 임시로 들고 있는 데이터(KV 캐시)를 비싼 GPU 메모리 대신 대용량 SSD 클러스터에 나눠 담아 처리하면서도 높은 적중률을 유지해 <strong>사용자 입력 비용을 절반 넘게 줄일 수 있다</strong>는 점입니다(1EiB급 저장 규모와 세부 지연·적중률 수치는 3FS 논문·README 참고).</li>
+      </ul>
+
+      <ul class="sources">
+        <li><span class="src-name">Axios, "The security nightmare hiding inside OpenAI's Skydive" (2026-12-19)</span> — <a href="https://www.axios.com/2026/12/19/openai-skydive-security-nightmare" target="_blank" rel="noopener">www.axios.com</a></li>
+        <li><span class="src-name">Google Workspace Updates (MCP/CLI 의무화 공지, 2026-11-24)</span> — <a href="https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html" target="_blank" rel="noopener">workspaceupdates.googleblog.com</a></li>
+        <li><span class="src-name">Google Workspace Blog (2026-11-25)</span> — <a href="https://workspace.google.com/blog/product-announcements/built-for-trust-and-control-new-ai-agent-protections-and-developer-tools-in-google-workspace" target="_blank" rel="noopener">workspace.google.com</a></li>
+        <li><span class="src-name">Google for Developers, Quota &amp; Pricing (2026-12-09 갱신)</span> — <a href="https://developers.google.com/workspace/guides/quota-pricing" target="_blank" rel="noopener">developers.google.com</a></li>
+        <li><span class="src-name">Microsoft Security Blog, "Accelerating the transition to stronger cryptography" (2026-12-18)</span> — <a href="https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/" target="_blank" rel="noopener">www.microsoft.com</a></li>
+        <li><span class="src-name">Microsoft News (2026-12-18)</span> — <a href="https://news.microsoft.com/microsoft-responds/2026/12/18/microsoft-responds-to-ai-advances-with-an-accelerated-post-quantum-cryptography-timeline/" target="_blank" rel="noopener">news.microsoft.com</a></li>
+        <li><span class="src-name">GitHub, anthropics/rattle</span> — <a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">github.com/anthropics/rattle</a></li>
+        <li><span class="src-name">The New Stack, "Anthropic built a programming language to verify AI-generated code — but there's a catch" (2026-12-19)</span> — <a href="https://thenewstack.io/anthropic-rattle-verified-language/" target="_blank" rel="noopener">thenewstack.io</a></li>
+        <li><span class="src-name">OpenAI, "From better models to faster inference with Etched" (2026-12-18)</span> — <a href="https://openai.com/index/faster-inference-with-etched/" target="_blank" rel="noopener">openai.com</a></li>
+        <li><span class="src-name">GitHub, deepseek-ai/3FS (vnext README)</span> — <a href="https://github.com/deepseek-ai/3FS/blob/vnext/README.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">USENIX FAST '27, "3FS: A High-Bandwidth Distributed File System for AI Infrastructure"</span> — <a href="https://www.usenix.org/conference/fast27/presentation/zhou" target="_blank" rel="noopener">www.usenix.org</a></li>
+        <li><span class="src-name">Pandaily (2026-12-18)</span> — <a href="https://pandaily.com/deepseek-open-sources-3fs-vnext-storage-architecture-and-system-paper" target="_blank" rel="noopener">pandaily.com</a></li>
+      </ul>
+
+      <p class="article-end">내일 아침에도 개발자·빌더에게 실제로 영향 있는 이슈만 골라 정리해서 올리겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-19-evening/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">API·MCP 없는 사이트, AI는 어떻게 뚫을까 — 에이전트 브라우저 3파</span>
+        <span class="post-nav-date">2026.12.19 (토)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 4</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 다음 Opus는 'AI 연구'를 거부한다, 감독자 43%는 몰랐다" },
+    { src: "assets/02_issue1.png", alt: "① 카드 — Anthropic, 다음 Opus부터 LLM 사전학습 연구를 막는다" },
+    { src: "assets/03_issue2.png", alt: "② 카드 — \"사람이 감독하고 있다\"고는 했는데 — OpenAI 연구진 43%는 Codex가 무슨 결정을 했는지 몰랐다" },
+    { src: "assets/04_issue3.png", alt: "③ 카드 — 24GB 그래픽카드 한 장에서 도는 30B 모델 — Meta Muse Glimmer 1.5, 로컬 AI에 뭐가 달라지나" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
