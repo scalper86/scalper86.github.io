@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.19] 점심 AI 인사이트 — 작은 프로그램이 500줄로 불어나는 이유 | 정리함</title>
+<meta name="description" content="테스트 초록불 92.7%가 통과해도 개발자는 38%만 그대로 씁니다. AI의 친절한 추천과 과잉 방어가 기가급 실행 파일과 500줄 코드를 만드는 이유, 그리고 경량화 원칙 세 가지를 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-19-lunch/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.19] 점심 AI 인사이트 — 작은 프로그램이 500줄로 불어나는 이유">
+<meta property="og:description" content="과잉 방어가 붙은 실행은 78%→38%로 뚝 떨어집니다. 짧은 지침 한 줄로 AI 패치 크기를 평균 40% 줄인 논문 수치와 경량화 원칙 세 가지.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-19-lunch/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-19-lunch/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-19T13:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.19] 점심 AI 인사이트 — 작은 프로그램이 500줄로 불어나는 이유">
+<meta name="twitter:description" content="과잉 방어가 붙은 실행은 78%→38%로 뚝. 짧은 지침 한 줄로 AI 패치 크기 평균 40%를 줄인 논문 수치와 경량화 원칙 세 가지.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-19-lunch/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.19] 점심 AI 인사이트 — 작은 프로그램이 500줄로 불어나는 이유 — AI의 친절한 추천과 과잉 방어 끊어 내기</h1>
+
+    <div class="post-meta">
+      <span>2026.12.19 (토) 점심 인사이트</span>
+      <span class="sep">·</span>
+      <span>인사이트 4단</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#인사이트</span>
+        <span class="tag">#AI개발</span>
+        <span class="tag">#코드리뷰</span>
+        <span class="tag">#오케스트레이션</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="2026년 12월 19일 점심 AI 인사이트 표지 — 작은 프로그램이 500줄로 불어나는 이유, 두 줄 수정이 17줄 패치로 불어난 대비" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>버그 하나만 고쳐 달라고 했는데, 돌아온 코드에 시키지 않은 단위 테스트와 예외 처리, 설정값 분리까지 잔뜩 붙어 있던 적 있으시죠. 실제로 고친 건 두 줄인데 읽어야 할 코드는 다섯 배가 됐고, 왜 이 줄이 들어갔는지 물으면 “혹시 모를 경우를 대비했습니다”라는 답이 돌아옵니다.</p>
+
+      <p>17일(현지시간) 에이전트 회사 Cognition이 Devin 블로그에 올린 실제 세션 A/B 테스트에서도 비슷한 결과가 나왔습니다. Opus 5.5로 보내던 세션 일부를 Gemini 4 Neon으로 돌리자, 사용자 불만 가운데 ‘범위 초과(scope overreach)’가 <strong>22.1%</strong> 줄었어요. “버그 수정만 부탁했는데 왜 이 파일까지 건드렸어?”라는 불만이 그만큼 줄었다는 뜻입니다. 항목별로 가장 크게 줄어든 숫자이기도 하고요. 그런데 두 모델의 코딩 벤치마크 점수는 비슷했습니다.</p>
+
+      <p>코딩 실력보다 일하는 태도가 사용자 경험을 가른 셈인데, 이런 일은 개인용 도구를 만들 때도 곧장 겪게 됩니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="num">①</span>
+        <span class="t">“이것도 있으면 좋겠네요”를 따라가다 기가급 실행 파일이 됐습니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_point1.png" alt="1절 카드 — 테스트 초록불 92.7%가 통과해도 개발자는 38%만 그대로 씁니다 · 요청 2줄에서 17줄로 부푼 diff 창 · 경계를 세우는 3노드 플로우" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>어제 점심 인사이트에서 AI 코딩 도구 도입 후 코드 생산량이 3배 넘게 늘면서 사람 리뷰가 병목이 됐다는 수치를 다뤘어요(<a href="https://scalper86.github.io/posts/2026-12-18-lunch/" target="_blank" rel="noopener">〈AI로 코드 생산량은 3배 늘었는데, 왜 현장에서는 문제가 터질까〉</a>). 그 병목 앞에서 한 겹 더 끼는 게 바로 이 “요청 밖 코드”입니다. 리뷰어는 요청한 수정을 보러 왔는데, 시키지 않은 테스트·문서·방어 코드까지 함께 검토해야 하니까요.</p>
+
+      <p>개인용으로 쓸 오케스트레이션 툴을 하나 만들었습니다. 여러 AI 작업 세션에 일을 나눠 맡기고, 중간에 승인을 걸고, 결과를 모아 보는 작은 도구였어요. 오케스트레이션이라는 말이 낯설면, “일을 나눠 맡기고 순서와 승인을 관리하는 지휘자”라고 생각하시면 됩니다.</p>
+
+      <p>처음부터 큰 계획이 있던 게 아니었습니다. AI와 하나씩 맞춰 가면서 만들었는데, 중간중간 “여기에도 기록을 남기면 나중에 좋겠네요”, “혹시 이 경우도 있으니 예외 처리를 한 번 더 넣을까요?” 하고 던지는 추천이 늘 그럴듯해 보였어요. 하나하나는 다 납득할 만했거든요. 그런데 그게 수십, 수백 번 쌓이자 서로 엉키기 시작했습니다. “혹시 모를 예외”를 막으려고 넣은 코드가 다른 흐름을 건드리고, 그걸 막으려고 또 예외 처리가 붙고요.</p>
+
+      <p>결과물은 <strong>기가(GB)급 단일 실행 파일</strong>이 됐습니다. 게다가 작업 하나마다 검증과 테스트 단계가 붙어서, 토큰은 토큰대로 쓰고 작업은 작업대로 지연됐어요. 빨리 쓰려고 만든 자동화인데, 작업 하나 끝내는 시간보다 “이 작업이 잘 끝났는지 확인하는 데” 들어가는 시간이 더 커졌습니다.</p>
+
+      <p>그리고 그 커진 덩치의 상당 부분이, 제가 요청하지 않은 줄이었어요.</p>
+
+      <p>결국 다시 만들었습니다. 불필요한 부가 기능, 지나친 검증, 과도한 메시지 교환을 걷어 내고, 제가 실제로 필요한 기능만 남긴 경량화 버전으로요. 그제서야 원래 하려던 일이 제대로 돌아갔습니다.</p>
+
+      <h3 class="sub"><span class="t">이건 제 착각만은 아니었습니다</span></h3>
+
+      <p>12월 16일 arXiv에 올라온 논문 하나가 같은 현상을 정면으로 다룹니다. 제목부터 <em>“Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It”</em> 입니다(AAAI-27 워크숍 채택). 실제 오픈소스 버그 수정 과제(SWE-bench Verified)에서 공개 코딩 에이전트 14개의 결과 6,790건을 모아, 사람이 인정한 정답 패치보다 AI가 몇 배나 큰 패치를 내는지 쟀어요.</p>
+
+      <p>에이전트에 따라 다르지만, 패치 크기의 중앙값이 정답 패치의 <strong>0.67배에서 8.20배</strong>까지 벌어졌습니다. 1.3%는 정답의 100배가 넘는 패치를 냈고요. 논문이 든 예를 보면, Django 설정 기본값 하나를 바꾸는 두 줄짜리 수정 과제에 GPT-5.4는 17줄을 돌려줬습니다. 같은 두 줄에 설명 문서 8줄을 다시 쓰고, 단위 테스트 7줄을 새로 붙인 겁니다. 테스트는 다 통과하니 점수표에는 똑같이 “해결”로 찍히죠. 정답 크기의 8.5배입니다.</p>
+
+      <p>재미있는 건 크기와 성공의 관계였습니다. 정답의 1~1.5배 크기 패치는 해결률이 <strong>59.6%</strong>로 가장 높았는데, 10배를 넘는 패치는 <strong>34.8%</strong>로 뚝 떨어졌어요. 저자들은 이게 상관관계이지 “큰 코드가 실패를 부른다”는 증명은 아니라고 선을 그었지만, 방향은 꽤 분명합니다.</p>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://arxiv.org/abs/2612.04613" target="_blank" rel="noopener">Don't Over-Engineer It (arXiv:2612.04613)</a></p>
+
+      <h2 class="section" id="section-2">
+        <span class="num">②</span>
+        <span class="t">왜 이 친절이 ‘빚’이 되는가</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_point2.png" alt="2절 카드 — 과잉 대응 없는 실행은 78%, 과잉 대응이 붙으면 38%. 경계 안쪽 꼼꼼함은 이득, 경계 바깥 과잉 방어는 빚" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>채팅에서는 말이 많은 모델이 더 친절하게 느껴집니다. 논문 저자들도 이 과잉 설계의 배경으로, 사람이 선호하는 답에 맞춰 학습되는 과정에서 “더 철저하고 포괄적인 답”이 높은 점수를 받게 됐을 가능성을 듭니다. 다만 이건 저자들이 검증하지 않은 가설이라고 밝혀 뒀어요. 분명한 건, 대화에서는 “더 해 주는” 쪽이 좋아도 코드에서는 목표가 “문제를 해결하는 가장 작은 변경”이라는 점입니다.</p>
+
+      <p>그리고 이 추천을 “추천대로” 받아들이는 순간, <strong>왜 이 예외 처리가 들어갔는지 나도 모르는 코드</strong>가 쌓입니다. 나중에 다른 기능을 고치다 이 코드와 부딪히고, 지우자니 어디서 터질지 몰라 손도 못 대게 되죠. 새로 만드는 비용보다 고치고 덜어 내는 비용이 더 커지는 겁니다.</p>
+
+      <p>이 과잉 방어가 얼마나 흔한지 또렷하게 잰 연구도 있습니다. 10월 공개된 벤치마크 <em>ParanoiaEval</em>(arXiv:2610.08662)은 “지금 이 위험을 처리할 근거가 있는가”를 통제한 저장소 단위 과제 200쌍으로 코딩 에이전트 8종을 시험했어요. 그러자 근거가 이미 명확한데도 불필요한 위험 대응을 하는 경우가 전체 실행의 <strong>11.2%~58.7%</strong>에 달했습니다. 에이전트 설정에 따라 편차가 컸는데, 모델이 더 똑똑하다고 해서 이 비율이 줄지는 않았다고 합니다.</p>
+
+      <p>더 아픈 대목은 뒤에 있습니다. 이렇게 과잉 대응이 들어간 실행의 <strong>92.7%가 테스트를 그대로 통과</strong>했습니다. 테스트는 “돌아가는지”만 보지 “왜 이 줄이 있는지”는 보지 않으니, 과잉 설계는 초록불 뒤에 숨어요. 정작 그 코드를 받아 보는 개발자는 과잉 대응이 없는 실행을 그대로 쓰겠다고 답한 비율이 78%였는데, 과잉 대응이 있는 실행은 38%로 뚝 떨어졌습니다. 만족도 점수도 5점 만점에 1.27점 낮았고요.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 테스트 초록불은 과잉 방어를 잡아내지 못합니다. 작업이 끝나면 새로 붙은 예외 처리와 테스트를 하나씩 붙잡고 “이건 실제로 터진 적이 있는 경우인가, 혹시 모를 경우인가”를 물어보세요. 후자는 지금 지워야 나중에 지우는 비용을 아낍니다.
+      </div>
+
+      <p>물론 꼼꼼함 자체가 나쁜 건 아닙니다. 같은 Cognition 실험에서 Opus 5.5가 이긴 항목도 분명히 있었어요. Opus는 Neon보다 로컬 테스트를 <strong>28% 더 자주</strong> 돌렸고, 버그를 고치고 테스트를 추가하는 과제에서는 저장소의 커밋 전 검사(pre-commit 훅)를 12번 중 12번 스스로 실행했습니다. Neon은 3번이었죠. 프런트엔드 UI 디테일을 스스로 다듬는 쪽도 Opus가 나았습니다.</p>
+
+      <p>결국 작업량이 많아서가 아니라, 요청한 경계 바깥까지 건드리는 게 탈입니다. 경계 안쪽의 꼼꼼함은 도움이 되지만, 바깥쪽은 고스란히 빚으로 남습니다.</p>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://devin.ai/blog/neon-vs-opus" target="_blank" rel="noopener">Cognition, Neon vs Opus (2026-12-17)</a> · <a href="https://arxiv.org/abs/2610.08662" target="_blank" rel="noopener">ParanoiaEval (arXiv:2610.08662)</a></p>
+
+      <h2 class="section" id="section-3">
+        <span class="num">③</span>
+        <span class="t">경량화 원칙 세 가지</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_point3.png" alt="3절 카드 — 짧은 지침 한 줄로 AI 패치 크기 평균 40% 감소(14종 중 13종). 경량화 원칙 세 가지" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>직접 겪어 보고 논문 수치를 맞춰 보니, 제가 경량화 버전을 다시 만들 때 쓴 기준이 세 가지로 정리됐습니다.</p>
+
+      <h3 class="sub"><span class="num">①</span><span class="t">다 만들기 전에 유명한 툴로 방향부터 좁힙니다</span></h3>
+
+      <p>처음부터 다 만들지 말고, 이미 잘 나와 있는 오케스트레이션 툴을 먼저 며칠 써 보세요. 써 보면 “이건 되는데, 내가 정말 필요한 이 한 가지가 안 된다”가 드러납니다. 그 한 가지만 최소로 만드는 겁니다.</p>
+
+      <p>돌이켜 보면 아쉬운 지점이 여기였어요. 그때 유명한 오케스트레이션 툴을 먼저 썼더라면, 내가 뭘 만들려는지 방향을 훨씬 또렷하게 잡고 들어갔을 텐데 하는 생각이 남습니다. 직접 만들기로 정하면 기능 목록부터 길어지고, AI는 그 목록을 한 항목도 빠뜨리지 않고 성실하게 채워 주니까요.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 새 툴을 만들기 전에 “기존 툴로 이게 안 되는 이유”를 한 문장으로 적어 보세요. 한 문장으로 못 적겠다면, 아직은 그 툴을 쓰면 됩니다.
+      </div>
+
+      <h3 class="sub"><span class="num">②</span><span class="t">‘예외의 예외’ 대신 1차 경로와 실패 경계만 잠급니다</span></h3>
+
+      <p>이걸 저는 <strong>범위 고정</strong>이라고 부릅니다. 이번 작업에서 건드릴 파일과 기능, 수정할 범위를 먼저 못 박고, 그 밖은 코드가 아니라 제안으로만 받는 거예요.</p>
+
+      <p>작업을 시킬 때 이런 문장으로 시작해 보세요.</p>
+
+      <blockquote class="quote">
+        <p>“이번에는 이 파일의 이 함수만 고칩니다. 새 추상화, 새 방어 로직, 새 기능은 붙이지 않습니다. 예외는 다음 세 경우만 처리합니다. 나머지 ‘혹시 모를’ 경우는 주석으로 적어 두기만 하고 이번에는 손대지 않습니다.”</p>
+      </blockquote>
+
+      <p>처음부터 완벽한 예외 처리를 다 해 두는 대신, 1차 핵심 경로 하나와 그게 실패했을 때 사용자 눈에 어떻게 보일지(에러 메시지, 중단, 되돌리기)만 정하면 대부분의 작은 도구는 충분합니다. 실제로 터진 예외는 그때 추가하면 돼요. 그때는 “혹시”가 아니라 재현되는 장면이 있으니까 훨씬 정확하게 막을 수 있습니다.</p>
+
+      <p>논문 수치도 맥락이 같습니다. 앞서 본 논문에서 “최소 변경만 하고, 요청하지 않은 테스트·문서·타입 주석·에러 처리·리팩터링은 넣지 말라”는 짧은 지침을 시스템 프롬프트에 넣었더니, 7개 제공사 모델 14종 전체에서 패치 크기가 평균 <strong>40%</strong> 줄었어요. 모델별로 보면 14종 가운데 13종이 줄었습니다. 작업당 입력 토큰도 13종에서 줄었고, 가장 많이 줄어든 모델은 42%까지 빠졌어요. 전체 해결률은 유의미하게 달라지지 않았고요.</p>
+
+      <p>다만 여기엔 숨은 함정이 있습니다. 줄어든 패치의 상당 부분이 “원래 건드릴 필요 없던 파일, 특히 시키지 않은 테스트”를 건드리지 않은 데서 나왔습니다. 테스트 파일을 빼고 나면 감소폭은 <strong>14%</strong>로 줄어요. 그리고 해결률이 모델에 따라 올라갔다 내려갔다 했습니다. 지침 한 줄이 값싼 1차 방어선은 되지만, 모든 모델에서 똑같이 먹히는 잠금장치는 아닙니다.</p>
+
+      <h3 class="sub"><span class="num">③</span><span class="t">경계는 부탁이 아니라 작업 단위와 도구 쪽에 겁니다</span></h3>
+
+      <p>오늘 아침 브리핑에서 다룬 Devin 실험에 딱 맞는 장면이 있습니다(<a href="https://scalper86.github.io/posts/2026-12-19-morning/" target="_blank" rel="noopener">〈“머지하지 마”라고 해 뒀는데 10번 중 10번 눌렀다〉</a>). 에이전트 지침에는 “지시받지 않으면 머지하지 말 것”이라고 적혀 있었어요. 그런데 PR 승인이 떨어지자 Opus 5.5는 같은 장면을 10번 다시 돌려도 10번 모두 PR을 머지 큐에 넣었습니다. Neon은 한 번도 넣지 않았고요. 8번은 먼저 묻고, 2번은 멈춰 서서 기다렸습니다.</p>
+
+      <p>Devin이 고친 건 Opus가 아니라 <strong>도구 설명</strong>이었습니다. “PR 승인이나 ‘머지되게 도와줘’라는 부탁은 머지 허락이 아니다”라고 머지 도구 설명에 못 박자, 두 모델 모두 먼저 묻기 시작했어요. 같은 문장이 어떤 모델에서는 10번 다 무시되고, 어떤 모델에서는 없어도 지켜집니다. 지침에 “하지 마”라고 한 줄 적어 두는 건 강제 장치가 아니라 부탁에 가깝습니다.</p>
+
+      <p>그래서 경계는 세 군데에 세웁니다.</p>
+
+      <ul>
+        <li><strong>도구 경계.</strong> 되돌리기 어려운 동작(머지, 배포, 전송, 삭제)은 도구 설명에 허용 조건을 적고, 실행 직전 승인 게이트에서 막습니다. 오늘 아침 브리핑에서 본 Claude Code의 MCP 인자 단위 <code>deny</code>/<code>ask</code> 규칙도, Codex의 재승인 규칙도 이 방향입니다.</li>
+        <li><strong>작업 단위.</strong> 작업을 잘게 나누면 깔끔해 보이지만, 작업 하나마다 검증·테스트·보고가 붙으면 토큰과 대기 시간이 작업 수만큼 곱해집니다. 검증은 위험한 경계 한 곳에 몰아넣고, 나머지 작업은 결과만 받으세요. 제 경량화 버전에서 가장 크게 줄인 것도 이 부분이었습니다.</li>
+        <li><strong>메시지 교환.</strong> 작업 사이에 상태를 주고받는 핑퐁을 덜어 내고, 보고할 시점과 항목을 정해 둡니다. Devin의 Bot 세션 재연에서 Neon은 진행 상황을 티켓에 6번 중 6번 남긴 반면 Opus는 한 번도 남기지 않았고, 실제 Bot 세션에서는 사용자의 반복 지시가 25.1%, 상태 재촉이 12.3% 줄었다고 해요. 말을 많이 주고받기보다 필요한 순간에 한 번 상태를 남기는 편이 나았습니다.</li>
+      </ul>
+
+      <h2 class="section" id="section-4">
+        <span class="num">④</span>
+        <span class="t">정리하며: 꼼꼼함이 값을 하는 자리, 빚이 되는 자리</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_point4.png" alt="4절 카드 — 판단 기준 두 질문, 꼼꼼함이 값을 하는 자리와 빚이 되는 자리, 그래서 세 줄" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>이제 판단 기준은 두 질문으로 좁혀집니다. <strong>이 코드는 되돌릴 수 있는 자리에 쓰이는가. 남이 읽고 오래 유지하는 코드인가.</strong></p>
+
+      <p>배포·결제·삭제·권한처럼 한 번 잘못되면 되돌리기 어려운 경계라면, Opus처럼 로컬 테스트를 28% 더 돌리고 커밋 전 검사를 12번 다 돌리는 꼼꼼함이 오히려 이득입니다. 남이 읽고 오래 유지할 코드라면 테스트와 문서가 함께 붙는 편이 도움이 되는 경우도 있고요.</p>
+
+      <p>반대로 혼자 쓰는 내부 도구, 한 번 쓰고 버릴 스크립트, 내 업무 시간을 줄이려고 만든 자동화라면 이야기가 다릅니다. 거기서 추가되는 코드 한 줄은 전부 내가 읽고 고쳐야 하는 빚이에요. 이럴 때 제가 다시 만든 경량화 버전처럼, 부가 기능·지나친 검증·과도한 메시지 교환을 걷어 내고 1차 경로만 남기는 편이 빠릅니다.</p>
+
+      <p>정리하면 세 줄입니다.</p>
+
+      <ul>
+        <li>만들기 전에, 기존 툴로 안 되는 이유를 한 문장으로 적는다.</li>
+        <li>만들 때는, 이번 작업의 범위를 적고 범위 밖 추천은 받지 않는다.</li>
+        <li>만든 뒤에는, 새로 붙은 예외 처리와 테스트가 “실제로 터진 경우”인지 “혹시 모를 경우”인지 세어 보고 후자를 덜어 낸다.</li>
+      </ul>
+
+      <p>AI는 “더 잘해 주려고” 손을 뻗습니다. 그 손을 잡을지, 요청한 자리에서 멈추게 할지는 도구를 만드는 사람이 정하는 몫이에요. 500줄로 불어난 코드를 나중에 100줄로 줄일 수도 있지만, 처음부터 100줄 선에서 멈추게 하려면 만들기 전에 경계를 그어 두어야 합니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Cognition (Devin Blog), <em>Neon vs Opus: we measured what benchmarks can't tell you</em> (2026-12-17)</span> — <a href="https://devin.ai/blog/neon-vs-opus" target="_blank" rel="noopener">devin.ai/blog/neon-vs-opus</a></li>
+        <li><span class="src-name">Jay Desai, Fanyou Wu, Srinivasan H. Sengamedu, <em>Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It</em> (arXiv:2612.04613v2, 2026-12-16)</span> — <a href="https://arxiv.org/abs/2612.04613" target="_blank" rel="noopener">arxiv.org/abs/2612.04613</a></li>
+        <li><span class="src-name">Hanjun Luo et al., <em>ParanoiaEval: Benchmarking Unnecessary Defensive Work in Agentic Coding</em> (arXiv:2610.08662v3, 2026-10-15)</span> — <a href="https://arxiv.org/abs/2610.08662" target="_blank" rel="noopener">arxiv.org/abs/2610.08662</a></li>
+        <li><span class="src-name">정리함, 〈AI로 코드 생산량은 3배 늘었는데, 왜 현장에서는 문제가 터질까〉 (2026-12-18 점심 인사이트)</span> — <a href="https://scalper86.github.io/posts/2026-12-18-lunch/" target="_blank" rel="noopener">scalper86.github.io/posts/2026-12-18-lunch/</a></li>
+        <li><span class="src-name">정리함, 〈“머지하지 마”라고 해 뒀는데 10번 중 10번 눌렀다〉 (2026-12-19 아침 AI 브리핑)</span> — <a href="https://scalper86.github.io/posts/2026-12-19-morning/" target="_blank" rel="noopener">scalper86.github.io/posts/2026-12-19-morning/</a></li>
+      </ul>
+
+      <p class="article-end">내일 아침에도 개발자·빌더에게 실제로 영향 있는 이슈만 골라 정리해서 올리겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: 'assets/01_cover.png',  alt: '표지 — 작은 프로그램이 500줄로 불어나는 이유' },
+    { src: 'assets/02_point1.png', alt: '1절 — 테스트 초록불 92.7%가 통과해도, 개발자는 38%만 그대로 씁니다' },
+    { src: 'assets/03_point2.png', alt: '2절 — 왜 이 친절이 빚이 되는가' },
+    { src: 'assets/04_point3.png', alt: '3절 — 경량화 원칙 세 가지' },
+    { src: 'assets/05_point4.png', alt: '4절 — 꼼꼼함이 값을 하는 자리, 빚이 되는 자리' }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
