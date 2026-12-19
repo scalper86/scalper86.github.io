@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.19] 소스만 덜렁 받았을 때, 다섯 걸음으로 길을 찾는 법 | 정리함</title>
+<meta name="description" content="인수인계 없이 운영 소스 폴더만 덜렁 받았다면, 코드를 위에서부터 읽지 마세요. 화면 URL 하나에서 진입점을 찾고, 상태코드가 생기고 바뀌는 곳을 따라가고, 위험 신호와 한글 에러사전을 남긴 뒤, 현업에는 사건 하나와 닫힌 질문으로 확인받는 다섯 단계와 현업 소통 네 가지를 후배군·선배군 대화로 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-19-sm-survival-1/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.19] 소스만 덜렁 받았을 때, 다섯 걸음으로 길을 찾는 법">
+<meta property="og:description" content="화면 URL 하나에서 출발해 상태코드·위험 신호·한글 에러사전·닫힌 질문까지. 인수인계 없는 SM 첫 주에 해 둘 다섯 단계와 현업 소통 네 가지를 후배군·선배군 대화로 풀었습니다.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-19-sm-survival-1/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-19-sm-survival-1/assets/cover.png">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-19T10:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.19] 소스만 덜렁 받았을 때, 다섯 걸음으로 길을 찾는 법">
+<meta name="twitter:description" content="화면 URL 하나에서 출발해 상태코드·위험 신호·한글 에러사전·닫힌 질문까지. 인수인계 없는 SM 첫 주에 해 둘 다섯 단계. 후배군·선배군.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-19-sm-survival-1/assets/cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  /* ---------- 지문 ---------- */
+  .body .narration {
+    margin: 0 0 28px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ---------- 대화 말풍선 ---------- */
+  .dialog { margin: 0 0 8px; }
+  .said {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 14px;
+  }
+  .said:last-child { margin-bottom: 0; }
+  .said .av {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 32%;
+    border: 2px solid var(--line-soft);
+    background: var(--surface);
+  }
+  .said .bubble {
+    max-width: 78%;
+    padding: 12px 16px 13px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+  }
+  .said .who {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .said .bubble p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: #E3EBF6;
+  }
+  .said .bubble p + p { margin-top: 8px; }
+  .said .bubble code {
+    font-size: 0.88em;
+  }
+
+  /* 후배군 — 민트, 왼쪽 */
+  .said.sinip .av { border-color: rgba(52, 211, 153, 0.55); }
+  .said.sinip .who { color: #34D399; }
+  .said.sinip .bubble {
+    background: rgba(52, 211, 153, 0.07);
+    border-color: rgba(52, 211, 153, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 선배군 — 앰버, 오른쪽 (커버 메신저 컷과 같은 색) */
+  .said.seonbae { flex-direction: row-reverse; }
+  .said.seonbae .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.seonbae .who { color: #FBBF24; }
+  .said.seonbae .bubble {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.22);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* ---------- 소제목 ---------- */
+  h3.step {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 38px 0 14px;
+    font-size: 17.5px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+    color: #F1F6FC;
+  }
+  h3.step .step-no {
+    flex: none;
+    font-size: 16px;
+    font-weight: 800;
+    color: #FBBF24;
+  }
+  h2.section + .dialog,
+  h3.step + .dialog { margin-top: 0; }
+
+  /* ---------- 장표(슬라이드 요약 카드) ---------- */
+  .slide {
+    margin: 30px 0 36px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background:
+      linear-gradient(180deg, rgba(24, 38, 62, 0.92), rgba(13, 21, 36, 0.94));
+    box-shadow: 0 24px 54px -34px rgba(56, 189, 248, 0.7);
+    overflow: hidden;
+  }
+  .slide-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0));
+    border-bottom: 1px solid var(--line);
+  }
+  .slide-head .tag-no {
+    flex: none;
+    padding: 3px 10px 4px;
+    border-radius: 999px;
+    background: var(--cyan);
+    color: #04121F;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .slide-head .tag-t {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .slide-body { padding: 18px 20px 20px; }
+  .slide-group {
+    display: block;
+    margin: 0 0 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+  }
+  .slide-group:not(:first-child) { margin-top: 16px; }
+  .slide-list {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .slide-list:last-child { margin-bottom: 0; }
+  .slide-list li {
+    position: relative;
+    padding-left: 22px;
+    margin: 0 0 7px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #DCE7F5;
+  }
+  .slide-list li:last-child { margin-bottom: 0; }
+  .slide-list li .mk {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 800;
+  }
+  .slide-list li.num .mk { color: #FBBF24; }
+  .slide-list li.chk { padding-left: 24px; }
+  .slide-list li.chk .mk { color: #34D399; }
+  .slide-list li code { white-space: normal; }
+  .slide-note {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-soft);
+    font-size: 14px;
+    line-height: 1.6;
+    color: #A9BAD0;
+  }
+
+  /* ---------- 예시 박스 ---------- */
+  .example {
+    margin: 22px 0 26px;
+    border: 1px dashed rgba(251, 191, 36, 0.4);
+    border-radius: 14px;
+    background: rgba(251, 191, 36, 0.05);
+    overflow: hidden;
+  }
+  .example-head {
+    padding: 10px 16px;
+    background: rgba(251, 191, 36, 0.1);
+    border-bottom: 1px dashed rgba(251, 191, 36, 0.28);
+    font-size: 13px;
+    font-weight: 800;
+    color: #FCD34D;
+    letter-spacing: -0.005em;
+  }
+  .example-note { font-weight: 600; color: #C9B37A; }
+  .example-body { padding: 14px 16px 15px; }
+  .example-body p {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-body p:last-child { margin-bottom: 0; }
+  .example-steps {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-steps li { margin: 0 0 5px; }
+  .example-steps li:last-child { margin-bottom: 0; }
+
+  /* ---------- 출처 ---------- */
+  .sources-head {
+    margin: 46px 0 10px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .body ul.sources { margin-top: 8px; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 720px) {
+    .said { gap: 9px; margin-bottom: 12px; }
+    .said .av { width: 36px; height: 36px; }
+    .said .bubble { max-width: 83%; padding: 11px 13px 12px; }
+    .said .bubble p { font-size: 15px; line-height: 1.7; }
+    .said .who { font-size: 11.5px; }
+    h3.step { margin-top: 32px; font-size: 16.5px; }
+    .slide { margin: 26px 0 30px; }
+    .slide-body { padding: 16px 15px 17px; }
+    .slide-head { padding: 11px 15px; }
+    .slide-list li { font-size: 14.5px; }
+    .example-body { padding: 12px 13px 13px; }
+    .example-body p, .example-steps { font-size: 14px; }
+    .narration { font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>소스만 덜렁 받았을 때, 다섯 걸음으로 길을 찾는 법</h1>
+
+    <div class="post-meta">
+      <span>2026.12.19 (토)</span>
+      <span class="sep">·</span>
+      <span>SM 첫 투입 생존기 · 후배군·선배군</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 13분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#SI</span>
+        <span class="tag">#SM</span>
+        <span class="tag">#주니어개발자</span>
+        <span class="tag">#AI활용</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/cover.png" alt="메신저에서 후배군(강아지)이 선배군(부엉이)에게 인수인계 없이 소스 폴더만 받았다고 털어놓는 커버 — 소스만 덜렁 받았을 때, 다섯 걸음으로 길을 찾는 법" width="1344" height="756">
+    </figure>
+
+    <div class="body">
+
+      <p class="narration">첫 투입 나흘째, 점심을 먹다가 같은 회사 다른 팀의 선배군에게 털어놓는 자리입니다.</p>
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>선배님, 저 이번 주부터 발주 시스템 운영 들어간 거 아시죠? 인수인계를 받았냐니까 계정이랑 소스 폴더가 전부래요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>…폴더 열어 보긴 했어?</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>네. 하위 폴더에 파일이 수백 개고 테이블은 천 개가 넘어요. <code>temp_final_real</code>이라는 폴더도 있어요. 근데 매뉴얼이 없다고, 자기들도 뭘 설명해야 할지 모르겠다고 하더라고요. 저 신입인데 아무것도 모르잖아요. 뭐부터 해야 할까요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>먼저 "신입이라 아무것도 모른다"는 말부터 접어 둬.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>네…?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>SM은 배우고 들어가는 자리가 아니야. 오늘부터 그 시스템 운영을 맡은 자리지. 전화가 오면 모르는 채로 받아야 하고, 밤에 장애가 나면 모르는 채로 들어가야 돼. 거기서 "알려 주세요"로 시작하면 몇 달이 지나도 그대로야.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그럼 어떻게 해요? 모르는 게 문제인데.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>모르는 건 당연하지. 대신 모르는 걸 빨리 줄여서, 이 시스템을 제일 잘 아는 사람 자리로 올라가면 돼. 회사가 안 알려 줬으면 이미 너를 이 시스템 운영 전담 오너로 세워 둔 거야. 그걸 받아들이면 질문이 달라져. "저 몰라요"가 아니라 "제가 지금 이걸 확인하고 있는데, 이렇게 이해했어요"가 되는 거지.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그래서 오늘 뭘 배워야 하죠?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>두 가지. 코드에서 길을 찾는 다섯 단계, 그리고 현업이랑 말을 맞추는 네 가지.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>AI 얘기는 안 해요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그 두 개를 빠르게 해 주는 도구가 AI야. AI한테 다 맡기는 게 아니라, 내가 확인할 거리를 좁혀 주는 데 써.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 1</span>
+          <span class="tag-t">오늘 볼 것</span>
+        </div>
+        <div class="slide-body">
+          <span class="slide-group">1부 · 소스 역추적 5단계</span>
+          <ul class="slide-list">
+            <li class="num"><span class="mk">①</span>화면 URL·배치로 진입점 찾기</li>
+            <li class="num"><span class="mk">②</span>상태코드가 생기고 바뀌는 곳 따라가기</li>
+            <li class="num"><span class="mk">③</span>TODO·하드코딩·빈 catch 같은 위험 신호 줍기</li>
+            <li class="num"><span class="mk">④</span>현업 용어와 코드를 잇는 한글 에러사전 만들기</li>
+            <li class="num"><span class="mk">⑤</span>"A가 맞나요, B가 맞나요?" 닫힌 질문으로 확인</li>
+          </ul>
+          <span class="slide-group">2부 · 현업 소통 4가지</span>
+          <ul class="slide-list">
+            <li>사건 1건으로 묻기 · 현업 용어로 통역 · 작은 귀찮음 1개 해결 · 5줄 요약으로 확인</li>
+          </ul>
+        </div>
+      </div>
+      <h2 class="section first" id="part1">
+        <span class="num">1부</span>
+        <span class="t">소스 역추적, 다섯 단계</span>
+      </h2>
+      <h3 class="step" id="step-1">
+        <span class="step-no">①</span>
+        <span class="step-t">코드 위에서부터 말고, 화면 URL 하나에서 시작하기</span>
+      </h3>
+      <div class="dialog">
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>첫째 단계. 코드를 위에서부터 읽지 마. 현업이 실제로 쓰는 화면 하나, 아니면 매일 새벽에 도는 배치 하나에서 시작해.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>화면이 수십 개인데요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래서 하나야. 제일 자주 문의가 오는 화면, 또는 현업이 제일 바쁘다고 하는 화면부터. 브라우저 주소창을 봐. <code>/order/list.do</code> 같은 주소가 있을 거야.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>있어요. 근데 주소로 뭘 어쩌죠?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그 문자열을 그대로 코드에서 찾아. 그러면 이 화면을 여는 컨트롤러의 <code>list</code> 메서드가 나와. 거기서 서비스의 <code>list()</code>를 부르고, 그 서비스가 매퍼의 <code>selectList</code>를 불러서 마지막에 SQL이 나와. 화면 하나가 대개 이렇게 여러 겹으로 이어져 있어.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그렇게 따라가면 되는 건가요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. 하나를 끝까지 따라가면 다른 화면도 비슷한 모양이라는 게 보여. 처음부터 수백 개 파일을 다 이해하려고 하면 아무것도 못 해.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>배치는 어떻게 찾아요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>현업이나 담당자한테 "새벽에 무슨 작업이 돌아가요?"라고 한 번만 물어봐. 스케줄러에 찍힌 작업 이름, 예를 들어 <code>ORDER_CLOSE_BATCH</code> 같은 걸로 코드를 찾으면 돼. 로그 폴더에 작업 이름별로 파일이 쌓여 있으면 더 빨라.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>AI한테 물어보면 더 빨리 찾아 주지 않을까요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>맞아. 다만 "이 프로젝트 전체 설명해 줘"라고 던지지 마. 백 마디가 나와서 다 못 읽어. 대신 "이 URL이 어느 파일에서 어떤 함수를 거쳐 어떤 SQL까지 가는지, 파일 이름과 줄 번호로 따라가 줘"라고 시켜. 그리고 그 파일을 네가 직접 열어서 확인해.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>AI가 추측한 것도 섞여 있겠네요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래서 줄 번호를 대라고 시키는 거야. 출처를 대지 못하면 추측이야. AI는 새 코드를 짜는 것보다 이미 있는 코드를 설명할 때 쓸모가 커.</p>
+          </div>
+        </div>
+      </div>
+      <h3 class="step" id="step-2">
+        <span class="step-no">②</span>
+        <span class="step-t">상태코드: <code>status=3</code>이 어디서 생기고 어디로 가는지</span>
+      </h3>
+      <div class="dialog">
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>둘째는 상태코드야. DB에 <code>STATUS=3</code> 같은 값이 박혀 있을 거야. 질문은 "3이 뭐냐"가 아니야.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그럼 뭐예요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>"3이 어디서 처음 생기고, 어디서 바뀌고, 어떤 조회에서 걸러지는가." INSERT하는 곳, UPDATE하는 곳, WHERE에 걸리는 곳. 세 군데를 찾는 거야.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>아, 아까 현업이 보류 건이 목록에 안 보인다고 한 게 있었는데요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그게 좋은 예야. 목록 쿼리에서 <code>STATUS</code>를 어떻게 거르는지 보면, 보류 건이 처음부터 목록에서 빠지게 돼 있는지 바로 나와. 3이 뭔지 몰라도 반나절 찾을 걸 10분으로 좁힐 수 있어.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그럼 3이 보류라는 건 어떻게 알아요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>운영 DB에서 상태값이 몇 개씩 있는지부터 봐. <code>SELECT STATUS, COUNT(*) FROM ... GROUP BY STATUS</code>처럼 읽기만. 화면에 뜨는 한글 라벨, 코드에 박힌 문자열, 실제 데이터를 맞춰 보면 "3은 보류구나"가 맞춰져. 운영 DB가 부담되면 테스트 DB나 덤프 한 벌로 해.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>운영 DB에는 SELECT만 하는 게 맞죠?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. UPDATE는 절대 직접 치지 마. 상태 하나 바꾸는 것도 운영에선 업무 기록을 바꾸는 거야. 바꿔야 하면 담당자 확인받고, 백업하고, 되돌릴 방법까지 적어 놓고.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>AI한테는 뭘 시키면 좋아요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>이 코드에서 <code>3</code>이 쓰이는 곳을 표로 정리해 달라고 해. 처음 생기는 곳, 바뀌는 곳, 조회 조건, 화면 라벨. 그러면 반나절 뒤지던 게 한 장짜리 상태 지도가 돼. 틀릴 수 있는 건 내가 코드로 확인하고.</p>
+          </div>
+        </div>
+      </div>
+      <h3 class="step" id="step-3">
+        <span class="step-no">③</span>
+        <span class="step-t">위험 신호: TODO·하드코딩·빈 catch</span>
+      </h3>
+      <div class="dialog">
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>셋째. 이제 위험 신호를 주워. 고치려는 게 아니라 "여기는 조심"이라고 표시만 해 두는 거야.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>어떤 게 위험해요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>TODO, FIXME, 주석에 "임시", "일단", "급함". Git 로그에 "임시 수정 (급함)" 같은 메시지가 있으면 그 근처를 봐. 인수인계가 없으면 Git 로그가 사실상 유일한 메모장이야.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그런 주석이 꽤 있어요. 다 읽어 봐야 하나요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>전부는 아니고, 화면을 따라가다 만난 파일 안에서만 봐. 그리고 하드코딩. 파일 경로, 서버 IP, API 키, 비밀번호, 특정 거래처 코드. "왜 이 거래처만 따로 처리하지?" 싶은 if문이 있으면 그게 지켜야 할 규칙인 경우가 많아. 지우면 안 돼.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p><code>catch</code>가 비어 있는 것도 봤어요. <code>catch (Exception e) {}</code> 이렇게요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그게 제일 무서워. 에러를 먹고 지나가니까 화면엔 성공처럼 보이고, 데이터만 빠져. 일부러 로그를 줄인 시스템도 있고. 장애가 났는데 로그가 비어 있으면 그런 곳부터 찾아.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>이름 때문에 안 쓰는 줄 알았는데 <code>temp_final_real</code> 폴더가 실제 운영에서 돌고 있었다는 글도 봤어요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래. 호출하는 데가 없어 보인다고 지우면 안 돼. 동적 호출이나 배치, 프로시저에서 부를 수도 있어. grep으로 다시 찾고, 없어도 담당자와 확인하고, 지우기 전에 실행해서 확인해. 찾은 목록은 노트에 적어만 둬. 첫 주에 고치는 건 최소한으로.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>발견한 건 그냥 두는 건가요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>보고는 하되, 손대기 전에 적어 두는 거야. "이런 위험 신호가 있습니다. 지금 고치지 않고 다음 변경 때 함께 보겠습니다." 이렇게 말할 수 있으면 그 사람이 오너야.</p>
+          </div>
+        </div>
+      </div>
+      <h3 class="step" id="step-4">
+        <span class="step-no">④</span>
+        <span class="step-t">현업 용어와 코드를 잇는 한글 에러사전</span>
+      </h3>
+      <div class="dialog">
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>넷째. 현업 용어와 코드 이름을 잇는 표를 만들어. 이름 그대로 한글 에러사전이라고 불러.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>에러사전이요? 에러 메시지만 적는 건가요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>아니, 현업이 입에 올리는 말 전부. 다섯 칸이면 돼. 현업 말, 화면에 뜨는 문구, 코드의 값이나 변수, 관련 테이블, 확인한 근거.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>예를 들면요?</p>
+          </div>
+        </div>
+      </div>
+      <div class="example">
+        <div class="example-head">한글 에러사전 한 줄 예시 <span class="example-note">(이름과 값은 예시입니다)</span></div>
+        <div class="example-body">
+          <p>현업 말 "보류" · 화면 문구 "처리보류" · 코드 <code>STATUS=3</code> · 테이블 <code>T_ORDER.STATUS</code></p>
+          <p>확인 근거: 담당자 확인 + 목록 쿼리의 <code>STATUS &lt;&gt; 3</code> 조건</p>
+        </div>
+      </div>
+      <div class="dialog">
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>화면에 뜨는 에러 문구를 그대로 코드에서 찾으면, 어느 함수에서 어떤 조건에 그 문구를 띄우는지 바로 나와. 그 한 줄을 사전에 넣어 두면 현업 전화가 왔을 때 매뉴얼보다 빠르게 찾아.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>현업이 쓰는 말이랑 코드 이름이 진짜 많이 다른데요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그게 당연해. 코드는 개발자가 지었고, 말은 현업이 오래 써 왔으니까. 이 둘 사이를 번역하는 사람이 제일 쓸모 있어.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>AI로 만들면 안 되나요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>초안은 도와달라고 해. 코드에서 한글 문자열이나 상태값을 뽑아서 표로 만들어 줘. 다만 확정 칸은 네가 사람한테 확인한 것만 채워. AI가 그럴듯하게 지어낸 뜻은 추정으로 따로 두고.</p>
+          </div>
+        </div>
+      </div>
+      <h3 class="step" id="step-5">
+        <span class="step-no">⑤</span>
+        <span class="step-t">"A가 맞나요, B가 맞나요?" 닫힌 질문으로 확인받기</span>
+      </h3>
+      <div class="dialog">
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>다섯째. 모르는 채로 책임지지 말고 확인받고 넘어가. 이때 "이거 뭐예요?"라고 열린 질문을 던지면 상대도 어디서부터 설명할지 몰라. 요즘 SM 투입된 사람 글 보면 회사에서 "뭘 설명해야 할지 모르겠다"고 하더라고.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그럼 어떻게 물어야 해요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>내 해석을 먼저 말하고 둘 중 하나를 고르게 하는 거야. "보류 건은 목록에서 빠지는 게 맞나요, 아니면 목록엔 보이는데 상태만 보류로 표시되는 게 맞나요?" 이렇게.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>제가 틀렸을 때 바로 잡아 주겠네요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래. 열린 질문 열 개보다 닫힌 질문 하나가 낫다. 답에 "그런데"가 붙으면 그게 새 규칙이야. 그건 바로 사전에 추가하고.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>질문이 많으면 한 번에 다 여쭤봐도 돼요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>세 개까지만. 목록으로 열 개 보내면 아무도 안 봐. AI한테 "이 질문을 예 또는 아니오로 답할 수 있는 형태 세 개로 바꿔 줘"라고 다듬어 달라고 해도 좋아.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>잠깐, 저희는 폐쇄망이라 AI를 못 쓰는데요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그러면 외부 AI에 소스를 붙여 넣지 말고. 위 다섯 단계는 사실 AI 없이도 다 된다. 검색, Git 로그, 메모. AI를 쓸 수 있는 환경이면 2·3·4번 정리를 빠르게 도와주는 거고. 어느 환경이든 고객 이름, 주민번호, 비밀번호, API 키는 AI에 넣지 마. 꼭 물어야 하면 그 자리는 X로 바꿔서.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>AI가 맞다고 하면 그대로 믿어도 돼요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>아니. 그럴듯하게 틀린 길로 데려갈 수 있어. 그래서 줄 번호를 대라고 하고, 실행해서 확인하고, 그래도 애매하면 닫힌 질문으로 사람한테 확인해.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>정리하면 다섯 단계네요.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 2</span>
+          <span class="tag-t">소스 역추적 5단계 체크리스트</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="chk"><span class="mk">□</span>1. 화면 URL이나 배치 작업 이름으로 진입점부터 찾는다</li>
+            <li class="chk"><span class="mk">□</span>2. 상태코드가 생기는 곳·바뀌는 곳·걸러지는 곳을 따라간다</li>
+            <li class="chk"><span class="mk">□</span>3. TODO·하드코딩·빈 catch를 적어 두고, 첫 주엔 고치지 않는다</li>
+            <li class="chk"><span class="mk">□</span>4. 현업 말과 코드 이름을 잇는 한글 에러사전을 만든다</li>
+            <li class="chk"><span class="mk">□</span>5. "A가 맞나요, B가 맞나요?" 닫힌 질문으로 확인받는다</li>
+          </ul>
+          <div class="slide-note">안전 수칙 · 운영 DB는 SELECT만 · 개인정보와 키는 AI에 넣지 않기 · 삭제 전 실행 확인</div>
+        </div>
+      </div>
+      <h2 class="section" id="part2">
+        <span class="num">2부</span>
+        <span class="t">현업과 말 맞추기, 네 가지</span>
+      </h2>
+      <div class="dialog">
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>이제 현업 쪽. 코드를 읽어도 현업이 왜 그렇게 쓰는지 모르면 반쪽이야. 네 가지 기억해.</p>
+          </div>
+        </div>
+      </div>
+      <h3 class="step" id="step-6">
+        <span class="step-no">①</span>
+        <span class="step-t">"이 화면 뭐예요?" 대신, 사건 하나 들고 가기</span>
+      </h3>
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>현업에 뭐부터 물어봐야 할지 모르겠어요. "이 화면이 무슨 화면이에요?" 하고 여쭤보면 되나요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그렇게 물으면 "발주 목록이에요" 한마디로 끝나. 그다음에 뭘 물을지도 막혀. 대신 구체적인 사건 하나를 들고 가.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>사건이요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>"어제 오후 두 시에 ○○팀에서 이 화면에 이런 문구가 떴다고 들었어요. 그때 어떤 일을 하시다가 그랬는지 여쭤봐도 될까요?" 이렇게 시작하는 거야. 첫 주면 최근 문의 목록이나 업무 게시판에서 하나 고르면 돼. 장애가 아니어도 돼.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그러면 상대가 업무 얘기를 해 주나요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>사건 하나가 있으면 대개 해 줘. "그거 보류 건 마감할 때 나오는 거예요"처럼 실제 업무가 같이 나와. 그 말을 바로 사전에 적는 거야.</p>
+          </div>
+        </div>
+      </div>
+      <h3 class="step" id="step-7">
+        <span class="step-no">②</span>
+        <span class="step-t">테이블명은 빼고, 현업 용어로 통역하기</span>
+      </h3>
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>상태코드 얘기를 물어봐도 되나요? "STATUS 3이 보류인가요?" 이렇게요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>틀린 질문은 아닌데, 현업 입장에선 무슨 말인지 모르겠지. 테이블명과 컬럼명은 빼고, 현업이 쓰는 말로 번역해서 물어.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>"보류 건은 어떻게 생기나요? 고객이 요청할 때인가요, 담당자가 판단해서인가요?" 이렇게요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>딱 그거야. 현업 말을 코드 말로 옮기는 건 네가 한다. "마감해 주세요"라는 말을 들으면 사전에서 어떤 상태를 어떤 값으로 바꾸는지 찾아.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>꽤 번거로운데요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그게 이 단계의 핵심이야. 통역이 되면 현업이 "이 개발자는 우리 말을 알아"라고 느껴. 그 다음에 요구가 와도 "그건 이래서 안 되는데, 대신 이렇게 하시면 어떠세요?"가 통하게 돼.</p>
+          </div>
+        </div>
+      </div>
+      <h3 class="step" id="step-8">
+        <span class="step-no">③</span>
+        <span class="step-t">첫 주에는 작은 귀찮음 하나만 없애 주기</span>
+      </h3>
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>현업이랑 친해지는 것도 필요한가요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>친해지려고 애쓸 것 없어. 첫 주에 현업의 작은 귀찮음 하나만 없애 주면 돼. 큰 걸 고치려고 하지 말고.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>뭐가 작은 귀찮음이죠?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>매일 아침 목록을 엑셀로 내려서 보류 건수를 손으로 세고 있다면, 보류 건만 보는 조회 조건 하나를 붙여 주거나, 화면을 못 고치면 오늘 처리할 건만 추려 주는 목록 한 장을 만들어 주는 것만으로도 표정이 달라져. 화면이 아니어도 돼. 오류 문구별로 "이건 이렇게 하시면 됩니다" 한 장도 좋고.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>운영을 건드리면 혹시 책임질까 봐요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래서 배포는 반드시 확인받고. "이렇게 바꾸면 ○○님이 덜 번거로우실 것 같은데, 해도 될까요?" 하고 먼저 물어. 작게, 되돌릴 수 있게.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그래도 거절하면요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그러면 말로 끝내. "그럼 매일 이 단계는 제가 목록으로 정리해서 드릴게요" 이것도 도움이 돼. 신뢰가 생기면 현업이 먼저 전화해 줘. SM은 결국 물어볼 수 있는 사람이 있느냐가 커.</p>
+          </div>
+        </div>
+      </div>
+      <h3 class="step" id="step-9">
+        <span class="step-no">④</span>
+        <span class="step-t">들은 말은 5줄 요약으로 다시 확인받기</span>
+      </h3>
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>현업이 이것저것 설명해 주시는데 다 기억이 안 나요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그럴 때 쓰는 게 5줄 요약이야. 대화 끝나고 메신저나 메일로 다섯 줄만 보내서 "이렇게 이해했는데 맞을까요?" 하고.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>어떻게 다섯 줄로 줄이죠?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>누가, 언제, 어떤 조건에서, 무엇이, 어떻게. 이 순서로 적어. 예를 들어 보면.</p>
+          </div>
+        </div>
+      </div>
+      <div class="example">
+        <div class="example-head">5줄 요약 예시</div>
+        <div class="example-body">
+          <ol class="example-steps">
+          <li>보류는 담당자 판단으로 거는 상태이고, 보통 일주일 안에 풀거나 마감한다.</li>
+          <li>고객 이의가 걸리면 보류를 다시 푼다.</li>
+          <li>마감된 건은 화면 목록에서 빠지고, 되돌리려면 관리자만 할 수 있다.</li>
+          <li>월말에는 마감 못 한 보류 건을 엑셀로 따로 뽑아 회의한다.</li>
+          <li>이번 주 문의는 "보류 건이 목록에 안 보인다"는 건이었다.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>이걸 보내면 상대가 귀찮아하지 않을까요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>짧을수록 오히려 반가워해. 확인하는 데 30초면 되니까. 안 물어보고 넘기면 "그거 아니었는데"가 두 달 뒤에 터져. 그때는 일정도 다 밀려 있어.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그 다섯 줄이 그대로 사전에도 들어가겠네요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>맞아. 요약이 곧 문서가 되는 거야.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 3</span>
+          <span class="tag-t">현업 소통 4가지</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="num"><span class="mk">①</span>막연한 질문 대신 <strong>구체적 사건·오류 1건</strong>을 들고 간다</li>
+            <li class="num"><span class="mk">②</span>테이블명·컬럼명은 빼고 <strong>현업 용어로 통역</strong>해서 묻는다</li>
+            <li class="num"><span class="mk">③</span>첫 주에는 <strong>작은 귀찮음 1개</strong>를 해결해 신뢰를 얻는다</li>
+            <li class="num"><span class="mk">④</span>들은 말은 <strong>5줄 요약</strong>으로 다시 보내 확인받는다</li>
+          </ul>
+          <div class="slide-note">배포는 확인받고, 작게, 되돌릴 수 있게</div>
+        </div>
+      </div>
+      <h2 class="section" id="wrap-up">
+        <span class="num">마무리</span>
+        <span class="t">오너는 아는 걸 남기는 사람</span>
+      </h2>
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>정리하면, 코드는 다섯 단계로 따라가고 현업한테는 사건 하나 들고 가서 5줄로 확인받는 거네요. 생각보다 할 만하네요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그리고 마지막 하나. 네가 오늘 알아낸 걸 어디에 남길 거야?</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>…메모는 하고 있어요. 노트에요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>머릿속에만 두면 석 달 뒤엔 "예전에 본 것 같은데"가 돼. 한글 에러사전이든 위험 신호 노트든 작은 변경 기록이든 남겨. 오너는 다 아는 사람이 아니라, 아는 걸 남기는 사람이야. 다음에 또 인수인계 없이 투입되는 사람한테 그게 네 인수인계가 돼.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그리고 AI는 다 읽어 주는 도구가 아니야. 내가 다 못 읽을 양을 확인할 수 있는 크기로 줄여 주는 데까지 쓰는 거지. 결정하고 책임지는 건 네 몫이고.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>네! 오늘 점심 끝나고 발주 목록 URL부터 따라가 볼게요. 상태코드 나오는 곳까지요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>어. 막히면 파일이랑 질문 가져와. "뭐예요?" 말고 "A일까요, B일까요?"로.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 4</span>
+          <span class="tag-t">첫 달에 남길 것</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="chk"><span class="mk">□</span><strong>한글 에러사전</strong> — 현업 말, 화면 문구, 코드 값, 테이블, 확인한 근거</li>
+            <li class="chk"><span class="mk">□</span><strong>위험 신호 노트</strong> — TODO, 하드코딩, 빈 catch, 살아 있는 죽은 코드</li>
+            <li class="chk"><span class="mk">□</span><strong>변경 기록</strong> — 무엇을 왜 바꿨는지, 되돌리는 방법까지</li>
+            <li class="chk"><span class="mk">□</span><strong>추정과 확정 구분</strong> — 확인받은 것만 확정으로</li>
+          </ul>
+          <div class="slide-note">모르는 건 부끄러운 게 아니라, 적어 두면 다음 사람의 지도가 된다</div>
+        </div>
+      </div>
+
+      <h2 class="sources-head">참고한 현장 기록</h2>
+      <ul class="sources">
+        <li><span class="src-name">OKKY, "SM 원래 이런건가요?", 2026-12-08</span> — <a href="https://okky.kr/articles/1568509" target="_blank" rel="noopener">okky.kr/articles/1568509</a></li>
+        <li><span class="src-name">namupin, "문서화 안 된 프로젝트 인수인계 받은 후기", 2026-09-10</span> — <a href="https://namupin.com/entry/%EB%AC%B8%EC%84%9C%ED%99%94-%EC%95%88-%EB%90%9C-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%9D%B8%EC%88%98%EC%9D%B8%EA%B3%84-%EB%B0%9B%EC%9D%80-%ED%9B%84%EA%B8%B0" target="_blank" rel="noopener">namupin.com</a></li>
+        <li><span class="src-name">velog, "Cursor로 레거시 코드 분석에서 기술 문서 작성까지"</span> — <a href="https://velog.io/@badahertz52/Cursor-%EB%A0%88%EA%B1%B0%EC%8B%9C-%EC%BD%94%EB%93%9C-%EB%B6%84%EC%84%9D%EC%97%90%EC%84%9C-%EA%B8%B0%EC%88%A0-%EB%AC%B8%EC%84%9C-%EC%9E%91%EC%84%B1%EA%B9%8C%EC%A7%80" target="_blank" rel="noopener">velog.io</a></li>
+      </ul>
+
+      <p class="article-end">읽어 주셔서 고맙습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <img id="lb-img" src="" alt="">
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 1</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+
+  function open() {
+    lbImg.src = 'assets/cover.png';
+    lbImg.alt = "소스만 덜렁 받았을 때, 다섯 걸음으로 길을 찾는 법 — 표지";
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open();
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
+</body>
+</html>
