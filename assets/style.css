@@ -548,6 +548,7 @@ ul.plain li::before {
 }
 .post-nav-item.prev { grid-column: 1; align-items: flex-start; }
 .post-nav-item.next { grid-column: 2; align-items: flex-end; text-align: right; }
+.post-nav-item:only-child { grid-column: 1 / -1; }
 .post-nav-label {
   font-size: 12px;
   font-weight: 700;
