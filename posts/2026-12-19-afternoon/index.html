@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.19] 오후 AI 포스팅 — 뚫리고 나서 막던 시대에서 먼저 뚫어 보고 메우는 시대로 | 정리함</title>
+<meta name="description" content="구글이 2026년 12월 16일 Gemini Titanium을 공개하며 Anthropic·OpenAI·구글 보안 전용 모델 3파전이 완성됐습니다. 48시간 만에 제로데이 100건, Wiz 모의 해킹 15분, 입력 $6·출력 $30 가격과 세 가지 단서까지 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-19-afternoon/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.19] 오후 AI 포스팅 — 뚫리고 나서 막던 시대에서 먼저 뚫어 보고 메우는 시대로">
+<meta property="og:description" content="48시간에 제로데이 100건, 15분에 클라우드 우회 경로. 입력 $6·출력 $30의 Gemini Titanium이 뛰어들며 Anthropic·OpenAI·구글 보안 전용 모델 3파전이 완성됐습니다.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-19-afternoon/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-19-afternoon/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-19T16:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.19] 오후 AI 포스팅 — 뚫리고 나서 막던 시대에서 먼저 뚫어 보고 메우는 시대로">
+<meta name="twitter:description" content="48시간 제로데이 100건, 15분 클라우드 우회. Gemini Titanium이 입력 $6·출력 $30으로 뛰어든 AI 3사 보안 전용 모델 3파전과 세 가지 단서.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-19-afternoon/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; min-width: 660px; font-size: 14px; }
+  .tbl th, .tbl td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 14px; line-height: 1.4; white-space: nowrap; font-weight: 700; }
+  .tbl thead th .co { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+  .tbl tbody th { white-space: nowrap; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .tbl tbody tr:last-child th, .tbl tbody tr:last-child td { border-bottom: 0; }
+  .tbl tbody td:last-child { color: #A7F3D0; }
+  .tbl thead th:last-child { color: #6EE7B7; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 12.5px; min-width: 600px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+    .tbl thead th { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.19] 오후 AI 포스팅 — 뚫리고 나서 막던 시대에서 먼저 뚫어 보고 메우는 시대로 — AI 3사 보안 전용 모델 3파전</h1>
+
+    <div class="post-meta">
+      <span>2026.12.19 (토) 오후 AI 포스팅</span>
+      <span class="sep">·</span>
+      <span>3사 비교 + 선택 기준</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI보안</span>
+        <span class="tag">#보안모델</span>
+        <span class="tag">#제로데이</span>
+        <span class="tag">#AI에이전트</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="2026년 12월 19일 오후 AI 포스팅 표지 — 뚫리고 나서 막던 시대에서 먼저 뚫어 보고 메우는 시대로, 사후 패치에서 선제 침투 방어로" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>12월 17일 글(<a href="https://scalper86.github.io/posts/2026-12-17-agent-safety/" target="_blank" rel="noopener">AI는 쓰는데, 아직 ‘복붙 챗봇(2단계)’에 멈춘 개발자를 위해</a>)에서 AI 에이전트를 업무에 붙일 때 권한 경계를 어떻게 막아야 하는지 다뤘습니다. 그런데 바깥에서는 정반대 방향의 변화도 빠르게 진행되고 있습니다.</p>
+
+      <p>바로 <strong>“해커가 들어오면 막는 방패”</strong>가 아니라, <strong>“해커보다 먼저 내 시스템을 집요하게 뚫어 보고 구멍을 메워 두는 AI”</strong>들의 경쟁입니다. 2026년 12월 16일 구글이 <strong>제미나이 티타늄(Gemini Titanium)</strong>을 공개하면서, 이제 Anthropic·OpenAI·구글 3사가 모두 일반 사용자에게는 숨겨 둔 <strong>보안 전용 폐쇄형 모델 3파전</strong>이 완성됐습니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="num">①</span>
+        <span class="t">방패가 아니라 ‘아군 전용 창’으로 바뀌는 보안</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_point1.png" alt="1절 카드 — 방패가 아니라 먼저 뚫어 보는 아군 전용 창. 취약점 발굴 → 실제 침투 검증 → 보안 패치 작성 3단계와 이중용도 리스크" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>흔히 ‘사이버 보안 AI’라고 하면 실시간으로 공격을 탐지하고 막는 방화벽 같은 모습을 떠올립니다. 하지만 최근 빅테크 3사가 내놓는 전용 보안 모델의 핵심 역할은 조금 달라요.</p>
+
+      <ul>
+        <li><strong>취약점 발굴</strong>: 거대한 코드베이스나 네트워크에서 아직 알려지지 않은 보안 구멍(제로데이 취약점)을 먼저 찾아냅니다.</li>
+        <li><strong>실제 침투 검증</strong>: 찾은 구멍이 이론상 문제가 아니라 실제로 뚫리는 취약점인지 모의 해킹(익스플로잇)으로 확인합니다.</li>
+        <li><strong>보안 패치 작성</strong>: 원인을 추적해 기존 기능을 망가뜨리지 않는 수정 패치까지 직접 만듭니다.</li>
+      </ul>
+
+      <p>예전에는 사고가 터진 뒤 수습하고 패치하는 사후 대응이 중심이었다면, 공격자도 AI를 쓰는 요즘은 해커보다 먼저 뚫어 보고 구멍을 메우는 선제 방어로 무게중심이 옮겨 갔습니다.</p>
+
+      <p>이 역할의 본질이 ‘얼마나 잘 뚫느냐’에 있다 보니, <strong>공격 능력이 그대로 해커의 무기가 되는 이중용도(Dual-use) 리스크</strong>가 따라옵니다. 3사 모두 이 모델들을 일반 ChatGPT·Gemini·Claude에 풀지 않고, 엄격한 심사를 통과한 핵심 인프라 운영사·정부·보안 전문 기관에만 열어 두는 것도 그 때문입니다.</p>
+
+      <h2 class="section" id="section-2">
+        <span class="num">②</span>
+        <span class="t">같은 ‘선제 침투’인데 3사 가격·강점은 뭐가 다를까</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_point2.png" alt="2절 카드 — 같은 선제 침투인데 가격도 강점도 갈리는 3사 비교표. Claude Mythos 5.2 $8/$40, GPT-6 Cyber $20/$100, Gemini Titanium $6/$30와 선택 기준" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th><span class="co">Anthropic</span>Claude Mythos 5.2</th>
+              <th><span class="co">OpenAI</span>GPT-6 Cyber</th>
+              <th><span class="co">Google</span>Gemini Titanium</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">출시 흐름</th>
+              <td>2026.04 첫 출시 → 11.09 Mythos 5.2</td>
+              <td>2026.11.05 출시 (GPT-6 Astra 기반)</td>
+              <td>2026.12.16 출시</td>
+            </tr>
+            <tr>
+              <th scope="row">접근 프로그램</th>
+              <td>Project Glasswing / Cyber Verification</td>
+              <td>Daybreak Red</td>
+              <td>Fairwind Beacon</td>
+            </tr>
+            <tr>
+              <th scope="row">API 단가 (1M 토큰)</th>
+              <td>입력 $8 / 출력 $40</td>
+              <td>입력 $20 / 출력 $100</td>
+              <td>입력 $6 / 출력 $30</td>
+            </tr>
+            <tr>
+              <th scope="row">특징</th>
+              <td>보안 전용 카테고리 선도</td>
+              <td>범위 준수(Out-of-scope 차단 99.93~100%) 강조</td>
+              <td>최저 단가 공세 + Wiz·CodeMender 연동</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout sel">
+        <strong>그래서 내 상황엔 뭘 고르나</strong> 대규모 코드베이스 스캔 비용이 중요하면 <strong>Titanium($6/$30)</strong>, 권한 밖 시스템 접근 차단이 최우선이면 <strong>GPT-6 Cyber</strong>, 이미 검증된 보안 인증 생태계를 쓰고 있다면 <strong>Mythos 5.2</strong> 쪽이 먼저 검토됩니다.
+      </div>
+
+      <p>가장 먼저 시장을 연 쪽은 Anthropic(<strong>Claude Mythos 5.2</strong>)이고, OpenAI는 11월에 <strong>GPT-6 Cyber</strong>를 내놓으며 “권한을 주지 않은 외부 서비스는 건드리지 않도록 범위를 지키는 정렬”을 강점으로 내세웠습니다(리눅스 권한 상승 익스플로잇 948건·파이어폭스 미공개 고위험 취약점 81건 검증).</p>
+
+      <h3 class="sub"><span class="t">구글이 판을 흔든 세 가지 숫자</span></h3>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_point3.png" alt="2절 카드 — Gemini Titanium 숫자. 48시간 만에 제로데이 100건+, 크롬 140건, Wiz 15분, 입력 $6·출력 $30" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>여기에 구글이 12월 16일 <strong>Gemini Titanium</strong>으로 뛰어들면서 판을 흔들었습니다.</p>
+
+      <ul>
+        <li><strong>48시간 만에 제로데이 100건 이상</strong>: 출시 전 보안 연구자 5팀에 이틀만 제공했는데 인터넷 주요 시스템에서 미공개 취약점 100건 이상을 찾아냈습니다.</li>
+        <li><strong>크롬 140건 · Wiz 15분</strong>: 크롬(Chromium) C++ 코드베이스에서 경쟁 모델보다 5배 많은 검증 취약점(미공개 140건 포함)을 찾고 97% 이상에서 고품질 패치를 짰으며, Wiz의 모의 해킹 테스트에서는 다른 에이전트가 370시간 넘게 못 찾은 클라우드 우회 경로를 <strong>단 15분 만에</strong> 뚫어냈습니다.</li>
+        <li><strong>파격적인 가격</strong>: 토큰 단가를 입력 $6 / 출력 $30으로 잡아, Mythos 5.2보다 25%, GPT-6 Cyber보다 70% 저렴하게 책정했습니다.</li>
+      </ul>
+
+      <h2 class="section" id="section-3">
+        <span class="num">③</span>
+        <span class="t">한 걸음 물러서서 볼 지점 — 화려한 수치 뒤의 단서</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_point4.png" alt="3절 카드 — 화려한 숫자 뒤 세 가지 단서와 일반 개발팀이 지금 볼 것" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>구글 발표가 화제가 된 만큼, 외신(VentureBeat·machine.net 등)이 짚은 냉정한 단서들도 함께 봐야 합니다.</p>
+
+      <ol>
+        <li><strong>비교 대상의 차이</strong>: 구글이 공개한 일부 패치·취약점 비교표에는 경쟁사의 보안 전용 모델(<code>GPT-6 Cyber</code>·<code>Claude Mythos 5.2</code>) 대신 일반 모델(<code>GPT-6.3 Astra</code>·<code>Claude Fable 5.2</code>)이 들어간 항목이 있어, 보안 전용 3자 간 완전한 동일선상 비교는 아직 더 지켜봐야 합니다.</li>
+        <li><strong>외부 안전 평가·목록 미공개</strong>: 48시간 동안 찾았다는 제로데이 100건 이상은 책임 있는 공개 절차 때문에 세부 목록이 아직 비공개이고, 출시 시점에 독립 제3자의 모델 카드·안전 평가 보고서도 함께 올라오지 않았습니다.</li>
+        <li><strong>일반 개발자와의 거리</strong>: 일반 개발자가 API 키를 발급받아 바로 써 보는 도구가 아닙니다. 다만 구글이 Titanium을 직접 풀기보다 <strong>CodeMender(자동 패치)나 Wiz Red Agent 같은 보안 제품 안에 녹여서</strong> 제공하겠다고 밝힌 만큼, 앞으로는 우리가 쓰는 CI/CD나 보안 스캐너의 뒤편에서 이런 전용 모델들이 먼저 코드를 훑고 패치를 제안하는 형태로 만나게 될 가능성이 큽니다.</li>
+      </ol>
+
+      <h2 class="section" id="closing">
+        <span class="t">그래서 일반 개발팀은 지금 뭘 보면 되나</span>
+      </h2>
+
+      <p>AI가 코드를 짜는 속도만 빨라지는 게 아니라, <strong>코드의 구멍을 찾아 뚫고 메우는 속도도 며칠·몇 주 단위에서 15분·48시간 단위로</strong> 줄어들고 있습니다. 3사의 폐쇄형 보안 AI 경쟁이 커지면서, 개발팀도 이제 ‘뚫린 뒤 대응’보다 ‘배포 전 자동 점검’을 기본값으로 깔아야 하는 흐름이 됐습니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Google DeepMind — <em>Introducing Gemini Titanium for frontier cyber defense</em> (2026-12-16)</span> — <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener">blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/</a></li>
+        <li><span class="src-name">Google Korea Blog — <em>제미나이 티타늄(Gemini Titanium)으로 최첨단 사이버 방어 역량 강화</em> (2026-12-17)</span> — <a href="https://blog.google/intl/ko-kr/company-news/technology/gemini-titanium-frontier-cyber-defense-kr/" target="_blank" rel="noopener">blog.google/intl/ko-kr/company-news/technology/gemini-titanium-frontier-cyber-defense-kr/</a></li>
+        <li><span class="src-name">OpenAI — <em>GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents</em> (2026-11-05)</span> — <a href="https://openai.com/index/introducing-gpt-6-cyber/" target="_blank" rel="noopener">openai.com/index/introducing-gpt-6-cyber/</a></li>
+        <li><span class="src-name">The Deep View — <em>Google makes AI cyber models a three-way race</em> (2026-12-16)</span> — <a href="https://www.thedeepview.com/articles/google-makes-ai-cyber-models-a-three-way-race" target="_blank" rel="noopener">www.thedeepview.com/articles/google-makes-ai-cyber-models-a-three-way-race</a></li>
+        <li><span class="src-name">machine.net — <em>Google's new AI for finding security flaws costs less than OpenAI's and Anthropic's versions</em> (2026-12-17)</span> — <a href="https://machine.net/news/google-gemini-titanium-restricted-cyber-defense-ai-6-dollar-price-undercuts-openai-gpt-6-cyber-anthropic-mythos-self-reported-tests/" target="_blank" rel="noopener">machine.net/news/google-gemini-titanium-restricted-cyber-defense-ai-6-dollar-price-undercuts-openai-gpt-6-cyber-anthropic-mythos-self-reported-tests/</a></li>
+      </ul>
+
+      <p class="article-end">읽어 주셔서 고맙습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: 'assets/01_cover.png',  alt: '표지 — 뚫리고 나서 막던 시대에서 먼저 뚫어 보고 메우는 시대로' },
+    { src: 'assets/02_point1.png', alt: '1절 — 방패가 아니라 먼저 뚫어 보는 아군 전용 창' },
+    { src: 'assets/03_point2.png', alt: '2절 — 3사 가격·강점 비교표와 선택 기준' },
+    { src: 'assets/04_point3.png', alt: '2절 — Gemini Titanium이 찾은 숫자' },
+    { src: 'assets/05_point4.png', alt: '3절 — 화려한 숫자 뒤의 세 가지 단서' }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
