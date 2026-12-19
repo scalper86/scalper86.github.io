@@ -1,0 +1,97 @@
+{
+  "slug": "2026-12-19-sm-survival-1",
+  "category": "dialogue",
+  "date": "2026-12-19",
+  "time": "10:30",
+  "mode": "dialogue",
+  "title": "대화형 글 제목",
+  "short_title": "[2026.12.19] 대화형 글 제목",
+  "summary": "홈 카드에 들어갈 요약입니다.",
+  "description": "meta description 문장입니다.",
+  "eyebrow": "대화형",
+  "kicker": "SM 첫 투입 생존기",
+  "read_time": "읽는 데 약 13분",
+  "tags": ["#SI", "#SM"],
+  "cover": {
+    "file": "cover.png",
+    "alt": "표지 alt 텍스트",
+    "gallery_alt": "표지 — 대화형 글 제목",
+    "width": 1344,
+    "height": 756,
+    "thumb_pos": "50% 45%",
+    "thumb_alt": "홈 썸네일 alt"
+  },
+  "home": {
+    "meta": "2026.12.19 (토) · 대화형 · SM 첫 투입 생존기",
+    "title": "대화형 글 제목",
+    "thumb_pos": "50% 45%"
+  },
+  "lead_blocks": [
+    {"type": "narration", "text": "첫 투입 나흘째, 점심을 먹다가 선배군에게 털어놓는 자리입니다."},
+    {
+      "type": "dialog",
+      "lines": [
+        {"who": "후배군", "text": "선배님, 인수인계를 받았냐니까 계정이랑 소스 폴더가 전부래요."},
+        {"who": "선배군", "text": "…폴더 열어 보긴 했어?"}
+      ]
+    },
+    {
+      "type": "slide",
+      "tag": "📌 장표 1",
+      "title": "오늘 볼 것",
+      "groups": [
+        {"label": "1부 · 소스 역추적 5단계", "list_type": "num", "items": [
+          "화면 URL·배치로 진입점 찾기",
+          "상태코드가 생기고 바뀌는 곳 따라가기"
+        ]},
+        {"label": "2부 · 현업 소통 4가지", "list_type": "plain", "items": [
+          "사건 1건으로 묻기 · 현업 용어로 통역"
+        ]}
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "heading": {"num": "1부", "title": "소스 역추적, 다섯 단계", "id": "part-1"},
+      "blocks": [
+        {"type": "step", "no": "①", "title": "코드 위에서부터 말고, 화면 URL 하나에서 시작하기", "id": "step-1"},
+        {
+          "type": "dialog",
+          "lines": [
+            {"who": "선배군", "text": "첫째 단계. 코드를 위에서부터 읽지 마."},
+            {"who": "후배군", "text": "화면이 수십 개인데요?"},
+            {"who": "선배군", "text": "그래서 하나야. 제일 자주 문의가 오는 화면부터."}
+          ]
+        },
+        {"type": "callout", "title": "실무 체크포인트", "text": "운영 DB에는 SELECT만."},
+        {"type": "step", "no": "②", "title": "상태코드: `status=3`이 어디서 생기고 어디로 가는지", "id": "step-2"},
+        {
+          "type": "example",
+          "title": "한글 에러사전 한 줄 예시",
+          "note": "이름과 값은 예시입니다",
+          "paragraphs": ["현업 말 \"보류\" · 화면 문구 \"처리보류\" · 코드 `STATUS=3`"]
+        }
+      ]
+    },
+    {
+      "heading": {"num": "마무리", "title": "오너는 아는 걸 남기는 사람", "id": "wrap-up"},
+      "blocks": [
+        {
+          "type": "dialog",
+          "lines": [
+            {"who": "후배군", "text": "정리하면 다섯 단계네요."},
+            {"who": "선배군", "text": "오너는 다 아는 사람이 아니라, 아는 걸 남기는 사람이야."}
+          ]
+        },
+        {"type": "slide", "tag": "📌 장표 2", "title": "첫 달에 남길 것",
+         "groups": [{"list_type": "chk", "items": ["□ 한글 에러사전", "□ 위험 신호 노트"]}],
+         "note": "모르는 건 적어 두면 다음 사람의 지도가 된다"}
+      ]
+    }
+  ],
+  "sources_heading": "참고한 현장 기록",
+  "sources": [
+    {"name": "출처 기관, \"문서 제목\", 2026-12-08", "url": "https://example.com/source"}
+  ],
+  "article_end": "읽어 주셔서 고맙습니다."
+}

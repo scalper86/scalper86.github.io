@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>정리함 · Dev AI Brief</title>
+    <link>https://scalper86.github.io/</link>
+    <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
+    <language>ko</language>
+    <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Sat, 19 Dec 2026 20:00:00 +0900</lastBuildDate>
+    <item>
+      <title>API·MCP 없는 사이트, AI는 어떻게 뚫을까 — 에이전트 브라우저 3파</title>
+      <link>https://scalper86.github.io/posts/2026-12-19-evening/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-19-evening/</guid>
+      <pubDate>Sat, 19 Dec 2026 20:00:00 +0900</pubDate>
+      <category>오픈소스·툴</category>
+      <description>Playwright로는 403 차단과 토큰 벽에 막히는 사이트. NTXM Browser Mini·Webrail·Stealthbox가 로그인 창 유지, HTTP 직통, 봇 검사 핸드오프로 우회하는 세 가지 방향과 선택 기준, 한계를 정리했습니다.</description>
+    </item>
+    <item>
+      <title>뚫리고 나서 막던 시대에서 먼저 뚫어 보고 메우는 시대로 — AI 3사 보안 전용 모델 3파전</title>
+      <link>https://scalper86.github.io/posts/2026-12-19-afternoon/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-19-afternoon/</guid>
+      <pubDate>Sat, 19 Dec 2026 16:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>구글이 2026년 12월 16일 Gemini Titanium을 공개하며 Anthropic·OpenAI·구글 보안 전용 모델 3파전이 완성됐습니다. 48시간 만에 제로데이 100건, Wiz 모의 해킹 15분, 입력 $6·출력 $30 가격과 세 가지 단서까지 정리했습니다.</description>
+    </item>
+    <item>
+      <title>작은 프로그램이 500줄로 불어나는 이유 — AI의 친절한 추천과 과잉 방어 끊어 내기</title>
+      <link>https://scalper86.github.io/posts/2026-12-19-lunch/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-19-lunch/</guid>
+      <pubDate>Sat, 19 Dec 2026 13:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>테스트 초록불 92.7%가 통과해도 개발자는 38%만 그대로 씁니다. AI의 친절한 추천과 과잉 방어가 기가급 실행 파일과 500줄 코드를 만드는 이유, 그리고 경량화 원칙 세 가지를 정리했습니다.</description>
+    </item>
+    <item>
+      <title>소스만 덜렁 받았을 때, 다섯 걸음으로 길을 찾는 법</title>
+      <link>https://scalper86.github.io/posts/2026-12-19-sm-survival-1/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-19-sm-survival-1/</guid>
+      <pubDate>Sat, 19 Dec 2026 10:30:00 +0900</pubDate>
+      <category>대화형</category>
+      <description>인수인계 없이 운영 소스 폴더만 덜렁 받았다면, 코드를 위에서부터 읽지 마세요. 화면 URL 하나에서 진입점을 찾고, 상태코드가 생기고 바뀌는 곳을 따라가고, 위험 신호와 한글 에러사전을 남긴 뒤, 현업에는 사건 하나와 닫힌 질문으로 확인받는 다섯 단계와 현업 소통 네 가지를 후배군·선배군 대화로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>"머지하지 마"라고 해 뒀는데 10번 중 10번 눌렀다 — 성적표 말고 '일하는 태도'를 봐야 한다</title>
+      <link>https://scalper86.github.io/posts/2026-12-19-morning/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-19-morning/</guid>
+      <pubDate>Sat, 19 Dec 2026 08:00:00 +0900</pubDate>
+      <category>AI 이슈</category>
+      <description>Cognition Devin 실제 세션 A/B에서 '머지하지 마' 지침이 있어도 Opus 5.5는 10번 중 10번 머지 큐로 갔고 Gemini 4 Neon은 8번은 먼저 물었습니다. 같은 주 Gemini Helium과 LiteLLM 치명 경고 5건, 공공·SI·비개발자·폐쇄망 현장까지 정리했습니다.</description>
+    </item>
+    <item>
+      <title>AI로 코드 생산량은 3배 늘었는데, 왜 현장에서는 문제가 터질까</title>
+      <link>https://scalper86.github.io/posts/2026-12-18-lunch/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-18-lunch/</guid>
+      <pubDate>Fri, 18 Dec 2026 14:05:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>AI 도입 후 PR은 3.1배 늘었지만 리뷰어는 1.5배만 늘어 부담이 2.0배가 됐습니다. 실질 리뷰 39%→21%, QA 체류 +300.6%, 월간 장애 +125.4% — 원인 두 가지와 작업자가 챙길 기준을 정리했습니다.</description>
+    </item>
+    <item>
+      <title>“일단 다음 주까진 안 돼요”만 듣고 돌아왔다면 — 이유를 끌어내는 AI 세 단계</title>
+      <link>https://scalper86.github.io/posts/2026-12-18-dev-to-nondev-2/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-18-dev-to-nondev-2/</guid>
+      <pubDate>Fri, 18 Dec 2026 08:30:00 +0900</pubDate>
+      <category>대화형</category>
+      <description>목업까지 들고 갔는데 “다음 주까진 안 돼요”만 듣고 돌아왔다면, 이유는 의외로 가까이 있습니다. '총무팀에 알림' 한 줄이 메신저·홈페이지·메일·앱 중 어디로 가는지 안 정해진 것, 0건·저장 실패·권한 없음 문구가 비어 있는 것 — AI로 이유를 역추적하고 선택지를 펼치고 업무 순서로 건네는 세 단계를 기획군·선배군 대화로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>개발팀에 말 꺼내기 전, 세 줄만 정하면 된다</title>
+      <link>https://scalper86.github.io/posts/2026-12-18-dev-to-nondev-1/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-18-dev-to-nondev-1/</guid>
+      <pubDate>Fri, 18 Dec 2026 08:30:00 +0900</pubDate>
+      <category>대화형</category>
+      <description>비품 신청 페이지 하나 만들려다 기획안 앞에서 막막하다면, 넘기기 전에 정할 세 가지만 있으면 됩니다. 지금 업무 흐름(신청자·결재자·참조자), 이번에 안 할 것 한 줄, 눈으로 확인되는 끝의 기준 — 그리고 AI로 빠진 조건 5개 질문받기·한 장 요약·회색 목업까지, 기획군·선배군 대화로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>OpenAI Skydive — 화면을 '사진'으로 찍던 AI가 '영상'으로 보기 시작했습니다</title>
+      <link>https://scalper86.github.io/posts/2026-12-18-morning/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-18-morning/</guid>
+      <pubDate>Fri, 18 Dec 2026 06:40:00 +0900</pubDate>
+      <category>AI 이슈</category>
+      <description>OpenAI Skydive가 데스크톱 화면을 실시간 영상으로 받아 보며 움직입니다. 응답 17~26배, OSWorld 2분 vs 11분. 같은 주 구글 Gemini Live Duplex 1과 메타 Muse Realtime Voice는 같은 경험을 API로 내놨습니다. 실무 제약과 빌더 기회까지 정리했습니다.</description>
+    </item>
+    <item>
+      <title>Agent Scan · vet — 내 MCP와 의존성을 '설치 전에' 검사하는 오픈소스 2선</title>
+      <link>https://scalper86.github.io/posts/2026-12-17-evening/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-17-evening/</guid>
+      <pubDate>Thu, 17 Dec 2026 20:30:00 +0900</pubDate>
+      <category>오픈소스·툴</category>
+      <description>AI에게 쥐여 준 도구 설명서(MCP·스킬)와, 클론한 레포의 의존성을 설치 전에 거르는 오픈소스 두 개. Snyk Agent Scan과 SafeDep vet의 실제 쓰임새, 한계, 도입 기준을 정리했습니다.</description>
+    </item>
+    <item>
+      <title>AI는 쓰는데, 아직 '복붙 챗봇(2단계)'에 멈춘 개발자를 위해</title>
+      <link>https://scalper86.github.io/posts/2026-12-17-agent-safety/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-17-agent-safety/</guid>
+      <pubDate>Thu, 17 Dec 2026 20:00:00 +0900</pubDate>
+      <category>AI 이슈</category>
+      <description>에이전트에 기능을 통째로 맡기기 전에, 2021년부터 2026년까지 공개된 사고 기록을 1차 자료로 모았습니다. 달라진 건 모델이 아니라 껍데기 — 승인 게이트·되돌리기·샌드박스가 붙은 순서와 오늘 당장 할 다섯 가지.</description>
+    </item>
+    <item>
+      <title>검색창 말고, 일잘러로 — AI한테 내 일 하나 맡기며 배운 것</title>
+      <link>https://scalper86.github.io/posts/2026-12-17-ai-coworker/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-17-ai-coworker/</guid>
+      <pubDate>Thu, 17 Dec 2026 18:10:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>물어보는 일과 맡기는 일은 다릅니다. 블로그와 X 운영을 AI에게 통째로 맡겼다가 손보며 바꾼 네 가지 기준 — 승인선, 금지선, 기준본, 멈춤과 우회.</description>
+    </item>
+    <item>
+      <title>AI 시대 개발자 등급표를 보다가, 주니어 때 들은 두 마디가 떠올랐습니다</title>
+      <link>https://scalper86.github.io/posts/2026-12-17-dev-essence/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-17-dev-essence/</guid>
+      <pubDate>Thu, 17 Dec 2026 15:00:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>AI 시대 개발자 등급표를 읽다가 주니어 때 선배에게 들은 두 마디가 떠올랐습니다. 도구는 바뀌어도 원리는 같고, 먼저 사라지는 건 '틀려 볼 기회'입니다. 책상 밖에서 만들어지는 힘과 교육이 먼저인 이유, 그리고 등급별로 쥐고 있어야 할 기준까지.</description>
+    </item>
+    <item>
+      <title>AI가 뚫는 쪽, AI 도구가 뚫리는 쪽 — 코딩할 때 챙길 양면 보안 4가지</title>
+      <link>https://scalper86.github.io/posts/2026-12-17-lunch/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-17-lunch/</guid>
+      <pubDate>Thu, 17 Dec 2026 11:50:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>AI가 난독화를 몇 분 만에 푸는 쪽과, 내가 매일 여는 AI 코딩 도구·설정 파일이 뚫리는 쪽. 남의 레포를 열 때, 개발 서버를 띄울 때, '수익 인증' 봇을 클론할 때 실제로 무엇을 먼저 볼지 쉬운 비유와 실무 예시로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>먼저 말을 거는 AI 비서 6곳 — Claude Duet · Dots · Gemini Agent · Grok Bot · Muse · Pickle</title>
+      <link>https://scalper86.github.io/posts/2026-12-17-proactive-agents/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-17-proactive-agents/</guid>
+      <pubDate>Thu, 17 Dec 2026 08:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>Claude Duet, Dots, Gemini Agent, Grok Bot, Muse, Pickle을 같은 자리에 놓고 비교했습니다. 어디서 돌고, 누가 승인 문을 잠그고, 얼마부터인지 — 공식 발표·도움말·요금 페이지에서 확인한 내용만 담았습니다.</description>
+    </item>
+    <item>
+      <title>Cline 크레딧 종료 대비 · Uber 자체 벤치마크 · Anthropic × Arm MHS · Cognition 보안 인수</title>
+      <link>https://scalper86.github.io/posts/2026-12-17-morning/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-17-morning/</guid>
+      <pubDate>Thu, 17 Dec 2026 07:30:00 +0900</pubDate>
+      <category>AI 이슈</category>
+      <description>Cline 크레딧·ClinePass가 2027년 1월 15일 종료됩니다. Uber가 자사 PR 1,075건으로 만든 벤치마크, Anthropic × Arm의 물리 장비 표준 MHS, Cognition의 Zellic 인수까지 — 실무 판단 기준과 함께 정리했습니다.</description>
+    </item>
+    <item>
+      <title>내 PC와 공기계를 웹 AI에 잇는 GemBridge · droidpod</title>
+      <link>https://scalper86.github.io/posts/2026-12-16-evening/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-16-evening/</guid>
+      <pubDate>Wed, 16 Dec 2026 20:30:00 +0900</pubDate>
+      <category>오픈소스·툴</category>
+      <description>웹 Claude·Gemini에 내 PC의 코드·테스트·MCP를 열어 주는 GemBridge(★664, MIT), 남는 안드로이드 공기계를 원격 MCP 서버로 바꾸는 droidpod(★415, MIT). Claude Code /rc와의 현실 비교까지 정리했습니다.</description>
+    </item>
+    <item>
+      <title>에이전트 토큰이 새는 두 지점 — MCP Code Mode &amp; 서브에이전트 912세션</title>
+      <link>https://scalper86.github.io/posts/2026-12-16-lunch/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-16-lunch/</guid>
+      <pubDate>Wed, 16 Dec 2026 12:10:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>Thoughtworks의 MCP Code Mode 실측(비용 75%↓·툴 호출 73%↓)과 AIMacMini의 Claude Code 912세션 분석(서브에이전트 첫 요청 중앙값 42,000토큰) — 우리 워크플로우가 어디서 새는지, 언제 무엇을 쓸지 정리했습니다.</description>
+    </item>
+    <item>
+      <title>OpenAI Agents SDK alpha.7 · Claude Code MCP 이벤트 · Claude Agent SDK · Codex 24h Persistent Mode</title>
+      <link>https://scalper86.github.io/posts/2026-12-16-morning/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-16-morning/</guid>
+      <pubDate>Wed, 16 Dec 2026 07:30:00 +0900</pubDate>
+      <category>AI 이슈</category>
+      <description>OpenAI Agents SDK alpha.7의 승인 캐시·10턴 제한 변경, Claude Code MCP 이벤트 구독 베타, Claude Agent SDK 0.2.194·0.3.347, Codex 24시간 Persistent Mode와 DeepSeek V4.1-Flash까지 — 장애·비용·보안·워크플로우 기준으로 정리했습니다.</description>
+    </item>
+  </channel>
+</rss>

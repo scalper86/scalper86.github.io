@@ -1,0 +1,53 @@
+{
+  "slug": "2026-12-19-lunch",
+  "category": "insight",
+  "date": "2026-12-19",
+  "time": "13:30",
+  "title": "[2026.12.19] 점심 AI 인사이트 — 헤드라인 — 부제",
+  "short_title": "[2026.12.19] 점심 AI 인사이트 — 헤드라인",
+  "summary": "홈 카드에 들어갈 한두 문장 요약입니다.",
+  "description": "meta description 문장입니다.",
+  "og_description": "og:description 문장입니다.",
+  "twitter_description": "twitter:description 문장입니다.",
+  "eyebrow": "점심 인사이트",
+  "kicker": "인사이트 4단",
+  "read_time": "읽는 데 약 9분",
+  "tags": ["#인사이트", "#AI개발"],
+  "cover": {
+    "file": "01_cover.png",
+    "alt": "표지 이미지 alt 텍스트",
+    "gallery_alt": "표지 — 헤드라인",
+    "width": 1080,
+    "height": 1350,
+    "thumb_pos": "50% 30%",
+    "thumb_alt": "홈 썸네일 alt 텍스트"
+  },
+  "home": {
+    "meta": "2026.12.19 (토) · 점심 인사이트 · 인사이트 4단",
+    "title": "홈 카드 제목",
+    "summary": "홈 카드 요약",
+    "thumb_pos": "50% 30%",
+    "thumb_alt": "홈 썸네일 alt"
+  },
+  "lead_md": "첫 문단 리드 마크다운입니다. **핵심 수치**를 여기 넣어도 됩니다.",
+  "sections": [
+    {
+      "num": "①",
+      "title": "첫 절 제목",
+      "id": "section-1",
+      "card": {"file": "02_point1.png", "alt": "1절 카드 alt", "caption": "탭하면 크게 볼 수 있어요"},
+      "md": "본문 문단입니다.\n\n### 소제목\n\n- 항목 하나\n- 항목 둘\n\n> **[실무 체크포인트]** 체크포인트 문장입니다.\n\n**원문:** [출처 제목](https://example.com/source)"
+    },
+    {
+      "num": "②",
+      "title": "둘째 절 제목",
+      "id": "section-2",
+      "card": {"file": "03_point2.png", "alt": "2절 카드 alt"},
+      "md": "표와 인용 예시입니다.\n\n| 구분 | A | B |\n|---|---|---|\n| 수치 | 78% | 38% |\n\n> \"인용문입니다.\""
+    }
+  ],
+  "sources": [
+    {"name": "출처 기관, *문서 제목* (2026-12-18)", "url": "https://example.com/source"}
+  ],
+  "article_end": "읽어 주셔서 고맙습니다."
+}

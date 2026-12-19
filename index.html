@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>정리함 · Dev AI Brief</title>
-<meta name="description" content="개발자·빌더를 위한 AI 이슈를 매일 아침·점심·저녁 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.">
+<meta name="description" content="아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.">
 <meta name="theme-color" content="#0B1120">
 <meta property="og:type" content="website">
 <meta property="og:title" content="정리함 · Dev AI Brief">
-<meta property="og:description" content="개발자·빌더를 위한 AI 이슈를 매일 아침·점심·저녁 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.">
+<meta property="og:description" content="아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.">
 <meta property="og:url" content="https://scalper86.github.io/">
 <meta property="og:image" content="https://scalper86.github.io/posts/2026-12-19-morning/assets/01_cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@DevScalper">
 <meta name="twitter:title" content="정리함 · Dev AI Brief">
-<meta name="twitter:description" content="개발자·빌더를 위한 AI 이슈를 매일 아침 정리합니다.">
+<meta name="twitter:description" content="아침 AI 이슈부터 저녁 오픈소스·툴까지, 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다.">
 <meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-19-morning/assets/01_cover.png">
 <meta name="google-site-verification" content="Oz0gKBtYRwfvqKTNN3eIlsIy3t9blNzIO8LfQz02k0o">
+<link rel="alternate" type="application/rss+xml" title="정리함 · Dev AI Brief RSS" href="https://scalper86.github.io/feed.xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -26,6 +27,7 @@
     <a class="brand" href="./">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
     <nav class="head-links">
       <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+      <a href="feed.xml" title="RSS 피드">RSS</a>
     </nav>
   </div>
 </header>
@@ -34,23 +36,38 @@
   <section class="hero">
     <div class="wrap">
       <span class="kicker">Daily AI Brief for Builders</span>
-      <h1>매일 아침,<br>개발자에게 실제로<br><span class="accent">영향 있는 AI 이슈</span>만.</h1>
+      <h1>아침 이슈부터<br>저녁 오픈소스까지,<br><span class="accent">하루 다섯 번</span>의 AI.</h1>
       <hr class="rule-cyan">
       <p class="lead">
-        코딩 에이전트, 모델 비용, MCP·표준, 보안. 뉴스만 옮기지 않고
-        <strong>“내 작업에서 언제 쓰고, 언제 안 써도 되는지”</strong>까지 정리합니다.
+        아침 AI 이슈 · 사내 대화형 시리즈 · 실무 인사이트 · 기획 포스팅 · 저녁 오픈소스·툴.
+        뉴스만 옮기지 않고 <strong>“내 작업에서 언제 쓰고, 언제 안 써도 되는지”</strong>까지 정리합니다.
         매일 아침 브리핑은 <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X(@DevScalper)</a>에도 이슈별로 올라갑니다.
       </p>
+      <ol class="day-flow" aria-label="하루 다섯 단계 흐름">
+        <li>아침 AI 이슈</li>
+        <li>사내 대화형 시리즈</li>
+        <li>실무 인사이트</li>
+        <li>기획 포스팅</li>
+        <li>저녁 오픈소스·툴</li>
+      </ol>
     </div>
   </section>
 
   <div class="wrap">
-    <div class="filters" role="group" aria-label="카테고리 필터">
-      <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
-      <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI 이슈</button>
-      <button class="chip" type="button" data-filter="insight" aria-pressed="false">인사이트</button>
-      <button class="chip" type="button" data-filter="oss" aria-pressed="false">오픈소스</button>
+    <div class="filter-bar">
+      <div class="filters" role="group" aria-label="카테고리 필터">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI 이슈</button>
+        <button class="chip" type="button" data-filter="dialogue" aria-pressed="false">대화형</button>
+        <button class="chip" type="button" data-filter="insight" aria-pressed="false">인사이트</button>
+        <button class="chip" type="button" data-filter="oss" aria-pressed="false">오픈소스</button>
+      </div>
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="search-input" placeholder="제목·요약·태그·날짜 검색" aria-label="글 검색" autocomplete="off" spellcheck="false">
+      </div>
     </div>
+    <p class="result-count" id="result-count" aria-live="polite">전체 19편</p>
 
     <section class="posts" id="posts" aria-label="글 목록">
 
@@ -84,7 +101,7 @@
         </div>
       </a>
 
-      <a class="post-card" href="posts/2026-12-19-sm-survival-1/" data-category="insight">
+      <a class="post-card" href="posts/2026-12-19-sm-survival-1/" data-category="dialogue">
         <div class="thumb"><img src="posts/2026-12-19-sm-survival-1/assets/cover.png" alt="메신저에서 후배군(강아지)과 선배군(부엉이)이 주고받는 커버 — 소스만 덜렁 받았을 때, 다섯 걸음으로 길을 찾는 법" loading="lazy" style="object-position:50% 45%"></div>
         <div class="body">
           <div class="meta">2026.12.19 (토) · 대화형 · SM 첫 투입 생존기</div>
@@ -114,7 +131,7 @@
         </div>
       </a>
 
-      <a class="post-card" href="posts/2026-12-18-dev-to-nondev-2/" data-category="insight">
+      <a class="post-card" href="posts/2026-12-18-dev-to-nondev-2/" data-category="dialogue">
         <div class="thumb"><img src="posts/2026-12-18-dev-to-nondev-2/poster.png" alt="밤 카페에서 고민하는 기획군(여우)과 노트를 짚어 주는 선배군(부엉이) — 이유를 끌어내는 AI 세 단계" loading="lazy" style="object-position:50% 45%"></div>
         <div class="body">
           <div class="meta">2026.12.18 (금) · 아침 인사이트 · 기획군·선배군 EP.02</div>
@@ -134,7 +151,7 @@
         </div>
       </a>
 
-      <a class="post-card" href="posts/2026-12-18-dev-to-nondev-1/" data-category="insight">
+      <a class="post-card" href="posts/2026-12-18-dev-to-nondev-1/" data-category="dialogue">
         <div class="thumb"><img src="posts/2026-12-18-dev-to-nondev-1/poster.png" alt="퇴근 후 카페에서 마주 앉은 기획군(여우)과 선배군(부엉이) — 개발팀에 말 꺼내기 전 세 줄만 정하면 된다" loading="lazy" style="object-position:50% 45%"></div>
         <div class="body">
           <div class="meta">2026.12.18 (금) · 아침 인사이트 · 기획군·선배군 EP.01</div>
@@ -245,7 +262,7 @@
       </a>
 
     </section>
-    <p class="empty-note">이 카테고리의 글은 아직 없습니다.</p>
+    <p class="empty-note">조건에 맞는 글이 없습니다.</p>
 
     <!-- 애드센스 자리: AdSense 승인 후 이 주석을 지우고 아래 div에 <script async ...> 광고 단위를 넣으세요. -->
     <div class="ad-slot" data-ad-slot="home-bottom" aria-hidden="true">AD</div>
@@ -255,33 +272,65 @@
 <footer class="site-foot">
   <div class="wrap">
     <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
-    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a> · <a href="feed.xml" title="RSS 피드">RSS</a></span>
   </div>
 </footer>
 
 <script>
 (function () {
   var chips = document.querySelectorAll('.chip');
-  var cards = document.querySelectorAll('.post-card');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.post-card'));
   var list = document.getElementById('posts');
-  function apply(filter) {
+  var search = document.getElementById('search-input');
+  var countEl = document.getElementById('result-count');
+  var emptyNote = document.querySelector('.empty-note');
+  var activeFilter = 'all';
+  // 제목·요약·태그·날짜 텍스트를 카드마다 검색용으로 캐시
+  var texts = cards.map(function (card) {
+    return card.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+  });
+
+  function apply() {
+    var rawQuery = search ? search.value.trim() : '';
+    var tokens = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
     var shown = 0;
-    cards.forEach(function (card) {
-      var hit = filter === 'all' || card.getAttribute('data-category') === filter;
+    cards.forEach(function (card, i) {
+      var catHit = activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
+      var textHit = tokens.every(function (t) { return texts[i].indexOf(t) !== -1; });
+      var hit = catHit && textHit;
       card.style.display = hit ? '' : 'none';
       if (hit) shown++;
     });
     list.classList.toggle('empty', shown === 0);
     chips.forEach(function (c) {
-      c.setAttribute('aria-pressed', String(c.getAttribute('data-filter') === filter));
+      c.setAttribute('aria-pressed', String(c.getAttribute('data-filter') === activeFilter));
     });
+    if (countEl) {
+      countEl.textContent = (activeFilter === 'all' && !tokens.length)
+        ? '전체 ' + cards.length + '편'
+        : cards.length + '편 중 ' + shown + '편 표시';
+    }
+    if (emptyNote) {
+      if (tokens.length && activeFilter !== 'all') {
+        emptyNote.textContent = '선택한 카테고리에서 “' + rawQuery + '” 검색 결과가 없습니다. 다른 검색어를 입력하거나 “전체”로 바꿔 보세요.';
+      } else if (tokens.length) {
+        emptyNote.textContent = '“' + rawQuery + '”에 맞는 글이 없습니다. 다른 검색어로 찾아보세요.';
+      } else {
+        emptyNote.textContent = '이 카테고리의 글은 아직 없습니다.';
+      }
+    }
   }
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
-      apply(chip.getAttribute('data-filter'));
+      activeFilter = chip.getAttribute('data-filter');
+      apply();
     });
   });
-  apply('all');
+  if (search) {
+    search.addEventListener('input', apply);
+    search.addEventListener('search', apply);
+  }
+  apply();
 })();
 </script>
 </body>
