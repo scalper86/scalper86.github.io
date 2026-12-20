@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 20 Dec 2026 20:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <item>
+      <title>Anthropic이 연구를 막은 지 이틀 — 커뮤니티는 라이선스부터 바꿨다</title>
+      <link>https://scalper86.github.io/posts/2026-12-21-morning/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-21-morning/</guid>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 +0900</pubDate>
+      <category>AI 이슈</category>
+      <description>Anthropic이 LLM 사전학습 연구를 막은 지 이틀 만에 800여 저장소가 'NO CLAUDE' 라이선스로 갈아탔습니다. GitHub 이슈에 붙은 가짜 수정 악성코드, OpenAI BSD rank의 Lean 외부 검증, 1Password·Redis CI 침해와 SpannerCG까지 실무 관점으로 정리했습니다.</description>
+    </item>
     <item>
       <title>커버리지 100%인데 버그를 놓치는 테스트 — 일부러 버그를 심는 뮤테이션 테스트 2선</title>
       <link>https://scalper86.github.io/posts/2026-12-20-evening/</link>

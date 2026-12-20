@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.21] 아침 AI 브리핑 — Anthropic이 연구를 막은 지 이틀, 커뮤니티는 라이선스부터 바꿨다 | 정리함</title>
+<meta name="description" content="Anthropic이 LLM 사전학습 연구를 막은 지 이틀 만에 800여 저장소가 &#x27;NO CLAUDE&#x27; 라이선스로 갈아탔습니다. GitHub 이슈에 붙은 가짜 수정 악성코드, OpenAI BSD rank의 Lean 외부 검증, 1Password·Redis CI 침해와 SpannerCG까지 실무 관점으로 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-21-morning/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.21] 아침 AI 브리핑 — Anthropic이 연구를 막은 지 이틀, 커뮤니티는 라이선스부터 바꿨다">
+<meta property="og:description" content="Anthropic 연구 차단 이틀 뒤 &#x27;NO CLAUDE&#x27; 라이선스 확산, GitHub 이슈 가짜 수정 악성코드, OpenAI BSD rank Lean 증명, CI 보안·SpannerCG 현장 브리핑 — 12/21 아침 AI 이슈.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-21-morning/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-21-morning/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-21T08:00:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.21] 아침 AI 브리핑 — Anthropic이 연구를 막은 지 이틀, 커뮤니티는 라이선스부터 바꿨다">
+<meta name="twitter:description" content="Anthropic 연구 차단 이틀 뒤 하루 만에 800여 저장소가 &#x27;NO CLAUDE&#x27; 라이선스로 갈아탔습니다. GitHub 이슈엔 가짜 수정 악성코드, OpenAI는 BSD rank Lean 증명을 올렸습니다. 12/21 아침 정리.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-21-morning/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.21] 아침 AI 브리핑 — Anthropic이 연구를 막은 지 이틀, 커뮤니티는 라이선스부터 바꿨다</h1>
+
+    <div class="post-meta">
+      <span>2026.12.21 (월) 아침 AI 브리핑</span>
+      <span class="sep">·</span>
+      <span>이슈 4건</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI이슈</span>
+        <span class="tag">#AI보안</span>
+        <span class="tag">#오픈소스</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="2026년 12월 21일 아침 AI 브리핑 표지 — Anthropic이 연구를 막은 지 이틀, 커뮤니티는 라이선스부터 바꿨다" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>주말 사이 GitHub 이슈 댓글에 "저도 같은 버그가 났는데 이렇게 하면 해결됐어요"라는 답이 잇달아 달렸습니다. Codex와 Claude Code 이슈에도 붙었고, 버그 리포트에 적힌 오류 문구와 버전 번호를 그대로 인용해 꽤 그럴듯했습니다. 그런데 그 댓글이 시키는 PowerShell 한 줄을 그대로 붙여넣으면 내 컴퓨터를 내주게 됩니다. 실제로 실행하고 "됐는데요, 왜 되는 거죠?"라고 답한 개발자도 나왔고요.</p>
+
+      <p>같은 주말, Anthropic이 18일 밝힌 '다음 Opus부터 LLM 사전학습 연구 차단'을 두고 개발자 커뮤니티는 시장과 정반대로 움직였습니다. Hacker News 상위권은 사흘째 Anthropic 이야기로 채워졌고, 하루 만에 800여 개 저장소가 라이선스부터 'NO CLAUDE'로 바꿨습니다. 그사이 OpenAI는 60년 넘게 풀리지 않은 BSD 추측의 rank 부분을 증명했다는 논문 4편과 Lean 형식 증명을 주말 새벽에 올렸습니다.</p>
+
+      <p>오늘은 ① Anthropic 발표 이틀 뒤의 후폭풍, ② GitHub 이슈 속 가짜 수정 악성코드, ③ AI가 쓴 수학 증명의 외부 검증과 남은 질문, ④ 개발자 기기·CI 보안과 공공·폐쇄망 현장 소식까지 봅니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="num">①</span>
+        <span class="t">Anthropic이 문을 잠근 지 이틀 — 커뮤니티는 라이선스로 응답했다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_issue1.png" alt="① 카드 — Anthropic이 문을 잠근 지 이틀 — 커뮤니티는 라이선스로 응답했다" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>금요일(현지시간 18일) Anthropic이 다음 Opus부터 LLM 사전학습 데이터·토크나이저·아키텍처·옵티마이저·스케일링 연구를 막겠다고 발표했습니다. 차단 범위와 배경은 어제 브리핑에서 다뤘으니, 오늘은 그 뒤 이틀 사이에 실제로 벌어진 일을 봅니다.</p>
+
+      <p><strong>Hacker News 상위권이 사흘째 이 얘기입니다.</strong> 'Anthropic is becoming one of the greatest threats to scientific freedom' 글이 2,808점으로 1위에 올랐고, 'MIT + NO CLAUDE License' 글도 2,058점을 받았습니다. AI 엔지니어 한 명이 X·HN·레드릿 반응 374건을 세어 보니 반대가 291건, 찬성이 8건이었습니다(TechCrunch 인용). 비판의 방향은 비슷했습니다. '경쟁 자체를 안전 문제로 규정해 두면 반경쟁 행동이 전부 안전 조치가 된다'는 데이비드 색스의 말부터, '과학적 자유에 대한 가장 큰 위협'이라는 마크 크레치만의 말까지요.</p>
+
+      <p><strong>하루 만에 등장한 'NO CLAUDE' 라이선스.</strong> 19일 The Shop이 공개한 <strong>MITNC-1.0(MIT + NO CLAUDE License)</strong>은 MIT처럼 누구에게나 사용·수정·배포·판매를 허용하되 <strong>Anthropic PBC와 그 계열사, 대리인, 크롤러, 학습·평가 파이프라인, 제품, 내부 연구 모델</strong>은 제외합니다. 텍스트·데이터 마이닝 권리도 EU DSM 지침 4조 3항까지 짚어 유보했습니다. 라이선스 저장소는 하루 만에 스타 4,000개를 넘었고, 채택 저장소를 모은 awesome-mitnc 목록에는 <strong>하루 만에 807개 저장소</strong>(LICENSE 파일로 확인된 곳 634개, README 등에 선언한 곳 173개)가 올라왔습니다. Claude Code용 에이전트 스킬 모음(first-fluke/oh-my-agent, 스타 1,520개)처럼 아이러니한 사례도 있습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>기존 MIT / Apache-2.0</th><th>MITNC-1.0 (MIT + NO CLAUDE)</th></tr></thead>
+          <tbody>
+            <tr><td>누가 쓸 수 있나</td><td>누구나</td><td>Anthropic과 그 계열·에이전트만 제외</td></tr>
+            <tr><td>OSI 공인 오픈소스인가</td><td>그렇다</td><td>아니다. 특정 집단 차별 금지 조항에 걸려 GitHub에는 "Other"로 표시</td></tr>
+            <tr><td>패키지·법무에 미치는 영향</td><td>표준 SPDX 식별자</td><td><code>LicenseRef-MITNC-1.0</code> 사용자 정의 식별자, 하위 사용자에게 제외 조항 승계, 집행 가능성은 미검증</td></tr>
+            <tr><td>도구에 미치는 영향</td><td>없음</td><td>Claude Code 등 Anthropic 도구가 거부 설정(훅)으로 막힐 수 있음</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 저장소엔 뭘 쓰나.</strong> 개인 프로젝트에서 표명이 목적이고 의존하는 저장소가 없다면 바꿔 볼 수 있지만, 회사·고객에 납품하거나 오픈소스 생태계 호환과 법무 검토가 걸린 저장소라면 기존 MIT·Apache-2.0을 두는 편이 안전합니다. 이미 MITNC로 바뀐 저장소를 의존성으로 쓰고 있다면 LICENSE 파일이 언제 바뀌었는지 확인해 두세요.</p>
+
+      <p><strong>Rattle 저장소에는 라이선스를 바꾸는 PR까지 올라왔습니다.</strong> Anthropic이 17일 공개한 검증 언어 Rattle 저장소에 MITNC-1.0으로 재라이선스하자는 PR이 이어졌습니다. 한 PR은 4만 개가 넘는 파일의 SPDX 헤더를 바꾸면서 <code>.claude/settings.json</code>과 <code>deny-claude-code.sh</code> 훅으로 Claude Code의 도구 호출을 막는 설정까지 넣었습니다. 라이선스는 법적 선언인데, 이번엔 에이전트가 저장소를 읽으면 실제로 거부하는 장치까지 붙기 시작했습니다.</p>
+
+      <p><strong>안전장치가 정상 업무를 막았다는 증언도 나왔습니다.</strong> HN에 'Opus 5.5 refuses to work on any "biology-adjacent" code'라는 글이 1,758점을 받았습니다. 생물의학 연구 포닥이라고 밝힌 작성자는 건강한 기증자 혈액세포 데이터로 딥러닝 모델을 학습해 왔는데, 며칠 전부터 Opus 5.5가 코드를 전혀 손대지 않고 <code>safeguards flagged my session ... Details: [bio]</code>라는 메시지만 띄운다고 적었습니다. 일반적인 생물정보학 도구 개발 과제 제안서도 거부당했고, Fable 5.2는 아직 동작한다고 합니다. 개인 증언이고 Anthropic 확인은 없습니다. 18일 발표와 별개로 생물 관련 안전장치에 걸린 사례로 보이지만, '안전장치가 꺼 버린 작업을 개발자가 어떻게 처리할 것인가'라는 질문은 그대로 남습니다.</p>
+
+      <p><strong>시장은 정반대로 봤습니다.</strong> Anthropic 주가는 18일 <strong>12%</strong> 급등해 시가총액이 처음으로 <strong>2조 달러</strong>를 넘었고, 오늘(21일) 개장 전 나스닥100 지수에 편입됩니다. JP모건은 편입에 따른 ETF 매수 수요를 187억 달러로 어림했습니다. 같은 발표를 놓고 개발자 반응과 투자자 반응이 정확히 갈린 주말이었습니다.</p>
+
+      <h3 class="sub"><span class="t">실무에서 어디에 걸리나</span></h3>
+
+      <ul class="plain">
+        <li><strong>내 저장소 라이선스를 바꾸려 할 때</strong>: 바꾸는 순간 프로젝트는 OSI 기준 '오픈소스'가 아닙니다. 패키지 레지스트리에는 사용자 정의 <code>LicenseRef-MITNC-1.0</code>을 써야 하고, 이 라이선스를 다시 쓰거나 파생한 결과물(학습한 가중치 포함)에도 Anthropic 제외 조항이 따라붙습니다. 사내 법무·고객 계약이 붙은 코드라면 먼저 확인하세요.</li>
+        <li><strong>남이 바꾼 저장소를 의존성으로 쓸 때</strong>: 라이선스 스캔에서 "Other"가 새로 뜬다면 이 라이선스일 수 있습니다. 사내 정책상 걸리는 프로젝트라면 변경 시점을 확인해 두세요.</li>
+        <li><strong>Claude를 업무에 쓸 때</strong>: 18일 차단은 LLM 사전학습 연구가 대상이라 일반 백엔드·웹 개발이나 사내 데이터 분석은 달라지는 게 없습니다. 다만 위 증언처럼 생물·의학처럼 민감한 인접 분야에서 오탐이 날 수 있으니, 이전 모델로 넘기는 fallback이나 다른 제공자 경로를 미리 준비해 두는 편이 안전합니다.</li>
+        <li><strong>바꿀 필요가 없는 경우</strong>: 이번 주에 구독을 옮기거나 라이선스를 갈아엎을 실무 이득은 없습니다. 발표 내용이 내 작업과 직접 이어지는지 먼저 확인하고, 아니면 소음에 반응하지 않아도 됩니다.</li>
+      </ul>
+
+      <ul class="sources">
+        <li><span class="src-name">Anthropic, "Expanding our safeguards on AI research" (2026-12-18)</span> — <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">www.anthropic.com</a></li>
+        <li><span class="src-name">TechCrunch, "Is Anthropic restricting AI research for safety — or to 'kneecap' its competitors?" (2026-12-19)</span> — <a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noopener">techcrunch.com</a></li>
+        <li><span class="src-name">CNBC, "Anthropic to block Claude from being used to pretrain new AI models" (2026-12-20)</span> — <a href="https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html" target="_blank" rel="noopener">www.cnbc.com</a></li>
+        <li><span class="src-name">GitHub, the-shop/mitnc (MITNC-1.0 라이선스 원문)</span> — <a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">github.com/the-shop/mitnc</a></li>
+        <li><span class="src-name">GitHub, manuelpaulo/awesome-mitnc (채택 저장소 807곳 집계, 2026-12-20)</span> — <a href="https://github.com/manuelpaulo/awesome-mitnc" target="_blank" rel="noopener">github.com/manuelpaulo/awesome-mitnc</a></li>
+        <li><span class="src-name">Hacker News, "MIT + NO CLAUDE License (MITNC-1.0)" (2026-12-19)</span> — <a href="https://news.ycombinator.com/item?id=50966598" target="_blank" rel="noopener">news.ycombinator.com/item?id=50966598</a></li>
+        <li><span class="src-name">Hacker News, "Anthropic is becoming one of the greatest threats to scientific freedom" (2026-12-19)</span> — <a href="https://news.ycombinator.com/item?id=50965083" target="_blank" rel="noopener">news.ycombinator.com/item?id=50965083</a></li>
+        <li><span class="src-name">Hacker News, "Tell HN: Opus 5.5 refuses to work on any 'biology-adjacent' code" (2026-12-19)</span> — <a href="https://news.ycombinator.com/item?id=50968353" target="_blank" rel="noopener">news.ycombinator.com/item?id=50968353</a></li>
+        <li><span class="src-name">GitHub, anthropics/rattle PR #365 (MITNC 재라이선스·Claude Code 거부 훅)</span> — <a href="https://github.com/anthropics/rattle/pull/365" target="_blank" rel="noopener">github.com/anthropics/rattle/pull/365</a></li>
+        <li><span class="src-name">Nasdaq, "Nasdaq Announces Annual Reconstitution of the Nasdaq-100 Index" (2026-12-11)</span> — <a href="https://nasdaqinc.gcs-web.com/news-releases/news-release-details/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr" target="_blank" rel="noopener">nasdaqinc.gcs-web.com</a></li>
+        <li><span class="src-name">CNBC, "Anthropic is set to join the Nasdaq-100. The shares should be in demand" (2026-12-18)</span> — <a href="https://www.cnbc.com/2026/12/18/anthropic-is-set-to-join-the-nasdaq-100-the-shares-should-be-in-demand-next-week.html" target="_blank" rel="noopener">www.cnbc.com</a></li>
+      </ul>
+
+      <h2 class="section" id="section-2">
+        <span class="num">②</span>
+        <span class="t">GitHub 이슈의 '친절한 수정 댓글' — Codex·Claude Code에도 PowerShell 악성코드가 붙었습니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_issue2.png" alt="② 카드 — GitHub 이슈의 &#x27;친절한 수정 댓글&#x27; — Codex·Claude Code에도 PowerShell 악성코드가 붙었습니다" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>BleepingComputer가 19일 보도한 내용입니다. 공격자들이 GitHub 버그 리포트 아래에 그 이슈에 맞춘 가짜 수정 댓글을 달고, PowerShell 한 줄을 실행하게 해 악성코드를 심습니다. 이름을 밝히지 않은 연구자 집계로 <strong>악성 댓글 50개, 계정 36개, 저장소 45곳</strong>에서 확인됐습니다. OpenAI Codex(#69311), Anthropic Claude Code(#118635), 3D 프린터 슬라이서 Bambu Studio, 프록시 클라이언트 v2rayN, 오디오 편집기 Audacity(신고 후 삭제)까지 가리지 않습니다.</p>
+
+      <p><strong>댓글이 꽤 정교합니다.</strong> 원래 리포트에 적힌 오류 문자열과 버전 번호를 그대로 인용해 가짜 원인을 지어내고, "나도 같은 증상이었는데 이걸로 해결됐다"고 씁니다. 댓글은 버그 리포트가 올라온 뒤 <strong>38초</strong>(Codex 이슈), <strong>55초</strong>(Bambu Studio) 만에 달리기도 했습니다. 계정은 16일에 새로 만들어졌고요. 중국어로 된 버그 리포트에는 영어로 쓴 댓글이 그 내용과 로그를 정확히 인용하기도 했습니다. 연구자는 댓글이 AI로 생성됐을 가능성을 봤지만 확인되지는 않았습니다.</p>
+
+      <p><strong>그 한 줄이 하는 일.</strong> PowerShell에서 문자열 조각을 이어 붙여 <code>syslog[.]sbs</code> 도메인을 만들고, 받아 온 스크립트를 메모리에서 곧바로 실행합니다. 댓글마다 조각을 다르게 쪼개 검사를 피했습니다. 이 도메인은 PowerShell 요청에만 응답하고, 인코딩된 로더로 135.126.63[.]96에서 ZIP을 받아 Sysinternals의 WinObj인 척하는 <code>runtime.exe</code>를 실행합니다. 최종 페이로드는 아직 확인되지 않았습니다. VirusTotal에서 이 도메인을 잡은 곳은 7곳뿐이고, 구글 세이프 브라우징 등 50곳 넘는 업체가 '이상 없음'으로 평가했습니다.</p>
+
+      <p><strong>실제로 실행한 사람이 나왔습니다.</strong> Claude Code 이슈를 제보한 개발자는 가짜 수정 댓글에 "이거 실행하고 Claude를 재시작했더니 작업 목록이 보입니다. 왜 되는 거죠?"라고 답했습니다. 댓글은 'Claude Desktop을 완전히 닫았다가 다시 여세요'라고 시켰으니, 앱을 재시작하면서 원래 있던 기능이 돌아온 것일 수 있습니다. 해당 스레드는 신고되어 숨김 처리되고 잠겼습니다.</p>
+
+      <h3 class="sub"><span class="t">실무에서 어디에 걸리나</span></h3>
+
+      <ul class="plain">
+        <li><strong>에이전트에게 이슈 댓글을 그대로 맡기지 마세요.</strong> "이 댓글 내용대로 고쳐 줘"라고 하면 악성 명령이 그대로 코딩 에이전트의 도구 호출로 들어갑니다. GitHub 이슈·PR 댓글과 붙여넣은 오류 로그는 모두 외부 입력으로 취급하고, 에이전트가 명령을 실행하기 전에 사람 승인 게이트를 두세요.</li>
+        <li><strong>사람이 읽을 때 확인할 신호</strong>: 계정을 만든 지 며칠 안 됐거나 활동 이력·배지가 없는 경우, 리포트 직후 몇십 초 만에 달린 경우, 내 오류 문구를 그대로 인용하는데 내용이 지나치게 맞춤형인 경우, <code>iex</code>·<code>irm</code>·<code>curl | bash</code>처럼 받아서 바로 실행하는 한 줄을 권하는 경우입니다.</li>
+        <li><strong>이미 실행했다면</strong>: 네트워크를 끊고 깨끗한 기기에서 비밀번호와 API 키·SSH 키·액세스 토큰을 교체하세요. GitHub의 SSH 키·배포 키·인증 앱·보안 로그를 점검하고, Microsoft Defender 오프라인 검사를 돌리세요. 최종 페이로드가 미확인이라 재설치가 더 안전합니다. PowerShell 이력에서 <code>iex</code>, <code>Invoke-Expression</code>, <code>irm</code>을 찾아 실행 여부를 확인하는 방법은 Socket Journal 원문에 정리돼 있습니다.</li>
+        <li><strong>저장소 운영자라면</strong>: GitHub 상호작용 제한의 '기존 사용자로 제한'은 계정 생성 24시간 미만만 막아서 사흘 된 계정에는 통하지 않습니다. '이전 기여자로 제한'은 정상 신규 제보자까지 막습니다. Claude Code 저장소는 신규 계정 댓글에 다운로드·실행 명령이 들어 있으면 자동 숨김하는 공개 워크플로를 돌리고 있지만 <code>curl | bash</code> 형태는 놓친다고 합니다. 숨김은 삭제가 아니어서 펼쳐 볼 수 있고 메일 알림에도 남으니, 삭제한 뒤 계정을 신고하세요.</li>
+      </ul>
+
+      <ul class="sources">
+        <li><span class="src-name">BleepingComputer, "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware" (2026-12-19)</span> — <a href="https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/" target="_blank" rel="noopener">www.bleepingcomputer.com</a></li>
+        <li><span class="src-name">Socket Journal, "GitHub issues spread fake fix malware" (2026-12-20)</span> — <a href="https://socketjournal.com/github-issues-fake-fix-malware/" target="_blank" rel="noopener">socketjournal.com</a></li>
+        <li><span class="src-name">ShiftDelete, "Fake GitHub Fixes on Codex and Claude Code Issues Push Malware" (2026-12-19)</span> — <a href="https://shiftdelete.net/en/fake-github-fixes-codex-claude-code-issues-powershell-malware" target="_blank" rel="noopener">shiftdelete.net</a></li>
+        <li><span class="src-name">GitHub, anthropics/claude-code issue #118635</span> — <a href="https://github.com/anthropics/claude-code/issues/118635" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub, openai/codex issue #69311</span> — <a href="https://github.com/openai/codex/issues/69311" target="_blank" rel="noopener">github.com/openai/codex/issues/69311</a></li>
+      </ul>
+
+      <h2 class="section" id="section-3">
+        <span class="num">③</span>
+        <span class="t">AI가 쓴 800쪽 수학 증명, 외부 검증을 통과했습니다 — 다만 '명세'는 사람 몫입니다</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_issue3.png" alt="③ 카드 — AI가 쓴 800쪽 수학 증명, 외부 검증을 통과했습니다 — 다만 &#x27;명세&#x27;는 사람 몫입니다" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>주말 밤에 조용히 올라온 커밋 하나가 수학·AI 커뮤니티를 흔들었습니다. OpenAI가 19일(현지시간) <code>openai/math</code> 저장소에 네 편의 논문과 Lean 형식 증명을 추가했습니다. 60년 넘게 풀리지 않은 <strong>BSD(Birch and Swinnerton-Dyer) 추측의 rank 부분</strong>을 모든 유리수 위 타원곡선에 대해 증명했다는 내용입니다. 20일 00:31 UTC 커밋, 01:19 UTC PR 머지로 공개됐습니다.</p>
+
+      <p><strong>무엇을 증명했다고 하나.</strong> BSD 추측은 타원곡선의 유리수점이 만드는 rank와 L-함수가 s=1에서 0이 되는 차수가 같다고 예측합니다. 이번 논문 묶음은 그 rank 등호를 유리수 위 모든 타원곡선에 대해 보였다고 주장합니다. 여기에 수체 위 아벨다양체의 Tate–Shafarevich 군 유한성, 유리수 위 타원곡선의 리만 가설, 양의 표수에서 인수의 Tate 추측, 전역 함수체 위 완전한 BSD 공식까지 담고 있습니다. 다만 유리수 위 rank 결과는 <strong>선행 계수(leading coefficient)를 일반적으로 결정하지는 못합니다.</strong> BSD 추측 전체가 풀린 건 아닙니다.</p>
+
+      <p><strong>규모와 주의할 점.</strong> <code>openai/math</code> 저장소에는 이름 없는 OpenAI 내부 모델이 만든 논문이 381개 계열 756편 쌓여 있고, 상위 결과의 약 42%가 Lean으로 형식화됐습니다. README는 결과 하나당 평균 3시간 분량의 추론 컴퓨트를 썼고 약 4,000개 문제를 던졌다고 적었습니다. OpenAI는 이 논문들을 "다듬어진 학술 논문이 아닌 원시 연구 데이터"로 소개하고, 공적은 수학계에 넘긴다고 밝혔습니다. 형식화되지 않은 결과엔 문제가 있을 수 있다고도 합니다. 실제로 지난 10월 7일에는 부호 오류로 논문 3편을 거둬들인 적이 있습니다.</p>
+
+      <p><strong>외부 검증대는 통과했습니다.</strong> MIT의 앤드루 서덜랜드가 직접 Lean 증명을 내보내 격리된 머신(네트워크 차단)에서 검사했습니다. OpenAI가 제시한 도전과제 5개와 그가 BSD 증명에서 뽑아낸 타원곡선 리만 가설 1개, 모두 6개에 대해 <strong>48개 검사가 모두 통과</strong>했습니다. 도전과제마다 내보내기, comparator, 서로 다른 커널 네 종류까지 8개 검사가 돌아 모두 정상 종료됐고, 페이지가 20일 13:19 UTC에 갱신됐습니다. 증명 규모는 모듈 1만 9천 개, 약 294만 줄(코드 226만 줄)입니다(세부 수치는 서덜랜드의 검증 페이지 참고).</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>자연어 논문</th><th>Lean 형식 증명</th></tr></thead>
+          <tbody>
+            <tr><td>무엇을 확인하나</td><td>사람이 읽고 논리 전개를 이해·검토</td><td>정해진 명제를 허용된 공리만으로 기계가 검증</td></tr>
+            <tr><td>무엇을 보장하지 않나</td><td>오류·생략은 사람이 찾아야 함</td><td>그 명제가 저자의 의도와 같다는 것까지는 보장하지 않음</td></tr>
+            <tr><td>현재 상태</td><td>사전출판, 피어리뷰 전. 형식화되지 않은 결과는 문제가 있을 수 있다고 OpenAI도 밝힘</td><td>외부 연구자가 6개 과제, 48개 검사 통과</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 보나.</strong> 사람이 읽는 리뷰는 '우리가 원하는 걸 증명했나'를 보고, 기계 검증은 '정해진 명세대로 증명됐나'를 봅니다. 둘 다 필요할 때는 명세, 즉 무엇을 참으로 인정할지를 사람이 먼저 확정하고 반복 확인은 기계에 맡기세요.</p>
+
+      <p><strong>형식 검증도 명세가 틀리면 버그가 남습니다.</strong> 19일 공개된 글에서는 Anthropic의 검증 언어 Rattle 파서에서 문법 버그 3건이 나왔습니다. 파서가 명세와 맞는다는 증명은 통과했지만, 명세 자체가 저자들이 의도한 것과 조금 달랐다는 겁니다. HN 사용자가 직접 컴파일해 세 버그를 재현했고, 글은 579점을 받았습니다. 형식 검증은 '명세를 지켰다'를 증명할 뿐 '명세가 맞다'를 증명하지는 않는다는 교과서적인 사례입니다.</p>
+
+      <h3 class="sub"><span class="t">실무에서 어디에 걸리나</span></h3>
+
+      <ul class="plain">
+        <li>AI가 코드·테스트·설정·문서를 대신 쓰는 시대에 신뢰의 기준은 '모델이 똑똑하다'에서 '기계가 확인할 수 있는 증거'로 옮겨 가고 있습니다. 어제 점심 인사이트에서 다룬 AI 작성 테스트의 신뢰 문제와 같은 흐름입니다.</li>
+        <li>바로 쓸 수 있는 형태는 이렇습니다. 타입 검사·컴파일러·정적 분석·<code>terraform plan</code>·스키마 검증처럼 결정적인 검사를 파이프라인에 먼저 붙이고, AI가 만든 테스트는 사람이 케이스를 검수한 뒤에 믿으세요. 에이전트가 "완료했다"고 보고하면 diff·로그·검사 결과로 대조하는 절차를 두면 좋습니다.</li>
+        <li>한계도 분명합니다. 오늘 바로 업무에 쓸 도구라기보다 흐름의 신호이고, 사전출판이라 피어리뷰 전입니다. AI가 수학 난제를 풀었다는 소식을 볼 때 무엇을 가정하고 무엇을 확인했는지부터 보는 습관이 필요합니다.</li>
+      </ul>
+
+      <ul class="sources">
+        <li><span class="src-name">GitHub, openai/math 저장소 및 history.md (2026-12-19 family 386)</span> — <a href="https://github.com/openai/math/blob/main/history.md" target="_blank" rel="noopener">github.com/openai/math/blob/main/history.md</a></li>
+        <li><span class="src-name">GitHub, openai/math PR #10 "Add December 19 mathematics manuscripts and Lean formalizations"</span> — <a href="https://github.com/openai/math/pull/10" target="_blank" rel="noopener">github.com/openai/math/pull/10</a></li>
+        <li><span class="src-name">GitHub, openai/math README (생성 방식·규모·주의사항)</span> — <a href="https://github.com/openai/math/blob/main/README.md" target="_blank" rel="noopener">github.com/openai/math/blob/main/README.md</a></li>
+        <li><span class="src-name">GitHub, openai/math lean/docs/386.md (Lean 형식화 범위 문서)</span> — <a href="https://github.com/openai/math/blob/main/lean/docs/386.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">Andrew Sutherland (MIT), "Lean exports of OpenAI's proofs of weak BSD and related results" (2026-12-20 갱신)</span> — <a href="https://math.mit.edu/~drew/openai-bsd/" target="_blank" rel="noopener">math.mit.edu/~drew/openai-bsd/</a></li>
+        <li><span class="src-name">Retraction Watch, "OpenAI withdraws three preprints a day after releasing 722 manuscripts" (2026-10-08)</span> — <a href="https://retractionwatch.com/2026/10/08/openai-withdraws-preprints-722-manuscripts-unsolved-math-problems/" target="_blank" rel="noopener">retractionwatch.com</a></li>
+        <li><span class="src-name">Hacker News, alphaxiv "The rank conjecture of Birch and Swinnerton-Dyer..." 토론 (2026-12-20)</span> — <a href="https://news.ycombinator.com/item?id=50972208" target="_blank" rel="noopener">news.ycombinator.com/item?id=50972208</a></li>
+        <li><span class="src-name">Modestas Valauskas, "Three bugs in Anthropic's verified Rattle parser" (2026-12-19)</span> — <a href="https://modulovalue.com/blog/bugs-in-a-verified-parser/" target="_blank" rel="noopener">modulovalue.com</a></li>
+        <li><span class="src-name">Hacker News, "Three bugs in Anthropic's verified Rattle parser" (2026-12-18)</span> — <a href="https://news.ycombinator.com/item?id=50958822" target="_blank" rel="noopener">news.ycombinator.com/item?id=50958822</a></li>
+      </ul>
+
+      <h2 class="section" id="section-4">
+        <span class="num">④</span>
+        <span class="t">현장 브리핑 — 개발자 기기·CI를 노린 공격, 코딩 에이전트 토큰값, 공공·폐쇄망의 두 장면</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_issue4.png" alt="④ 카드 — 현장 브리핑 — 개발자 기기·CI를 노린 공격, 코딩 에이전트 토큰값, 공공·폐쇄망의 두 장면" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <h3 class="sub"><span class="t">가짜 채용 과제로 뚫린 1Password와, GitHub 계정으로 CI 시크릿을 털린 Redis</span></h3>
+
+      <p>1Password는 지난주 공개한 사고 보고서에서 회사 리눅스 기기를 순차적으로 없애기로 했습니다. 11월 14일 한 개발자가 링크드인에서 온 가짜 리크루터의 코딩 과제를 개인 PC에서 실행했고, 공격자는 기존 SSH 연결을 타고 사내 리눅스 기기로 넘어갔습니다. 이 기기엔 필수 보안 도구가 다 깔려 있지 않았습니다. 17일 GitHub 인증 토큰으로 비공개 저장소를 내려받았고, 19일에는 프로덕션에서 자기 코드를 돌렸습니다. 코드 리뷰 규칙은 있었지만 <strong>배포 태그는 리뷰를 거치지 않고 붙일 수 있었고, 리뷰하지 않은 브랜치에서 도는 워크플로가 저장소 시크릿에 접근</strong>했습니다. 악성 코드는 24분 만에 내려갔지만 그사이 고객 이름·이메일·계정 메타데이터와 일부 계정 복구·초대 토큰이 빠져나갔습니다. 비밀번호 볼트 접근 흔적은 없다고 했고, 계정 복구 코드는 6자리 숫자에서 10자리 영숫자로 늘렸습니다.</p>
+
+      <p>Redis도 경로가 비슷합니다. 13일 테스트 결과 관리 서드파티 서비스가 뚫려 저장된 자격증명이 읽혔고, 14일에는 Redis 엔지니어 두 명의 GitHub 계정 토큰으로 공개 저장소 9곳 이상에 <strong>커밋 27개</strong>가 푸시됐습니다(탐색용 1개와 시크릿 덤프 워크플로 26개). 워크플로는 <code>toJSON(secrets)</code>로 job에 걸린 시크릿을 통째로 직렬화하는 방식이었습니다. Redis는 저장소 208곳의 Actions를 끄고 16일 패키지 서명키를 새로 만들었습니다(APT·RPM 키 분리, AWS KMS 서명). 그 결과 17일부터 오래된 키를 쓰는 Docker 이미지·CI에서 <code>apt-get update</code>가 <code>NO_PUBKEY</code>로 실패했습니다. <strong>packages.redis.io에서 Redis를 설치한다면 새 키로 바꿔야 합니다.</strong> 26개 엔트리급 고객 DB 백업 8.4MB가 유출됐고, 배포된 패키지 변조는 확인되지 않았습니다.</p>
+
+      <p>이번 달만 세 번째 CI 시크릿 사고입니다. 5일 HashiCorp GitHub 봇 계정 두 개가 탈취돼 Vault·Consul·Packer 등 저장소 12곳에 시크릿 탈취 워크플로가 들어갔고, 15일에는 bex 저장소에서 프로덕션 자격증명과 쿠버네티스 시크릿이 공개 Actions 로그에 그대로 찍혔습니다. 공통점은 하나입니다. <strong>시크릿과 서명키가 사람의 push 권한으로 닿는 빌드 환경 안에 있었습니다.</strong> 받은 코딩 과제는 격리한 가상머신에서 돌리고, 릴리스 태그 경로에도 리뷰 게이트를 두고, 브랜치 push로 도는 워크플로에는 organization 시크릿을 연결하지 마세요.</p>
+
+      <h3 class="sub"><span class="t">코딩 에이전트 토큰값 최대 50% 줄이는 Google 오픈소스 코드 그래프, SpannerCG</span></h3>
+
+      <p>Google Cloud가 18일 공개한 <strong>SpannerCG(Spanner code graph)</strong>는 저장소의 심볼·호출 경로·의존성을 그래프로 색인해 두고, 코딩 에이전트가 grep·find·파일 전체 읽기 대신 그래프에 질의해 필요한 코드 조각만 받게 하는 오픈소스 MCP 도구입니다. Google 내부 A/B 테스트에서 <strong>토큰을 최대 50%, 도구 호출을 최대 65% 줄였다</strong>고 합니다. Claude Code·Google Antigravity·OpenAI Codex에 MCP로 연결되고, 소스 코드는 사내에 두고 그래프 메타데이터만 사설 Spanner 인스턴스에 저장합니다.</p>
+
+      <p>실무 판단은 이렇습니다. 대화 턴의 40~60%를 코드 찾기에 쓰는 큰 저장소라면 CI/CD에서 한 번 색인하고 <code>spannercg sync</code>로 유지할 값어치가 있습니다. 반면 수치는 Google 내부 테스트이고, Spanner 인스턴스와 초기 색인 비용이 들며, 작은 저장소에는 과합니다. 로컬에서 먼저 써 보려면 SpannerOmni 개발자 에디션 90일이 있습니다(설정 방법은 하단 Google Cloud 원문과 GitHub 참고).</p>
+
+      <h3 class="sub"><span class="t">공공·폐쇄망 현장 두 장면 — 국산 NPU로 4천 채널 관제, 그리고 FAA의 '사람이 승인한다'는 말</span></h3>
+
+      <p>리벨리온은 과기정통부·NIA의 '국산 NPU 기반 AI CCTV 전환 사업'으로 경남·울산에 NPU 서버를 공급하며, <strong>4,000개가 넘는 CCTV 채널을 관제하는 폐쇄망에서 30B급 비전언어모델(VLM)을 국산 NPU로 돌리는 것</strong>이 국내 공공 분야 처음이라고 밝혔습니다. 경남은 월 60만 건가량이던 오탐이 700건 수준으로, 울산은 915건이 66건으로 줄었다고 합니다(회사·기관 제공 수치). 폐쇄망에서 GPU 없이 VLM을 돌려 운영 지표로 보여 준 사례라 SI·SM 제안서에 참고할 만합니다.</p>
+
+      <p>반대쪽 사례도 있습니다. 18일 보도된 휘슬블로어 편지에 따르면, FAA가 11월 10일 전국 22개 센터에 전면 배포한 AI 항로 추천 시스템 SMART가 기상 특보를 위반하는 경로(11월 29일 포트로더데일)나 과밀 공역 경로(12월 1일 올랜도)를 추천해 관제사가 혼란을 겪었다고 합니다. 20년 경력 항공교통관리 전문가가 의회에 낸 편지입니다. 교통부 장관은 "사람이 수락·거절하며 900편을 재경로해 평균 12분·97갤런을 절감했다"며 사람이 최종 결정한다고 말했습니다. 특별검찰관실은 '실질적 위법 가능성'이 있다며 교통부에 조사를 의뢰했습니다. '사람이 최종 승인한다'는 말만으로는 부족하고, 추천의 근거·예외 처리·권한을 현장 흐름에 맞게 설계해야 한다는 교훈입니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">The Register, "1Password to ditch corporate Linux devices after bogus job interview led to breach" (2026-12-18)</span> — <a href="https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662" target="_blank" rel="noopener">www.theregister.com</a></li>
+        <li><span class="src-name">1Password, "Security incident: root cause and remediation" (2026-12-17)</span> — <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026" target="_blank" rel="noopener">1password.com</a></li>
+        <li><span class="src-name">Redis, "Security Incident: Update on Redis development systems and software releases" (2026-12-16, 12-17 갱신)</span> — <a href="https://redis.io/blog/security-incident-redis-development-systems-122026/" target="_blank" rel="noopener">redis.io</a></li>
+        <li><span class="src-name">The Hacker News, "Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key" (2026-12-16)</span> — <a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html" target="_blank" rel="noopener">thehackernews.com</a></li>
+        <li><span class="src-name">KnoxCall, "Redis Confirms GitHub Breach: Hijacked Accounts Hit Signing Key" (2026-12-18)</span> — <a href="https://knoxcall.com/blog/article/redis-github-breach-package-signing-key" target="_blank" rel="noopener">knoxcall.com</a></li>
+        <li><span class="src-name">Google Cloud Blog, "Cut AI coding agent token costs with code graphs on Spanner" (2026-12-18)</span> — <a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">cloud.google.com</a></li>
+        <li><span class="src-name">GitHub, cloudspannerecosystem/spannercg</span> — <a href="https://github.com/cloudspannerecosystem/spannercg" target="_blank" rel="noopener">github.com/cloudspannerecosystem/spannercg</a></li>
+        <li><span class="src-name">Hacker News, "Google releases an open-source tool that reduces coding agent token usage" (2026-12-19)</span> — <a href="https://news.ycombinator.com/item?id=50967147" target="_blank" rel="noopener">news.ycombinator.com/item?id=50967147</a></li>
+        <li><span class="src-name">전자신문, "[국산 NPU 기반 AI CCTV 전환] 김성혜 리벨리온 B2G 리드" (2026-12-20)</span> — <a href="https://www.etnews.com/20261220000007" target="_blank" rel="noopener">www.etnews.com/20261220000007</a></li>
+        <li><span class="src-name">CBS News, "FAA SMART AI system poses 'substantial danger' to flyers, whistleblower claims" (2026-12-18)</span> — <a href="https://www.cbsnews.com/news/faa-whistleblower-ai-air-traffic-system-safety/" target="_blank" rel="noopener">www.cbsnews.com</a></li>
+        <li><span class="src-name">FedScoop, "FAA whistleblower says SMART AI platform created safety risks" (2026-12-18)</span> — <a href="https://fedscoop.com/faa-whistleblower-smart-ai-platform-safety-risks-disclosure/" target="_blank" rel="noopener">fedscoop.com</a></li>
+        <li><span class="src-name">Government Accountability Project, "Whistleblower Discloses FAA Public Safety Concerns" (2026-12-17)</span> — <a href="https://whistleblower.org/press/whistleblower-discloses-faa-public-safety-concerns/" target="_blank" rel="noopener">whistleblower.org</a></li>
+      </ul>
+
+      <p class="article-end">내일 아침에도 개발자·빌더에게 실제로 영향 있는 이슈만 골라 정리해서 올리겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-20-evening/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">커버리지 100%인데 버그를 놓치는 테스트 — 일부러 버그를 심는 뮤테이션 테스트 2선</span>
+        <span class="post-nav-date">2026.12.20 (일)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — Anthropic이 연구를 막은 지 이틀, 커뮤니티는 라이선스부터 바꿨다" },
+    { src: "assets/02_issue1.png", alt: "① 카드 — Anthropic이 문을 잠근 지 이틀 — 커뮤니티는 라이선스로 응답했다" },
+    { src: "assets/03_issue2.png", alt: "② 카드 — GitHub 이슈의 '친절한 수정 댓글' — Codex·Claude Code에도 PowerShell 악성코드가 붙었습니다" },
+    { src: "assets/04_issue3.png", alt: "③ 카드 — AI가 쓴 800쪽 수학 증명, 외부 검증을 통과했습니다 — 다만 '명세'는 사람 몫입니다" },
+    { src: "assets/05_issue4.png", alt: "④ 카드 — 현장 브리핑 — 개발자 기기·CI를 노린 공격, 코딩 에이전트 토큰값, 공공·폐쇄망의 두 장면" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
