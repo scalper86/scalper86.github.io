@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 20 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <item>
+      <title>이제 안 터뜨리고 굴리기 — 자율 에이전트를 운영 현장에 안전하게 붙이는 법</title>
+      <link>https://scalper86.github.io/posts/2026-12-20-sm-survival-2/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-20-sm-survival-2/</guid>
+      <pubDate>Sun, 20 Dec 2026 10:30:00 +0900</pubDate>
+      <category>대화형</category>
+      <description>운영에 AI 에이전트를 안전하게 붙이는 네 가지 안전장치. 읽기 전용 사본과 마스킹 로그 폴더로 밤새 구조 지도를 그리게 하고, 고치기 전 특성화 테스트로 현재 동작을 박제하고, 매일 아침 어제 에러 로그 사전 조사와 확인용 SELECT 초안을 받고, 수정 후 diff 기반 영향도·배포 체크·롤백 메모를 남기는 법을 후배군·선배군 대화로 풀었습니다.</description>
+    </item>
     <item>
       <title>다음 Opus는 'AI 연구'를 거부한다 — 그런데 감독자 43%는 AI가 뭘 했는지 몰랐다</title>
       <link>https://scalper86.github.io/posts/2026-12-20-morning/</link>
