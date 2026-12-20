@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""포스트 이전/다음 글 내비게이션 · 맨 위로 버튼 · RSS 피드(feed.xml) 생성기.
+"""포스트 이전/다음 글 내비게이션 · 맨 위로 버튼 · 하단 공통 안내 박스 · RSS 피드(feed.xml) 생성기.
 
 `index.html` 의 `.post-card` 순서(최신 글 먼저)를 기준으로:
 
@@ -8,6 +8,9 @@
      **맨 위로(`↑ 맨 위로`) 버튼**을 멱등하게 삽입·갱신한다.
      - 이전 글 = 더 예전에 쓴 글(목록에서 아래 카드), 다음 글 = 더 나중에 쓴 글(목록에서 위 카드)
      - `<!-- post-nav:start --> ... <!-- post-nav:end -->` 블록을 교체/삽입하므로 몇 번을 돌려도 결과가 같다.
+  1-1) 모든 글 하단(`post-nav` 바로 위)에 **공통 안내 박스**(X(@DevScalper) 팔로우·DM + RSS 구독)를
+     `<!-- post-cta:start --> ... <!-- post-cta:end -->` 블록으로 멱등하게 삽입·갱신한다.
+     같은 블록을 `publish_post.py` 도 새 글 템플릿에 직접 넣는다(`build_cta_block` 공유).
   2) `feed.xml` (RSS 2.0, UTF-8, 절대 URL, 최근 글 순)을 생성한다.
 
 실행 (저장소 루트 또는 어디서든):
@@ -49,6 +52,10 @@ SITE_TITLE = "정리함 · Dev AI Brief"
 NAV_START = "<!-- post-nav:start -->"
 NAV_END = "<!-- post-nav:end -->"
 NAV_BLOCK_RE = re.compile(r"[ \t]*<!-- post-nav:start -->.*?<!-- post-nav:end -->", re.S)
+
+CTA_START = "<!-- post-cta:start -->"
+CTA_END = "<!-- post-cta:end -->"
+CTA_BLOCK_RE = re.compile(r"[ \t]*<!-- post-cta:start -->.*?<!-- post-cta:end -->", re.S)
 
 CARD_RE = re.compile(r'<a class="post-card" href="posts/([^/"]+)/"([^>]*)>(.*?)</a>', re.S)
 
@@ -173,9 +180,10 @@ def build_nav_block(prev_post: dict | None, next_post: dict | None) -> str:
 
 
 def apply_nav_block(post_html: str, block: str) -> tuple[str, str]:
-    """멱등 적용. 반환: (새 HTML, 상태 'updated' | 'inserted' | 'error')."""
+    """멱등 적용. 반환: (새 HTML, 상태 'updated' | 'unchanged' | 'inserted' | 'error')."""
     if NAV_BLOCK_RE.search(post_html):
-        return NAV_BLOCK_RE.sub(lambda _m: block, post_html, count=1), "updated"
+        new_html = NAV_BLOCK_RE.sub(lambda _m: block, post_html, count=1)
+        return new_html, ("unchanged" if new_html == post_html else "updated")
     patterns = (
         r"\n[ \t]*</div>[ \t]*\n[ \t]*</main>",
         r"\n[ \t]*</div>\s*</main>",
@@ -190,19 +198,63 @@ def apply_nav_block(post_html: str, block: str) -> tuple[str, str]:
     return post_html, "error"
 
 
-def build_nav_updates(posts: list[dict]) -> tuple[dict[str, str], dict[str, str]]:
-    """slug → 새 HTML, slug → 상태."""
+def build_cta_block() -> str:
+    """글 하단 공통 안내 박스(X 팔로우·DM · RSS 구독). publish_post.py 도 이 함수를 쓴다."""
+    return "\n".join(
+        [
+            f"    {CTA_START}",
+            '    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">',
+            '      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>',
+            '      <div class="post-cta-actions">',
+            '        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>',
+            '        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>',
+            "      </div>",
+            "    </aside>",
+            f"    {CTA_END}",
+        ]
+    )
+
+
+def apply_cta_block(post_html: str, block: str) -> tuple[str, str]:
+    """멱등 적용. 반환: (새 HTML, 상태 'updated' | 'unchanged' | 'inserted' | 'error')."""
+    if CTA_BLOCK_RE.search(post_html):
+        new_html = CTA_BLOCK_RE.sub(lambda _m: block, post_html, count=1)
+        return new_html, ("unchanged" if new_html == post_html else "updated")
+    m = re.search(r"\n[ \t]*<!-- post-nav:start -->", post_html)
+    if m:
+        idx = m.start() + 1
+        return post_html[:idx] + block + "\n\n" + post_html[idx:], "inserted"
+    patterns = (
+        r"\n[ \t]*</div>[ \t]*\n[ \t]*</main>",
+        r"\n[ \t]*</div>\s*</main>",
+        r"</main>",
+    )
+    for pat in patterns:
+        mm = re.search(pat, post_html)
+        if not mm:
+            continue
+        idx = mm.start()
+        return post_html[:idx] + "\n" + block + "\n" + post_html[idx:], "inserted"
+    return post_html, "error"
+
+
+def build_nav_updates(posts: list[dict]) -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
+    """slug → 새 HTML, slug → 내비 상태, slug → 안내 박스 상태."""
+    cta_block = build_cta_block()
     new_html: dict[str, str] = {}
     status: dict[str, str] = {}
+    cta_status: dict[str, str] = {}
     for i, post in enumerate(posts):
         # 목록은 최신순: i-1 = 더 나중에 쓴 글(다음 글), i+1 = 더 예전에 쓴 글(이전 글)
         next_post = posts[i - 1] if i > 0 else None
         prev_post = posts[i + 1] if i + 1 < len(posts) else None
         block = build_nav_block(prev_post, next_post)
         updated, state = apply_nav_block(post["html"], block)
+        updated, cstate = apply_cta_block(updated, cta_block)
         new_html[post["slug"]] = updated
         status[post["slug"]] = state
-    return new_html, status
+        cta_status[post["slug"]] = cstate
+    return new_html, status, cta_status
 
 
 # ---------------------------------------------------------------------------
@@ -283,7 +335,7 @@ def main(argv: list[str] | None = None) -> int:
         print("[오류] index.html 에서 .post-card 를 찾지 못했습니다", file=sys.stderr)
         return 2
 
-    nav_html, status = build_nav_updates(posts)
+    nav_html, status, cta_status = build_nav_updates(posts)
     feed_xml = build_feed(posts, args.base_url)
     feed_path = Path(args.feed_out)
 
@@ -294,28 +346,36 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[경고] posts/{idx.parent.name}/ 이 홈 목록에 없어 내비게이션·피드에서 빠졌습니다", file=sys.stderr)
 
     changed_nav = [p["slug"] for p in posts if nav_html[p["slug"]] != p["html"]]
+    nav_touched = [slug for slug, st in status.items() if st in ("inserted", "updated")]
+    cta_inserted = [slug for slug, st in cta_status.items() if st == "inserted"]
+    cta_updated = [slug for slug, st in cta_status.items() if st == "updated"]
     errors = [slug for slug, st in status.items() if st == "error"]
+    errors += [slug for slug, st in cta_status.items() if st == "error"]
     old_feed = feed_path.read_text(encoding="utf-8") if feed_path.is_file() else ""
     feed_changed = old_feed != feed_xml
 
     if errors:
-        print(f"[오류] 내비게이션을 넣을 위치(본문 끝)를 찾지 못한 글: {', '.join(errors)}", file=sys.stderr)
+        print(f"[오류] 내비게이션/안내 박스를 넣을 위치(본문 끝)를 찾지 못한 글: {', '.join(errors)}", file=sys.stderr)
         return 2
 
     if args.check:
         ok = not changed_nav and not feed_changed
         if ok:
-            print(f"내비게이션·feed.xml: 최신 상태 (글 {len(posts)}편)")
+            print(f"내비게이션·안내 박스·feed.xml: 최신 상태 (글 {len(posts)}편)")
             return 0
         if changed_nav:
-            print(f"내비게이션: 갱신 필요 {len(changed_nav)}편 — {', '.join(changed_nav)}")
+            print(f"내비게이션·안내 박스: 갱신 필요 {len(changed_nav)}편 — {', '.join(changed_nav)}")
         if feed_changed:
             print("feed.xml: 갱신 필요")
         print("→ python3 scripts/build_nav_and_feed.py 를 실행하세요")
         return 1
 
     if args.dry_run:
-        print(f"글 {len(posts)}편 — 내비게이션 변경 {len(changed_nav)}편, feed.xml 변경 {'있음' if feed_changed else '없음'}")
+        print(
+            f"글 {len(posts)}편 — 내비게이션 갱신 {len(nav_touched)}편,"
+            f" 안내 박스 신규 삽입 {len(cta_inserted)}편·갱신 {len(cta_updated)}편,"
+            f" feed.xml 변경 {'있음' if feed_changed else '없음'}"
+        )
         return 0
 
     written_nav = 0
@@ -329,8 +389,11 @@ def main(argv: list[str] | None = None) -> int:
         feed_path.write_text(feed_xml, encoding="utf-8")
 
     print(
-        f"포스트 내비게이션: {len(posts)}편 기준 — {written_nav}편 갱신"
-        f" (신규 삽입 {sum(1 for s in changed_nav if status[s] == 'inserted')}편)"
+        f"포스트 내비게이션: {len(posts)}편 기준 — {len(nav_touched)}편 갱신"
+        f" (신규 삽입 {sum(1 for s in nav_touched if status[s] == 'inserted')}편)"
+    )
+    print(
+        f"하단 안내 박스: {len(posts)}편 기준 — 신규 삽입 {len(cta_inserted)}편, 갱신 {len(cta_updated)}편"
     )
     print(
         f"feed.xml: {'갱신 완료' if feed_changed else '변경 없음'} — 글 {len(posts)}편 ({feed_path})"

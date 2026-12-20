@@ -5,6 +5,8 @@
 `posts/<slug>/index.html` 생성 + 카드 이미지 복사 + 홈 `index.html` 최상단 카드
 삽입 + `scripts/update_sitemap.py` · `scripts/build_nav_and_feed.py` 호출을 한 번에 처리한다.
 (실제 발행 시 새 글과 직전 글의 이전/다음 글 링크와 `feed.xml` 까지 최신 상태로 갱신된다.)
+새 글 하단에는 X(@DevScalper) 팔로우·DM · RSS 구독 공통 안내 박스(`<!-- post-cta:start -->`)가
+`build_nav_and_feed.py` 의 `build_cta_block()` 을 그대로 써서 자동으로 들어간다.
 
     python3 scripts/publish_post.py --slug 2026-12-20-lunch --category insight \\
         --title "..." --short-title "[2026.12.20] 점심 AI 인사이트 — ..." \\
@@ -1758,6 +1760,7 @@ __IMGS__
 
     cw = meta.cover_w or 1080
     ch = meta.cover_h or 1350
+    cta_block = load_nav_feed_module().build_cta_block()
 
     head = f"""<!DOCTYPE html>
 <html lang="ko">
@@ -1828,6 +1831,8 @@ __IMGS__
         <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
       </div>
     </div>
+
+{cta_block}
 
   </div>
 </main>
@@ -2050,6 +2055,17 @@ def validate_post_html(
         errors.append("<title> 이 비어 있습니다")
     if parser.tag_counts.get("main", 0) != 1:
         errors.append("<main> 태그가 정확히 1개가 아닙니다")
+
+    # 하단 공통 안내 박스 (X 팔로우·DM · RSS 구독)
+    cta_m = re.search(r"<!-- post-cta:start -->(.*?)<!-- post-cta:end -->", html_text, re.S)
+    if not cta_m:
+        errors.append("하단 공통 안내 박스(post-cta) 누락")
+    else:
+        cta_html = cta_m.group(1)
+        if 'href="https://x.com/DevScalper"' not in cta_html:
+            errors.append("하단 공통 안내 박스에 X(@DevScalper) 링크 누락")
+        if 'href="../../feed.xml"' not in cta_html:
+            errors.append("하단 공통 안내 박스에 RSS(../../feed.xml) 링크 누락")
 
     # id 중복
     seen = set()
@@ -2402,6 +2418,16 @@ def copy_images(src_dir: Path, dest_assets: Path, cover_file: str) -> list[str]:
 def load_sitemap_module():
     path = SCRIPT_DIR / "update_sitemap.py"
     spec = importlib.util.spec_from_file_location("update_sitemap_mod", path)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def load_nav_feed_module():
+    """build_nav_and_feed.py 의 공통 하단 안내 박스(post-cta) 생성기를 공유한다."""
+    path = SCRIPT_DIR / "build_nav_and_feed.py"
+    spec = importlib.util.spec_from_file_location("build_nav_and_feed_mod", path)
     mod = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
     spec.loader.exec_module(mod)
@@ -2806,6 +2832,8 @@ def main(argv: list[str] | None = None) -> int:
         if not args.no_sitemap:
             if f"{meta.base_url.rstrip('/')}/posts/{meta.slug}/" not in sitemap_xml:
                 errors2.append("sitemap.xml 에 새 글 URL 이 없습니다")
+        if "<!-- post-cta:start -->" not in post_on_disk:
+            errors2.append("포스트 하단 공통 안내 박스(post-cta)가 없습니다")
         if not args.no_nav_feed:
             if "<!-- post-nav:start -->" not in post_on_disk:
                 errors2.append("포스트 하단 이전/다음 글 내비게이션이 없습니다")

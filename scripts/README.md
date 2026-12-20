@@ -180,6 +180,8 @@ dry-run 기본 출력: `/tmp/publish_post_preview/<slug>/` (원하면 `--out-dir
 - 홈 카드: 정확히 1개, `.posts` 의 최상단, `data-category` 일치, 썸네일 경로·제목·요약·태그
 - 금지 문구 lint: `<audio>`·`.mp3`·`검토 메모`·`[검토`·`초안을 먼저 보여`·`발행 전에 보여`·AI 면책/작성 고지 등
 - 실제 반영 후: 디스크 파일 재검증 + `sitemap.xml` 에 `/posts/<slug>/` 포함 확인
+- 하단 공통 안내 박스: `<!-- post-cta:start --> ... <!-- post-cta:end -->` 블록과
+  X(`https://x.com/DevScalper`) · RSS(`../../feed.xml`) 링크 존재 확인
 - 실제 반영 후(연동): 새 글 하단에 `<!-- post-nav:start -->` 이전/다음 글 내비게이션 존재,
   `feed.xml` 에 새 글 URL 포함 확인. 실패하면 저장 전 스냅샷(모든 포스트 index·feed·sitemap)으로 롤백한다.
 
@@ -188,7 +190,7 @@ dry-run 기본 출력: `/tmp/publish_post_preview/<slug>/` (원하면 `--out-dir
 `publish_post.py`가 실제 발행 완료 시 `update_sitemap.py`와 함께 자동 호출한다. 단독 실행도 가능:
 
 ```bash
-python3 scripts/build_nav_and_feed.py            # 모든 글 내비게이션·맨 위로 버튼 + feed.xml 갱신
+python3 scripts/build_nav_and_feed.py            # 모든 글 내비게이션·안내 박스·맨 위로 버튼 + feed.xml 갱신
 python3 scripts/build_nav_and_feed.py --check    # 최신 상태가 아니면 종료코드 1
 python3 scripts/build_nav_and_feed.py --dry-run  # 변경 요약만 출력
 ```
@@ -197,6 +199,11 @@ python3 scripts/build_nav_and_feed.py --dry-run  # 변경 요약만 출력
 - 각 글 하단(`</main>` 앞 `.wrap` 안)에 `<!-- post-nav:start --> ... <!-- post-nav:end -->` 블록으로
   이전 글(더 예전 글, 왼쪽) · 다음 글(더 나중 글, 오른쪽) 카드(제목·날짜)와 `↑ 맨 위로` 버튼을 멱등하게 삽입·갱신한다.
   스타일은 `assets/style.css`의 `.post-nav` · `.to-top`을 쓴다.
+- 같은 위치의 `post-nav` 바로 위에 **공통 안내 박스**를 `<!-- post-cta:start --> ... <!-- post-cta:end -->`
+  블록으로 멱등하게 삽입·갱신한다. 내용은 한 줄 안내 + `X(@DevScalper) 팔로우 · DM`
+  (`https://x.com/DevScalper`) · `RSS 구독`(`../../feed.xml`) 버튼이며, 스타일은 `assets/style.css`의
+  `.post-cta-box`다. 블록 내용은 이 스크립트의 `build_cta_block()`이 정하고 `publish_post.py`도 같은 함수를
+  새 글 템플릿에 직접 넣는다.
 - `feed.xml`: RSS 2.0 · UTF-8 · 절대 URL(`https://scalper86.github.io/posts/<slug>/`) · 최근 글 순.
   제목·날짜는 홈 카드, 설명은 글의 `meta description`, 발행 시각은 `article:published_time`을 쓴다.
   `lastBuildDate`는 최신 글 시각으로 고정해 몇 번을 돌려도 같은 파일이 나온다.

@@ -12,7 +12,7 @@ feed.xml                        RSS 2.0 피드 (스크립트로 자동 생성)
 robots.txt                      크롤러 허용 + sitemap 위치 안내
 sitemap.xml                     검색엔진용 URL 목록 (스크립트로 자동 생성)
 scripts/update_sitemap.py       posts/ 를 훑어 sitemap.xml 재생성
-scripts/build_nav_and_feed.py   글 하단 이전/다음 글·맨 위로 버튼 + feed.xml 생성
+scripts/build_nav_and_feed.py   글 하단 이전/다음 글·공통 안내 박스·맨 위로 버튼 + feed.xml 생성
 scripts/publish_post.py         새 글 원클릭 발행 (위 스크립트 자동 호출)
 posts/<YYYY-MM-DD>-<slot>/      글 한 편 = 폴더 하나
   index.html
@@ -38,11 +38,16 @@ posts/<YYYY-MM-DD>-<slot>/      글 한 편 = 폴더 하나
 - 글을 추가·삭제한 뒤에는 반드시 `python3 scripts/update_sitemap.py` 를 실행하고 함께 커밋하세요.
 - Google Search Console에 `https://scalper86.github.io/` 속성을 등록하면 이 sitemap을 제출할 수 있습니다.
 
-## RSS 피드 · 이전/다음 글 (`feed.xml` · `build_nav_and_feed.py`)
+## RSS 피드 · 이전/다음 글 · 하단 안내 박스 (`feed.xml` · `build_nav_and_feed.py`)
 
 - `index.html`의 `.post-card` 순서(최신 글 먼저)를 기준으로 `build_nav_and_feed.py`가
   모든 `posts/*/index.html` 하단에 이전 글 / 다음 글 이동 바(제목·날짜)와 `↑ 맨 위로` 버튼을
   멱등하게 삽입·갱신하고, `feed.xml`(RSS 2.0, UTF-8, 절대 URL, 최근 글 순)을 다시 씁니다.
+- 모든 글 하단(`post-nav` 바로 위)에 **공통 안내 박스**도 같은 스크립트가
+  `<!-- post-cta:start --> ... <!-- post-cta:end -->` 블록으로 멱등하게 삽입·갱신합니다.
+  내용은 짧은 한 줄 안내 + `X(@DevScalper) 팔로우 · DM`(https://x.com/DevScalper) +
+  `RSS 구독`(`../../feed.xml`) 버튼 두 개이며, 스타일은 `assets/style.css`의 `.post-cta-box`입니다.
+  `publish_post.py`도 새 글 템플릿에 같은 블록을 직접 넣습니다.
 - 이전 글 = 더 예전에 쓴 글(목록에서 아래 카드), 다음 글 = 더 나중에 쓴 글(목록에서 위 카드).
 - 홈 `<head>`에 `<link rel="alternate" type="application/rss+xml" ... href="https://scalper86.github.io/feed.xml">`가 있고,
   상단 nav와 푸터에 `RSS` 링크가 있습니다.
