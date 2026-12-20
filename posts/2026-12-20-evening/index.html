@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.20] 저녁 오픈소스·툴 — 커버리지 100%인데 버그를 놓치는 테스트, 뮤테이션 테스트 2선 | 정리함</title>
+<meta name="description" content="라인 커버리지 100%인 테스트 묶음도 코드에 심은 버그를 78%만 잡았습니다. 일부러 버그를 심어 테스트의 이빨을 재는 뮤테이션 테스트와 StrykerJS·mutmut·PIT·cargo-mutants, Supercov, 언제 안 써도 되는지 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-20-evening/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.20] 저녁 오픈소스·툴 — 커버리지 100%인데 버그를 놓치는 테스트, 뮤테이션 테스트 2선">
+<meta property="og:description" content="커버리지 100%인데 버그를 놓치는 테스트. 일부러 작은 버그를 심어 테스트가 잡아내는지 재는 뮤테이션 테스트 2선(StrykerJS·mutmut)과 언어별 지도, 한계.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-20-evening/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-20-evening/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-20T20:00:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.20] 저녁 오픈소스·툴 — 커버리지 100%인데 버그를 놓치는 테스트, 뮤테이션 테스트 2선">
+<meta name="twitter:description" content="커버리지 100%인데 버그를 놓치는 테스트 — 일부러 버그를 심는 뮤테이션 테스트 2선 StrykerJS·mutmut과 언어별 지도.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-20-evening/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.20] 저녁 오픈소스·툴 — 커버리지 100%인데 버그를 놓치는 테스트, 뮤테이션 테스트 2선</h1>
+
+    <div class="post-meta">
+      <span>2026.12.20 (일) 저녁 오픈소스·툴</span>
+      <span class="sep">·</span>
+      <span>뮤테이션 테스트 2선 + 언어별 지도</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 9분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#오픈소스</span>
+        <span class="tag">#뮤테이션테스트</span>
+        <span class="tag">#테스트</span>
+        <span class="tag">#AI개발</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="2026년 12월 20일 저녁 오픈소스·툴 표지 — 커버리지 100%인데 테스트가 눈먼 곳. SURVIVED 배지와 all tests passed, 테스트의 이빨을 재는 2가지 도구(StrykerJS·mutmut·언어별 지도)를 그린 다크 터미널 창" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>테스트가 전부 통과하고 라인 커버리지도 100%인데, 코드가 틀렸을 때 아무 일도 일어나지 않는다면요? 10월 24일 Supercov가 공개한 실험에서 Claude Code로 만든 TypeScript 라이브러리 테스트 묶음 20개 가운데 19개가 모든 줄을 덮었어요. 그런데 Stryker로 코드에 작은 버그를 하나씩 심어 보니, 똑같이 100% 커버리지인 묶음이 잡아낸 버그는 78~99%로 갈렸습니다.</p>
+
+      <p>오늘 점심 인사이트 <a href="https://scalper86.github.io/posts/2026-12-20-lunch/" target="_blank" rel="noopener">〈AI가 짠 테스트, 믿음 54점〉</a>에서 통과한 테스트를 어디까지 믿을지, 검증에 쓸 시간과 돈을 어떻게 나눌지 다뤘어요. 10:30 대화형 <a href="https://scalper86.github.io/posts/2026-12-20-sm-survival-2/" target="_blank" rel="noopener">〈이제 안 터뜨리고 굴리기〉</a>에서 선배군이 강조한 ‘현재 동작 박제’도, 박제한 테스트가 요구사항과 맞는지는 사람이 따로 봐야 한다는 전제가 깔려 있었고요. 오늘 저녁에는 그다음 질문 하나를 붙여 보겠습니다. 이 테스트가 정말 뭔가를 잡고 있긴 한가요?</p>
+
+      <p>그걸 숫자로 재는 방법이 <strong>뮤테이션 테스트</strong>예요. 코드에 일부러 작은 버그를 하나씩 심어 놓고, 테스트가 그걸 실패로 잡아내는지 세는 겁니다. 오늘은 이 점검을 쓸 수 있게 해 주는 오픈소스 2선, JS·TS용 <strong>StrykerJS</strong>와 Python용 <strong>mutmut</strong>을 보고, Java·Rust와 에이전트용 통합 CLI까지 언어별 지도를 붙이겠습니다.</p>
+
+      <p>비유하자면 채점자 점검이에요. 시험지에 정답이 아닌데 맞는 것처럼 보이는 답을 일부러 하나씩 심어 두고, 채점자가 그걸 감점하는지 보는 거예요. 채점자가 오답을 못 잡으면 성적표는 만점이어도 실력은 확인되지 않은 거잖아요. 라인 커버리지는 ‘그 문제를 풀었나(실행됐나)’까지고, 뮤테이션 스코어는 ‘답이 틀리면 감점하나’까지 갑니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="num">①</span>
+        <span class="t">커버리지 100%인데 버그를 놓친다 — 뮤테이션 테스트가 재는 것</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_concept.png" alt="뮤테이션 테스트 개념 카드 — 커버리지는 실행됐나, 뮤테이션은 틀리면 잡나. 작은 버그 심기 → 테스트 다시 돌리기 → 잡으면 killed, 놓치면 survived. 라인 커버리지 100%여도 눈먼 테스트가 된다는 설명" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>라인 커버리지(coverage)는 테스트가 코드의 각 줄을 한 번이라도 실행했는지 재는 지표예요. 테스트가 늘면 이 숫자가 먼저 올라가서 ‘코드가 잘 덮였다’는 느낌을 주지만, 실행만 하고 돌려주는 값은 확인하지 않는 테스트도 100%를 찍습니다. 이 빈틈을 재는 도구가 뮤테이션 테스트예요.</p>
+
+      <p>작동 방식은 단순합니다. 코드에서 한 군데만 조금 바꾼 코드를 <strong>뮤턴트(mutant)</strong>라고 불러요. <code>&lt;</code>를 <code>&lt;=</code>로 바꾸거나, 조건을 <code>true</code>·<code>false</code>로 바꾸거나, 문자열을 빈 값으로 바꾸거나, 정규식을 살짝 바꾸거나, 함수 호출을 지우는 식입니다. 바꾼 코드로 테스트를 다시 돌려 하나라도 실패하면 뮤턴트를 <strong>killed</strong>(잡혔다), 모두 통과하면 <strong>survived</strong>(살아남았다)고 해요. 살아남은 뮤턴트는 테스트가 이 코드를 실행은 하지만 결과가 달라져도 눈치채지 못한다는 뜻이고요. 전체 뮤턴트 가운데 잡은 비율이 뮤테이션 스코어입니다.</p>
+
+      <p>이 차이는 10월 24일 Supercov가 공개한 실험에서 숫자로 드러났습니다. 유명한 TypeScript 유틸 라이브러리 네 개(destr, defu, scule, cookie-es)에서 기존 테스트를 지우고, Claude Code(2.1.280, claude-sonnet-5-5)가 다섯 가지 설정으로 테스트 묶음을 새로 쓰게 했어요. 라이브러리마다 다섯 개씩 20개, 원저자 테스트 네 개를 더해 24개 묶음을 Stryker 10.0으로 쟀습니다.</p>
+
+      <p>Claude Code가 쓴 20개 중 19개가 라인 커버리지 100%를 찍었는데, 뮤턴트를 잡은 비율은 78~99%로 갈렸습니다. 평균으로는 Claude Code 묶음이 92.1%로 원저자 묶음(85.6%)보다 조금 높았지만, 같은 라이브러리 안에서도 설정에 따라 잡은 비율이 크게 벌어졌어요. 20개 묶음에서 살아남은 뮤턴트는 모두 487개였습니다.</p>
+
+      <p>살아남은 뮤턴트를 모양별로 보면 조건이 <code>true</code>·<code>false</code>로 바뀐 것이 37%, 비교가 바뀐 것이 20%, 정규식이 바뀐 것이 17%, 문자열이 빈 값이 된 것이 12% 순이었어요. 테스트가 줄은 실행해도 경계값이나 조건의 갈림길은 확인하지 못했다는 표시예요.</p>
+
+      <p>구체적인 예도 있습니다. destr는 객체를 해석할 때 프로토타입 오염을 막으려고 <code>key === "constructor"</code>인 경우를 걸러 내는 가드가 있어요. 이 조건을 <code>true</code>로 바꿔도 모든 테스트가 그대로 통과했습니다. 어떤 테스트도 <code>prototype</code> 속성을 가진 평범한 키를 넣어 보지 않았기 때문입니다. 실무에서 걸러야 할 바로 그 구멍을 라인 커버리지는 100%라고 답해 주는 거예요.</p>
+
+      <p>실행 시간은 라이브러리당 3~16초로, 일반 테스트 실행(1~2초)보다 몇 배 걸렸습니다. 묶음당 설정이 하나뿐이고 작은 라이브러리 네 개를 대상으로 한 실험이라, 수치는 절대값보다 방향으로 읽는 편이 안전해요. Supercov가 자사 플러그인을 포함해 비교한 벤더 쪽 연구이기도 합니다.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> AI가 쓴 테스트를 리뷰할 때 통과율·커버리지 옆에 ‘살아남은 뮤턴트 목록’을 한 세트로 붙이세요. 그 목록이 이번 테스트가 못 본 변경 목록입니다.
+      </div>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://supercov.com/blog/mutation-testing-ai-generated-tests" target="_blank" rel="noopener">Supercov, Mutation testing AI-generated tests: 100% coverage, up to 22% of bugs missed (2026-10-24)</a></p>
+
+      <h2 class="section" id="section-2">
+        <span class="num">②</span>
+        <span class="t">StrykerJS — JS·TS 테스트의 이빨을, 바뀐 파일만 골라 재 본다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_stryker.png" alt="StrykerJS 카드 — JS·TS는 바뀐 파일만 골라 잰다. --mutate로 범위 지정 → 뮤턴트 30+ 심기 → HTML 보고서의 생존 뮤턴트 목록" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <blockquote class="quote">
+        <p><strong>💡 쉽게 말하면?</strong> 시험지를 통째로 다시 채점하지 않고, 오늘 새로 고친 문제에만 오답을 하나씩 심어 채점자가 잡아내는지 보는 겁니다. 오답 심고 채점 부르기를 자동으로 반복해 주고, 못 잡은 오답만 목록으로 남겨요.</p>
+      </blockquote>
+
+      <p><strong>StrykerJS</strong>는 Stryker Mutator 프로젝트의 JavaScript·TypeScript 버전입니다. 2016년에 시작해 GitHub 별 3.5k개, Apache 2.0 라이선스이고, 12월 18일 v10.2.0을 냈어요. 같은 팀이 C#용 Stryker.NET, Scala용 Stryker4s도 운영합니다.</p>
+
+      <p>변이 패턴(mutator)이 30가지가 넘고, 테스트 러너 플러그인은 Vitest·Jest·Mocha·Jasmine·Karma·CucumberJS·Tap을 지원해요. 어떤 러너든 명령 한 줄로 돌리는 command 러너도 있습니다. v10부터 Node.js 22 이상이 필요합니다.</p>
+
+      <p>큰 저장소에서 버틸 수 있게 해 주는 장치가 쓸모가 큽니다. 기본 설정으로는 뮤턴트가 들어간 줄을 실행하는 테스트만 다시 돌리고(perTest 커버리지 분석), <code>--mutate</code> 옵션으로 파일이나 줄 범위를 좁혀 그 부분만 변이할 수 있어요. 증분 모드(<code>--incremental</code>)는 지난 결과를 저장해 두고 바뀐 코드와 테스트만 다시 잽니다. 결과는 HTML 보고서로 나와서 살아남은 뮤턴트를 파일별로 펼쳐 볼 수 있고요.</p>
+
+      <p>AI가 코드를 쓴 저장소라면 이렇게 씁니다. 에이전트가 PR에서 건드린 파일 하나만 범위로 잡아 StrykerJS를 돌리고, 보고서에서 살아남은 뮤턴트 몇 개를 골라 에이전트에게 그대로 건네요. “이 변경을 실패로 만드는 테스트만 추가하고, 동작이 같은 동등 뮤턴트면 이유를 적고 건너뛰어라”라는 규칙을 같이 붙이면 됩니다. 넓은 테스트 묶음을 다시 읽히며 통과율을 올리는 것보다, 고칠 목표가 한 줄씩 찍힌 목록을 주고받는 쪽이 토큰도 덜 들고 결과도 검증하기 쉬워요.</p>
+
+      <p><strong>안 쓸 이유도 분명합니다.</strong> 뮤턴트 하나마다 테스트를 다시 돌리니 큰 저장소에서는 오래 걸려요. 그래서 처음부터 CI 필수 관문으로 걸면 개발이 막힙니다. 바뀐 파일만 돌리는 범위·증분 옵션으로 빠르게 보고, 전체 실행은 야간에 돌리는 편이 현실적이에요. 바꿔도 동작이 같은 동등 뮤턴트는 누가 봐도 못 잡습니다. 테스트가 이미 초록불이고 결과가 매번 같아야 의미가 있고, 요구사항과 맞는지·통합이 되는지·동시성이나 보안에 문제가 없는지는 재지 못합니다.</p>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://github.com/stryker-mutator/stryker-js" target="_blank" rel="noopener">GitHub — stryker-mutator/stryker-js (Apache-2.0)</a> · <a href="https://stryker-mutator.io/docs/stryker-js/configuration/" target="_blank" rel="noopener">StrykerJS 설정 문서</a> · <a href="https://stryker-mutator.io/docs/stryker-js/incremental/" target="_blank" rel="noopener">증분 모드 문서</a> · <a href="https://github.com/stryker-mutator/stryker-js/blob/master/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG v10.2.0 (2026-12-18)</a></p>
+
+      <h2 class="section" id="section-3">
+        <span class="num">③</span>
+        <span class="t">mutmut — Python·pytest도 터미널 하나로 같은 점검</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_mutmut.png" alt="mutmut 카드 — Python·pytest도 한 줄씩 바꿔 재 본다. pytest 초록불 기준선 → 닿는 테스트만 바꿔 실행 → mutmut browse TUI로 생존 뮤턴트 훑기" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <blockquote class="quote">
+        <p><strong>💡 쉽게 말하면?</strong> pytest로 이미 통과하는 테스트가 있다면, 코드를 한 줄씩 바꿔 다시 돌려 보고 살아남은 것만 목록으로 보여 주는 도구예요. 목록에서 함수나 모듈만 골라 다시 시험할 수 있고, 결과를 HTML로 뽑아 동료에게 건넬 수도 있습니다.</p>
+      </blockquote>
+
+      <p><strong>mutmut</strong>은 Python용 뮤테이션 테스트 도구입니다. 2016년부터 있어 왔고 GitHub 별 1.65k개, BSD 3-Clause 라이선스이고, 12월 2일 3.10.0을 냈어요. Python 3.10 이상에서 돌며, tests나 test 폴더의 pytest를 먼저 돌린 뒤 변이할 코드를 스스로 찾습니다.</p>
+
+      <p>3.x는 결과를 훑어보기 편한 쪽을 많이 손봤어요. 어떤 테스트가 어느 줄에 닿는지 미리 세어 두고, 뮤턴트를 바꿔 끼운 뒤에는 그 줄에 닿는 테스트만 다시 돌립니다. <code>mutmut browse</code>는 터미널 화면에서 뮤턴트를 넘겨 보며 함수만(<code>f</code>)·모듈만(<code>m</code>) 다시 시험할 수 있고, <code>mutmut export-html</code>은 파일마다 페이지가 있는 정적 보고서를 만들어 줘요. 타입 검사 명령으로 타입 오류가 나는 뮤턴트를 거르는 설정도 있습니다.</p>
+
+      <p>주의할 점이 몇 가지 있습니다. mutmut 3는 함수 안의 코드만 변이해요. 함수 밖의 상수나 모듈 수준 코드까지 바꾸려면 실행 방식이 다른 mutmut 2를 써야 합니다. Windows는 fork가 없어서 뮤턴트마다 새 Python 프로세스를 띄우기 때문에 훨씬 느려요. <code>mutmut apply</code>로 실패한 뮤턴트를 파일에 직접 써 볼 수 있는데, 파일을 꼭 소스 관리에 커밋해 둔 상태에서만 쓰라고 문서가 강조합니다.</p>
+
+      <p>레거시 Python 백엔드에 ‘현재 동작 박제’(특성화 테스트)를 써 둔 뒤라면, mutmut으로 그 박제가 진짜 동작을 잡고 있는지 재 보는 순서가 잘 맞아요. 한 개발자가 FastAPI 백엔드와 프런트엔드에 mutmut과 StrykerJS를 돌려 뮤턴트 약 2,800개를 훑은 기록(2026년 10월)을 보면, 백엔드에서 잡아낸 뮤턴트 비율이 65%에서 82%로 올랐고 프런트엔드에서 잡은 뮤턴트는 257개에서 723개로 늘었습니다. 이 개발자도 점수 기준을 처음부터 걸지 않고, ‘살아남은 뮤턴트 목록’을 놓친 테스트를 찾는 지도처럼 썼다고 적었어요.</p>
+
+      <p><strong>한계</strong>는 StrykerJS와 같습니다. 동등 뮤턴트는 못 잡고, 의도·통합·보안·성능은 보지 못하며, 뮤턴트마다 테스트를 다시 돌려 느립니다. 첫 실행은 도구 설정이나 환경 문제를 재는 단계에 가깝다는 점도 기억해 두세요.</p>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://github.com/boxed/mutmut" target="_blank" rel="noopener">GitHub — boxed/mutmut (BSD-3-Clause)</a> · <a href="https://mutmut.readthedocs.io/" target="_blank" rel="noopener">mutmut 문서</a> · <a href="https://pypi.org/project/mutmut/" target="_blank" rel="noopener">PyPI mutmut 3.10.0 (2026-12-02)</a> · <a href="https://mikesshinyobjects.tech/posts/2026/2026-10-10-the-tests-that-would-not-notice/" target="_blank" rel="noopener">Mike Crowe, The Tests That Would Not Notice (2026-10-10)</a></p>
+
+      <h2 class="section" id="section-4">
+        <span class="num">④</span>
+        <span class="t">언어별 지도와 한계 — 100%는 목표가 아니다, 오늘은 한 파일만</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_limits.png" alt="한계와 언어별 지도 카드 — 100%는 목표가 아니다, 언제 안 써도 되나. 동등 뮤턴트·의도·비용 세 한계와 쓸 자리·안 써도 될 때, 언어별 지도(StrykerJS·mutmut·PIT·cargo-mutants)" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>오늘 소개한 두 개 말고도 주 언어별 표준이 따로 있습니다. 언어가 다르면 아래 표에서 하나만 고르면 돼요.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>주 언어</th><th>도구</th><th>라이선스 · 최근 판</th><th>특징</th></tr></thead>
+          <tbody>
+            <tr><td>JS · TS</td><td>StrykerJS</td><td>Apache 2.0 · v10.2.0 (2026-12-18)</td><td>Vitest·Jest 등 러너 플러그인 7종, 증분·범위 옵션, ★3.5k</td></tr>
+            <tr><td>Python</td><td>mutmut</td><td>BSD 3-Clause · v3.10.0 (2026-12-02)</td><td>pytest 기반, 터미널 UI·정적 HTML 보고서, ★1.65k</td></tr>
+            <tr><td>Java · Kotlin</td><td>PIT</td><td>Apache 2.0 · v1.31.0 (2026-12-14)</td><td>Maven·Gradle·Ant, Java 17 이상 런타임, ★1.9k</td></tr>
+            <tr><td>Rust</td><td>cargo-mutants</td><td>MIT · v27.1.0 (2026-06-02)</td><td>cargo test·nextest, 바뀐 줄만 보는 <code>--in-diff</code>, ★1.45k</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 팀이 매일 돌리는 테스트 러너가 무엇인지로 고르면 됩니다. Vitest·Jest·Mocha로 JS·TS를 돌린다면 StrykerJS, pytest로 Python을 돌린다면 mutmut, Maven이나 Gradle에 JUnit·Kotest를 붙여 쓴다면 PIT, cargo test를 쓴다면 cargo-mutants예요. 처음에는 AI가 방금 고친 파일 하나만 범위로 잡아서 돌려 보세요.</p>
+
+      <p>에이전트 작업 흐름에 통째로 물리고 싶다면 <strong>Supercov</strong>도 눈에 들어옵니다. MIT 라이선스의 Rust로 만든 CLI이고 12월 20일 기준 v5.2.7, 별 186개로 8월에 공개된 신생입니다. 위 네 도구(Gremlins, Ruby mutant 포함)가 만드는 뮤턴트를 같은 명령으로 돌려 주고, <code>--diff origin/main</code>처럼 바뀐 범위만 보거나 <code>--fail-on not-infected,not-reached</code>로 CI를 멈추게 할 수 있어요. GitHub Action(supercorp-ai/supercov@v5)은 계정이나 토큰 없이 PR에 ‘아직 테스트가 확인하지 않는 바뀐 줄’을 코멘트로 달아 줍니다. 다만 품질 점수·보안 검사·assertion coverage는 TypeSafe AI(Jev)의 유료 키가 필요해요(소스 1MB에 1센트 남짓, 문장당 0.007센트). 뮤테이션 테스트와 커버리지만 쓴다면 무료이고 키도 필요 없습니다. 회사가 직접 만든 도구라 자사 실험 수치를 그대로 받아들이지 말고 방향만 참고하시는 편이 좋아요.</p>
+
+      <h3 class="sub"><span class="t">언제 굳이 안 써도 될까요</span></h3>
+
+      <ul class="plain">
+        <li>동등 뮤턴트는 어떤 테스트도 못 잡습니다. Supercov 실험에서도 24개 묶음 전부가 놓친 뮤턴트 57개가 있었고 일부가 이 종류였어요. 100%를 목표로 삼으면 이상한 테스트를 만들게 되니, 위험한 코드에서 살아남은 뮤턴트부터 보세요.</li>
+        <li>요구사항과 맞는지, 통합에서 문제가 없는지, 동시성·보안·성능은 재지 못합니다. 이 도구는 ‘테스트가 이 작은 변경을 알아채느냐’라는 좁지만 값진 성질만 봐요.</li>
+        <li>뮤턴트마다 테스트를 다시 돌리니 비용이 듭니다. 바뀐 범위만 돌리면 다른 파일에 미치는 영향을 놓칠 수 있다고 cargo-mutants 문서가 직접 경고해요. 분기별 전체 실행 한 번과 바뀐 범위 실행을 같이 두는 편이 안전합니다.</li>
+        <li>프로토타입, 일회용 스크립트, 테스트가 몇 개 없는 새 코드에는 순서가 뒤바뀐 투자입니다. 먼저 통과하는 테스트부터 만든 다음에 돌리세요.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 첫날부터 점수 문턱으로 CI를 세우지 말고, 살아남은 뮤턴트를 ‘누가 봐도 아쉬운 것’과 ‘동등 뮤턴트’로 나눠 보여 주는 리포트로 시작하세요.
+      </div>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://github.com/hcoles/pitest" target="_blank" rel="noopener">GitHub — hcoles/pitest (Apache-2.0)</a> · <a href="https://github.com/sourcefrog/cargo-mutants" target="_blank" rel="noopener">GitHub — sourcefrog/cargo-mutants (MIT)</a> · <a href="https://mutants.rs/in-diff.html" target="_blank" rel="noopener">cargo-mutants, Testing code changed in a diff</a> · <a href="https://github.com/supercorp-ai/supercov" target="_blank" rel="noopener">GitHub — supercorp-ai/supercov (MIT)</a> · <a href="https://supercov.com/docs/mutation" target="_blank" rel="noopener">Supercov mutation testing 문서</a></p>
+
+      <h2 class="section" id="wrap-up">
+        <span class="t">오늘 하나만 바꾼다면</span>
+      </h2>
+
+      <p>오늘 AI가 짠 테스트가 하나라도 있다면, 그 테스트가 덮는 파일 하나만 골라 뮤테이션 도구를 돌려 보세요. JS·TS라면 StrykerJS, Python이라면 mutmut입니다. 보고서에서 살아남은 뮤턴트 세 개만 읽고, 그중 진짜 버그라면 에이전트에게 “이 변경을 실패로 만드는 테스트만 추가해”라고 되돌려 주세요.</p>
+
+      <p>점심 인사이트에서 인용한 조사에서 AI 테스트 예산은 생성 쪽이 검증 쪽보다 3대 1로 많았어요. 뮤테이션 테스트는 그 검증 예산을 적게 쓰면서 ‘이 테스트가 뭘 잡는지’를 숫자로 확인하는 방법입니다. 커버리지 숫자를 한 칸 더 올리는 대신 살아남은 뮤턴트 하나를 줄이면, 내일의 초록불이 조금 더 믿을 만해집니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Supercov, Mutation testing AI-generated tests: 100% coverage, up to 22% of bugs missed (2026-10-24)</span> — <a href="https://supercov.com/blog/mutation-testing-ai-generated-tests" target="_blank" rel="noopener">supercov.com</a></li>
+        <li><span class="src-name">Stryker Mutator, stryker-js 저장소 (Apache-2.0)</span> — <a href="https://github.com/stryker-mutator/stryker-js" target="_blank" rel="noopener">github.com/stryker-mutator/stryker-js</a></li>
+        <li><span class="src-name">Stryker Mutator, Configuration</span> — <a href="https://stryker-mutator.io/docs/stryker-js/configuration/" target="_blank" rel="noopener">stryker-mutator.io</a></li>
+        <li><span class="src-name">Stryker Mutator, Incremental</span> — <a href="https://stryker-mutator.io/docs/stryker-js/incremental/" target="_blank" rel="noopener">stryker-mutator.io</a></li>
+        <li><span class="src-name">Stryker Mutator, Plugins</span> — <a href="https://stryker-mutator.io/docs/stryker-js/plugins/" target="_blank" rel="noopener">stryker-mutator.io/docs/stryker-js/plugins/</a></li>
+        <li><span class="src-name">StrykerJS, CHANGELOG v10.2.0 (2026-12-18)</span> — <a href="https://github.com/stryker-mutator/stryker-js/blob/master/CHANGELOG.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">boxed, mutmut 저장소 (BSD-3-Clause)</span> — <a href="https://github.com/boxed/mutmut" target="_blank" rel="noopener">github.com/boxed/mutmut</a></li>
+        <li><span class="src-name">mutmut, 문서</span> — <a href="https://mutmut.readthedocs.io/" target="_blank" rel="noopener">mutmut.readthedocs.io/</a></li>
+        <li><span class="src-name">PyPI, mutmut 3.10.0 (2026-12-02)</span> — <a href="https://pypi.org/project/mutmut/" target="_blank" rel="noopener">pypi.org/project/mutmut/</a></li>
+        <li><span class="src-name">Mike Crowe, The Tests That Would Not Notice (2026-10-10)</span> — <a href="https://mikesshinyobjects.tech/posts/2026/2026-10-10-the-tests-that-would-not-notice/" target="_blank" rel="noopener">mikesshinyobjects.tech</a></li>
+        <li><span class="src-name">hcoles, pitest 저장소 (Apache-2.0)</span> — <a href="https://github.com/hcoles/pitest" target="_blank" rel="noopener">github.com/hcoles/pitest</a></li>
+        <li><span class="src-name">sourcefrog, cargo-mutants 저장소 (MIT)</span> — <a href="https://github.com/sourcefrog/cargo-mutants" target="_blank" rel="noopener">github.com/sourcefrog/cargo-mutants</a></li>
+        <li><span class="src-name">cargo-mutants, Testing code changed in a diff</span> — <a href="https://mutants.rs/in-diff.html" target="_blank" rel="noopener">mutants.rs/in-diff.html</a></li>
+        <li><span class="src-name">supercorp-ai, supercov 저장소 (MIT)</span> — <a href="https://github.com/supercorp-ai/supercov" target="_blank" rel="noopener">github.com/supercorp-ai/supercov</a></li>
+        <li><span class="src-name">Supercov, Mutation testing 문서</span> — <a href="https://supercov.com/docs/mutation" target="_blank" rel="noopener">supercov.com/docs/mutation</a></li>
+      </ul>
+
+      <p class="article-end">내일 아침에도 개발자·빌더에게 실제로 영향 있는 이슈만 골라 정리해서 올리겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-20-afternoon/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">구글·네이버에 이어 전 국민 무료 ‘모두의 AI’까지 — 12월 무료 AI 비서 3파 팩트 정리</span>
+        <span class="post-nav-date">2026.12.20 (일)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 커버리지 100%인데 테스트가 눈먼 곳" },
+    { src: "assets/02_concept.png", alt: "뮤테이션 테스트 개념 카드 — 커버리지는 실행됐나, 뮤테이션은 틀리면 잡나. 작은 버그 심기 → 테스트 다시 돌리기 → 잡으면 killed, 놓치면 survived. 라인 커버리지 100%여도 눈먼 테스트가 된다는 설명" },
+    { src: "assets/03_stryker.png", alt: "StrykerJS 카드 — JS·TS는 바뀐 파일만 골라 잰다. --mutate로 범위 지정 → 뮤턴트 30+ 심기 → HTML 보고서의 생존 뮤턴트 목록" },
+    { src: "assets/04_mutmut.png", alt: "mutmut 카드 — Python·pytest도 한 줄씩 바꿔 재 본다. pytest 초록불 기준선 → 닿는 테스트만 바꿔 실행 → mutmut browse TUI로 생존 뮤턴트 훑기" },
+    { src: "assets/05_limits.png", alt: "한계와 언어별 지도 카드 — 100%는 목표가 아니다, 언제 안 써도 되나. 동등 뮤턴트·의도·비용 세 한계와 쓸 자리·안 써도 될 때, 언어별 지도(StrykerJS·mutmut·PIT·cargo-mutants)" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

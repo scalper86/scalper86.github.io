@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 20 Dec 2026 16:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 20:00:00 +0900</lastBuildDate>
+    <item>
+      <title>커버리지 100%인데 버그를 놓치는 테스트 — 일부러 버그를 심는 뮤테이션 테스트 2선</title>
+      <link>https://scalper86.github.io/posts/2026-12-20-evening/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-20-evening/</guid>
+      <pubDate>Sun, 20 Dec 2026 20:00:00 +0900</pubDate>
+      <category>오픈소스·툴</category>
+      <description>라인 커버리지 100%인 테스트 묶음도 코드에 심은 버그를 78%만 잡았습니다. 일부러 버그를 심어 테스트의 이빨을 재는 뮤테이션 테스트와 StrykerJS·mutmut·PIT·cargo-mutants, Supercov, 언제 안 써도 되는지 정리했습니다.</description>
+    </item>
     <item>
       <title>구글·네이버에 이어 전 국민 무료 ‘모두의 AI’까지 — 12월 무료 AI 비서 3파 팩트 정리</title>
       <link>https://scalper86.github.io/posts/2026-12-20-afternoon/</link>
