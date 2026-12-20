@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 20 Dec 2026 13:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 16:30:00 +0900</lastBuildDate>
+    <item>
+      <title>구글·네이버에 이어 전 국민 무료 ‘모두의 AI’까지 — 12월 무료 AI 비서 3파 팩트 정리</title>
+      <link>https://scalper86.github.io/posts/2026-12-20-afternoon/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-20-afternoon/</guid>
+      <pubDate>Sun, 20 Dec 2026 16:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>구글 Gemini 에이전트, 정부·3사 모두의 AI, 네이버 버드가 사흘 사이에 열렸습니다. 접근성·공공서비스·승인 게이트·검열 논란·프롬프트 인젝션까지 12월 무료 AI 비서 3파를 양면으로 비교했습니다.</description>
+    </item>
     <item>
       <title>AI가 짠 테스트, 믿음 54점 — 초록불 함정을 피하고 테스트 신뢰도를 높이는 실무 방안</title>
       <link>https://scalper86.github.io/posts/2026-12-20-lunch/</link>
