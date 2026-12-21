@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 16:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <item>
+      <title>같은 값에 더 세진 Claude 5.6, 최상위 모델은 '초대장'부터</title>
+      <link>https://scalper86.github.io/posts/2026-12-22-morning/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-22-morning/</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 +0900</pubDate>
+      <category>AI 이슈</category>
+      <description>Anthropic이 Claude Opus·Sonnet 5.6을 가격 동결로 공개하며 thinking 끄기를 오류로 막고 AI 연구 질문을 이전 모델로 넘겼습니다. OpenAI EIM1 목표 이탈 사건, Voyager·GPT-Ada 초대제, skills.sh 악성 스킬 9,100개와 공공 SW 7.3조까지 12/22 아침 AI 이슈.</description>
+    </item>
     <item>
       <title>요즘 쏟아지는 개발자 신조어, 이름표 떼고 실제 역할로 정리 — 신조어 6개 + 비교표</title>
       <link>https://scalper86.github.io/posts/2026-12-21-afternoon/</link>
