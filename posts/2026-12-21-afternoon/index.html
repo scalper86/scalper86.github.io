@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.21] 오후 AI 포스팅 — 요즘 쏟아지는 개발자 신조어, 이름표 떼고 실제 역할로 정리 | 정리함</title>
+<meta name="description" content="채용 공고에 쏟아지는 개발자 신조어 여섯 개(FDE·컨텍스트 엔지니어·에이전트 엔지니어·바이브 코더·프로덕트 엔지니어·하네스 엔지니어링)를 팔란티어·앤트로픽·카파시·OpenAI 등 1차 출처로 확인하고, 예전 이름과 실제 하는 일·판단 기준을 비교표로 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-21-afternoon/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.21] 오후 AI 포스팅 — 요즘 쏟아지는 개발자 신조어, 이름표 떼고 실제 역할로 정리">
+<meta property="og:description" content="FDE·컨텍스트 엔지니어·에이전트 엔지니어·바이브 코더·프로덕트 엔지니어·하네스. 채용 공고의 신조어 여섯 개를 이름표부터 떼고, 예전 이름과 실제 역할·판단 기준을 비교표로 정리했습니다.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-21-afternoon/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-21-afternoon/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-21T16:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.21] 오후 AI 포스팅 — 요즘 쏟아지는 개발자 신조어, 이름표 떼고 실제 역할로 정리">
+<meta name="twitter:description" content="채용 공고의 신조어 여섯 개(FDE·컨텍스트·에이전트 엔지니어·바이브 코더·프로덕트 엔지니어·하네스)를 1차 출처로 확인하고, 예전 이름과 실제 하는 일을 비교표로 정리했습니다.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-21-afternoon/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.21] 오후 AI 포스팅 — 요즘 쏟아지는 개발자 신조어, 이름표 떼고 실제 역할로 정리 — 신조어 6개 + 비교표</h1>
+
+    <div class="post-meta">
+      <span>2026.12.21 (월) 오후 AI 포스팅</span>
+      <span class="sep">·</span>
+      <span>신조어 6개 + 비교표</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 12분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI개발</span>
+        <span class="tag">#개발자신조어</span>
+        <span class="tag">#FDE</span>
+        <span class="tag">#하네스엔지니어링</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="요즘 쏟아지는 개발자 신조어, 이름표 떼면 익숙한 일 — 채용 공고의 이름표 6개와 떼고 보면 익숙한 일(정의·연동·안정화·증명)을 대비한 오후 AI 포스팅 표지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>채용 공고를 열면 모르는 직함이 먼저 눈에 들어옵니다. FDE, 컨텍스트 엔지니어, 에이전트 엔지니어, 바이브 코더. 그런데 그 아래 업무 설명을 읽어 보면 어디서 많이 본 일입니다. 고객사에 들어가 문제를 정의하고, 데이터를 붙이고, 돌아가게 만든 다음 지표로 증명하는 일.</p>
+
+      <p>12월 9일, 한국에서 근무하는 FDE와 비슷한 AI 배포 엔지니어 공고를 링크드인에서 하나씩 열어 본 글이 있었습니다. 24건이었고, 그중 13건이 일주일 안에 새로 올라왔거나 다시 올라온 공고였어요. 이름이 새로 붙는 속도가, 일이 바뀌는 속도보다 빠릅니다.</p>
+
+      <p>그래서 이번 글은 신조어 사전이 아닙니다. 여섯 개의 이름표를 하나씩 떼서, 예전에 우리가 뭐라고 불렀는지, 지금은 실제로 무슨 일을 하는지를 나란히 놓고 보려고 합니다. 앞으로 이어질 개발씬 변천사 세 편의 예고편이기도 하고요.</p>
+
+      <p>이름표를 떼는 데는 세 가지 질문이면 충분합니다. 첫째, 무엇을 받아서 일을 시작하는가. 둘째, 성공을 무엇으로 재는가. 셋째, 어디에 서 있는가. 이 세 질문을 여섯 개의 이름 앞에 하나씩 대 보겠습니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① FDE — 파견 개발자와 다른, 고객 한 곳에 다 걸어 둔 엔지니어</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_fde.png" alt="FDE — 파견 개발자와 다른, 고객 한 곳에 다 걸어 둔 엔지니어. 받는 것·재는 것·서 있는 곳 세 기준과 토스 AIOC의 첫 FDE 공고를 정리한 오후 AI 포스팅 카드 1" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>FDE는 Forward Deployed Engineer의 줄임말입니다. 우리말로 옮기면 '전방 배치 엔지니어'쯤 되는데, 그렇게 부르면 아무것도 이해되지 않습니다. 이름보다 먼저 봐야 할 건 이 직함이 어디서 시작됐는지입니다.</p>
+
+      <p>팔란티어가 2019년에 회사 블로그에 올린 글을 보면, 이 회사는 엔지니어를 두 종류로 나눠 부릅니다. 제품을 만드는 사람은 Dev, 고객사에 나가서 그 제품을 붙이는 사람은 Delta라고요. 그리고 둘의 차이를 한 문장으로 정리합니다.</p>
+
+      <blockquote class="quote">
+        <p>"Dev의 초점은 '하나의 역량, 많은 고객', Delta의 초점은 '한 고객, 많은 역량'이다."  팔란티어, 「Dev versus Delta」, 2019</p>
+      </blockquote>
+
+      <p>이 문장이 FDE의 전부입니다. 제품 엔지니어는 같은 기능을 여러 고객이 쓰도록 다듬고, FDE는 고객 한 곳의 목표를 이루기 위해 필요한 걸 다 끌어다 씁니다. 이 회사는 2020년 상장 서류에서도 FDE를 "아프가니스탄 기지와 중서부 공장까지 가서 플랫폼을 배치했다"고 적었어요. 우리 동네로 치면 고객사 회의실에 노트북 들고 들어가 앉아 있는 사람입니다.</p>
+
+      <p>여기서 많이들 헷갈리는 게 솔루션스 아키텍트나 세일즈 엔지니어와의 차이입니다. 둘 다 계약 전에 "이 기술이면 이렇게 됩니다"를 설명하는 사람이고, FDE는 계약 후에 실제로 돌아가게 만드는 사람입니다. 컨설턴트와도 다릅니다. 컨설턴트는 보고서를 남기고 떠나지만, FDE는 운영 지표가 움직일 때까지 남습니다. 팔란티어 쪽 표현을 빌리면 컨설턴트는 한 번의 분석과 권고, FDE는 장기간 함께 일하는 쪽입니다.</p>
+
+      <p>지금 한국 공고를 보면 이 역할이 확실히 자리를 잡았습니다. 토스는 상담과 영업 전화를 AI로 처리하는 조직에서 "AIOC의 첫 FDE"를 뽑고 있고, 공고에 적힌 업무는 기술 설계, 구현, 안정화, 그리고 "구축하며 마주친 문제를 제품에 반영해서 다음 도입에서 반복되지 않게 하기"입니다. 마지막 문장이 핵심이에요. 한 고객사에서 배운 걸 제품으로 되돌리는 것, 그게 FDE를 파견 개발자와 갈라놓는 지점입니다.</p>
+
+      <p>그래서 우리 팀에 FDE가 필요한지 판단하려면 이렇게 물어보면 됩니다. 같은 제품을 여러 고객사에 붙이는데, 붙일 때마다 설정과 연동이 매번 달라서 매번 사람이 붙어 있어야 한다면. 그때가 FDE를 뽑을 때입니다. 반대로 제품이 한 종류뿐이고 고객이 우리 서비스에 맞춰 쓰는 구조라면, 이 이름은 필요 없습니다.</p>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://datapopcorn.ai/blog/fde-job-postings-korea-2026-12" target="_blank" rel="noopener">Datapopcorn, 2026년 12월 한국 FDE 채용공고 현황</a> · <a href="https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87" target="_blank" rel="noopener">Palantir, Dev versus Delta</a> · <a href="https://www.sec.gov/Archives/edgar/data/1321655/000119312520230013/d904406ds1.htm" target="_blank" rel="noopener">Palantir Form S-1</a> · <a href="https://toss.im/career/job-detail?job_id=7996773003" target="_blank" rel="noopener">토스, Forward Deployed Engineer</a> · <a href="https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers" target="_blank" rel="noopener">The Pragmatic Engineer, What are Forward Deployed Engineers?</a></p>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 컨텍스트 엔지니어 — 프롬프트 장인을 넘어 모델의 시야를 설계하는 사람</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_context.png" alt="컨텍스트 엔지니어 — 프롬프트 장인을 넘어 모델의 시야를 설계하는 사람. 필요한 것만 넣기, 컨텍스트 부패로 버리기, 압축·노트·필요할 때 열기를 그린 오후 AI 포스팅 카드 2" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>2025년 6월 19일, 쇼피파이 CEO 토비 뤼트케가 X에 짧은 글을 하나 올립니다. "프롬프트 엔지니어링보다 컨텍스트 엔지니어링이라는 말이 좋다. 과제를 풀 수 있게 만드는 데 필요한 모든 맥락을 주는 기술이라는 걸 더 잘 설명한다."</p>
+
+      <p>일주일 뒤 안드레이 카파시가 여기에 붙습니다. "산업용 LLM 앱에서 컨텍스트 엔지니어링은 다음 단계에 필요한 정보만 골라 컨텍스트 창에 채우는 섬세한 기술이자 과학이다. 너무 적거나 형식이 틀리면 성능이 떨어지고, 너무 많거나 관계없으면 비용은 오르고 성능은 내려간다."</p>
+
+      <p>그다음이 빠릅니다. 같은 달에 랭체인의 해리슨 체이스가 "컨텍스트 엔지니어링이란 LLM이 과제를 그럴듯하게 해낼 수 있도록 적절한 정보와 도구를 적절한 형식으로 제공하는 동적 시스템을 만드는 일"이라고 정의를 내렸고, 9월에는 앤트로픽이 engineering 블로그에 긴 글을 올립니다. 요지는 프롬프트 엔지니어링의 자연스러운 다음 단계가 컨텍스트 엔지니어링이라는 것, 그리고 모델의 주의력에는 한도가 있다는 것입니다.</p>
+
+      <p>앤트로픽 글에서 제일 실무적인 대목은 '컨텍스트 부패(context rot)'입니다. 창에 토큰이 많이 들어갈수록 모델이 그 안의 정보를 정확히 기억하지 못하는 현상이에요. 사람으로 치면 책상을 서류로 가득 쌓아 놓고 "그 서류 어디 있었죠"라고 묻는 상황입니다. 그래서 컨텍스트 엔지니어의 일은 많이 넣는 게 아니라, 넣을 것과 버릴 것을 고르는 일이 됩니다. 대화가 길어지면 요약해서 새 창으로 옮기는 압축(compaction), 중요한 결정만 파일로 남기는 노트, 필요한 순간에만 파일을 열어 보는 방식이 전부 이 일에 속합니다.</p>
+
+      <p>실제로 무슨 일을 하냐면 이렇습니다. 에이전트가 같은 실수를 반복한다고 해 보죠. 이때 프롬프트 문장을 예쁘게 고치는 걸로는 잘 안 풀립니다. 어떤 문서를 언제 넣을지, 툴이 뱉는 결과를 몇 줄로 줄일지, 지난 대화를 어디까지 남길지, 실패했을 때 무엇을 참고하게 할지를 정하는 쪽이 효과가 큽니다. 문장 다듬기가 아니라 재료 배치입니다.</p>
+
+      <p>이 직함은 이제 트위터 안에만 있지 않습니다. 미국 정부 사업을 하는 액센츄어 페더럴의 'Context Engineer' 공고에는 하위 에이전트의 역할과 경계를 설계하고, 어떤 상황에서 사람에게 넘길지 정하는 일이 적혀 있습니다. USAA와 본디 같은 회사도 같은 이름의 공고를 냈어요. 한 사람의 트윗이 다섯 달 만에 채용 직함이 된 겁니다.</p>
+
+      <p>판단 기준은 토큰 비용과 품질이 같이 흔들릴 때입니다. 답이 느려지고 비싸지고 이상해지는데 프롬프트를 아무리 고쳐도 잡히지 않는다면, 그때 볼 곳은 문장이 아니라 창 안에 들어가는 재료입니다.</p>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://x.com/tobi/status/1935533422589399127" target="_blank" rel="noopener">Tobi Lütke, X 게시글</a> · <a href="https://x.com/karpathy/status/1937902205765607626" target="_blank" rel="noopener">Andrej Karpathy, X 게시글</a> · <a href="https://www.langchain.com/blog/the-rise-of-context-engineering" target="_blank" rel="noopener">LangChain, The rise of context engineering</a> · <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic, Effective context engineering for AI agents</a> · <a href="https://job-boards.greenhouse.io/accenturefederalservices/jobs/4722430006" target="_blank" rel="noopener">Accenture Federal Services, Context Engineer</a></p>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 에이전트 엔지니어 — 모델을 부르는 사람을 넘어 실패를 구조로 막는 사람</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_agent.png" alt="에이전트 엔지니어 — 모델을 부르는 사람을 넘어 실패를 구조로 막는 사람. AI 엔지니어와의 차이, 반복 실패를 막는 세 구조(재시도·권한·롤백)를 그린 오후 AI 포스팅 카드 3" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>AI 엔지니어라는 이름은 2023년 6월, 라텐트 스페이스의 swyx가 쓴 글에서 널리 퍼졌습니다. 모델을 학습시키는 연구자가 아니라, API 위에 제품을 올리는 엔지니어가 따로 생긴다는 이야기였고, 그때 그는 이 직군이 "이번 10년 동안 수요가 가장 큰 엔지니어링 직업"이 될 거라고 적었습니다. 3년 뒤인 지금, Hacker News 구인 글에서 AI 엔지니어가 차지하는 비중은 2023년 0.9%에서 2026년 4.4%까지 올라왔습니다.</p>
+
+      <p>에이전트 엔지니어는 그 안에서 갈라져 나온 이름입니다. 2025년 6월, 고객 응대 에이전트를 만드는 회사 데카곤이 "우리는 이 역할을 에이전트 엔지니어라고 부른다"는 글을 올렸습니다. 이들이 적은 업무를 보면 모델을 잘 부르는 일이 아닙니다. 고객의 업무 흐름을 보고, 어떤 판단을 에이전트가 하고 어떤 판단은 사람에게 넘길지 정하고, 툴을 연결하고, 라우팅과 안전한 실패 경로를 만들고, 운영 로그를 보며 행동을 고칩니다. 같은 해 4월에는 Hacker News 구인 글에 AI 에이전트라는 뜻의 "AI agent engineers"가 처음 나왔고, 2026년 12월 1일 기준으로 이 직함을 단 공고는 20건, 회사는 12곳이었습니다.</p>
+
+      <p>여기서 실무자들이 자주 걸리는 지점이 있습니다. 모델을 좋은 걸로 바꿨는데도 같은 실패가 반복될 때입니다. 이때 프롬프트를 더 길게 쓰는 대신 물어야 할 것은 "이 실패를 구조로 막을 수 있나"입니다. 툴 호출 결과가 비었을 때 재시도하게 만들었는지, 권한이 없는 요청은 아예 실행되지 않게 막았는지, 실패한 작업을 되돌릴 롤백 경로가 있는지. 이 세 가지가 없으면 모델이 아무리 좋아져도 같은 자리에서 넘어집니다.</p>
+
+      <p>정리하면 AI 엔지니어는 모델 위에 제품을 올리는 사람 전체를 아우르는 이름이고, 에이전트 엔지니어는 그중에서 스스로 여러 단계를 판단하고 실행하는 시스템을 맡는 쪽입니다. 이름이 쪼개진 이유는 일이 쪼개졌기 때문입니다.</p>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://latent.space/p/ai-engineer" target="_blank" rel="noopener">swyx, The Rise of the AI Engineer</a> · <a href="https://decagon.ai/blog/introducing-agent-engineer" target="_blank" rel="noopener">Decagon, Introducing the Agent Engineer</a> · <a href="https://newroles.ai/blog/ai-jobs-that-didnt-exist-5-years-ago" target="_blank" rel="noopener">newroles.ai, AI jobs that didn't exist 5 years ago</a> · <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic, Building effective agents</a></p>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 바이브 코더 — 만든 사람이 스스로 '주말용'이라고 적어 둔 이름</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_vibe.png" alt="바이브 코더 — 만든 사람이 스스로 &#x27;주말용&#x27;이라고 적어 둔 이름. 프로토타입엔 강하고 운영 코드엔 약하다는 대비와 사이먼 윌리슨의 기준을 그린 오후 AI 포스팅 카드 4" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>2025년 2월 2일, 카파시가 X에 올린 글이 이 말의 시작입니다. "바이브 코딩이라고 부르는 새로운 종류의 코딩이 있다. 분위기에 완전히 몸을 맡기고, AI가 빨라지는 속도를 그대로 받아들이고, 코드가 존재한다는 사실을 잊는 것이다." 이어서 코드가 자기 이해 범위를 넘어가고, 에러가 나면 그냥 복사해서 붙여 넣고, 그래도 안 고쳐지면 우회하거나 아무 변경이나 요청해서 사라질 때까지 둔다고 적었습니다.</p>
+
+      <p>그런데 이 글에서 제일 중요한 문장은 따로 있습니다. "일회성 주말 프로젝트에는 나쁘지 않지만, 여전히 꽤 재미있다." 만든 사람이 스스로 용도를 한정해 둔 겁니다. 그런데 몇 달 뒤 이 말은 완전히 다른 뜻으로 퍼졌습니다. 2025년 11월, 영국 콜린스 사전은 '바이브 코딩'을 올해의 단어로 뽑았습니다. 사전에 실린 정의는 "자연어로 AI에게 요청해 컴퓨터 코드 작성을 돕게 하는 것"이고요. 주말 장난감에서 사전 표제어까지, 9개월 걸렸습니다.</p>
+
+      <p>여기서 헷갈리기 쉬운 게 노코드 도구와의 차이입니다. 노코드는 도구가 코드를 감춥니다. 바이브 코딩은 모델이 코드를 쓰는데, 그 코드를 읽지 않고 넘어갑니다. 결과물이 나오는 것처럼 보이는 건 같지만, 안에서 무슨 일이 벌어지는지 모른다는 점이 다릅니다.</p>
+
+      <p>사이먼 윌리슨은 이 차이를 더 정확하게 잘랐습니다. "LLM이 모든 줄을 썼어도, 당신이 그걸 검토하고 테스트하고 이해했다면 그건 바이브 코딩이 아니라 타이핑 비서를 쓴 것이다." 이 문장이 실무의 기준이 됩니다. 같은 도구를 써도 검토와 테스트를 거치면 이름이 달라지는 일이죠.</p>
+
+      <p>그래서 이 이름표는 쓸 곳과 쓰지 말 곳이 꽤 선명합니다. 사내 도구, 일회성 스크립트, 화면 시안 검증용 프로토타입에는 잘 맞습니다. 돈이 오가고 개인정보가 지나가고 장애가 나면 회사가 손해를 보는 코드에는 맞지 않습니다. 그리고 재미있는 건, 요즘 공고에 쓰이는 '바이브 코더'는 대부분 후자를 하겠다는 뜻이 아니라 전자를 빨리 하겠다는 뜻으로 쓰인다는 점입니다.</p>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://x.com/karpathy/status/1886192184808149383" target="_blank" rel="noopener">Andrej Karpathy, X 게시글</a> · <a href="https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2025-ai-meets-authenticity-as-society-shifts/" target="_blank" rel="noopener">Collins Dictionary, Word of the Year 2025</a> · <a href="https://simonwillison.net/2025/feb/6/andrej-karpathy/" target="_blank" rel="noopener">Simon Willison, A quote from Andrej Karpathy</a> · <a href="https://arstechnica.com/ai/2025/03/is-vibe-coding-with-ai-gnarly-or-reckless-maybe-some-of-both/" target="_blank" rel="noopener">Ars Technica, Will the future of software development run on vibes?</a></p>
+
+      <h2 class="section" id="section-5">
+        <span class="t">⑤ 프로덕트 엔지니어 — 2011년에도 있던 이름이 다시 불린 이유</span>
+      </h2>
+
+      <figure class="card" data-gallery="5">
+        <img src="assets/06_product_harness.png" alt="프로덕트 엔지니어·하네스 — 새말이 아니라 병목이 옮겨가며 다시 불린 이름. 제품을 책임지는 사람과 모델 바깥의 장치(지시문·툴·권한·검사·로그)를 그린 오후 AI 포스팅 카드 5" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>프로덕트 엔지니어는 사실 새말이 아닙니다. 2011년 구인 글까지 거슬러 올라가 직함의 첫 등장을 찾는 사이트를 보면, 이 이름은 2011년 5월 글에 이미 나옵니다. 포스트호그는 2022년에 「프로덕트 엔지니어란 무엇인가」라는 글로 정의를 정리했고, 회사 핸드북에는 "우리 프로덕트 엔지니어는 전원이 고객 지원도 한다"고 적어 두었습니다. 스타트업 쪽에서는 꽤 익숙한 이름이었습니다.</p>
+
+      <p>정의는 이렇습니다. 코드를 쓰되, 사용자와 직접 이야기하고, 무엇을 만들지 결정하고, 가격과 전환율까지 신경 쓰는 개발자. 리드디브의 2025년 정리를 빌리면 차이는 한 줄로 갈립니다. 소프트웨어 엔지니어는 자기가 쓴 코드를 책임지고, 프로덕트 엔지니어는 그 제품을 책임집니다.</p>
+
+      <p>그런데 왜 2025년에 갑자기 다시 불렸을까요. 이유는 단순합니다. 구현이 싸졌기 때문입니다. AI가 코드를 대신 써 주면서 "구현할 사람"의 병목이 줄었고, 남은 병목은 판단으로 옮겨갔습니다. 무엇을 만들지, 이 화면에서 사용자가 어디서 멈추는지, 이 기능이 매출에 닿는지는 모델이 대신 정해 주지 않습니다.</p>
+
+      <p>버지가 2025년 10월에 쓴 채용 시장 글에도 같은 이야기가 나옵니다. 창업자들이 찾는 사람의 모습이 "최신 AI 도구를 빠르게 다루면서 엉성한 결과물을 내보내지 않고, PM 일까지 해내는 AI 프로덕트 엔지니어"로 모였다고요. 그런 사람은 시장에 수천 명 수준이라, 한 사람이 여러 곳에서 동시에 제안을 받는다고 했습니다.</p>
+
+      <p>우리 팀에 이 이름이 필요한지 판단하는 기준은 이렇습니다. 기획서가 내려오기를 기다리는 사람이 많고, 기획서와 실제 구현 사이에서 해석이 갈려서 일이 두 번 도는 일이 잦다면. 그때는 직함을 만들기 전에, 제품 하나를 끝까지 책임지는 자리를 먼저 만들어야 합니다.</p>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://github.com/PostHog/posthog.com/blob/master/contents/blog/what-is-a-product-engineer.md" target="_blank" rel="noopener">PostHog, What is a product engineer (and why they're awesome)</a> · <a href="https://posthog.com/product-engineer/what-is-a-product-engineer" target="_blank" rel="noopener">PostHog, What is a product engineer? (Handbook)</a> · <a href="https://leaddev.com/career-development/what-is-a-product-engineer-get-an-engineer-who-can-do-both" target="_blank" rel="noopener">LeadDev, What is a product engineer?</a> · <a href="https://www.theverge.com/column/791572/ai-hiring-frenzy-startup-challenges" target="_blank" rel="noopener">The Verge, Tales from the AI hiring frenzy</a> · <a href="https://titles.fru.dev/titles/product-engineer" target="_blank" rel="noopener">fru.dev Titles, Product Engineer</a></p>
+
+      <h2 class="section" id="section-6">
+        <span class="t">⑥ 하네스 엔지니어링 — 테스트 하네스라는 옛말이 에이전트 앞에 붙었을 때</span>
+      </h2>
+
+      <p>하네스는 원래 오래된 말입니다. 소프트웨어 테스트에서 '테스트 하네스'라고 하면, 테스트를 돌리기 위해 입력과 실행 환경과 결과 확인을 묶어 놓은 고정 장치를 뜻합니다. 말이 새로 생긴 게 아니라, 쓰던 말이 새 자리에 붙은 경우입니다.</p>
+
+      <p>2026년 2월, OpenAI가 'Harness engineering: leveraging Codex in an agent-first world'라는 글을 올립니다. 한 팀이 다섯 달 동안 사람이 직접 쓴 코드 0줄로 제품 하나를 만들었다는 기록입니다. 저장소는 약 100만 줄이 됐고, 병합된 PR은 1,500개, 엔지니어 세 명이 이끌었으니 하루에 엔지니어 한 명당 3.5개꼴입니다. 글에는 이렇게 적혀 있습니다.</p>
+
+      <blockquote class="quote">
+        <p>"Humans steer. Agents execute."  사람은 방향을 잡고, 에이전트가 실행한다. OpenAI, 2026</p>
+      </blockquote>
+
+      <p>그런데 이 글이 재미있는 건 성과 숫자가 아니라 실패담입니다. 처음에는 진척이 예상보다 느렸대요. Codex가 못해서가 아니라, 환경이 덜 지정돼 있어서였습니다. 그래서 엔지니어들이 하는 일이 바뀝니다. 실패할 때마다 "다시 잘해 봐"가 아니라 "어떤 능력이 빠졌고, 그걸 에이전트가 읽을 수 있고 지킬 수 있게 어떻게 만들까"를 묻는 쪽으로요. 이게 하네스 엔지니어링입니다.</p>
+
+      <p>마틴 파울러 사이트에 2026년 4월에 올라온 정리가 이 개념을 제일 실무적으로 풀어 놨습니다. 하네스는 두 갈래로 나뉩니다. 하나는 에이전트가 움직이기 전에 미리 길을 잡아 주는 장치(가이드)이고, 다른 하나는 움직인 뒤에 스스로 고칠 수 있게 신호를 주는 장치(센서)입니다. 가이드만 있으면 규칙은 지키는데 잘 되고 있는지 모르고, 센서만 있으면 같은 실수를 계속 반복합니다. 둘 다 있어야 합니다.</p>
+
+      <p>구체적으로는 이런 것들입니다. 같은 실수가 두 번 나오면 프롬프트에 "부탁"을 한 줄 더 붙이는 대신, 린터 규칙을 만들어서 경고 문구 안에 수정 지시를 넣습니다. 위험한 명령은 아예 실행되지 않게 권한을 좁힙니다. 커밋 전에 자동으로 도는 검사를 붙여서, 사람이 보기 전에 기계가 먼저 걸러 내게 합니다. 실무에서 보면 "반복되는 실수 목록"이 곧 하네스 백로그입니다.</p>
+
+      <p>여기서도 판단 기준은 명확합니다. 모델을 바꾸고 프롬프트를 고쳐도 같은 실수가 계속 나온다면, 그건 모델의 문제가 아니라 주변 장치가 비어 있다는 신호입니다. 하네스는 모델 바깥의 모든 것, 그러니까 지시문, 툴, 권한, 검사, 로그, 되돌리기 경로를 가리키는 말입니다.</p>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener">OpenAI, Harness engineering: leveraging Codex in an agent-first world</a> · <a href="https://martinfowler.com/articles/harness-engineering.html" target="_blank" rel="noopener">martinfowler.com, Harness engineering for coding agent users</a></p>
+
+      <h2 class="section" id="section-7">
+        <span class="t">한눈에 보는 비교표 — 새 이름표는 예전 어디에 있던 일인가</span>
+      </h2>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>지금 이름</th><th>예전에 부르던 이름</th><th>실제로 하는 일</th><th>성공을 재는 것</th></tr></thead>
+          <tbody>
+            <tr><td>FDE</td><td>SI 파견 개발자, 솔루션스 아키텍트</td><td>고객 한 곳에 들어가 문제 정의부터 연동, 구축, 안정화까지 맡고 현장에서 배운 걸 제품에 되돌림</td><td>고객 지표가 실제로 움직였는지</td></tr>
+            <tr><td>컨텍스트 엔지니어</td><td>프롬프트 엔지니어, RAG 설계자</td><td>모델 창에 무엇을 넣고 무엇을 버릴지, 툴 결과와 기억을 어떤 형식으로 줄지 설계</td><td>같은 비용으로 답이 얼마나 정확해졌는지</td></tr>
+            <tr><td>에이전트 엔지니어</td><td>AI 엔지니어, 백엔드 엔지니어</td><td>여러 단계를 스스로 판단하는 시스템의 툴 루프, 상태, 실패 복구, 권한을 설계</td><td>사람 손을 거치지 않고 끝난 작업의 비율과 실패율</td></tr>
+            <tr><td>바이브 코더</td><td>노코드 시민 개발자, 프로토타이퍼</td><td>말로 요청해서 돌아가는 것을 빠르게 만들되, 코드를 읽지 않고 넘어감</td><td>얼마나 빨리 시험해 봤는지</td></tr>
+            <tr><td>프로덕트 엔지니어</td><td>스타트업 풀스택 개발자, PM 겸 개발</td><td>유저와 이야기하고 무엇을 만들지 정하고, 직접 만들어서 지원까지 함</td><td>제품이 사용자 문제를 풀었는지</td></tr>
+            <tr><td>하네스 엔지니어링</td><td>테스트 하네스</td><td>모델 바깥에 지시문, 툴, 권한, 검사, 피드백 루프를 세워 반복 실수를 구조로 막음</td><td>같은 실수가 다시 나오지 않는지</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 새 직함이 붙은 공고를 보고 "우리 팀에도 저 사람이 필요한가"를 따질 때는 이름말고 업무 설명에 반복되는 동사부터 보세요. '정의한다·연동한다·안정화한다·지표로 증명한다' 중 어디에 가까운지를 먼저 정하면, 그다음에 어떤 직함이든 우리 팀 언어로 바꿔 쓸 수 있습니다.</p>
+
+      <h2 class="section" id="section-8">
+        <span class="t">새 이름이 또 나오면 — 이 세 가지만 물어보세요</span>
+      </h2>
+
+      <p>첫째, 무엇을 받아서 시작하는가. 사람이 쓴 코드를 받는지, 모델이 쓴 결과를 받는지, 고객의 문제를 받는지. 여기서 일의 성격이 거의 정해집니다.</p>
+
+      <p>둘째, 성공을 무엇으로 재는가. 코드를 냈는지, 기능이 돌아가는지, 지표가 움직였는지. 요즘 새로 생기는 이름은 대부분 뒤쪽, 지표를 봅니다.</p>
+
+      <p>셋째, 어디에 서 있는가. 내 제품 안에 서 있는지, 고객 현장에 나가 있는지. 같은 기술이라도 이 위치가 다르면 다른 직업입니다.</p>
+
+      <p>그리고 두 가지만 더 기억해 두면 좋습니다. 이름이 붙은 시점과 일이 생긴 시점은 다릅니다. AI 엔지니어는 2023년에 유명해졌지만 그 이름의 구인 글은 2011년에도 있었고, FDE는 2025년부터 구인 글에서 급격히 늘었지만 팔란티어에서는 2010년대 초부터 쓰던 이름입니다. 새말이라고 다 새 일이 아닙니다.</p>
+
+      <p>또 하나, 공고에서 제일 정직한 부분은 직함이 아니라 동사입니다. "정의한다", "연동한다", "안정화한다", "지표로 증명한다" 중에 어떤 동사가 반복되는지 세어 보면, 그 자리가 실제로 무엇을 하는 곳인지 금방 드러납니다.</p>
+
+      <h2 class="section" id="section-9">
+        <span class="t">다음 편 예고 — 개발씬 변천사 세 편</span>
+      </h2>
+
+      <p>이름이 바뀌는 데는 이유가 있습니다. 그 시절에 가장 아팠던 지점에 이름이 붙거든요. 그래서 다음 세 편에서는 지금까지 살아남은 말들이 어떤 통증에서 나왔는지를 따라가 보려고 합니다.</p>
+
+      <p>첫 편은 객체지향과 테스트 주도 개발입니다. 코드가 커지면서 한 곳을 고치면 다른 곳이 깨지는 고통이 있었고, 그 고통에 대한 답이 설계와 테스트였습니다. 둘째 편은 도커와 마이크로서비스, CI/CD입니다. "내 컴퓨터에서는 되는데"라는 말과, 한 덩어리로 커진 서비스를 더는 키울 수 없다는 벽이 있었습니다. 셋째 편은 DX에서 AX로 넘어가는 구간입니다. 개발자 경험을 좋게 만드는 일이 중요했던 시대에서, 개발자의 손이 병목에서 빠지고 판단이 병목이 되는 시대로 옮겨가는 이야기입니다.</p>
+
+      <p>세 편을 다 보고 나면, 오늘 정리한 여섯 개의 이름도 조금 다르게 보일 겁니다. 새말이 아니라, 지금 아픈 곳에 붙은 임시 이름표라는 걸 알게 되니까요.</p>
+
+      <h2 class="section" id="section-10">
+        <span class="t">닫는 질문 — 공고에서 직함보다 동사를 보세요</span>
+      </h2>
+
+      <p>요즘 보신 채용 공고 중에 제일 낯선 직함 하나를 골라 보세요. 그리고 그 공고에서 반복되는 동사만 세어 보시면 좋겠습니다. 이름은 낯선데 동사는 익숙하다면, 그 자리는 이미 우리가 알던 일이 조금 옮겨 간 곳일 가능성이 큽니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Datapopcorn, 「2026년 12월 한국 FDE 채용공고 24건 현황」 (2026-12-09)</span> — <a href="https://datapopcorn.ai/blog/fde-job-postings-korea-2026-12" target="_blank" rel="noopener">datapopcorn.ai</a></li>
+        <li><span class="src-name">Palantir, 「Dev versus Delta: Demystifying engineering roles at Palantir」 (2019-04-08)</span> — <a href="https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87" target="_blank" rel="noopener">blog.palantir.com</a></li>
+        <li><span class="src-name">Palantir Technologies, Form S-1 (SEC, 2020-08-25)</span> — <a href="https://www.sec.gov/Archives/edgar/data/1321655/000119312520230013/d904406ds1.htm" target="_blank" rel="noopener">www.sec.gov</a></li>
+        <li><span class="src-name">OpenAI, 「Forward Deployed Engineer - Tokyo」 채용 공고</span> — <a href="https://jobs.ashbyhq.com/openai/51b17595-3a70-43be-a333-3a3952303284" target="_blank" rel="noopener">jobs.ashbyhq.com</a></li>
+        <li><span class="src-name">토스, 「Forward Deployed Engineer」 채용 공고 (AIOC 팀)</span> — <a href="https://toss.im/career/job-detail?job_id=7996773003" target="_blank" rel="noopener">toss.im/career/job-detail?job_id=7996773003</a></li>
+        <li><span class="src-name">Tobi Lütke, X 게시글 (2025-06-19)</span> — <a href="https://x.com/tobi/status/1935533422589399127" target="_blank" rel="noopener">x.com/tobi/status/1935533422589399127</a></li>
+        <li><span class="src-name">Andrej Karpathy, X 게시글 (2025-06-25)</span> — <a href="https://x.com/karpathy/status/1937902205765607626" target="_blank" rel="noopener">x.com/karpathy/status/1937902205765607626</a></li>
+        <li><span class="src-name">Harrison Chase (LangChain), 「The rise of context engineering」 (2025-06-23)</span> — <a href="https://www.langchain.com/blog/the-rise-of-context-engineering" target="_blank" rel="noopener">www.langchain.com</a></li>
+        <li><span class="src-name">Anthropic, 「Effective context engineering for AI agents」 (2025-09-29)</span> — <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">www.anthropic.com</a></li>
+        <li><span class="src-name">Accenture Federal Services, 「Context Engineer」 채용 공고</span> — <a href="https://job-boards.greenhouse.io/accenturefederalservices/jobs/4722430006" target="_blank" rel="noopener">job-boards.greenhouse.io</a></li>
+        <li><span class="src-name">USAA, 「Context Engineer」 채용 공고</span> — <a href="https://apply.usaajobs.com/careers/job/1133915927468" target="_blank" rel="noopener">apply.usaajobs.com/careers/job/1133915927468</a></li>
+        <li><span class="src-name">Bondi, 「Context Engineer」 채용 공고 (2025-11)</span> — <a href="https://www.heybondi.com/careers/context-engineer/" target="_blank" rel="noopener">www.heybondi.com/careers/context-engineer/</a></li>
+        <li><span class="src-name">swyx, 「The Rise of the AI Engineer」 (Latent Space, 2023-06-30)</span> — <a href="https://latent.space/p/ai-engineer" target="_blank" rel="noopener">latent.space/p/ai-engineer</a></li>
+        <li><span class="src-name">Decagon, 「Introducing the Agent Engineer」 (2025-06-05)</span> — <a href="https://decagon.ai/blog/introducing-agent-engineer" target="_blank" rel="noopener">decagon.ai/blog/introducing-agent-engineer</a></li>
+        <li><span class="src-name">newroles.ai, 「AI jobs that didn't exist 5 years ago, dated by data」 (2026-12-01)</span> — <a href="https://newroles.ai/blog/ai-jobs-that-didnt-exist-5-years-ago" target="_blank" rel="noopener">newroles.ai</a></li>
+        <li><span class="src-name">Anthropic, 「Building effective agents」 (2024-12)</span> — <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">www.anthropic.com</a></li>
+        <li><span class="src-name">Andrej Karpathy, X 게시글, 바이브 코딩 (2025-02-02)</span> — <a href="https://x.com/karpathy/status/1886192184808149383" target="_blank" rel="noopener">x.com/karpathy/status/1886192184808149383</a></li>
+        <li><span class="src-name">Collins Dictionary, 「Collins' Word of the Year 2025」 (2025-11-06)</span> — <a href="https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2025-ai-meets-authenticity-as-society-shifts/" target="_blank" rel="noopener">blog.collinsdictionary.com</a></li>
+        <li><span class="src-name">Simon Willison, 「A quote from Andrej Karpathy」 (2025-02-06)</span> — <a href="https://simonwillison.net/2025/feb/6/andrej-karpathy/" target="_blank" rel="noopener">simonwillison.net</a></li>
+        <li><span class="src-name">Ars Technica, 「Will the future of software development run on vibes?」 (2025-03-05)</span> — <a href="https://arstechnica.com/ai/2025/03/is-vibe-coding-with-ai-gnarly-or-reckless-maybe-some-of-both/" target="_blank" rel="noopener">arstechnica.com</a></li>
+        <li><span class="src-name">PostHog, 「What is a product engineer (and why they're awesome)」 (2022-12-01)</span> — <a href="https://github.com/PostHog/posthog.com/blob/master/contents/blog/what-is-a-product-engineer.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">PostHog, 「What is a product engineer?」 (Product Engineer Handbook)</span> — <a href="https://posthog.com/product-engineer/what-is-a-product-engineer" target="_blank" rel="noopener">posthog.com</a></li>
+        <li><span class="src-name">LeadDev, 「What is a product engineer? Get an engineer who can do both」 (2025-02-25)</span> — <a href="https://leaddev.com/career-development/what-is-a-product-engineer-get-an-engineer-who-can-do-both" target="_blank" rel="noopener">leaddev.com</a></li>
+        <li><span class="src-name">The Verge, 「Tales from the AI hiring frenzy」 (2025-10-03)</span> — <a href="https://www.theverge.com/column/791572/ai-hiring-frenzy-startup-challenges" target="_blank" rel="noopener">www.theverge.com</a></li>
+        <li><span class="src-name">fru.dev Titles, 「Product Engineer」 직함 추이 (첫 등장 2011-05)</span> — <a href="https://titles.fru.dev/titles/product-engineer" target="_blank" rel="noopener">titles.fru.dev/titles/product-engineer</a></li>
+        <li><span class="src-name">OpenAI, 「Harness engineering: leveraging Codex in an agent-first world」 (2026-02-11)</span> — <a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener">openai.com/index/harness-engineering/</a></li>
+        <li><span class="src-name">Birgitta Böckeler (martinfowler.com), 「Harness engineering for coding agent users」 (2026-04-02)</span> — <a href="https://martinfowler.com/articles/harness-engineering.html" target="_blank" rel="noopener">martinfowler.com</a></li>
+        <li><span class="src-name">Gergely Orosz (The Pragmatic Engineer), 「What are Forward Deployed Engineers, and why are they so in demand?」 (2025-08-12)</span> — <a href="https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers" target="_blank" rel="noopener">newsletter.pragmaticengineer.com</a></li>
+      </ul>
+
+      <p class="article-end">다음 편에서는 객체지향과 테스트 주도 개발이 어떤 통증에서 나왔는지 이어가겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-21-lunch/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">비개발자가 AI를 다 써 봤다는데, 왜 실무는 멈춰 있을까 — 비개발자 AI 막힘 총론</span>
+        <span class="post-nav-date">2026.12.21 (월)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 6</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 요즘 쏟아지는 개발자 신조어, 이름표 떼면 익숙한 일" },
+    { src: "assets/02_fde.png", alt: "FDE — 파견 개발자와 다른, 고객 한 곳에 다 걸어 둔 엔지니어. 받는 것·재는 것·서 있는 곳 세 기준과 토스 AIOC의 첫 FDE 공고를 정리한 오후 AI 포스팅 카드 1" },
+    { src: "assets/03_context.png", alt: "컨텍스트 엔지니어 — 프롬프트 장인을 넘어 모델의 시야를 설계하는 사람. 필요한 것만 넣기, 컨텍스트 부패로 버리기, 압축·노트·필요할 때 열기를 그린 오후 AI 포스팅 카드 2" },
+    { src: "assets/04_agent.png", alt: "에이전트 엔지니어 — 모델을 부르는 사람을 넘어 실패를 구조로 막는 사람. AI 엔지니어와의 차이, 반복 실패를 막는 세 구조(재시도·권한·롤백)를 그린 오후 AI 포스팅 카드 3" },
+    { src: "assets/05_vibe.png", alt: "바이브 코더 — 만든 사람이 스스로 '주말용'이라고 적어 둔 이름. 프로토타입엔 강하고 운영 코드엔 약하다는 대비와 사이먼 윌리슨의 기준을 그린 오후 AI 포스팅 카드 4" },
+    { src: "assets/06_product_harness.png", alt: "프로덕트 엔지니어·하네스 — 새말이 아니라 병목이 옮겨가며 다시 불린 이름. 제품을 책임지는 사람과 모델 바깥의 장치(지시문·툴·권한·검사·로그)를 그린 오후 AI 포스팅 카드 5" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
