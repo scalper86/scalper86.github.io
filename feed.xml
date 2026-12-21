@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 13:30:00 +0900</lastBuildDate>
+    <item>
+      <title>비개발자가 AI를 다 써 봤다는데, 왜 실무는 멈춰 있을까 — 비개발자 AI 막힘 총론</title>
+      <link>https://scalper86.github.io/posts/2026-12-21-lunch/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-21-lunch/</guid>
+      <pubDate>Mon, 21 Dec 2026 13:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>AI를 쓰는 데는 다 왔는데 실무는 왜 멈춰 있을까. 비개발자 네 직군의 설문·현장 사례에서 반복된 막힘 일곱 곳, 핵심 병목 셋(연결·검증·통제), 개발자·빌더 기회 TOP 3와 선택 기준을 정리했습니다.</description>
+    </item>
     <item>
       <title>"이 숫자 어디서 났어요?"를 듣기 전에 — AI 보고서·엑셀 숫자 검산 3단계</title>
       <link>https://scalper86.github.io/posts/2026-12-21-nondev-factcheck/</link>

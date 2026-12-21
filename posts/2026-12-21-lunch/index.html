@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.21] 점심 AI 인사이트 — 비개발자가 AI를 다 써 봤다는데, 왜 실무는 멈춰 있을까 | 정리함</title>
+<meta name="description" content="AI를 쓰는 데는 다 왔는데 실무는 왜 멈춰 있을까. 비개발자 네 직군의 설문·현장 사례에서 반복된 막힘 일곱 곳, 핵심 병목 셋(연결·검증·통제), 개발자·빌더 기회 TOP 3와 선택 기준을 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-21-lunch/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.21] 점심 AI 인사이트 — 비개발자가 AI를 다 써 봤다는데, 왜 실무는 멈춰 있을까">
+<meta property="og:description" content="「AI로 초안은 금방 뽑아요. 그런데 고치다 보면 직접 쓰는 게 빠를 때가 있어요.」 마케터 95.5%·직장인 71.3%가 AI를 쓰는데 실무는 멈춰 있습니다. 막힘 7곳 중 핵심 병목 셋(연결·검증·통제)과 개발자·빌더 기회 TOP 3.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-21-lunch/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-21-lunch/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-21T13:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.21] 점심 AI 인사이트 — 비개발자가 AI를 다 써 봤다는데, 왜 실무는 멈춰 있을까">
+<meta name="twitter:description" content="마케터 95.5%·직장인 71.3%가 AI를 쓰는데 실무는 멈춰 있습니다. 비개발자 AI 막힘 총론 — 막힘 7곳, 핵심 병목 셋(연결·검증·통제), 개발자·빌더 기회 TOP 3.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-21-lunch/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.21] 점심 AI 인사이트 — 비개발자가 AI를 다 써 봤다는데, 왜 실무는 멈춰 있을까 — 비개발자 AI 막힘 총론</h1>
+
+    <div class="post-meta">
+      <span>2026.12.21 (월) 점심 인사이트</span>
+      <span class="sep">·</span>
+      <span>인사이트 4단</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 13분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#인사이트</span>
+        <span class="tag">#AI개발</span>
+        <span class="tag">#비개발자AI</span>
+        <span class="tag">#AI활용</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="비개발자는 AI를 다 써 봤다는데 실무는 왜 멈춰 있을까 — AI로 아낀 시간 37%가 재작업으로 사라짐과 사람이 최종 결정하기를 원함 61%를 대비한 점심 AI 인사이트 표지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>"회사에서 AI 써 본 적 있으세요?"라고 물으면 요즘은 대부분 고개를 끄덕입니다. 한국 디지털 마케터의 <strong>95.5%</strong>, 한국 직장인의 <strong>71.3%</strong>가 AI를 써 봤다고 답했어요. "AI를 아예 안 써 본 사람"을 찾기가 더 어려운 시절입니다.</p>
+
+      <p>그런데 같은 사람들이 회의실에서는 이런 말을 합니다. "AI로 초안은 금방 뽑아요. 그런데 그거 맞는지 고치다 보면, 내가 직접 쓰는 데 시간이 더 들 때가 있어요."</p>
+
+      <p>실제 장면을 하나 떠올려 봅시다. 거래처에 보낼 메일 답장을 AI로 썼습니다. 다섯 줄짜리 문장이 나오는 데는 1분도 안 걸렸어요. 그런데 숫자 하나를 다시 확인했고, 거래처 이름 표기를 고쳤고, 금액이 맞는지 견적서를 열어 봤고, 보내기 전에 팀장님 결재도 받아야 했습니다. 아낀 10분을 다시 쓰고 나서 남은 건 "AI 썼다"는 기억뿐이었죠.</p>
+
+      <p>도구는 다들 쓰는데 실무는 그 자리에 멈춰 있습니다. 어디서 걸리는 걸까요. 2025~2026년에 나온 국내외 설문과 리포트 70여 편을 모아 보니, 막히는 자리가 꽤 일관되게 나왔습니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 쓰는 데는 다 왔는데, 굴러가게는 못 한다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_gap.png" alt="AI 써 봤다는 사람은 많은데 아낀 시간의 37%가 다시 나갑니다 — 재작업 37%와 검증 시점을 모름 51%, 도입과 정착 사이(주간 사용 70% vs 조직 확장 29%)를 그린 점심 AI 인사이트 카드 1" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>먼저 좋은 소식부터. AI 사용률 자체는 이미 주류입니다.</p>
+
+      <p>한국 디지털 마케터 <strong>95.5%</strong>가 AI 도구를 써 봤고(DMC리포트, 2026년 1월 공개), 한국 직장인도 <strong>71.3%</strong>가 업무에 AI 플랫폼을 씁니다(나우앤서베이, 2025년 5월). 미국 소기업도 <strong>68%</strong>가 정기적으로 AI를 씁니다(표본·시기는 하단 각 원문 참고).</p>
+
+      <p>반면 같은 나라 안에서도 격차는 큽니다. 서울 소상공인 가운데 AI를 활용하는 비율은 <strong>9.7%</strong>에 그쳤어요(중기중앙회 서울본부, 노란우산 가입 소상공인 300곳, 2025년 10월). "계획은 있다"는 23.0%를 더해도 3분의 1 수준이고, 67.3%는 경험도 계획도 없다고 답했습니다. 마케터의 95.5%와 같은 나라 숫자라고 믿기 어려울 정도죠.</p>
+
+      <p>그런데 사용률보다 더 눈에 들어오는 건 그다음 단계입니다. 글로벌 지식노동자를 조사한 Asana(2025)에서 주간 AI 사용률은 <strong>70%</strong>였는데, 조직 차원으로 확장한 곳은 29%뿐이었고 <strong>71%가 계획이나 파일럿 단계에 머물러</strong> 있었습니다(조사 국가·표본은 하단 Asana 원문 참고). 맞춤형 생성AI 도구가 실제 운영 단계까지 간 기업은 5%라는 MIT NANDA 연구도 있는데, 이건 인터뷰 52명·설문 153명 규모의 예비 연구라 "95% 실패"처럼 인용하기엔 표본이 작습니다. 방향을 보여 주는 참고 자료 정도로 읽는 게 맞아요.</p>
+
+      <p>전망도 밝지만은 않습니다. Gartner는 2027년 말까지 자율형 AI 프로젝트의 <strong>40% 이상이 취소</strong>될 것으로 봤고(2025년 6월 전망), B2B 의사결정자를 조사한 G2에서는 <strong>63%</strong>가 "생각보다 사람 감독이 더 필요했다"고 답했습니다(2025년 8월). 도입은 했는데 굴러가게는 못 한다. 지금의 풍경입니다.</p>
+
+      <p>가장 큰 숨은 비용은 '검증과 수정'입니다. Workday가 글로벌 기업 직원을 조사해 2026년 1월에 내놓은 자료를 보면, AI로 아낀 시간의 <strong>37%가 다시 AI 결과물을 고치는 데</strong> 사라졌습니다. 일관된 긍정 결과를 얻었다는 응답은 14%에 그쳤지요(표본·문항은 하단 CFO.com 원문 참고).</p>
+
+      <p>Zapier가 직원 250명 이상 기업을 조사한 자료(2026년 1월 공개)에서는 AI 실수를 정리하는 데 <strong>한 주에 4.5시간</strong>을 쓴다고 했습니다. 응답자의 74%가 최소 한 번은 부정적인 결과를 겪었고요(피해 유형·업종별 비율은 하단 GlobeNewswire 원문 참고). 스탠퍼드 소셜미디어랩과 BetterUp Labs의 'AI workslop' 조사에서도 40%가 동료가 AI로 만든 결과물을 받았고, 그걸 정리하느라 평균 2시간을 더 썼다고 합니다(하단 CIO 원문 참고).</p>
+
+      <p>검증 부담은 자신감 문제와도 이어집니다. 9개국 직장인을 조사한 TeamViewer(2026년 10월)에서는 <strong>56%</strong>가 "검토·수정이 내 업무량을 늘린다"고 했고, <strong>51%</strong>는 "AI를 언제 믿고 언제 검증해야 할지 항상 알지 못한다"고 답했습니다. 이 조사 대상 9개국에 한국은 빠져 있다는 점은 감안해서 읽어야 해요(표본은 하단 TeamViewer 원문 참고).</p>
+
+      <p>숫자를 읽을 때 조심할 점이 하나 더 있습니다. Workday, Zapier, TeamViewer, HubSpot, Salesforce 모두 자사 제품의 필요성을 뒷받침하는 조사를 직접 발주한 벤더이고, 조사 대상도 글로벌 기업 직원, 250인 이상 기업, 9개국 직장인으로 제각각입니다. 한 줄로 줄 세우면 안 되고, "여러 독립 조사에서 같은 방향의 목소리가 반복해서 나온다" 정도로 보는 게 맞아요. 반대쪽도 분명합니다. 같은 Zapier 조사에서 92%가 "AI가 생산성을 높인다"고 했고, Workday에서도 85%가 주 1~7시간을 절약했다고 답했습니다. AI가 도움이 안 되는 게 아니라, <strong>여러 시스템을 건드리고 되돌리기 어렵고 검증이 필요한 업무</strong>에서 유독 막힌다는 점을 여러 조사가 같이 가리킵니다.</p>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 공통으로 막히는 일곱 곳, 그중 진짜 병목은 셋</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_blockers.png" alt="막히는 곳은 일곱, 진짜 병목은 연결·검증·통제 셋입니다 — 연결과 포맷, 검증과 재작업, 통제와 승인을 정리한 점심 AI 인사이트 카드 2" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>비개발자 직군 네 갈래(기획·PM·1인 사업자, 마케터·콘텐츠/SNS 운영자, 일반 사무·CS·백오피스, 소상공인·프리랜서)의 설문과 현장 사례를 모아 보니, 반복적으로 나오는 막힘은 일곱 가지로 추려졌습니다. 학습·시간·평가 기준 부재, 데이터·시스템 연결과 포맷 불일치, 검증·신뢰·재작업 부담, 예외 처리·유지보수·소유권, 권한·보안·데이터 유출, 툴 파편화와 구독 비용, 그리고 문화·거버넌스·섀도 AI(회사 몰래 쓰는 AI)죠.</p>
+
+      <p>몇 가지만 숫자로 받쳐 보면 이렇습니다. 미국 AI 사용자 조사(WalkMe)에서 거의 60%가 "AI 활용법을 익히느니 직접 하는 게 빠르다"고 답했고, 한국 직장인 조사에서도 47%가 개인정보·영업비밀 유출 위험을 꼽았습니다. 회사가 제공하지 않은 AI 툴을 쓰는 '섀도 AI'는 미국 AI 사용자 78%(WalkMe), 개인 AI 사용을 숨긴다는 개인기여자 응답은 23%(BambooHR)였습니다. 평가 기준 부재(Asana), 권한·보안(Salesforce), 툴 파편화(Adobe)도 같은 방향의 응답이었습니다(조사별 표본·시기는 하단 각 원문 참고).</p>
+
+      <p>그런데 네 직군 모두에서 반복해서 병목으로 나오는 건 결국 셋입니다. 연결, 검증, 통제.</p>
+
+      <h3 class="sub"><span class="t">(1) 연결과 포맷 — AI는 채팅창 밖으로 한 발짝도 못 나간다</span></h3>
+
+      <p>AI는 머리 좋은 신입사원 같습니다. 물어보면 척척 답하지만, 사내 메일함 열쇠도, ERP 계정도, 거래처 시트 권한도 없어요. 채팅창 안에서는 뭐든 그럴듯한데, 밖으로 한 발짝 나가는 순간 메일·시트·결재선·로그인이라는 벽을 만납니다. 사람이 복사해서 붙여넣는 그 일이 '연결'이고요.</p>
+
+      <p>숫자도 같은 곳을 말합니다. 대기업 리더 조사(Zapier, 2025년 10월)에서 <strong>78%</strong>가 AI를 기존 시스템과 통합하기 어렵다고 했고, 장애물 1위는 '통합'과 '데이터 품질'이었습니다. 마케터 조사(HubSpot, 2025)에서도 34%가 "비슷한데 서로 연결 안 되는 툴이 너무 많다", 34%가 "기존·레거시 시스템 통합이 어렵다"고 했고요. Salesforce에서는 44%가 기술 사일로 때문에 AI가 지연되거나 제한된다고 답했습니다. 서울 소상공인의 '기존 시스템과의 연계'는 23.0%였는데, AI 도입을 계획 중인 소상공인만 보면 44.9%로 뛰었습니다(조사별 표본은 하단 Zapier·HubSpot·Salesforce 원문 참고).</p>
+
+      <p>개발자 쪽 현장도 다르지 않습니다. n8n(노코드 자동화 툴)으로 워크플로우를 만들다 그만둔 사람을 인터뷰한 20명 규모의 질적 연구에서는 65%가 배포 전에 이탈했고, 거의 90%가 API 키나 OAuth 같은 인증 단계에서 막혔다고 답했어요(표본이 작은 참고용 연구입니다). 자동화는 결국 '남의 시스템에 내 계정으로 들어가서 데이터를 건네는 일'이고, 제일 어려운 문이 그 인증 단계입니다.</p>
+
+      <h3 class="sub"><span class="t">(2) 검증과 재작업 — 빠른 초안이 사람의 저녁 시간을 먹는다</span></h3>
+
+      <p>앞에서 본 Workday의 37%, Zapier의 주 4.5시간, 스탠퍼드의 추가 2시간이 모두 이 칸에 해당합니다. AI가 초안을 만드는 시간은 줄었는데, 그 초안이 맞는지 확인하는 시간은 시원하게 줄지 않았어요. 사람들은 AI가 쓴 결과물을 사람이 쓴 것보다 더 꼼꼼히 읽게 됩니다.</p>
+
+      <p>업무별로도 차이가 납니다. 마케터 조사(HubSpot)에서 <strong>43%</strong>가 "생성AI가 가끔 부정확한 정보를 만든다"고 답했습니다. 마케팅 리더 소규모 조사에서는 출력 품질 불일치가 최대 한계(54.2%), AI 허위정보가 최대 우려(62.6%)였어요. 한국 이메일 마케터 조사에서도 기획·작성 단계의 85% 이상이 AI를 쓰지만, 성과 개선 단계는 58.7%가 '안 쓴다'고 했고 성과 지표 개선을 체감한 비율은 7.9%에 그쳤습니다(소표본 조사들이라 방향만 참고, 표본은 하단 SEJ·스티비 원문 참고).</p>
+
+      <p>겉은 번지르르한데 숫자 하나가 틀린 보고서는 없느니만 못합니다. 틀린 걸 알아채는 데도 시간이 들고, 못 알아채면 회의실에서 지게 되니까요. 그래서 검증은 '일이 끝난 뒤의 숙제'로 밀어 둘 수 없고, 업무 시간 안에 자리를 잡아야 합니다. 오늘 10:30 대화형에서 다룬 'AI가 뽑은 보고서 숫자 검산 세 단계'도 같은 병목을 비개발자 자리에서 풀어 본 내용입니다.</p>
+
+      <h3 class="sub"><span class="t">(3) 통제와 승인 — 실행까지 하는 순간, 브레이크가 없다</span></h3>
+
+      <p>AI가 답변만 할 때는 괜찮습니다. 문제는 AI가 다른 시스템을 직접 건드리기 시작할 때예요. 이때 필요한 건 사람이 최종 결정을 누르는 자리, 방향을 틀리는 버튼, 실수했을 때 되돌리는 장치입니다.</p>
+
+      <p>TeamViewer 조사에서 <strong>61%</strong>가 "AI가 독립적으로 행동하기보다 사람이 최종 결정하기를 원한다"고 답했습니다. AI가 스스로 행동하는 걸 허용한다는 응답은 39%뿐이었고, 그마저도 대부분 사전 승인을 조건으로 달았어요. <strong>57%</strong>는 "한 번의 나쁜 경험이 신뢰를 크게 무너뜨린다"고 했고, 31%는 되돌리기 기능을 원했습니다. G2 조사에서도 63%가 사람 감독이 더 필요하다고 답했고, 자율적으로 맡겨도 되는 영역은 전체 업무의 약 3분의 1에 그쳤습니다(세부 문항은 하단 TeamViewer·G2 원문 참고). Gartner가 자율형 AI 프로젝트 40% 이상이 취소될 것으로 본 이유도 비용 급증, 불명확한 가치, 부적절한 위험 통제였습니다.</p>
+
+      <p>사고도 이미 현실에서 벌어졌습니다. 2025년 4월, Cursor의 AI 지원 봇이 "1대 구독에 1기기만 허용된다"는 존재하지 않는 정책을 만들어 답변했고, 사용자들이 구독 취소를 선언하면서 공동창업자가 사과하고 환불 조치를 했어요. 2025년 5월에는 Klarna가 AI 상담이 "속도는 주지만 품질이 낮다"고 인정하며 사람 상담원을 다시 채용했습니다. 봇이 여전히 문의의 3분의 2를 처리한다는 점도 함께 봐야 하고요.</p>
+
+      <p>소상공인 쪽 현장은 더 날카롭습니다. 커뮤니티에서는 "Make나 n8n 자동화는 몇 주마다 깨지고, 만들어 준 컨설턴트가 떠나면 죽는다"는 목소리가 나옵니다. Make를 쓰는 공개 계정 55개를 살펴본 분석에서는 실패를 언급한 9개 중 7개가 장애나 '조용한 중단'을 보고했어요(대표성 있는 표본은 아닌 2차 분석입니다). 자동이체를 걸어 놨는데 이번 달에 100만 원이 잘못 빠져나가도 아무도 알려 주지 않는 것과 같습니다. 자동화는 잘 돌아갈 때보다, 어긋났을 때 누가 멈추고 되돌리느냐가 중요해요. AI에게 실행 권한을 주는 일은 면허 없이 운전을 허락하는 것과 비슷합니다. 브레이크와 핸들이 있어야 길에 올릴 수 있습니다.</p>
+
+      <p>세 가지를 한 줄로 묶으면 이렇습니다. AI가 회사 시스템에 들어가고(연결), 결과가 맞는지 확인하고(검증), 무슨 일이 생기면 멈추고 되돌릴 수 있어야(통제) 실무에 남습니다. 그런데 이 셋은 비개발자가 스스로 만들 수 있는 게 아닙니다. 바로 여기에 개발자와 빌더의 자리가 비어 있습니다.</p>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 여기서 열리는 개발자·빌더의 기회 TOP 3</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_top3.png" alt="여기서 열리는 개발자 기회 TOP 3, 더 똑똑한 모델보다 덜 무서운 자동화 — AI 승인·예외 콘솔, 소상공인·1인용 관리형 자동화, 마케팅 콘텐츠 QA 게이트를 그린 점심 AI 인사이트 카드 3" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>기회를 고른 기준은 네 가지였습니다. 반복적으로 확인된 통증의 크기, 지불 의사가 보이는 곳, 개인이나 소규모 빌더가 3~6개월 안에 MVP(최소 기능 제품)를 낼 수 있는지, 그리고 큰 플랫폼이 바로 가져가기 어려운 현지·버티컬·신뢰의 영역인지. 그렇게 추린 세 가지입니다.</p>
+
+      <h3 class="sub"><span class="num">①</span><span class="t">AI 승인·예외 콘솔 — 자율형 에이전트에 브레이크와 핸들 달기</span></h3>
+
+      <p>한 줄로 말하면, AI나 에이전트가 돈을 쓰거나 권한을 바꾸거나 바깥으로 메일을 보내기 전에 멈춰 세우고, 사람이 승인·반려·보류·되돌리기를 누르게 하는 통제면입니다. 비개발자에게 파는 말로 바꾸면 '안전벨트가 채워진 자동화'예요.</p>
+
+      <p>근거는 앞에서 본 그대로입니다. 61%가 사람의 최종 결정을 원했고, 57%가 한 번의 나쁜 경험으로 신뢰가 무너진다고 했습니다. 63%는 사람 감독이 더 필요하다고 했고요. Cursor와 Klarna 사고에서 크게 남은 교훈은 모델의 오답보다, 실행을 멈출 장치가 없었다는 점입니다.</p>
+
+      <p>제품 형태는 이렇게 잡습니다. n8n·Make·Zapier 같은 자동화의 마지막 단계에 끼우는 웹훅(자동 서비스끼리 신호를 보내는 작은 통로) 미들웨어로 시작해, 위험도 룰(금액, 고객 등급, 개인정보 포함 여부)에 따라 승인 링크를 슬랙·카카오톡·메일로 보냅니다. 관리자 화면에서는 대기·승인·반려·보류를 처리하고, 누가 언제 무엇을 근거로 승인했는지 기록을 남겨요. 잘못됐을 때 되돌리는 버튼, '오늘 정상 작동' 상태를 보여 주는 헬스체크(자동화 상태 점검), 실패하면 조용히 넘어가지 않고 알려 주는 알림이 핵심입니다.</p>
+
+      <p>첫 고객은 자동화를 대행해 주는 소규모 에이전시나 CS·운영팀이 있는 50~300인 회사가 좋습니다. 환불·보상, 견적·청구서 발송, 대량 메일 발송, 스프레드시트에서 ERP로 입력하는 일이 첫 유즈케이스(활용 사례)입니다. 수익 모델은 승인 건수나 좌석 기반 월 구독이 자연스럽고요. 다만 Zapier나 Make가 자체 승인 기능을 강화할 수 있으니, 특정 플랫폼에 종속되지 않는 공통 레이어로 서는 게 안전합니다.</p>
+
+      <h3 class="sub"><span class="num">②</span><span class="t">소상공인·1인 사업자용 버티컬 관리형 자동화 — 툴이 아니라 '돌아가는 결과'를 판다</span></h3>
+
+      <p>노코드 에디터를 팔지 않고, 한 가지 반복 업무를 진단·구축·모니터링까지 맡아서 제공하는 구독 서비스입니다. 사장님은 상태 페이지와 알림, 승인만 봅니다.</p>
+
+      <p>서울 소상공인 300곳 조사에서 도입 장벽 1위는 비용(69.0%), 2위는 지식(30.7%), 3위는 기존 시스템 연계(23.0%)였습니다. 영국 소기업 2,000곳 이상 조사에서는 51%가 '실습 중심 지원이 필요하다'고 했고요. 현장의 말은 더 직설적입니다. "n8n을 배우고 싶어 하지 않는다. 그냥 오늘 이것 좀 알아서 처리됐으면 한다. 문제는 컨설턴트가 떠난 뒤 누가 소유하느냐다." Make 공개 계정 55개를 살펴본 분석에서 실패를 언급한 9개 중 7개가 장애나 조용한 중단을 보고한 것도 같은 맥락이에요.</p>
+
+      <p>시장의 빈칸도 분명합니다. 미국 소기업은 68%, 영국 소기업은 62%가 AI를 쓴다고 하는데, 영국 조사에서 고객서비스 AI를 쓰는 비율은 8%에 그쳤습니다. 문의·리뷰·예약 응대처럼 매일 반복되는 일부터 들어갈 자리가 넓다는 뜻입니다. 첫 버티컬로는 예약·리뷰·문의가 많은 미용실·병의원·학원, 문서 반복이 많은 세무·노무 사무소가 추천됩니다.</p>
+
+      <p>특히 세무·행정 신고는 연말정산 대상 약 2,000만 명, 부가세 신고 대상 679만 명 규모로 매년 반복되는 수요입니다. 다만 '신고 대행'은 세무사법 제20조상 세무사 자격이 필요하므로, 증빙 정리·월 마감 자료팩·신고 전 체크리스트부터 팔고 공인 세무사와 제휴하는 구조가 안전합니다. 이 이야기는 시리즈의 세무·행정 신고 편에서 자세히 다룹니다.</p>
+
+      <p>수익 모델은 셋업 20~50만 원, 월 관리 3~10만 원 수준이 현실적입니다. 업종별 템플릿을 재사용해 셋업 시간을 줄이는 게 마진의 핵심이고, '노코드 교육'을 팔지 않는 게 포인트예요. 리스크는 사람 손이 많이 간다는 것과 플랫폼 API 약관이 바뀌는 것입니다. 상태 보드와 알림을 자동화해 두지 않으면 운영자가 병목이 됩니다.</p>
+
+      <h3 class="sub"><span class="num">③</span><span class="t">마케팅 콘텐츠 팩트체크·브랜드 보이스 QA 게이트 — AI 초안과 발행 사이의 관문</span></h3>
+
+      <p>AI가 쓴 초안을 그대로 내보내지 못하게, 주장별 출처 대조, 브랜드 톤, 금지 표현, AI가 자주 쓰는 상투적 표현(AI 클리셰)을 검사하고 승인 기록을 남기는 발행 전 관문입니다.</p>
+
+      <p>마케터의 95.5%가 AI를 쓰는데, 그중 43%가 "생성AI가 가끔 부정확한 정보를 만든다"고 말합니다. 앞서 본 54.2%와 62.6%의 우려도 결국 '틀린 문장을 그냥 내보냈을 때의 브랜드 리스크'로 모입니다. 브랜드들도 드러나는 AI 티에 민감해져서 2025년에는 과도한 AI 생성 콘텐츠에서 신뢰가 떨어지는 신호를 보고 도입 속도를 늦췄습니다. 반대로 Buffer가 게시물 120만 개를 분석했을 때 AI 보조 게시물의 참여율은 약 22% 더 높았어요. 'AI 금지'가 아니라 '검증·톤·승인'이 메시지여야 한다는 근거입니다.</p>
+
+      <p>제품 형태는 이렇습니다. 초안을 넣으면 문장을 주장 단위로 쪼개고, 출처나 사내 문서와 대조해서 확인되지 않은 주장에 빨간 표시를 하고 수정안을 띄웁니다. 거기에 톤 가이드와 금지어, 법적 문구 체크를 붙이고요. 승인자와 시간을 기록하고 CMS(콘텐츠 관리 시스템)나 네이버 블로그, 스레드, 인스타, X로 내보내면 끝입니다.</p>
+
+      <p>첫 고객은 광고대행사와 인하우스 마케팅팀, 그리고 금융·의료·교육처럼 규제가 센 업종입니다. 'AI 탐지기'가 아니라 근거 대조와 승인 기록이라는 점이 방어선이에요. 대형 모델이나 CMS가 기본 검수 기능을 흡수할 수 있어서, 리뷰 시간을 실제로 줄여 주는 화면(바뀐 부분만 나란히 보여 주는 diff 뷰)이 살아남는 조건입니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>기회</th><th>첫 고객</th><th>미는 기능</th><th>큰 위험</th></tr></thead>
+          <tbody>
+            <tr><td>① AI 승인·예외 콘솔</td><td>자동화 대행사, CS·운영팀 있는 50~300인 회사</td><td>자동화 마지막 단계의 승인·반려·보류·되돌리기, 감사 기록</td><td>Zapier·Make가 자체 승인 기능을 강화</td></tr>
+            <tr><td>② 소상공인·1인용 관리형 자동화</td><td>미용실·병의원·학원·세무·노무 사무소</td><td>한 가지 반복 업무의 진단·구축·모니터링 구독</td><td>사람 손이 많이 듦, 플랫폼 API 약관 변경</td></tr>
+            <tr><td>③ 마케팅 콘텐츠 QA 게이트</td><td>광고대행사·인하우스 마케팅팀·규제 업종</td><td>주장별 출처 대조, 톤·금지 표현 검사, 승인 기록</td><td>대형 모델·CMS의 기본 검수 기능 흡수</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 이미 자동화가 굴러가는 고객이 있고 끊기는 곳이 승인 단계라면 ①번이 가장 빠릅니다. 특정 업종 사장님과 직접 거래할 채널이 있으면 ②번, 마케팅 콘텐츠를 직접 만들어 본 경험이 있으면 ③번이 무난합니다.</p>
+
+      <p>세 아이디어의 공통점은 '더 똑똑한 모델'을 파는 게 아니라 <strong>덜 무서운 자동화</strong>를 판다는 뜻입니다. 연결·검증·승인·복구를 붙여 주는 일이죠. MIT NANDA는 외부 전문 벤더나 파트너와 구축한 경우 성공률이 약 67%로, 내부 구축보다 높다고 봤습니다(예비 연구라 단정은 이릅니다). 현지 채널과 업종 사정을 아는 개인 빌더와 작은 에이전시에 빈틈이 있다는 뜻이기도 합니다.</p>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 다음 편에서 좁혀 볼 곳 — 세무·행정 신고와 직군별 막힘</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_next.png" alt="내 상황엔 뭘 고르나, 이미 굴러가는 자동화의 끊기는 곳부터 — 선택 기준 세 가지와 다음 편 세무·행정 신고 예고를 그린 점심 AI 인사이트 카드 4" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>이 글의 막힘 지도를 좀 더 좁혀, 두 편을 더 준비하고 있습니다.</p>
+
+      <p><strong>세무·행정 신고 편</strong>에서는 'AI가 못 누르는 버튼'을 다룹니다. 매년 약 2,000만 명이 연말정산을 하고, 부가세 신고 대상은 679만 명입니다. N-Survey가 14,001명을 조사한 결과 44.5%가 마감 직전에 제출했고, 18.8%는 "환급액이 마이너스일까 봐 클릭이 무섭다"고 답했어요. AI가 해설과 서류 점검까지는 해 줄 수 있어도 홈택스 로그인, 인증, 제출 버튼과 최종 책임은 아직 사람 몫입니다. 국세청 AI 챗봇도 답변 오류의 책임은 납세자에게 있을 수 있다고 안내하고, 세무사가 아닌 사람의 세무대리(신고서 작성·제출 대행)는 세무사법 제20조로 제한됩니다. 어디까지 맡길 수 있고, 어디서부터 보조 툴의 자리가 열리는지 살펴봅니다.</p>
+
+      <p><strong>직군별 막힘 편</strong>에서는 기획·PM·1인 사업자, 마케터·콘텐츠 운영자, 일반 사무·CS·백오피스, 소상공인·프리랜서가 각각 어디서 다른 벽을 만나는지 짚습니다. 같은 AI를 쓰고도 기획자는 '시간과 평가 기준', 마케터는 '정확도와 톤, 툴 파편화', 사무·CS는 '검수와 예외 처리', 소상공인은 '비용과 유지보수'에서 먼저 막힙니다. 현업에서 바로 써먹을 우회법과, 그 틈에서 나오는 개발 기회를 직군별로 다룹니다.</p>
+
+      <p>돌아와서, 처음 질문으로. AI를 안 써서 막히는 단계는 이미 지났습니다. 지금은 AI가 만든 초안을 회사 시스템에 넣고, 고객에게 보내고, 어긋났을 때 누가 수습하느냐에서 갈립니다. 그래서 개발자에게 남는 자리는 더 똑똑한 모델이 아니라, 연결·검증·승인을 붙여 '덜 무서운 자동화'를 만들어 주는 일이라고 생각합니다.</p>
+
+      <p>이번 주에 AI로 만든 결과물 가운데, 결국 직접 다시 고친 건 몇 개였나요? 그중 하나만 골라서 '어디서 멈췄는지'를 한 줄로 적어 보시면 좋겠습니다. 연결에서 막혔는지, 확인하다 지쳤는지, 보내기 전에 누가 승인해야 해서 멈췄는지. 그 한 줄이 다음 도구의 자리를 알려 줍니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">DMC리포트, 「마케터의 AI 기반 콘텐츠 제작이 보편화」, 2026-01-05 (DMC K-SDM 2025, 마케터 333명)</span> — <a href="https://www.dmcreport.co.kr/contentview?dr_code=DMCRPF2026366492" target="_blank" rel="noopener">www.dmcreport.co.kr</a></li>
+        <li><span class="src-name">나우앤서베이, 「직장인의 AI 활용 실태와 인식 조사」, 2025-05-26 (직장인 1,000명)</span> — <a href="https://www.nownsurvey.com/board/notice/view/wr_id/5431" target="_blank" rel="noopener">www.nownsurvey.com</a></li>
+        <li><span class="src-name">Intuit QuickBooks Small Business Insights, 2025-04 (직원 100명 이하 미국 기업 2,200곳)</span> — <a href="https://quickbooks.intuit.com/r/small-business-data/april-2025-survey/" target="_blank" rel="noopener">quickbooks.intuit.com</a></li>
+        <li><span class="src-name">중소기업중앙회 서울지역본부, 「서울시 소상공인 AI 인식 및 활용수준 실태 조사」, 2025-10 (노란우산 가입 소상공인 300곳) — 보도</span> — <a href="https://www.news1.kr/industry/sb-founded/5985498" target="_blank" rel="noopener">www.news1.kr/industry/sb-founded/5985498</a></li>
+        <li><span class="src-name">Asana, 「2025 State of AI at Work」, 2025 (지식노동자 9,236명, 5개국)</span> — <a href="https://assets.asana.biz/m/10543e5e3bcb38f5/original/2025-Global-State-of-AI-at-Work.pdf" target="_blank" rel="noopener">assets.asana.biz</a></li>
+        <li><span class="src-name">MIT NANDA, 「The GenAI Divide: State of AI in Business 2025」, 2025-07 (인터뷰 52·설문 153·공개 사례 300, 예비 연구)</span> — <a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/" target="_blank" rel="noopener">fortune.com</a></li>
+        <li><span class="src-name">Gartner, 「Over 40% of Agentic AI Projects Will Be Canceled by End of 2027」, 2025-06-25 (전망)</span> — <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener">www.gartner.com</a></li>
+        <li><span class="src-name">G2, 「A Leap of Trust: AI Agents Are Winning Hearts and Wallets」, 2025-08 (B2B 의사결정자 1,035명)</span> — <a href="https://learn.g2.com/hubfs/G2-InsightReport-AIAgents2025.pdf" target="_blank" rel="noopener">learn.g2.com</a></li>
+        <li><span class="src-name">Workday 조사, CFO.com 2026-01-21 보도 (글로벌 기업 직원 3,200명)</span> — <a href="https://www.cfo.com/news/almost-half-of-time-saved-using-ai-is-spent-correcting-outputs-cfo-ai-use-errors-workday-report-/810018/" target="_blank" rel="noopener">www.cfo.com</a></li>
+        <li><span class="src-name">Zapier, 「AI Workslop survey」, 2026-01-14 (직원 250명 이상 기업 1,100명, 2025-11 조사)</span> — <a href="https://www.globenewswire.com/news-release/2026/01/14/3218545/0/en/zapier-survey-finds-workers-spend-4-5-hours-per-week-cleaning-up-ai-mistakes.html" target="_blank" rel="noopener">www.globenewswire.com</a></li>
+        <li><span class="src-name">Stanford Social Media Lab·BetterUp Labs (HBR), CIO 2025-10-23 보도 (1,150명)</span> — <a href="https://www.cio.com/article/4077448/ai-workslop-the-new-productivity-killer-only-training-can-stop.html" target="_blank" rel="noopener">www.cio.com</a></li>
+        <li><span class="src-name">TeamViewer, 「Path to the Autonomous Digital Workplace」, 2026-10-07 (9개국 4,200명, 한국 미포함)</span> — <a href="https://www.teamviewer.com/en-us/global/company/press/2026/middle-managers-want-human-oversight-on-ai-security/" target="_blank" rel="noopener">www.teamviewer.com</a></li>
+        <li><span class="src-name">WalkMe, 「AI in the Workplace Survey」, 2025-08-27 (미국 AI 사용자 1,000명)</span> — <a href="https://ir.walkme.com/node/7911/pdf" target="_blank" rel="noopener">ir.walkme.com/node/7911/pdf</a></li>
+        <li><span class="src-name">Salesforce, 「State of Service, 7th Edition」, 2025 (서비스 종사자 6,500명)</span> — <a href="https://www.salesforce.com/content/dam/web/en_us/www/documents/e-books/service/state-of-service-7th-edition.pdf" target="_blank" rel="noopener">www.salesforce.com</a></li>
+        <li><span class="src-name">한국후지필름BI 「직장인 AI·AX 솔루션 인식 조사」, 뉴스탭 2025-10-22 보도 (직장인 1,180명)</span> — <a href="https://www.newstap.co.kr/news/articleView.html?idxno=315208" target="_blank" rel="noopener">www.newstap.co.kr</a></li>
+        <li><span class="src-name">Adobe, 「Creators' Toolkit Report」, 2025-10-28 (창작자 16,000명 이상, 8개국)</span> — <a href="https://news.adobe.com/news/2025/10/adobe-max-2025-creators-survey" target="_blank" rel="noopener">news.adobe.com</a></li>
+        <li><span class="src-name">BambooHR, 「Clarity over Chaos: Bridging the AI Divide」, 2025-07-01 (미국 직장인 1,502명)</span> — <a href="https://www.bamboohr.com/resources/data-at-work/data-stories/ai-usage-data-report" target="_blank" rel="noopener">www.bamboohr.com</a></li>
+        <li><span class="src-name">Zapier, 「78% of enterprises are struggling to integrate AI」, 2025-10-28 (1,000인 이상 기업 리더 532명)</span> — <a href="https://zapier.com/blog/ai-resistance-survey/" target="_blank" rel="noopener">zapier.com/blog/ai-resistance-survey/</a></li>
+        <li><span class="src-name">HubSpot, 「AI Trends for Marketers 2025」 (마케터 1,508명)</span> — <a href="https://www.hubspot.com/hubfs/HubSpots%202025%20AI%20Trends%20for%20Marketers%20Report.pdf" target="_blank" rel="noopener">www.hubspot.com</a></li>
+        <li><span class="src-name">NextLeap 프로젝트, 「Unlocking Workflow」 (설문 20명·인터뷰 3명, 참고용)</span> — <a href="https://assets.nextleap.app/submissions/NLn8n3-48112065-a1d5-40ae-887f-3f2c8bcbc9c1.pdf" target="_blank" rel="noopener">assets.nextleap.app</a></li>
+        <li><span class="src-name">Search Engine Journal, 「The State of AI in Marketing: 6 Key Findings」, 2025-06-24 (마케팅 리더 155명)</span> — <a href="https://www.searchenginejournal.com/the-state-of-ai-in-marketing-key-findings/549748/" target="_blank" rel="noopener">www.searchenginejournal.com</a></li>
+        <li><span class="src-name">스티비 블로그, 「이메일 마케팅 담당자들의 AI 활용 현황」, 2025-09-08 (한국 이메일 마케터 92명)</span> — <a href="https://blog.stibee.com/2025_ai-email-marketing-usage-status/" target="_blank" rel="noopener">blog.stibee.com</a></li>
+        <li><span class="src-name">Ars Technica, 「Cursor AI support bot invents fake policy and triggers user uproar」, 2025-04-17</span> — <a href="https://arstechnica.com/ai/2025/04/cursor-ai-support-bot-invents-fake-policy-and-triggers-user-uproar/" target="_blank" rel="noopener">arstechnica.com</a></li>
+        <li><span class="src-name">CX Dive, 「Klarna changes its AI tune and again recruits humans for customer service」, 2025-05-09</span> — <a href="https://www.customerexperiencedive.com/news/klarna-reinvests-human-talent-customer-service-AI-chatbot/747586/" target="_blank" rel="noopener">www.customerexperiencedive.com</a></li>
+        <li><span class="src-name">Reddit r/automation, 「Unpopular opinion: 90% of small businesses can't use Make or n8n, and ChatGPT isn't automation」 (2026)</span> — <a href="https://www.reddit.com/r/automation/comments/1uqn3ex/unpopular_opinion_90_of_small_businesses_cant_use/" target="_blank" rel="noopener">www.reddit.com</a></li>
+        <li><span class="src-name">GILD Intelligence, 「What 55 Public Accounts Say About Running Make」, 2026-04-08 (공개 계정 55개 2차 분석)</span> — <a href="https://gildhq.com/research/make-practitioner-record" target="_blank" rel="noopener">gildhq.com/research/make-practitioner-record</a></li>
+        <li><span class="src-name">Small Business Britain &amp; BT, 「The AI Opportunity for Small Business」, 2025 (영국 소기업 2,000곳 이상)</span> — <a href="https://business.bt.com/content/dam/bt-business/pdfs/insights/sbb-ai-report.pdf" target="_blank" rel="noopener">business.bt.com</a></li>
+        <li><span class="src-name">Buffer, 「We Checked In On Our Social Media Predictions for 2025」, 2026-01-08 (게시물 120만 개 분석)</span> — <a href="https://buffer.com/resources/2025-social-media-predictions/" target="_blank" rel="noopener">buffer.com</a></li>
+        <li><span class="src-name">N-Survey(SKT T멤버십), 「연말정산, 당신의 선택은?」, 2026-01 (14,001명)</span> — <a href="https://www.n-survey.co.kr/library/QS-P1260107/" target="_blank" rel="noopener">www.n-survey.co.kr/library/QS-P1260107/</a></li>
+        <li><span class="src-name">세무타임스, 「②연말정산을 어떻게 세수 확보로?…시스템 개선만으로 1조원 효과」, 2025-02-25 (연 2,000만 명)</span> — <a href="https://www.taxtimes.co.kr/news/article.html?no=268547" target="_blank" rel="noopener">www.taxtimes.co.kr</a></li>
+        <li><span class="src-name">국세청, 「부가가치세 신고, 국세청이 소상공인 어려움 극복을 지원합니다」, 2025-07-03 (부가세 신고 대상 679만 명)</span> — <a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=5606ab318d1d7079a0f204112d00c202" target="_blank" rel="noopener">www.nts.go.kr</a></li>
+        <li><span class="src-name">국세청, 「국세행정 AI 대전환 시작, 세무전문 AI 챗봇서비스 확대」, 2026-04-23 (답변 오류 책임 안내)</span> — <a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156757496" target="_blank" rel="noopener">www.korea.kr</a></li>
+        <li><span class="src-name">국가법령정보센터, 「세무사법」 제20조(업무의 제한 등)</span> — <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%84%B8%EB%AC%B4%EC%82%AC%EB%B2%95/%EC%A0%9C20%EC%A1%B0" target="_blank" rel="noopener">www.law.go.kr</a></li>
+      </ul>
+
+      <p class="article-end">내일 점심에도 개발자·빌더에게 바로 쓸 수 있는 실전 인사이트로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-21-nondev-factcheck/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">"이 숫자 어디서 났어요?"를 듣기 전에 — AI 보고서·엑셀 숫자 검산 3단계</span>
+        <span class="post-nav-date">2026.12.21 (월)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 비개발자는 AI를 다 써 봤다는데, 실무는 왜 멈춰 있을까" },
+    { src: "assets/02_gap.png", alt: "AI 써 봤다는 사람은 많은데 아낀 시간의 37%가 다시 나갑니다 — 재작업 37%와 검증 시점을 모름 51%, 도입과 정착 사이(주간 사용 70% vs 조직 확장 29%)를 그린 점심 AI 인사이트 카드 1" },
+    { src: "assets/03_blockers.png", alt: "막히는 곳은 일곱, 진짜 병목은 연결·검증·통제 셋입니다 — 연결과 포맷, 검증과 재작업, 통제와 승인을 정리한 점심 AI 인사이트 카드 2" },
+    { src: "assets/04_top3.png", alt: "여기서 열리는 개발자 기회 TOP 3, 더 똑똑한 모델보다 덜 무서운 자동화 — AI 승인·예외 콘솔, 소상공인·1인용 관리형 자동화, 마케팅 콘텐츠 QA 게이트를 그린 점심 AI 인사이트 카드 3" },
+    { src: "assets/05_next.png", alt: "내 상황엔 뭘 고르나, 이미 굴러가는 자동화의 끊기는 곳부터 — 선택 기준 세 가지와 다음 편 세무·행정 신고 예고를 그린 점심 AI 인사이트 카드 4" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
