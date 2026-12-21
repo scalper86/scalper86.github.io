@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.21] &quot;이 숫자 어디서 났어요?&quot;를 듣기 전에 — AI 보고서·엑셀 숫자 검산 3단계 | 정리함</title>
+<meta name="description" content="AI가 뽑아 준 보고서 숫자가 원본과 다를 때. 계산은 원본 시트에 맡기고 AI엔 수식 초안·해석만 받기, 숫자마다 파일·시트·셀 출처와 기준일·집계 기준 적기, 회의 전 5분 총계·비율·표본을 원본에서 다시 뽑는 검산 3단계를 기획군·선배군 대화로 풀었습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-21-nondev-factcheck/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.21] &quot;이 숫자 어디서 났어요?&quot;를 듣기 전에 — AI 보고서·엑셀 숫자 검산 3단계">
+<meta property="og:description" content="회의실에서 &quot;이 숫자 어디서 났어요?&quot;를 듣기 전에. 계산은 시트에, 숫자마다 출처 칸, 회의 전 5분 원본 대조. AI 보고서·엑셀 숫자 검산 3단계를 기획군·선배군 대화로 정리했습니다.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-21-nondev-factcheck/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-21-nondev-factcheck/assets/01_cover.png">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-21T10:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.21] &quot;이 숫자 어디서 났어요?&quot;를 듣기 전에 — AI 보고서·엑셀 숫자 검산 3단계">
+<meta name="twitter:description" content="AI는 문장은 잘해도 숫자 계산은 자릿수·반올림에서 미끄러집니다. 계산은 원본 시트에 맡기고, 숫자마다 파일·시트·셀 출처를 적고, 회의 전 5분은 원본에서 다시 뽑는 검산 3단계. 기획군·선배군.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-21-nondev-factcheck/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+  /* ---------- 지문 ---------- */
+  .body .narration {
+    margin: 0 0 28px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ---------- 대화 말풍선 ---------- */
+  .dialog { margin: 0 0 8px; }
+  .said {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 14px;
+  }
+  .said:last-child { margin-bottom: 0; }
+  .said .av {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 32%;
+    border: 2px solid var(--line-soft);
+    background: var(--surface);
+  }
+  .said .bubble {
+    max-width: 78%;
+    padding: 12px 16px 13px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+  }
+  .said .who {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .said .bubble p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: #E3EBF6;
+  }
+  .said .bubble p + p { margin-top: 8px; }
+  .said .bubble code { font-size: 0.88em; }
+
+  /* 후배군 — 민트, 왼쪽 */
+  .said.sinip .av { border-color: rgba(52, 211, 153, 0.55); }
+  .said.sinip .who { color: #34D399; }
+  .said.sinip .bubble {
+    background: rgba(52, 211, 153, 0.07);
+    border-color: rgba(52, 211, 153, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 기획군 — 앰버, 왼쪽 */
+  .said.gihoek .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.gihoek .who { color: #FBBF24; }
+  .said.gihoek .bubble {
+    background: rgba(251, 191, 36, 0.06);
+    border-color: rgba(251, 191, 36, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 선배군 — 앰버, 오른쪽 */
+  .said.seonbae { flex-direction: row-reverse; }
+  .said.seonbae .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.seonbae .who { color: #FBBF24; }
+  .said.seonbae .bubble {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.22);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* 개발팀 — 그레이, 오른쪽 */
+  .said.devteam { flex-direction: row-reverse; }
+  .said.devteam .av { border-color: rgba(148, 163, 184, 0.55); }
+  .said.devteam .who { color: #A7B6C9; }
+  .said.devteam .bubble {
+    background: rgba(148, 163, 184, 0.1);
+    border-color: rgba(148, 163, 184, 0.24);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* ---------- 소제목 ---------- */
+  h3.step {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 38px 0 14px;
+    font-size: 17.5px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+    color: #F1F6FC;
+  }
+  h3.step .step-no {
+    flex: none;
+    font-size: 16px;
+    font-weight: 800;
+    color: #FBBF24;
+  }
+  h2.section + .dialog,
+  h3.step + .dialog { margin-top: 0; }
+
+  /* ---------- 장표(슬라이드 요약 카드) ---------- */
+  .slide {
+    margin: 30px 0 36px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background:
+      linear-gradient(180deg, rgba(24, 38, 62, 0.92), rgba(13, 21, 36, 0.94));
+    box-shadow: 0 24px 54px -34px rgba(56, 189, 248, 0.7);
+    overflow: hidden;
+  }
+  .slide-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0));
+    border-bottom: 1px solid var(--line);
+  }
+  .slide-head .tag-no {
+    flex: none;
+    padding: 3px 10px 4px;
+    border-radius: 999px;
+    background: var(--cyan);
+    color: #04121F;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .slide-head .tag-t {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .slide-body { padding: 18px 20px 20px; }
+  .slide-group {
+    display: block;
+    margin: 0 0 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+  }
+  .slide-group:not(:first-child) { margin-top: 16px; }
+  .slide-list {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .slide-list:last-child { margin-bottom: 0; }
+  .slide-list li {
+    position: relative;
+    padding-left: 22px;
+    margin: 0 0 7px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #DCE7F5;
+  }
+  .slide-list li:last-child { margin-bottom: 0; }
+  .slide-list li .mk {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 800;
+  }
+  .slide-list li.num .mk { color: #FBBF24; }
+  .slide-list li.arw .mk { color: #38BDF8; }
+  .slide-list li.chk { padding-left: 24px; }
+  .slide-list li.chk .mk { color: #34D399; }
+  .slide-list li code { white-space: normal; }
+  .slide-note {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-soft);
+    font-size: 14px;
+    line-height: 1.6;
+    color: #A9BAD0;
+  }
+
+  /* ---------- 예시 박스 ---------- */
+  .example {
+    margin: 22px 0 26px;
+    border: 1px dashed rgba(251, 191, 36, 0.4);
+    border-radius: 14px;
+    background: rgba(251, 191, 36, 0.05);
+    overflow: hidden;
+  }
+  .example-head {
+    padding: 10px 16px;
+    background: rgba(251, 191, 36, 0.1);
+    border-bottom: 1px dashed rgba(251, 191, 36, 0.28);
+    font-size: 13px;
+    font-weight: 800;
+    color: #FCD34D;
+    letter-spacing: -0.005em;
+  }
+  .example-note { font-weight: 600; color: #C9B37A; }
+  .example-body { padding: 14px 16px 15px; }
+  .example-body p {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-body p:last-child { margin-bottom: 0; }
+  .example-steps {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-steps li { margin: 0 0 5px; }
+  .example-steps li:last-child { margin-bottom: 0; }
+
+  /* ---------- 다음 편 예고 ---------- */
+  .series-next {
+    margin: 34px 0 0;
+    padding: 15px 18px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .series-next b { color: var(--cyan); font-weight: 800; }
+
+  /* ---------- 출처 ---------- */
+  .sources-head {
+    margin: 46px 0 10px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .body ul.sources { margin-top: 8px; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 720px) {
+    .said { gap: 9px; margin-bottom: 12px; }
+    .said .av { width: 36px; height: 36px; }
+    .said .bubble { max-width: 83%; padding: 11px 13px 12px; }
+    .said .bubble p { font-size: 15px; line-height: 1.7; }
+    .said .who { font-size: 11.5px; }
+    h3.step { margin-top: 32px; font-size: 16.5px; }
+    .slide { margin: 26px 0 30px; }
+    .slide-body { padding: 16px 15px 17px; }
+    .slide-head { padding: 11px 15px; }
+    .slide-list li { font-size: 14.5px; }
+    .example-body { padding: 12px 13px 13px; }
+    .example-body p, .example-steps { font-size: 14px; }
+    .narration { font-size: 13.5px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>&quot;이 숫자 어디서 났어요?&quot;를 듣기 전에 — AI 보고서·엑셀 숫자 검산 3단계</h1>
+
+    <div class="post-meta">
+      <span>2026.12.21 (월) 기획군·선배군</span>
+      <span class="sep">·</span>
+      <span>AI 보고서·엑셀 숫자 검산 3단계</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 5분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#비개발자AI</span>
+        <span class="tag">#AI활용</span>
+        <span class="tag">#엑셀</span>
+        <span class="tag">#숫자검산</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="메신저에서 기획군(여우)이 AI가 뽑은 매출 숫자가 원본이랑 달라 회의실에서 창피했다고 말하고, 선배군(부엉이)이 계산은 시트에, 숫자마다 출처 칸, 회의 전 5분 원본 대조가 답이라고 말하는 커버 — AI 보고서 숫자가 틀렸을 때, 검산 3단계로 미리 잡는 법" width="1344" height="756">
+    </figure>
+
+    <div class="body">
+
+      <p class="narration">월요일 오전 11시, 기획군의 회의실입니다. 기획군이 AI로 초안을 잡고 숫자까지 채워 넣은 분기 매출 보고서를 발표하는데, 팀장님이 화면을 가리키며 물었습니다.</p>
+
+      <p>"어, 이 숫자 어디서 났어요? 원본 엑셀 열어 보니까 8%던데."</p>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>신규 매출이 지난달보다 18% 늘었다고 정리했는데요, AI로 초안 잡고 숫자도 다 채워 넣었어요.</p>
+          </div>
+        </div>
+      </div>
+
+      <p>기획군은 그 자리에서 엑셀을 다시 열었습니다. 합계를 다시 누르니 8%가 맞았고, AI가 만들어 준 표에는 18%가 또렷하게 적혀 있었습니다. 10% 차이는 회의 결론을 통째로 바꿀 숫자였습니다.</p>
+
+      <p>그날 저녁, 다른 회사에 다니는 친구 선배군과 전화가 연결됐습니다.</p>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>선배야, 나 오늘 회의실에서 진짜 창피했어. AI한테 보고서 정리 맡겼더니 숫자가 원본이랑 달라. AI가 계산도 다 해 준다며.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>잠깐, 계산을 AI한테 직접 시켰어?</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>응, 매출 표 붙여 주고 합계랑 증감률 뽑아 달라고 했지.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그거 계산 문제야. AI는 문장은 잘하는데, 숫자를 직접 계산하게 하면 꽤 자주 어긋나. 자릿수 하나, 반올림 하나에서.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그래도 거의 맞게 주던데? 아예 못 하는 것도 아니고.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>거의 맞게 틀리는 게 제일 위험해. 95%가 맞고 5%가 틀리면 사람이 눈으로 걸러 내기가 더 어려워.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>나는 그냥 받은 숫자 그대로 표에 옮겼어. 설마 틀릴 줄은 몰랐지.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래서 순서를 바꿔야 해. 계산은 시트와 원본에 맡기고, AI한테는 수식 초안이랑 해석만 맡기는 거야.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 1</span>
+          <span class="tag-t">오늘의 세 단계</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="num"><span class="mk">①</span><strong>계산은 원본에</strong> — AI에게 합계·증감률을 직접 계산시키지 않고, 수식·피벗 초안만 받아 시트에서 계산한다</li>
+            <li class="num"><span class="mk">②</span><strong>숫자마다 출처 칸</strong> — 파일명 › 시트 › 셀, 기준일·집계 기준을 옆에 적는다</li>
+            <li class="num"><span class="mk">③</span><strong>회의 전 5분 원본 대조</strong> — 총계·비율·표본을 원본에서 다시 뽑고, 근거 없는 숫자는 뺀다</li>
+          </ul>
+          <div class="slide-note">AI에게 맡길 것 — 요약, 해석, 문장 다듬기, 질문 목록 초안</div>
+        </div>
+      </div>
+
+      <h2 class="section first" id="part-1">
+        <span class="num">1부</span>
+        <span class="t">계산은 AI가 아니라 원본 시트에서 — AI에겐 해석만</span>
+      </h2>
+
+      <h3 class="step" id="step-1">
+        <span class="step-no">①</span>
+        <span class="step-t">왜 AI가 계산을 시키면 어긋나나</span>
+      </h3>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>AI가 그렇게 똑똑한데 계산 하나도 못 해? 요즘 모델들 엄청 좋아졌다며.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>똑똑한 것과 정확한 계산은 다른 능력이야. AI는 다음에 올 말을 확률로 고르는 기계야. 숫자는 자릿수를 붙여서 읽다가 반올림이나 부호에서 미끄러지지.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>계산기처럼 정확하지는 않다는 거네.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. 실제로 계산 위주의 금융 질문 101개를 직접 답하게 했더니, 모델마다 정확도가 45%에서 84% 사이로 갈렸어. 계산 자체는 코드에 맡긴 같은 실험에서 95%를 넘겼고(상세 수치는 하단 CIFQA 원문 참고).</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>싸구려 모델만 그런 거 아냐? 나는 제일 좋은 거 쓰는데.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>좋은 모델일수록 덜 틀리지만, 틀리지 않는 건 아니야. 오류를 뜯어 보면 반올림 문제랑 계산 실수가 전체 오류의 3분의 2야(상세 수치는 하단 ORCA 원문 참고).</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그럼 AI한테는 숫자 얘기를 아예 못 꺼내겠네.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>아니, 숫자를 이해하고 설명하는 건 잘해. 다만 마지막 '합계를 내는 버튼'은 AI가 누르게 하지 말라는 거야.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>회사에서 재무 담당자들도 AI로 숫자 보고서 만든다고 들었는데, 다들 어떻게 하고 있대?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래서 재무 쪽은 검증에 시간이 어마어마하게 들어가. 재무 리더 조사에서 하루 업무 시간의 평균 26%를 AI 결과를 검증하고 고치는 데 쓴다고 나왔어. 하루의 4분의 1이야(상세 수치는 하단 Datarails 원문 참고).</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="step" id="step-2">
+        <span class="step-no">②</span>
+        <span class="step-t">AI에게 '계산' 대신 '수식 초안'만 받는다</span>
+      </h3>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그럼 내가 어떻게 해? 합계 구하라고 시키지도 못하면.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>합계를 구해 달라고 하지 말고, 이렇게 말해 봐. "이 표에서 월별 합계와 전월 대비 증감률을 내는 엑셀 수식과 피벗 구조를 짜 줘. 숫자는 네가 계산하지 말고 수식만 써 줘."</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그러면 AI가 준 수식을 내가 엑셀에 붙이고, 계산은 엑셀이 하는 거네.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>맞아. 그다음이 검산 세 가지야. 첫째, 소계 합과 총계가 같은지 본다. 둘째, 비율 하나를 역산해 본다. 18%가 나왔으면 (이번 달 − 지난달) ÷ 지난달을 직접 계산해 보는 거야.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>셋째는?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>표본 세 건을 손계산해 봐. 전체를 다 더해서 맞추기 전에, 아무 행 세 개만 골라 직접 계산해 오답이 없는지 본 거야.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>비율 계산은 계산기로? 아니면 AI한테?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>시트 셀에 수식을 넣어. 계산하는 주체는 끝까지 시트가 되어야 해. 그리고 표본을 고를 때는 합계가 제일 큰 행 하나, 숫자가 0인 행 하나, 마이너스가 낀 행 하나를 넣으면 실수가 더 잘 보여.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>AI가 짜 준 수식 자체가 틀리면?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래서 수식을 그대로 붙이지 말고, 셀 범위가 맞는지 수식 바에서 한 번 봐. 예를 들어 1~12월을 더했는데 선택 범위가 10월에서 끊겼다든지, 마이너스 행이 빠졌다든지.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그럴듯한 수식 보면 나는 그냥 넘어갈 것 같아.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>재무 스프레드시트를 AI가 직접 고치게 한 벤치마크가 있어. 수식 구조는 맞는데도 계산된 값이 2% 오차 안으로 안 들어온 경우가 꽤 많았어. 부호 하나, 기준 기간 하나에서 틀리는 거야(상세 수치는 하단 BlueFin 원문 참고).</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>모양은 맞는데 속이 틀린 경우라, 눈으로는 못 잡겠다.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래서 '수식이 있나'가 아니라 '값이 원본과 같은가'를 봐야 해.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 2</span>
+          <span class="tag-t">계산은 시트에 맡기는 세 가지</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="num"><span class="mk">①</span><strong>수식 초안만 받기</strong> — "숫자는 계산하지 말고, 수식·피벗 구조만 써 줘. 계산은 시트가 한다"</li>
+            <li class="num"><span class="mk">②</span><strong>검산 두 개는 자동으로</strong> — 소계 합 = 총계인지 확인 · 비율 한 개는 역산해 보기</li>
+            <li class="num"><span class="mk">③</span><strong>표본 세 개는 직접</strong> — 합계 큰 행 · 숫자 0인 행 · 마이너스가 낀 행을 손계산</li>
+          </ul>
+          <div class="slide-note">수식이 그럴듯해도 안심하지 않는다. 수식 바에서 범위·부호·기준 기간 확인</div>
+        </div>
+      </div>
+
+      <h3 class="step" id="step-3">
+        <span class="step-no">③</span>
+        <span class="step-t">단위·기간에는 함정이 따로 있다</span>
+      </h3>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>계산을 시트로 옮겼는데도 회의에서 또 걸리면? 숫자는 맞는데 이야기가 안 맞는 경우.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그게 계산보다 더 자주 터지는 함정이야. 부가세 포함인지 제외인지, 마감일 기준인지 출고일 기준인지, 전월인지 전년 동월인지.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>아, 우리 회사는 보고서마다 기준이 조금씩 달라. 팀마다 부가세 뺀 값 쓰는 곳도 있고.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래서 표 머리 여섯 칸을 꼭 채워. 항목, 금액, 단위, 기준일, 집계 기준, 출처. AI가 만든 표에서 이 칸이 비어 있으면 아직 회의에 못 올린 거야.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>기준이 다르면 숫자가 다른 게 아니라 같은 숫자를 다르게 부른 거네.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. 그 차이를 설명하지 못하면 회의실에서 틀린 숫자가 돼. 그러니 AI에게 표를 정리시킬 때도 기준일·단위를 표 머리에 적어 두게 시켜야 해.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 3</span>
+          <span class="tag-t">AI에게 표를 시킬 때 꼭 붙이는 말</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li>"아래 표의 숫자만 써라. 표에 없는 숫자는 새로 만들지 마라."</li>
+          </ul>
+          <div class="slide-note">AI가 문장을 그럴듯하게 다듬어도, 기준일이 빠진 숫자는 쓰지 않는다</div>
+        </div>
+      </div>
+
+      <h2 class="section" id="part-2">
+        <span class="num">2부</span>
+        <span class="t">숫자 옆에 '출처 칸'을 붙인다 — 링크 말고 원문 셀 주소</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그런데 AI는 숫자만 틀리는 게 아니라, "업계 자료에 따르면" 하면서 그럴듯한 출처도 만들어 주잖아.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>맞아. AI가 표를 읽을 때 다른 행·열의 값을 잘못 인용하거나, 표에 있는 값을 빼먹는 오류가 연구에서도 나왔어. 실험에 쓴 여러 모델에서 반복되는 일이야(하단 ACL 2026 표 인용 오류 논문 참고).</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그러면 링크를 줘도 못 믿겠네.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>링크가 있다면 눈으로 한 번 열어 봐. 검색을 해서 그 문장이 원문에 진짜 있는지 확인하는 거야. 링크가 없거나 "업계에 따르면"처럼 출처가 뭉뚱그려져 있으면, 그 숫자는 빼.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>사내 자료면 링크를 못 주는데, 그때는?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그때는 파일명, 시트 이름, 셀 주소를 적게 해. 예를 들어 "신규매출 1,240만 원 — 2026-11_매출집계.xlsx › 월별 › D14 / 기준일 12-01 / 부가세 제외"처럼.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>셀 주소까지 적는 게 조금 번거롭긴 한데.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>회의 중에 "어디서 났어요?"라는 질문을 한 번 받으면, 셀 주소 한 줄이 그 자리에서 날 살려.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-head">출처 칸 예시 <span class="example-note">(수치는 예시입니다)</span></div>
+        <div class="example-body">
+          <p>① 신규매출 1,240만 원 — <code>2026-11_매출집계.xlsx › 월별 › D14</code> · 기준일 12-01 · 부가세 제외</p>
+          <p>② 전월 대비 +8.2% — 같은 시트 <code>E14</code>(수식) · 10월 합계 <code>D13</code> 기준</p>
+          <p>③ 상위 5개 거래처 비중 62% — <code>거래처별_11월.xlsx › 요약 › C8:C12</code> · 기준일 11-30</p>
+          <p>※ 출처 칸이 빈칸인 숫자는 회의 자료에서 지운다</p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>AI한테 출처 칸까지 적어 달라고 시키면 되나?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. "각 숫자가 어느 파일·시트·셀에서 왔는지 적고, 모르면 '모름'이라고 써"라고 해. 그리고 네가 받은 뒤에 셀 주소를 눌러서 실제로 그 값이 맞는지 봐.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>링크가 있는 자료는? 클릭해서 원문에 있는지 찾으면 되나?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. 원문에 그 숫자가 있는지 Ctrl+F로 찾아봐. 원문에는 12%라고 돼 있는데 요약에는 18%로 써 놨다든지, 비슷한 숫자를 다른 숫자로 바꿔 놓는 경우가 있어.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>출처가 여러 개면 어떤 걸 먼저 봐?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>회의에서 질문을 받기 쉬운 것부터. 총계, 가장 큰 비중을 차지하는 항목, 그리고 결론을 만든 숫자 하나. 이 셋이면 먼저 충분해.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section" id="part-3">
+        <span class="num">3부</span>
+        <span class="t">회의 전 5분, '검증 흉내' 말고 원본에서 다시 뽑기</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>검산하라고 해서 다른 AI한테 같은 질문을 한 번 더 해서 답이 같은지 봤는데, 그건 어때?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그건 검산이 아니야. 같은 종류의 기계에 두 번째로 물어본 것뿐이야. 비슷한 학습 데이터를 보고 배운 기계가 두 번째 추측을 한 거라, 둘 다 같은 방식으로 틀릴 수 있어.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>아, 그러면 내가 "검증했다"고 생각한 게 검증이 아니었네.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>실제 조사에서도 그래. 비즈니스 실무자 100명 넘게 물었더니 74%가 AI가 낸 잘못된 숫자로 보고·결정을 한 번 이상 내봤대. 그런데 "검증했다"는 사람들 중 원본 데이터에서 숫자를 다시 계산한 사람은 23%뿐이었고, 제일 많은 방법은 37%가 다른 AI에 같은 질문을 한 번 더 한 거였어(상세 수치는 하단 Databox 원문 참고).</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>다른 AI한테 물어보는 게 제일 많다는 게 좀 충격이네.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그리고 오류 세 개를 심어 놓은 요약을 보여 줬더니, 셋 다 찾아낸 사람은 5%였어. 하나만 찾은 사람이 절반, 아예 못 찾은 사람도 25%야.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그럼 나 같은 사람들은 어떻게 하라는 거야.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>방법이 없어서였던 게 아니라, 방법을 '원본에서 다시 뽑기'로 안 바꿔서 그래. 검증한다고 느낄 때마다 "이 숫자 원본 어디였지?"를 먼저 물어야 해.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>재무 쪽 사람들도 AI 만들어진 숫자에 속았다는 얘기를 들었는데.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>재무 현장 설문에서는 69%가 AI가 틀린 숫자나 지어낸 숫자를 낸 걸 직접 봤다고 했어. 그중 64%는 한 번 넘게 봤고. AI가 만든 숫자를 검증 없이 이사회에 올리겠다는 사람은 거의 없었지(상세 수치는 하단 Farseer 설문 참고).</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>회의 전에 시간이 그렇게 많은 것도 아닌데, 5분이면 되나?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>5분이면 돼. 첫째, 총계·소계·결론을 만든 숫자 셋을 원본에서 다시 뽑아. 둘째, 비율 하나를 역산해 봐. 셋째, 출처 칸 중에 빈칸이 있나 훑어. 넷째, 기준일과 부가세 포함 여부를 확인해. 다섯째, 근거가 없는 숫자는 과감히 빼.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>만약 5분 안에 못 채우면?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그 숫자는 이번 회의에 안 넣어. 다음 회의에 원본과 같이 넣으면 돼. 틀린 숫자 하나보다 "이 숫자는 다음에 확인해서 넣겠습니다"가 훨씬 사는 거야.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 4</span>
+          <span class="tag-t">회의 전 5분 검산 체크리스트</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="chk"><span class="mk">□</span>총계·소계·결론 숫자 셋을 <strong>원본에서 다시 뽑기</strong> (다른 AI에 묻기 금지)</li>
+            <li class="chk"><span class="mk">□</span>비율 하나는 <strong>(이번 − 지난) ÷ 지난</strong>으로 역산해 보기</li>
+            <li class="chk"><span class="mk">□</span><strong>출처 칸</strong> 파일 › 시트 › 셀, 기준일, 집계 기준이 다 채워졌나</li>
+            <li class="chk"><span class="mk">□</span>표본 세 개는 직접 손계산 — 합계 큰 행 · 0인 행 · 마이너스 행</li>
+            <li class="chk"><span class="mk">□</span>근거가 없는 숫자는 <strong>빼기</strong>. 모르면 "확인 후 안내"가 맞다</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>AI한테는 그럼 뭘 맡기는 게 좋아?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>요약해 주세요, 배열을 바꿔 주세요, 이 숫자들이 말하는 게 뭔지 세 가지 해석을 써 주세요, 회의에서 나올 질문 예상해 주세요. 이런 건 AI가 잘해. 다만 그 문장 안에 들어간 숫자는 하나하나 네가 원본과 맞춰 봐야 해.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>요약과 문장은 맡기고, 숫자는 내가 다시 뽑는다. 이거네.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래. AI를 덜 쓰자는 게 아니라, 계산 버튼과 도장은 내 손에 남겨 두자는 거야.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>AI에게 맡겨도 되는 일</th><th>내가 직접 하는 일</th></tr></thead>
+          <tbody>
+            <tr><td>문장</td><td>초안·요약·말투 다듬기</td><td>최종 확인하고 내 이름으로 내보내기</td></tr>
+            <tr><td>숫자</td><td>수식·피벗 구조 초안</td><td>실제 계산은 원본 시트에서</td></tr>
+            <tr><td>출처</td><td>후보 출처·질문 목록 제시</td><td>원문 파일·셀을 열어 대조</td></tr>
+            <tr><td>판단</td><td>해석 후보 세 가지 제시</td><td>결론 선택과 보고 책임</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 회의나 보고에 바로 나갈 숫자라면 원본 시트에서 다시 뽑는 5분을 먼저 들이세요. 반대로 내부 메모, 아이디어 정리, 초안처럼 내가 다시 읽고 고칠 거라면 AI에게 맡겨도 괜찮습니다.</p>
+
+      <h2 class="section" id="wrap-up">
+        <span class="num">마무리</span>
+        <span class="t">회의에 가져가는 숫자는 내가 한 번 더 뽑는다</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>정리하면, 계산은 원본 시트에서. 숫자마다 출처 칸. 회의 전 5분 원본 대조. 세 단계네.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그리고 제일 중요한 한 줄. AI는 다음 말을 고르는 기계라서, 숫자 앞에서는 사람보다 덜 정확해. 그걸 알고 쓰면 AI는 엄청 편한 조수야.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>오늘처럼 회의실에서 "이 숫자 어디서 났어요?"라는 말을 듣는 일은 다시 없어야지.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그 말을 듣기 전에, 네가 먼저 물어봐. "이 숫자 어디서 났지?"</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>응. 내일 출근해서 지난주 보고서부터 다시 훑어야겠다.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래. 숫자 셋만 다시 뽑아 봐도 감이 잡힐 거야.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 5</span>
+          <span class="tag-t">오늘 가져갈 세 줄</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="num"><span class="mk">①</span><strong>계산은 시트에</strong> — AI에겐 수식 초안과 해석만, 합계·증감률은 원본이 계산</li>
+            <li class="num"><span class="mk">②</span><strong>숫자마다 출처</strong> — 파일 › 시트 › 셀 + 기준일 + 집계 기준, 빈칸이면 빼기</li>
+            <li class="num"><span class="mk">③</span><strong>회의 전 5분</strong> — 총계·비율·표본을 원본에서 다시 뽑고, 근거 없는 숫자는 "확인 후 안내"</li>
+          </ul>
+          <div class="slide-note">내 이름으로 나가는 숫자의 마지막 버튼은 내가 누른다</div>
+        </div>
+      </div>
+
+      <h2 class="sources-head" id="sources">참고한 현장 기록</h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Herambourg et al., "The ORCA Benchmark: Evaluating Real-World Calculation Accuracy in Large Language Models" (arXiv:2511.02589, 2025-11)</span> — <a href="https://arxiv.org/abs/2511.02589" target="_blank" rel="noopener">arxiv.org/abs/2511.02589</a></li>
+        <li><span class="src-name">F. Charton et al., "Calculation-Intensive Financial Query Answering (CIFQA)" (arXiv:2608.26114, 2026-06)</span> — <a href="https://arxiv.org/html/2608.26114" target="_blank" rel="noopener">arxiv.org/html/2608.26114</a></li>
+        <li><span class="src-name">Clara Na, "BlueFin: Benchmarking LLM Agents on Financial Spreadsheets" (arXiv:2605.30907, 2026-05-29)</span> — <a href="https://arxiv.org/html/2605.30907" target="_blank" rel="noopener">arxiv.org/html/2605.30907</a></li>
+        <li><span class="src-name">Yuqing Yang et al., "When LLMs Read Tables Carelessly: Measuring and Reducing Data Referencing Errors" (ACL 2026)</span> — <a href="https://aclanthology.org/2026.acl-long.762.pdf" target="_blank" rel="noopener">aclanthology.org/2026.acl-long.762.pdf</a></li>
+        <li><span class="src-name">Datarails × Global Surveyz Research, "2026 CFO Sentiments: How AI Is Changing Finance Departments" (2026-09, 미국 CFO·재무 리더 270명, 연매출 1억 달러 이상)</span> — <a href="https://www.datarails.com/research/2026-cfo-sentiments/" target="_blank" rel="noopener">www.datarails.com</a></li>
+        <li><span class="src-name">Databox, "Using AI You Don't Trust: How Business Users Actually Run Analytics in 2026" (2026-06, 비즈니스 실무자 100여 명, 자사 설문)</span> — <a href="https://databox.com/research-reports/using-ai-you-dont-trust" target="_blank" rel="noopener">databox.com</a></li>
+        <li><span class="src-name">Farseer, "Finance Weekend Survey: Would You Let AI Talk to Your Board" (2026-09, 재무 실무자 150명)</span> — <a href="https://www.farseer.com/blog/finance-weekend-survey-would-you-let-ai-talk-to-your-board/" target="_blank" rel="noopener">www.farseer.com</a></li>
+      </ul>
+
+      <p class="article-end">읽어 주셔서 고맙습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-21-morning/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">Anthropic이 연구를 막은 지 이틀 — 커뮤니티는 라이선스부터 바꿨다</span>
+        <span class="post-nav-date">2026.12.21 (월)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <img id="lb-img" src="" alt="">
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 1</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var coverSrc = "assets/01_cover.png";
+  var coverAlt = "표지 — AI 보고서·엑셀 숫자 검산 3단계";
+
+  function open() {
+    lbImg.src = coverSrc;
+    lbImg.alt = coverAlt;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open();
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
+</body>
+</html>

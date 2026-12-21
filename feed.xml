@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <item>
+      <title>"이 숫자 어디서 났어요?"를 듣기 전에 — AI 보고서·엑셀 숫자 검산 3단계</title>
+      <link>https://scalper86.github.io/posts/2026-12-21-nondev-factcheck/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-21-nondev-factcheck/</guid>
+      <pubDate>Mon, 21 Dec 2026 10:30:00 +0900</pubDate>
+      <category>대화형</category>
+      <description>AI가 뽑아 준 보고서 숫자가 원본과 다를 때. 계산은 원본 시트에 맡기고 AI엔 수식 초안·해석만 받기, 숫자마다 파일·시트·셀 출처와 기준일·집계 기준 적기, 회의 전 5분 총계·비율·표본을 원본에서 다시 뽑는 검산 3단계를 기획군·선배군 대화로 풀었습니다.</description>
+    </item>
     <item>
       <title>Anthropic이 연구를 막은 지 이틀 — 커뮤니티는 라이선스부터 바꿨다</title>
       <link>https://scalper86.github.io/posts/2026-12-21-morning/</link>
