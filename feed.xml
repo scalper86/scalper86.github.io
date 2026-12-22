@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 22 Dec 2026 13:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 16:30:00 +0900</lastBuildDate>
+    <item>
+      <title>구현 구조는 다 비슷하다, 결국 '사용성'에서 갈린다 — 4사 개발 가이드 선택 기준</title>
+      <link>https://scalper86.github.io/posts/2026-12-22-afternoon/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-22-afternoon/</guid>
+      <pubDate>Tue, 22 Dec 2026 16:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>Claude Code·Codex·Gemini CLI·Grok Build의 공식 개발 가이드를 규칙 파일·스킬·MCP·훅·샌드박스 5줄 비유와 작업 방식별 선택 기준으로 비교했습니다. 구현 구조는 수렴했고, 결국 사용성과 통제감에서 갈립니다.</description>
+    </item>
     <item>
       <title>AI 활용 사례 내라는데, 보고용 쇼 대신 내 업무 병목 1개 줄이기</title>
       <link>https://scalper86.github.io/posts/2026-12-22-lunch/</link>
