@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 22 Dec 2026 20:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <item>
+      <title>Claude 안전장치 첫날, 소스 없이 라우터 뚫는 GPT-6.2 Cyber</title>
+      <link>https://scalper86.github.io/posts/2026-12-23-morning/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-23-morning/</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:00 +0900</pubDate>
+      <category>AI 이슈</category>
+      <description>Claude Opus·Sonnet 5.6 안전장치 첫날 오탐 사례와 30일 데이터 보존 기본값, GPT-6.2 Cyber와 OpenAI 안전 사례 장부, 구글 DeepMind 보안 감독 에이전트, xAI·Meta·Kimi·미국 칩 수출법안까지 12/23 아침 AI 이슈.</description>
+    </item>
     <item>
       <title>코딩 에이전트 토큰값 줄이는 구글 코드 그래프 MCP, SpannerCG</title>
       <link>https://scalper86.github.io/posts/2026-12-22-evening/</link>

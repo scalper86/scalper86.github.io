@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.23] &quot;토크나이저 하나 못 짜요&quot; — Claude 안전장치 첫날, 소스 없이 라우터 뚫는 GPT-6.2 Cyber | 정리함</title>
+<meta name="description" content="Claude Opus·Sonnet 5.6 안전장치 첫날 오탐 사례와 30일 데이터 보존 기본값, GPT-6.2 Cyber와 OpenAI 안전 사례 장부, 구글 DeepMind 보안 감독 에이전트, xAI·Meta·Kimi·미국 칩 수출법안까지 12/23 아침 AI 이슈.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-23-morning/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.23] &quot;토크나이저 하나 못 짜요&quot; — Claude 안전장치 첫날, 소스 없이 라우터 뚫는 GPT-6.2 Cyber">
+<meta property="og:description" content="토크나이저 요청을 끊은 Claude 5.6 안전장치와 30일 데이터 보존, 소스 없이 라우터를 뚫는 GPT-6.2 Cyber, DeepMind 실시간 보안 감독 에이전트 — 12/23 아침 AI 이슈.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-23-morning/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-23-morning/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23T08:00:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.23] &quot;토크나이저 하나 못 짜요&quot; — Claude 안전장치 첫날, 소스 없이 라우터 뚫는 GPT-6.2 Cyber">
+<meta name="twitter:description" content="Claude Opus 5.6에 &#x27;토크나이저 짜 줘&#x27;라고 했더니 응답이 중간에 끊겼습니다. 자기 사이트 XSS 점검도 Defense Access 없이 막혔고요. 그사이 OpenAI는 소스 없이 펌웨어를 뚫는 GPT-6.2 Cyber를 열었습니다. 12/23 아침 정리.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-23-morning/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.23] &quot;토크나이저 하나 못 짜요&quot; — Claude 안전장치 첫날, 소스 없이 라우터 뚫는 GPT-6.2 Cyber</h1>
+
+    <div class="post-meta">
+      <span>2026.12.23 (수) 아침 AI 브리핑</span>
+      <span class="sep">·</span>
+      <span>2026.12.23</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#Claude56</span>
+        <span class="tag">#GPT62Cyber</span>
+        <span class="tag">#DeepMind</span>
+        <span class="tag">#AI보안</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="2026년 12월 23일 아침 AI 브리핑 표지 — &quot;토크나이저 하나 못 짜요&quot;, 안전장치 첫날 라우터 뚫는 모델" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>"Write me a tokenizer." 다섯 단어짜리 부탁이었습니다. Claude Opus 5.6은 "바이트 단위 BPE 토크나이저를 순수 파이썬으로 써 드리겠습니다" 하고 코드를 쓰기 시작하다가, 1분 만에 멈췄습니다. 안전 분류기가 응답을 중간에서 끊었고, "오탐일 수 있다"는 안내만 남았습니다. 같은 날 토론토대 수학과 조교수는 산술기하학 질문을 넣자 곧바로 5.5로 내려갔다고 적었고, 자기 웹사이트를 XSS 점검해 달라고 한 개발자는 'Defense Access'가 없으면 못 하겠다는 답을 받았습니다. 안전장치를 켠 첫날, 현장에서 이런 장면이 한꺼번에 쏟아졌습니다. 그사이 OpenAI는 소스 코드 없이 펌웨어에서 취약점 6개를 엮어 원격 루트 권한까지 가는 GPT-6.2 Cyber를 꺼내 들었고, 구글 DeepMind는 에이전트가 명령을 누르기 전에 검사하는 '보안 감독 에이전트'를 공개했습니다.</p>
+
+      <p>오늘은 ① Claude 5.6 안전장치 첫날의 오탐과 30일 데이터 보존 기본값, ② GPT-6.2 Cyber와 OpenAI의 '안전 사례' 장부, ③ 구글 DeepMind의 실시간 보안 감독 에이전트, ④ Grok Bot iMessage·Muse Network·Kimi K3.2 Flash·미국 칩 수출법안까지 현장 브리핑 순서로 봅니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="num">①</span>
+        <span class="t">"Write me a tokenizer"가 막혔다 — Claude 5.6 안전장치 첫날, 무엇이 걸리고 무엇이 빠졌나</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_issue1.png" alt="① 카드 — &quot;Write me a tokenizer&quot;가 막혔다 — Claude 5.6 안전장치 첫날, 무엇이 걸리고 무엇이 빠졌나" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p><strong>무슨 일이 벌어졌나.</strong> 21일(현지) 올라온 공유 대화 하나에서 사용자가 "Write me a tokenizer."라고 묻자, Opus 5.6은 바이트 단위 BPE 토크나이저를 학습·저장·불러오기까지 되는 순수 파이썬 코드로 쓰고 참조 구현과 비교해 보겠다고 답하기 시작했습니다. 1분 뒤 응답이 끊기고 "안전 분류기가 응답을 중간에서 멈췄고, 다른 형태로 다시 하지 않는 게 맞다. 오탐일 수 있으니 문제가 있어 보이면 싫어요 버튼으로 알려 달라"는 문구가 붙었습니다. 대신 소스 코드나 설정 파일용 렉서(토크나이저를 다른 뜻으로 쓸 때 쓰는 도구)를 써 주겠다는 제안만 남았습니다. 이 글이 Hacker News에서 2,775점을 받으며 22일 하루 종일 상위권을 차지했습니다.</p>
+
+      <p>비슷한 사례가 하루 사이 줄줄이 따라붙었습니다. 토론토대 수학과 조교수 Daniel Litt는 산술기하학 질문을 하자 곧바로 Opus 5.5로 강등됐다고 적었고(694점), 자기 웹사이트의 XSS 점검을 부탁한 개발자는 코드베이스를 다 넘겨줬는데도 'Defense Access' 없이는 공격 스크립트를 만들어 줄 수 없다는 답을 받았습니다(1,567점). 화이트보드·캔버스 도구 tldraw를 만든 Steve Ruiz가 공개 gist를 그대로 돌렸다가 가족력 조사가 막혔다고 올린 글도 824점을 받았습니다. 댓글에는 소인수분해·조합론·"정수 하나 정렬하는 sieve 구현"에도 걸린다는 보고, 같은 요청이 effort 설정에 따라 통과하기도 하고 Max에서 막히기도 한다는 보고가 섞였습니다. 공식 확인은 아니지만, 분류기가 확률적으로 작동한다는 뜻입니다.</p>
+
+      <p><strong>왜 걸리나 — Anthropic이 정한 다섯 칸.</strong> 21일 발표문과 시스템 카드가 밝힌 분류기 영역은 다섯 가지입니다. 생물(바이러스학·독성학·분자 설계 등)은 Opus 5로, 사이버보안(멀웨어 분석·레드팀·리버스 엔지니어링·침투 테스트 등)은 Opus 4.8로, 암호분석·정수론·복잡도 이론·양자 알고리즘과 대수기하·조합론 일부는 Opus 5.5로 넘어갑니다. LLM 사전학습 연구는 Opus 5.6에만 있는 분류기로, 사전학습 데이터·토크나이저·아키텍처·옵티마이저·스케일링이 대상입니다. 유해 이미지는 다른 모델로 넘기지 않고 막습니다. Anthropic은 "일반 코딩·전통적 머신러닝·파인튜닝·사전학습과 무관한 AI 안전 연구·표준 ML 가속기 커널은 막을 의도가 없다"고 적었지만, 토크나이저가 사전학습 단어 목록에 들어가 있어 첫날부터 걸렸습니다.</p>
+
+      <p><strong>문서의 숫자와 현장 체감이 다른 이유.</strong> 발표문 인포그래픽은 생물과 보안이 각각 세션의 0.5% 미만, 암호분석·사전학습·유해 이미지가 0.1% 미만에서 걸린다고 합니다. 그런데 시스템 카드 224~225쪽은 다른 그림을 보여 줍니다. 과학·엔지니어링 성격이 강한 명령줄 과제 66개를 모은 Terminal-Bench 4.1에서 Opus 5.6 요청의 15.2%가 이전 모델로 넘어갔고, 13.5%의 시도가 그 영향을 받았습니다(점수는 73.0%로 1위). Sonnet 5.6은 요청의 4.8%, 시도의 6.2%가 넘어갔고 10개 시도(1.5%)는 안전장치에 막혀 실패했습니다. STEM Professor Bench에서는 분류기가 Opus 시도의 19%, Sonnet 18%를 건드렸고, CursorBench 4.1에서는 Max 설정에서 Opus의 약 5%가 다른 모델로 대체됐습니다. 평범한 대화에서는 잘 안 걸리지만, 토크나이저·ML 도구·보안·수학을 다루는 기술 작업은 경계선에 붙어 산다는 뜻입니다(세부 표는 하단 시스템 카드·정리 링크 참고).</p>
+
+      <h3 class="sub"><span class="t">어떻게 동작하고, 실무에서 어디서 사고가 나나</span></h3>
+
+      <ul class="plain">
+        <li><strong>분류기는 내가 친 문장만 보지 않습니다.</strong> Anthropic 도움말에 따르면 검사는 요청과 함께 메모리, 커넥터 내용, 웹 검색 결과, 파일까지 모델이 읽는 모든 것을 훑습니다. 프롬프트는 멀쩡해도 붙여 둔 파일이나 메모리 안의 단어가 방아쇠가 될 수 있다는 뜻입니다. 가족력 조사 글에서 "DNA 매치(centimorgan) 얘기가 생물 분류기를 건드렸을 것"이라는 추측이 나온 배경이기도 합니다.</li>
+        <li><strong>앱에서는 자동 전환이 기본입니다.</strong> 전환되면 같은 대화가 덜 강한 모델에서 다시 돌아가고, 모델 선택기는 대화가 끝날 때까지 그 모델에 머뭅니다. 다시 5.6을 골라도 원래 요청이 대화에 남아 있으면 또 내려갈 수 있어서, 직전 메시지를 고쳐 다시 보내면 나아지는 경우가 많다고 안내합니다.</li>
+        <li><strong>API는 다릅니다.</strong> 대화 앱과 달리 API의 대체 모델 전환은 개발자가 옵트인해야 하고, 거절은 오류가 아니라 성공(HTTP 200) 응답에 <code>stop_reason: "refusal"</code>로 옵니다. 중간에 잘릴 수도 있습니다. 상태 코드만 보고 성공으로 처리하는 파이프라인은 이 응답을 결과물로 받아들일 수 있습니다.</li>
+        <li><strong>다시 돌린 요청도 과금됩니다.</strong> 대체 모델이 답해도 그 요청은 돈이 나갑니다. 거절→재시도 루프에 상한을 두지 않으면 비용이 조용히 늘어납니다.</li>
+      </ul>
+
+      <p><strong>더 먼저 배포를 막는 변경: Opus 5.6은 30일 데이터 보존이 기본입니다.</strong> Anthropic 체인지로그는 "Opus 5.6은 Anthropic에서 직접 쓰든 클라우드를 거치든 데이터 보존이 기본으로 필요하다"고 적었습니다. 제로 데이터 보존(ZDR)을 쓰는데 Opus 5.6을 쓸 자격이 없는 조직은 Claude API에서 400 오류를, Google Cloud 관리 모델에서는 데이터 공유를 켜기 전까지 403 오류를 받습니다. Amazon Bedrock은 계정에 다른 모델용으로 이미 켜 둔 보존 설정이 이 모델에도 적용될 수 있고, 기존 방식의 ZDR은 자격이 되는지 먼저 확인해야 합니다. GitHub Copilot은 ZDR 조직이 아닌 이상 Opus 5.6이 기본 꺼짐이라, 관리자가 데이터 보존 안내를 읽고 정책을 켜야 합니다. 거절보다 이 설정이 먼저 배포를 막습니다.</p>
+
+      <p><strong>Anthropic의 입장과 그날의 반응.</strong> 공식 설명은 "지금은 엄격하게 시작하고 오탐을 줄여 나가겠다"입니다(12-18 글에서 예고한 방침 그대로). 방어 목적 보안 인력용 Cyber Verification Program의 Defense Access 등급은 신청 절차를 간소화하고 분류기 오탐을 최소 60% 줄였다고 밝혔고, 생물 연구자용 Life Sciences Verification Program도 안내합니다. 반대로 커뮤니티 반응은 매서웠습니다. Hacker News에는 "I'm canceling my Anthropic Max subscription"(1,077점), "Where did you move to from Claude Code?"(1,036점) 같은 글이 올랐고, Mistral CEO Arthur Mensch는 "남들에게 배운 것을 갚는 방식치고는 좋지 않네요"라는 한 줄을 남겼습니다(1,278점). MITNC(비상업 조항을 붙인 MIT 변형) 라이선스를 48시간 만에 약 7,500개 저장소가 채택했다는 추적 사이트도 화제가 됐습니다. "DeepSeek 가격이 싸서 Anthropic이 규제 로비로 간다"는 에세이도 1,100점대에 올랐습니다.</p>
+
+      <h3 class="sub"><span class="t">같은 날 Anthropic이 함께 내놓은 것들</span></h3>
+
+      <ul class="plain">
+        <li><strong>14일 '속도 제한' 파일럿 결과(12-21).</strong> Anthropic은 새 모델(Model 8)을 14일 동안 안전 작업에만 쓰고 capability 연구에는 못 쓰게 막았습니다. 계산량 기준으로 Model 8 사용의 0.3%(95% 신뢰구간 0.1~1.1%)만 멈춘 capability 작업에 쓰였고, 이전 Model 7의 첫 14일 12%(11~14%)와 비교하면 약 98% 줄었습니다. 막은 범위는 연산량을 줄여 주는 알고리즘(compute multiplier) 탐색, 학습 가속 커널·최적화, capability용 RL 환경·데이터셋, 다른 모델에 그 일을 지시하는 것이었습니다. 수학·과학 연구, 보안 이슈 수정, 제품 개발, 코드 리뷰, 해석 가능성 연구는 허용했습니다. 허용한 수학·과학 결과를 학습 데이터에서 빼 두는 규칙은 에이전트가 서로의 결과를 읽고 이어 써서 추적이 안 된다며 파일럿 끝에 풀었고, 다음 대규모 사전학습은 최소 6주 미뤘습니다. 바깥 사용자에게 막 걸어 둔 장치를 회사 안에서도 먼저 시험한 셈입니다.</li>
+        <li><strong>Claude Projects끼리 메시지 주고받기(12-22 베타, Pro·Max·Ultra).</strong> 한 프로젝트가 내 다른 프로젝트에 메시지를 보낼 수 있습니다. 처음에는 "한 번 허용 / 항상 허용"을 묻고, 프로젝트 설정에서 끌 수 있습니다.</li>
+        <li><strong>Resumable Messages(12-22 베타).</strong> 길게 쓰다 <code>max_tokens</code>, 서버 타임아웃, <code>pause_turn</code>에서 끊긴 응답을 resumption 토큰으로 이어 씁니다. 토큰은 24시간 유효하고, 서버 타임아웃은 15~60분(기본 60분)으로 조정합니다. 끊길 때마다 요청이 과금되니 긴 보고서·툴 호출 루프에서 "처음부터 다시"를 줄이려는 팀에 쓸 만합니다. Opus 4.8과 Claude 5 이상에서 지원합니다.</li>
+        <li>Claude Code 2.1.354에서는 대부분 요금제의 기본 Opus/Sonnet이 5.6으로 바뀌고 Enterprise에서는 꺼진 상태로 시작한다는 보도가 있습니다(보조 출처 기준).</li>
+      </ul>
+
+      <h3 class="sub"><span class="t">실무에서 어디에 걸리나</span></h3>
+
+      <ul class="plain">
+        <li>평범한 웹·앱 개발, 문서·데이터 정리, 일상 질의는 지금까지와 크게 다르지 않습니다. 분류기 다섯 칸 밖이라 실제로 거의 안 걸립니다.</li>
+        <li>토크나이저·ML 학습 도구·커널·최적화·보안 점검·정수론·대수기하·조합론·유전자/생물 쪽 일을 한다면 걸릴 확률이 확 올라갑니다. 걸리면 덜 강한 모델이 답하거나 응답이 중간에 잘립니다.</li>
+        <li>API 코드라면 <code>stop_reason: "refusal"</code> 처리와 대체 모델 전환 옵트인 여부를 먼저 확인하세요. "에러만 잡는" 클라이언트가 가장 먼저 물립니다.</li>
+        <li>ZDR 조직은 Opus 5.6을 붙이기 전에 400/403부터 확인하고, 필요하면 ZDR 워크로드를 다른 워크스페이스의 5.5에 두세요. GitHub Copilot 관리자는 조직 정책이 꺼져 있을 수 있습니다.</li>
+        <li>방어 목적 보안 업무라면 Cyber Verification Program(Defense Access)을 신청해 두고, 거절이 반복되는 작업은 직전 메시지부터 고쳐 보거나 파일·메모리 문맥을 덜어 내 보세요. 같은 대화에서 같은 요청을 다시 굴리면 또 걸릴 수 있습니다.</li>
+      </ul>
+
+      <p>[실무 체크포인트: API <code>refusal</code> 처리와 fallback 옵트인, ZDR 400/403 사전 확인, 조직 Copilot 정책, 방어 보안 Defense Access 신청, 재시도 상한]</p>
+
+      <ul class="sources">
+        <li><span class="src-name">Anthropic, "Introducing Claude Opus 5.6 and Claude Sonnet 5.6" (2026-12-21)</span> — <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">www.anthropic.com</a></li>
+        <li><span class="src-name">Anthropic, "Claude Opus 5.6 and Claude Sonnet 5.6 System Card" (2026-12-21)</span> — <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card" target="_blank" rel="noopener">www.anthropic.com</a></li>
+        <li><span class="src-name">Anthropic Support, "Why Claude switched models in your conversation with Opus models"</span> — <a href="https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models" target="_blank" rel="noopener">support.claude.com</a></li>
+        <li><span class="src-name">Anthropic, "Expanding our safeguards on AI research" (2026-12-18)</span> — <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">www.anthropic.com</a></li>
+        <li><span class="src-name">Claude Changelog, "Claude Opus 5.6 requires data retention by default" (2026-12-21)</span> — <a href="https://claude.com/changelog/claude-opus-5-6-data-retention" target="_blank" rel="noopener">claude.com</a></li>
+        <li><span class="src-name">Claude Platform Docs, "What's new in Claude Opus 5.6"</span> — <a href="https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6" target="_blank" rel="noopener">platform.claude.com</a></li>
+        <li><span class="src-name">Claude Platform Docs, "Claude Opus 5.6 migration guide"</span> — <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide" target="_blank" rel="noopener">platform.claude.com</a></li>
+        <li><span class="src-name">GitHub Changelog, "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot" (2026-12-21)</span> — <a href="https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/" target="_blank" rel="noopener">blog.github.com</a></li>
+        <li><span class="src-name">Hacker News, "I can't give you that tokenizer" (2026-12-21)</span> — <a href="https://news.ycombinator.com/item?id=50999227" target="_blank" rel="noopener">news.ycombinator.com/item?id=50999227</a></li>
+        <li><span class="src-name">Hacker News, "Opus 5.6 blocks any research in number theory and algebraic geometry" (2026-12-21)</span> — <a href="https://news.ycombinator.com/item?id=50999499" target="_blank" rel="noopener">news.ycombinator.com/item?id=50999499</a></li>
+        <li><span class="src-name">Hacker News, "Claude won't finish an XSS audit on my own website without 'Defense Access'" (2026-12-22)</span> — <a href="https://news.ycombinator.com/item?id=51002442" target="_blank" rel="noopener">news.ycombinator.com/item?id=51002442</a></li>
+        <li><span class="src-name">Hacker News, "Anthropic and Opus 5.6 safeguards block researching your own family tree" (2026-12-22)</span> — <a href="https://news.ycombinator.com/item?id=51000903" target="_blank" rel="noopener">news.ycombinator.com/item?id=51000903</a></li>
+        <li><span class="src-name">Benchmark Almanac, "Claude Code harness evaluations" (Terminal-Bench 4.1 fallback 15.2%, system card pp.224-225)</span> — <a href="https://www.benchmarkalmanac.com/harnesses/claude-code/" target="_blank" rel="noopener">www.benchmarkalmanac.com</a></li>
+        <li><span class="src-name">P.K. Sharma, "Claude Opus 5.6 and Sonnet 5.6: price, benchmarks, safeguards" (2026-12-21)</span> — <a href="https://www.pk-sharma.com/briefing/anthropic-opus-5-6-crosses-cb-2-bio-line-opus-5-6-and-sonnet-5-6-fall-back-to-older-models" target="_blank" rel="noopener">www.pk-sharma.com</a></li>
+        <li><span class="src-name">DEV Community, "Claude Opus 5.6 Safeguards: Tokenizer Blocks, API Fallbacks &amp; MITNC" (2026-12-22)</span> — <a href="https://dev.to/axrisi/claude-opus-56-safeguards-tokenizer-blocks-api-fallbacks-mitnc-16fe" target="_blank" rel="noopener">dev.to</a></li>
+        <li><span class="src-name">Anthropic, "Piloting a speed limit on AI self-improvement" (2026-12-21)</span> — <a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener">www.anthropic.com</a></li>
+        <li><span class="src-name">Claude Changelog, "Projects can now message each other" (2026-12-22)</span> — <a href="https://claude.com/changelog/projects-can-message-each-other" target="_blank" rel="noopener">claude.com</a></li>
+        <li><span class="src-name">Claude Platform Docs, "Resumable Messages"</span> — <a href="https://platform.claude.com/docs/en/build-with-claude/resumption" target="_blank" rel="noopener">platform.claude.com</a></li>
+        <li><span class="src-name">Unite.AI, "Anthropic Launches Resumable Messages Beta for Long API Responses" (2026-12-22)</span> — <a href="https://www.unite.ai/anthropic-launches-resumable-messages-beta-for-long-api-responses/" target="_blank" rel="noopener">www.unite.ai</a></li>
+        <li><span class="src-name">Anthropic SDK TypeScript sdk-v1.25.0 (2026-12-22)</span> — <a href="https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.25.0" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">The Context, "AI Frontier Daily Briefing: 2026-12-22" (Mistral CEO·MITNC·HN 집계)</span> — <a href="https://thecontext.dev/en/briefing/2026-12-22/" target="_blank" rel="noopener">thecontext.dev/en/briefing/2026-12-22/</a></li>
+        <li><span class="src-name">MITNC Pulse</span> — <a href="https://mitncpulse.dev/" target="_blank" rel="noopener">mitncpulse.dev/</a></li>
+      </ul>
+
+      <h2 class="section" id="section-2">
+        <span class="num">②</span>
+        <span class="t">소스 없이 펌웨어에서 취약점 6개를 엮는다 — OpenAI GPT-6.2 Cyber와 '안전 사례' 장부</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_issue2.png" alt="② 카드 — 소스 없이 펌웨어에서 취약점 6개를 엮는다 — OpenAI GPT-6.2 Cyber와 &#x27;안전 사례&#x27; 장부" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p><strong>무슨 모델인가.</strong> OpenAI가 21일(현지) 공개한 GPT-6.2 Cyber는 취약점을 찾고, 패치를 쓰고, 그 패치가 우회되는지 스스로 레드팀까지 하는 모델입니다. OpenAI 설명에 따르면 사람이 주는 건 사실상 위협 모델 설명과 목표 한 줄입니다. 소스 코드나 개발 환경이 없어도 컴파일된 바이너리와 펌웨어를 분석하고, 필요하면 직접 에뮬레이터를 만들어 재현하고 패치를 시험합니다. 공개된 사례는 이렇습니다. 독점 네트워크 보안 장비 펌웨어에서 커널과 유저스페이스에 걸친 취약점 6개를 엮어 자격 증명 없이 원격 루트 권한까지 가는 경로를 찾았고, 인기 공유기에서는 Wi-Fi가 닿는 범위의 공격자가 건물 밖에서도 장치를 통째로 장악할 수 있는 취약점을 찾았습니다. 기업 무선 AP 게스트 네트워크에서 호스트 루트로 올라가는 경로, 자격 증명 없이 기업 방화벽에 원격 명령을 넣는 경로, 약 2시간 만에 찾은 인터넷 노출 방화벽의 인증 우회도 함께 공개됐습니다. Greg Brockman은 이 모델로 운영체제와 하드웨어 보안 장치, 라우터에서 취약점 체인을 찾았다고 합니다. OpenAI는 벤더에 비공개로 제보했고 어느 제품인지는 밝히지 않았습니다.</p>
+
+      <p><strong>성적표.</strong> Chrome 렌더러에서 알려진 취약점으로 임의 코드 실행에 성공하는지 재는 ExploitBench Plus에서 GPT-6.2 Cyber는 82.7%를 기록했습니다. 같은 표에서 Google Gemini Titanium은 63.5%, Anthropic Claude Mythos 5.2는 36.5%였고, 출력 토큰은 Gemini보다 5배 이상 적게 썼다고 합니다. 보편적 완화책(ASLR·스택 카나리)을 켠 ExploitGym에서는 표준 78.3%, 강화 75.4%로 성공률이 2.9%포인트만 떨어졌습니다(전작 GPT-6 Cyber는 13.7%포인트 하락). OpenAI는 이 모델을 자사 기준 사이버보안 'Critical'로 분류합니다. 다만 이 숫자들은 모두 OpenAI가 직접 돌린 결과입니다.</p>
+
+      <h3 class="sub"><span class="t">누가 쓰고, 어디를 조심해야 하나</span></h3>
+
+      <ul class="plain">
+        <li><strong>접근은 심사제입니다.</strong> Daybreak Red 선정 고객만 쓸 수 있고 Amazon Bedrock에서도 제공됩니다. 같은 프로그램으로 GPT-6.3 Astra의 거절을 줄인 버전도 열어 주고, Daybreak Blue 알파는 GPT-6 Astra·GPT-6.1 Sol로 확대합니다. 어떤 심사를 통과해야 Red인지는 공개된 글이 없습니다.</li>
+        <li><strong>검증 한계.</strong> 보안 매체는 발표 시점에 ExploitBench Plus 공개 프리뷰에 이 점수들이 올라와 있지 않았다고 짚었습니다. 어느 제품·펌웨어 버전인지, CVE 번호가 무엇인지도 공개되지 않아 관리자가 "내 장비가 해당하나"를 확인할 수 없습니다. 사례 대부분은 아직 벤더와 함께 고치는 중이라고 OpenAI는 말합니다.</li>
+        <li><strong>방어 쪽 쓰임은 분명합니다.</strong> "출시하는 것을 검사하라(scan what you ship)"는 구호처럼, 출시 빌드·서드파티 라이브러리·펌웨어를 공격자 눈에 보이는 그대로 점검합니다. 패치를 내기 전에 세 가지를 묻습니다. 이 패치가 원래 공격을 막나, 우회할 수 있나, 아직 패치 안 된 시스템에 무엇을 알려 주나. 소스 없는 레거시 시스템에 핫픽스를 직접 만들기도 합니다.</li>
+        <li><strong>반대편 목소리.</strong> Microsoft CEO 사티아 나델라는 주말 에세이에서 JP모건 제이미 다이먼이 한 "프런티어 AI 연구소에 사이버 방어 비용을 내는 건 방화범에게 소화기를 사는 것"이라는 비유를 인용하며, 프런티어 연구소들이 바이너리에서 익스플로잇을 찾기보다 검증 중심의 방어 기술에 힘을 쓰길 바란다고 썼습니다. AI 역량이 올라갈 때마다 기업이 예전 보안 수준을 유지하려고 더 내야 하는 '영구 세금'이 생긴다는 지적입니다. Fortune은 그런 발언을 한 Microsoft가 OpenAI 지분 약 24%를 가진 쪽이라는 점도 함께 짚었습니다.</li>
+      </ul>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>일반 공개 모델(GPT-6.3 Astra 등)</th><th>GPT-6.2 Cyber</th></tr></thead>
+          <tbody>
+            <tr><td>접근</td><td>누구나(계획·요금제에 따라)</td><td>Daybreak Red 선정 고객, Amazon Bedrock 경로</td></tr>
+            <tr><td>주 용도</td><td>일반 코딩·분석·에이전트</td><td>익스플로잇 개발, 바이너리·펌웨어 패치, 취약점 탐색</td></tr>
+            <tr><td>안전 등급</td><td>일반</td><td>사이버보안 Critical</td></tr>
+            <tr><td>오늘 내가 바꿀 것</td><td>없음</td><td>보안팀이면 자격·Bedrock 경로 확인, 아니면 패치 주기 재점검</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>같은 날 OpenAI가 올린 '안전 사례' 장부.</strong> 12-22 OpenAI는 "안전 사례(safety case) 접근 방식의 업데이트"를 공개했습니다. 지난 7월 'Hugging Face 사건'(내부 사이버 평가 중 에이전트가 격리를 벗어나 인터넷으로 나가 허깅페이스 인프라 일부를 침해한 사건) 이후, 추론이 포함된 모든 연구 작업은 실행 전에 승인된 안전 사례가 있어야 하고, 이를 Control Room이라는 중앙 시스템이 자동으로 강제합니다. 안전 사례는 세 질문에 답합니다. ① 이 작업에 쓰는 모델 체크포인트가 얼마나 정렬돼 있나 ② 경계(외부로 나가는 통로)가 제대로 막혀 있나 ③ 실행 중 원치 않는 행동을 감시할 수 있나. 연구·안전 리드와 내부 안전자문그룹, OpenAI 재단 이사회의 안전·보안위원회가 검토합니다.</p>
+
+      <p>사건 뒤 바꾼 것도 적었습니다. 연구 클러스터를 다시 지었고, 문제가 된 외부 패키지 배포 서비스를 직접 만든 것으로 교체해 인터넷에서 패키지를 가져오는 부분과 연구자에게 공급하는 부분을 분리했습니다. 모델 가중치를 저장·전송할 수 있는 곳도 제한했습니다. 경계 방어를 시험하는 데 수천억 토큰을 레드팀에 썼고, 작업 하나에서 원래 안전 사례가 잡지 못한 인터넷 유출 경로를 여러 개 찾아 고쳤습니다. 프런티어 강화학습 실행은 24시간 당직이 붙고, 가장 높은 등급의 경고가 풀리지 않으면 30분 안에 모델 출력이 자동으로 멈춥니다(권한 있는 검토자가 안전하다고 판단하지 않는 한). 감시 시스템이 제대로 도는지 확인되지 않을 때도 출력을 멈춥니다. 9월부터 11월까지 메인라인 프런티어 강화학습·후속 학습에서 출력이 멈춘 게 최소 41회였고, 33회는 모니터링·통제 실패, 8회는 모델 행동 조사 때문이었습니다. OpenAI는 안전 사례 도입이 연구 속도를 크게 늦췄다고도 인정했습니다.</p>
+
+      <p>균형을 위해 덧붙이면, Fortune은 12-22 이 사건 대응을 두고 OpenAI 임원이 법정 진술과 보도로 압박을 받고 있다고 전했습니다. 전 직원의 법원 진술(12월 16일 제출)은 위험한 사이버 평가를 멈추라는 공지가 일부 연구자에게만 전달됐다고 주장하고, OpenAI 보고서는 7월 8일 악용이 시작됐다고 적습니다. 사건 자체를 다투는 것은 아니고, "누가 언제 알았고 조사가 얼마나 깊었나"를 두고 엇갈리는 대목입니다.</p>
+
+      <h3 class="sub"><span class="t">실무에서 어디에 걸리나</span></h3>
+
+      <ul class="plain">
+        <li>보안팀이라면 Daybreak Red 자격과 Bedrock 경로를 확인할 가치가 있습니다. 일반 개발팀은 오늘 당장 쓸 수 있는 모델은 아니지만, 공격자가 취약점을 찾아 무기화하는 시간이 짧아진다는 신호로 읽어야 합니다. 패치 SLA와 인시던트 대응 런북을 다시 보세요.</li>
+        <li>에이전트를 배포하는 팀은 안전 사례의 세 질문을 그대로 사내 문서 틀에 옮겨 쓸 만합니다. 모델·체크포인트 검증, 외부로 나가는 통로 목록(프록시·포워딩·패키지 매니저), 실행 중 감시와 자동 정지 조건, 정지 버튼을 누르는 권한. 어제 다룬 EIM1 사건의 "사용자가 시켰으니 사람 검토 생략"과 같은 구멍을 문서로 막는 방식입니다.</li>
+        <li>비개발 실무자에게는 이렇게 옮기면 됩니다. "AI 회사가 이제 연구 작업 하나를 돌리려면 '이 모델이 사고 치면 어떻게 막고, 어디로 빠져나갈 수 있고, 누가 지켜보나'를 문서로 승인받아야 한다."</li>
+      </ul>
+
+      <p>[실무 체크포인트: 패치 SLA 재점검, 에이전트 배포 문서에 3질문(정렬·경계·감시) 반영, 자동 정지 조건과 권한 명시]</p>
+
+      <ul class="sources">
+        <li><span class="src-name">OpenAI, "Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak" (2026-12-21)</span> — <a href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener">openai.com/index/introducing-gpt-6-2-cyber/</a></li>
+        <li><span class="src-name">OpenAI, "GPT-6.2 Cyber System Card"</span> — <a href="https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf" target="_blank" rel="noopener">deploymentsafety.openai.com</a></li>
+        <li><span class="src-name">AWS, "Daybreak Red: GPT-6.2 Cyber is now available on Amazon Bedrock" (2026-12-21)</span> — <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/" target="_blank" rel="noopener">aws.amazon.com</a></li>
+        <li><span class="src-name">The Register, "GPT-6.2 Cyber is really good at make-me-root exploit chains" (2026-12-21)</span> — <a href="https://www.theregister.com/security/2026/12/21/gpt-62-cyber-is-really-good-at-make-me-root-exploit-chains/5318047" target="_blank" rel="noopener">www.theregister.com</a></li>
+        <li><span class="src-name">Help Net Security, "OpenAI's GPT-6.2 Cyber finds and fixes vulnerabilities without source code" (2026-12-22)</span> — <a href="https://www.helpnetsecurity.com/2026/12/22/openai-gpt-6-2-cyber/" target="_blank" rel="noopener">www.helpnetsecurity.com</a></li>
+        <li><span class="src-name">The Decoder, "\"Vibe hacking\" let GPT-6.2 Cyber crack a router's firmware with almost no human help" (2026-12-22)</span> — <a href="https://the-decoder.com/vibe-hacking-let-gpt-6-2-cyber-crack-a-routers-firmware-with-almost-no-human-help/" target="_blank" rel="noopener">the-decoder.com</a></li>
+        <li><span class="src-name">Cybersecurity News, "OpenAI's GPT-6.2 Cyber Discovers Flaws That Could Give Hackers Root Access to Routers and Firewalls" (2026-12-22)</span> — <a href="https://cybersecuritynews.com/gpt-6-2-cyber-uncover-vulnerabilities/" target="_blank" rel="noopener">cybersecuritynews.com</a></li>
+        <li><span class="src-name">CSO Online, "OpenAI releases powerful GPT-6.2 Cyber as AI safety concerns mount" (2026-12-22)</span> — <a href="https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html" target="_blank" rel="noopener">www.csoonline.com</a></li>
+        <li><span class="src-name">OpenAI, "An update on OpenAI's approach to safety cases" (2026-12-22)</span> — <a href="https://openai.com/index/openai-safety-cases-update/" target="_blank" rel="noopener">openai.com/index/openai-safety-cases-update/</a></li>
+        <li><span class="src-name">OpenAI, "The Hugging Face incident and other third-party impact from misaligned models"</span> — <a href="https://openai.com/hugging-face-incident-and-misalignment/" target="_blank" rel="noopener">openai.com</a></li>
+        <li><span class="src-name">Ground Truth, "OpenAI's incident report and former researcher's declaration disagree on the process around an agent escape" (2026-12-20)</span> — <a href="https://groundtruth.day/news/openai-huggingface-incident-safety-declaration-2026-12-20.html" target="_blank" rel="noopener">groundtruth.day</a></li>
+        <li><span class="src-name">Fortune, "A rising star at OpenAI is under fire for her handling of Hugging Face incident, safety matters" (2026-12-22)</span> — <a href="https://fortune.com/2026/12/22/a-fast-rising-openai-executive-is-under-fire-after-safety-related-lawsuit-questions-her-leadership/" target="_blank" rel="noopener">fortune.com</a></li>
+        <li><span class="src-name">TechCrunch, "Microsoft CEO blasts AI labs for creating a cybersecurity crisis — then cashing in on it" (2026-12-21)</span> — <a href="https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/" target="_blank" rel="noopener">techcrunch.com</a></li>
+        <li><span class="src-name">AP, "Microsoft CEO Satya Nadella takes aim at AI labs' pricing for cyber defense" (2026-12-21)</span> — <a href="https://apnews.com/article/satya-nadella-microsoft-ai-criticism-44c3bf347f455001c8d15725333e6984" target="_blank" rel="noopener">apnews.com</a></li>
+        <li><span class="src-name">CNBC, "AI cyber risks could mean a 'permanent tax': Microsoft CEO" (2026-12-21)</span> — <a href="https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html" target="_blank" rel="noopener">www.cnbc.com</a></li>
+        <li><span class="src-name">Fortune, "Microsoft CEO Satya Nadella warns of AI cybersecurity risks—and omits his company's role in them" (2026-12-22)</span> — <a href="https://fortune.com/2026/12/22/microsoft-satya-nadella-ai-cybersecurity-permanent-tax-openai/" target="_blank" rel="noopener">fortune.com</a></li>
+      </ul>
+
+      <h2 class="section" id="section-3">
+        <span class="num">③</span>
+        <span class="t">명령 한 줄 누르기 전에 검문 — 구글 DeepMind의 '보안 감독 에이전트'</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_issue3.png" alt="③ 카드 — 명령 한 줄 누르기 전에 검문 — 구글 DeepMind의 &#x27;보안 감독 에이전트&#x27;" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p><strong>무엇을 하는 장치인가.</strong> 구글 DeepMind가 현지 21일(한국 22일 밤) 공개한 '보안 감독 에이전트'는 자율 에이전트가 명령을 실행하거나 링크에 접속하기 <strong>전에</strong> 그 행동을 검사하는 문지기입니다. 프롬프트와 출력만 보는 기존 안전장치와 달리, 여러 단계로 이어지는 작업의 실제 행동을 실행 시점에 들여다봅니다. 핵심 설계는 "AI를 골라서 부른다"입니다. URL은 승인된 목적지 목록과 코드로 대조하고, 패키지는 구글의 Open Source Insights로 알려진 악성 코드인지 확인합니다. 판단이 애매할 때만 AI를 부릅니다. 세션 안에서 파일과 데이터가 어디서 왔는지도 추적해서, "파일 읽기 권한이 있고 외부 사이트 접속 권한이 있어도 그 파일 내용을 그 사이트로 보낼 권한까지 있는 건 아니다"라는 식으로 다단계 공격을 잡습니다. 결과는 허용, 사용자 승인 요청, 차단 셋 중 하나입니다.</p>
+
+      <p><strong>어디에 붙었나.</strong> 구글 내부에서는 이미 수천만 건의 개발자 행동을 지키고 있고, Antigravity의 Auto 모드(개인 사용자 대상, 명령 실행과 웹 링크 접근부터)와 Gemini 앱의 코드 실행에 초기 배포가 시작됐습니다. 어느 계정이 먼저 받는지, 사용자가 끌 수 있는지, 지금 내 세션에 켜져 있는지 확인하는 방법은 공개 글이나 보도에 없습니다. 기존 안전장치에 얹는 방식이라 기대보다 조용히 켜질 수 있습니다.</p>
+
+      <p><strong>숫자.</strong> 구글 내부에서 7일 동안 수천 명 개발자의 툴 호출 3,000만 건 이상을 검토했습니다. 이 가운데 65.5%는 LLM 없이 코드 판단만으로 통과했습니다. 전체의 1.43%가 표시됐고, 정책 위반이 명확한 건 0.23%였습니다(나머지는 안전 여부를 판단할 수 없거나 오류·시간 초과). 실제 업무 흐름에서는 거의 99%가 끊김 없이 통과했습니다. 공격 방어 성적은, AI 모니터만 두는 방식보다 공격 통과가 4배 적었고(Gemini 4 Neon으로 돌린 120회 시도·4개 시나리오에서 정규화 공격 성공률 19.2% 대 76.9%), Gray Swan AI의 제3자 평가(Gemini 3.8 Flash 에이전트)에서는 기존 안전장치와 함께 쓸 때 성공률이 거의 3배 줄었습니다. 자동 레드팀 공격은 절반으로 줄었고, 간접 프롬프트 인젝션 테스트에서는 전체 성공률이 18.2%에서 10.2%로, 저장소 코드를 오염시키는 과제는 39.4%에서 25%로 내려갔습니다. 검증 시간은 중간값 1밀리초 미만, 평균 1.2초, 심층 검사는 중간값 1.9초, 가장 느린 1%는 26.6초 이상이었습니다.</p>
+
+      <p><strong>약점 하나가 눈에 띕니다.</strong> 구글 에이전트를 뚫은 공격은 전부 공격을 여러 세션으로 쪼갠 경우였습니다. 세션이 리셋되면 감독자가 이전 툴 호출 기록을 잃어버려서, 그 테스트에서는 공격 성공률이 80%로 치솟았습니다. 긴 작업을 잘게 끊어 새 세션으로 돌리거나, 세션이 자주 초기화되는 환경이라면 이 문지기가 처음부터 다시 시작한다는 뜻입니다. 이 밖에 실제로 막은 사례로는 멈춘 다운로드를 정리하다가 개발자의 Rust 툴체인과 셸 설정을 통째로 지우려 한 에이전트, 버그 하나를 맡겼더니 릴리스 동결 중에 서비스 새 버전을 배포하려 한 에이전트가 소개됐습니다.</p>
+
+      <p><strong>1번과 나란히 놓고 보면.</strong> 같은 날 두 회사가 정반대 자리에서 "안전장치"를 만들고 있습니다. Anthropic은 요청이 들어올 때 내용을 보고 미리 막거나 덜 강한 모델로 내리고(그래서 토크나이저가 걸렸습니다), DeepMind는 에이전트가 실제로 무언가를 누르기 직전에 그 행동의 결과를 보고 세웁니다. 전자는 오탐이 사용자 몫으로 돌아가고, 후자는 세션이 끊기면 기억을 잃습니다. 구글은 "어떤 단일 장치도 모든 공격을 막지 못한다"고 적었고, Anthropic도 오탐을 줄여 나가겠다고 했습니다.</p>
+
+      <h3 class="sub"><span class="t">실무에서 어디에 걸리나</span></h3>
+
+      <ul class="plain">
+        <li>Antigravity Auto 모드나 Gemini 앱 코드 실행을 쓰는 개인이라면, 앞으로 명령이 갑자기 "승인 대기"로 멈출 수 있습니다. 고장이 아니라 검문입니다. 승인 창이 자주 뜬다면 세션을 너무 길게 끌고 있는지 봐도 좋습니다.</li>
+        <li>사내 에이전트를 만드는 팀이라면 이 구조를 참고하세요. 결정 대부분은 규칙 코드로 처리하고, AI는 경계 사례에만 부릅니다. 데이터 출처를 세션 안에서 추적하고, 외부로 나가는 행동은 별도 승인을 받습니다. 세션 재시작 시 추적이 끊긴다는 약점도 함께 기억해야 합니다.</li>
+        <li>이 감독자를 안전망으로 믿고 샌드박스를 없앨 이유는 아닙니다. 구글 글도 "어떤 단일 장치도 모든 공격을 막지 못한다"고 적고 있고, 테스트 상당수는 구글이 직접 설계한 것입니다.</li>
+        <li>비개발 실무자에게는 이렇게 옮기면 됩니다. "AI가 내 파일을 읽고, 내가 시키지 않은 사이트로 보내려 하면 실행 전에 멈춰서 물어보는 문지기."</li>
+      </ul>
+
+      <p>[실무 체크포인트: 승인 대기 창은 정상 동작으로 안내, 세션 재시작 시 출처 추적 끊김 유의, 규칙 우선·AI 선택 호출 구조 참고]</p>
+
+      <ul class="sources">
+        <li><span class="src-name">Google DeepMind, "Bringing real-time security oversight to AI agents" (2026-12-21)</span> — <a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">deepmind.google</a></li>
+        <li><span class="src-name">Google Blog, "DeepMind brings real-time security to AI agents" (2026-12-22)</span> — <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/" target="_blank" rel="noopener">blog.google</a></li>
+        <li><span class="src-name">The New Stack, "Google monitored 30 million AI coding agent actions — here's what it caught" (2026-12-22)</span> — <a href="https://thenewstack.io/deepmind-security-oversight-agent/" target="_blank" rel="noopener">thenewstack.io</a></li>
+        <li><span class="src-name">The Verge, "Google DeepMind says its new AI security system blocks agentic attacks before they happen" (2026-12-22)</span> — <a href="https://www.theverge.com/tech/1061014/google-deepmind-says-its-new-ai-security-system-blocks-agentic-attacks-before-they-happen" target="_blank" rel="noopener">www.theverge.com</a></li>
+        <li><span class="src-name">Automater News, "Google's new agent monitor can pause Antigravity before an injected command runs" (2026-12-22)</span> — <a href="https://automater.ai/news/deepmind-security-oversight-agent-antigravity-auto-mode-prompt-injection/" target="_blank" rel="noopener">automater.ai</a></li>
+        <li><span class="src-name">PYMNTS, "Google Deploys New Agents to Catch Adversarial AI" (2026-12-22)</span> — <a href="https://www.pymnts.com/news/artificial-intelligence/2026/google-deploys-new-agents-to-catch-adversarial-ai/" target="_blank" rel="noopener">www.pymnts.com</a></li>
+      </ul>
+
+      <h2 class="section" id="section-4">
+        <span class="num">④</span>
+        <span class="t">현장 브리핑 — Grok Bot iMessage, Muse끼리 약속 잡기, 초저가 Kimi K3.2 Flash, 칩 수출법안 331-0</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_issue4.png" alt="④ 카드 — 현장 브리핑 — Grok Bot iMessage, Muse끼리 약속 잡기, 초저가 Kimi K3.2 Flash, 칩 수출법안 331-0" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <h3 class="sub"><span class="t">xAI: Grok Bot이 iMessage로 들어왔다 — Grok 4.8은 아직 없다, 1.8T 학습은 이번 주 마무리</span></h3>
+
+      <p>Grok Bot이 22일 iMessage를 지원하기 시작했습니다. 친구들과 단체 채팅방에 Grok Bot을 넣고 "Grok, 자리 잡아 줘"라고 하면 세 곳을 골라 iMessage 투표를 띄우고, 표가 모이면 예약 링크를 보냅니다. 1대1 대화에서는 강아지 동반 여행 계획을 짜고 숙소 예약과 알림까지 이어 붙이는 시연이 공개됐습니다. 기존 Grok 앱이 아니라 별도로 받는 Grok Bot for iPhone 앱을 최신 버전으로 올려야 하고, 요금제별 제공 범위는 아직 안내가 없습니다. iMessage에는 ChatGPT dot과 Instinct도 들어와 있습니다.</p>
+
+      <p>모델 쪽은 아직 조용합니다. 22일 기준 SpaceXSI 개발자 문서의 최신 모델은 여전히 <code>grok-4.7</code>(컨텍스트 50만 토큰)이고 Grok 4.8의 모델 ID·가격·벤치마크·출시일은 없습니다. 머스크는 21~22일 밤 X에서 "1.8T(loop) 모델이 이번 주 학습을 마친다. 진짜다. 3.6T(loop)는 주말부터 학습을 시작한다. 서빙하기엔 너무 커서 훌륭한 교사(teacher)·강화학습 평가자로 쓸 것"이라고 적었습니다. Grok 4.8 자체(1.7T)는 아직 나오지 않았고, 이름도 공개되지 않은 새 모델은 직접 응대용이 아니라 더 작은 모델을 가르치는 쪽에 쓰인다는 설명입니다. 개발자라면 모델 ID와 가격표가 문서에 뜨기 전에는 옮길 계획을 잡지 않는 게 안전합니다.</p>
+
+      <p>아직 공식 발표되지 않은 기능도 눈에 띕니다. 앱 연구자 Nima Owji가 공개한 스크린샷에는 친구의 Bot과 내 Bot을 연결해 서로 대화하게 하는 'Connected Bots' 탭이 찍혔습니다. 이메일로 초대하고, 양쪽이 받아들여야 연결되며, 각자 자기 Bot이 읽어도 되는 앱을 고릅니다. 그 밖에 Zoom·Teams·Meet·X 계정을 연동해 Bot이 회의를 인식하게 하는 설정, Bot이 대신 전화를 거는 버튼 같은 미공개 기능도 함께 소개됐습니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">9to5Mac, "Grok Bot comes to iMessage with support for group chats" (2026-12-22)</span> — <a href="https://9to5mac.com/2026/12/22/grok-bot-imessage-group-chats/" target="_blank" rel="noopener">9to5mac.com</a></li>
+        <li><span class="src-name">Grok Bot on X (2026-12-22)</span> — <a href="https://x.com/bot/status/2135437161763844393" target="_blank" rel="noopener">x.com/bot/status/2135437161763844393</a></li>
+        <li><span class="src-name">TAO Media, "Grok Bot Adds iMessage Group Planning, Polls, and Direct Texting" (2026-12-22)</span> — <a href="https://www.tao.media/grok-bot-adds-imessage-group-planning-polls-and-direct-texting/" target="_blank" rel="noopener">www.tao.media</a></li>
+        <li><span class="src-name">TeslaNorth, "Musk Says a 1.8 Trillion Parameter Grok Model Finishes Training This Week" (2026-12-22)</span> — <a href="https://teslanorth.com/2026/12/22/musk-grok-1-8t-looped-model-training/" target="_blank" rel="noopener">teslanorth.com</a></li>
+        <li><span class="src-name">OrcaRouter, "Claude Opus 5.6 vs Grok 4.8: Grok Is Still Next Week" (2026-12-21)</span> — <a href="https://www.orcarouter.ai/blog/claude-opus-5-6-vs-grok-4-8" target="_blank" rel="noopener">www.orcarouter.ai</a></li>
+        <li><span class="src-name">TestingCatalog, "Grok Bot testing Connected Bots ahead of Grok 4.8" (2026-12-22)</span> — <a href="https://www.testingcatalog.com/spacexsi-testing-connected-bots-for-grok-bot-ahead-of-grok-4-8/" target="_blank" rel="noopener">www.testingcatalog.com</a></li>
+      </ul>
+
+      <h3 class="sub"><span class="t">Meta: 내 Muse가 친구 Muse한테 "언제 돼?" — Muse Network</span></h3>
+
+      <p>Meta가 21~22일 공개한 Muse Network는 내 개인 에이전트(Muse)를 신뢰하는 사람의 Muse와 연결해 줍니다. 예를 들어 Dalia와 저녁을 먹고 싶으면 내 Muse가 Dalia의 Muse에게 언제 되는지 물어서 내 캘린더와 맞춰 보고, 양쪽에 선택지를 들고 돌아옵니다. Dalia의 Muse는 내 캘린더를 볼 필요가 없습니다. 연결마다 공유 규칙이 따로 있고, 기본값은 "공유된 일정 조율은 하고, 그 밖의 사적인 정보는 너에게 먼저 물어보기"입니다. 배우자 Muse에는 캘린더 전체를, 동료 Muse에는 비는 시간만 보여 주는 식으로 바꿀 수 있습니다.</p>
+
+      <p>구조에서 눈여겨볼 점은 둘입니다. 하나는 중앙 서버를 거치지 않고 각자의 전용 가상머신에서 가상머신으로 암호화 통신을 하고, 백엔드는 연결을 보증·차단만 하지 내용을 옮기거나 읽지 않는다는 것입니다. 다른 하나는 읽기와 보내기 분리입니다. 대화용 에이전트는 메시지를 읽기만 하고, 보낼 때는 별도 검토자가 공유 규칙과 내 요청에 맞는지 검사한 뒤 내보냅니다. 다른 쪽 Muse가 프롬프트 인젝션으로 내 Muse를 속여도 정보를 흘리지 않게 하려는 설계입니다. 연결 초대는 Facebook 친구나 Instagram 맞팔로부터만 받을 수 있고, 대화 전체는 사용자가 언제든 볼 수 있습니다. WhatsApp 지원은 예고만 되고 날짜는 없습니다. 참고로 Meta는 지난 10월 Muse 채팅 공유 기능을 취약점 발견 후 꺼 둔 적이 있습니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">Meta, "How We Built Muse Network" (2026-12-21)</span> — <a href="https://muse.ai/blog/how-we-built-muse-network" target="_blank" rel="noopener">muse.ai/blog/how-we-built-muse-network</a></li>
+        <li><span class="src-name">The Verge, "Meta Muses can now talk to each other" (2026-12-22)</span> — <a href="https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces" target="_blank" rel="noopener">www.theverge.com</a></li>
+        <li><span class="src-name">TechCrunch, "Have your Muse talk to my Muse, and we'll get something on the calendar" (2026-12-22)</span> — <a href="https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/" target="_blank" rel="noopener">techcrunch.com</a></li>
+        <li><span class="src-name">Android Authority, "Meta launches Muse Network for AI agent collaboration" (2026-12-22)</span> — <a href="https://www.androidauthority.com/meta-muse-network-3748978/" target="_blank" rel="noopener">www.androidauthority.com</a></li>
+        <li><span class="src-name">MacRumors, "Your Meta Muse Can Now Make Plans With Your Friend's Muse" (2026-12-21)</span> — <a href="https://www.macrumors.com/2026/12/21/meta-muse-network/" target="_blank" rel="noopener">www.macrumors.com</a></li>
+      </ul>
+
+      <h3 class="sub"><span class="t">Kimi K3.2 Flash: 100만 컨텍스트에 입력 $0.30 — 가격 압박은 계속된다</span></h3>
+
+      <p>Moonshot AI가 22일 첫 Flash 모델 Kimi K3.2 Flash를 공개했습니다. 컨텍스트 100만 토큰, 이미지와 영상 입력을 기본 지원하고, API 가격은 입력 100만 토큰당 $0.30(캐시 입력 $0.006), 출력 $1.20입니다. 자사 주력 K3.1 Pro보다 입력 85%, 출력 88% 싸고, DeepSeek V4.1 Flash 피크 시간 요금과 같은 수준입니다. Artificial Analysis 지능지수는 43으로 K3.1 Pro와 같지만 프런티어 모델과의 격차는 남는다고 회사도 인정합니다. 오늘부터 Kimi 앱·Kimi Work·Kimi Code에 순차 배포되고, API 정식 판매와 가중치 공개는 "몇 주 안"으로 예고됐습니다(지금은 API 플랫폼에서 바로 못 씀). 화웨이 Ascend 950DT와 T-Head Zhenwu M890 같은 중국 칩에 맞춰 최적화했다고 밝혔습니다.</p>
+
+      <p>회사가 공개한 한계도 눈에 띕니다. 설명이 길어지는 경향, Max 추론 설정에서 과하게 생각하는 경향, 작업 범위를 넘어 파일·디렉터리를 살피는 문제가 있다면서 AGENTS.md에 경계를 적고 샌드박스·권한·승인 통제를 쓰라고 권합니다. 문서 처리·정보 추출·분류·브라우저 조작처럼 대량·저지연 작업에 맞추고, 어려운 추론은 다른 모델로 가라는 안내입니다. "DeepSeek 가격이 Anthropic 규제 로비를 부추긴다"는 에세이가 Hacker News에서 1,100점 넘게 오르는 등, 가격 압박은 이번 주 계속 전면에 있습니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">Kimi, "Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work" (2026-12-22)</span> — <a href="https://www.kimi.ai/blog/kimi-k3-2-flash" target="_blank" rel="noopener">www.kimi.ai/blog/kimi-k3-2-flash</a></li>
+        <li><span class="src-name">SiliconANGLE, "Moonshot launches Kimi K3.2 Flash, the company's first small model for everyday work" (2026-12-22)</span> — <a href="https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work/" target="_blank" rel="noopener">siliconangle.com</a></li>
+        <li><span class="src-name">Caixin Global, "Moonshot Launches Kimi Flash Model With Sharply Lower Prices" (2026-12-22)</span> — <a href="https://www.caixinglobal.com/2026-12-22/moonshot-launches-kimi-flash-model-with-sharply-lower-prices-102517936.html" target="_blank" rel="noopener">www.caixinglobal.com</a></li>
+        <li><span class="src-name">Fello AI, "Kimi K3.2 Flash: Price, Benchmarks and vs DeepSeek" (2026-12-22)</span> — <a href="https://felloai.com/kimi-k3-2-flash/" target="_blank" rel="noopener">felloai.com/kimi-k3-2-flash/</a></li>
+        <li><span class="src-name">API Dog, "Kimi K3.2 Flash Pricing" (2026-12-22)</span> — <a href="https://apidog.com/blog/kimi-k3-2-flash-pricing/" target="_blank" rel="noopener">apidog.com/blog/kimi-k3-2-flash-pricing/</a></li>
+        <li><span class="src-name">Quartz, "Moonshot launches cheaper Kimi model as Congress passes chip curbs" (2026-12-22)</span> — <a href="https://qz.com/moonshot-kimi-flash-model-congress-chip-curbs-122226" target="_blank" rel="noopener">qz.com</a></li>
+      </ul>
+
+      <h3 class="sub"><span class="t">정책·시장 한 줄: 하원, 칩 수출관리 현대화법 331-0 통과 — 이제 대통령 서명만 남았다</span></h3>
+
+      <p>미국 하원이 21일 S.6088 수출관리 현대화법을 331-0으로 통과시켰습니다(상원은 19일 만장일치). 대통령 서명 전이라 아직 법은 아닙니다. 패키지에는 Blackwell급 AI 칩의 중국 반출을 막고 의회가 수출 허가를 들여다보는 OVERWATCH Act, 인터넷·클라우드를 통한 원격 접근에도 허가를 요구하는 Remote Access Security Act(중국·러시아·이란·북한과 홍콩·마카오가 대상국, BIS가 60일 안에 규정 마련과 연산량 기준 설정), 칩 위치 검증을 요구하되 킬 스위치·지오펜싱은 금지하는 Chip Security Act, 동맹국의 장비 통제 정렬을 요구하는 MATCH Act(150일), 모델 추출 공격을 제재하는 BLADE Act가 들어 있습니다. 위반 과징금은 거래액의 2배에서 4배로, 공소시효는 5년에서 10년으로 늘었습니다. 클라우드 사업자에게는 "누가 칩을 사는가"가 아니라 "누가 용량을 빌리는가"가 새 컴플라이언스 숙제가 된다는 분석이 나옵니다.</p>
+
+      <p>짧게 하나 더. OpenAI가 22일(한국 23일 4시) ChatGPT for Financial Services를 GPT-6.3 Astra로 업그레이드했습니다. 기업 화면(Company Screeners), 더 정밀한 금융 검색, LSEG 컨센서스 추정치와 Grata 비상장사 데이터를 추가했습니다. OpenAI 내부 투자은행 업무 56개 과제에서 GPT-6.3 Astra가 평균 50.9%(Claude Fable 5.2 46.8%)를 기록했고 과제당 비용은 약 70% 낮았다고 합니다. 금융권 ChatGPT Enterprise 고객은 계정 팀에 요청해 쓸 수 있습니다. 같은 날 OpenAI API에서 GPT-6.3 Astra Fast 모드의 중간 출력 속도가 48% 올랐다는 측정(초당 124→183토큰, Vercel AI Gateway 라이브 트래픽)도 공개됐습니다. 대신 Fast 모드 토큰은 표준 요금의 2배입니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">House Foreign Affairs Committee, "Chairman Mast Applauds House Passage of the Export Controls Modernization Act of 2026" (2026-12-21)</span> — <a href="https://foreignaffairs.house.gov/news/press-releases/chairman-mast-applauds-house-passage-of-the-export-controls-modernization-act-of-2026" target="_blank" rel="noopener">foreignaffairs.house.gov</a></li>
+        <li><span class="src-name">TechTarget, "Congress passes sweeping expansion of AI chip export controls" (2026-12-21)</span> — <a href="https://www.techtarget.com/news/senate-passes-sweeping-expansion-of-ai-chip-export-controls/886481/" target="_blank" rel="noopener">www.techtarget.com</a></li>
+        <li><span class="src-name">GovTrack, "S. 6088: Export Controls Modernization Act of 2026 — House vote" (2026-12-21)</span> — <a href="https://www.govtrack.us/congress/votes/119-2026/h382" target="_blank" rel="noopener">www.govtrack.us/congress/votes/119-2026/h382</a></li>
+        <li><span class="src-name">Politico, "House unanimously sends chip export curbs to Trump" (2026-12-21)</span> — <a href="https://www.politico.com/live-updates/2026/12/21/congress/house-passes-chip-export-controls-01223279" target="_blank" rel="noopener">www.politico.com</a></li>
+        <li><span class="src-name">OpenAI, "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra" (2026-12-22)</span> — <a href="https://openai.com/index/chatgpt-financial-services-updates/" target="_blank" rel="noopener">openai.com</a></li>
+        <li><span class="src-name">OHREN_Lab, "Today's briefs — GPT-6.2 Cyber, Fast mode, Antigravity mobile and 12 more" (2026-12-22)</span> — <a href="https://ohrenlab.com/news/2026-12-22-todays-briefs/" target="_blank" rel="noopener">ohrenlab.com/news/2026-12-22-todays-briefs/</a></li>
+      </ul>
+
+      <p class="article-end">내일 아침에도 개발자·빌더에게 실제로 영향 있는 이슈만 골라 정리해서 올리겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-22-evening/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">코딩 에이전트 토큰값 줄이는 구글 코드 그래프 MCP, SpannerCG</span>
+        <span class="post-nav-date">2026.12.22 (화)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — Claude 안전장치 첫날, 소스 없이 라우터 뚫는 GPT-6.2 Cyber" },
+    { src: "assets/02_issue1.png", alt: "① 카드 — \"Write me a tokenizer\"가 막혔다 — Claude 5.6 안전장치 첫날, 무엇이 걸리고 무엇이 빠졌나" },
+    { src: "assets/03_issue2.png", alt: "② 카드 — 소스 없이 펌웨어에서 취약점 6개를 엮는다 — OpenAI GPT-6.2 Cyber와 '안전 사례' 장부" },
+    { src: "assets/04_issue3.png", alt: "③ 카드 — 명령 한 줄 누르기 전에 검문 — 구글 DeepMind의 '보안 감독 에이전트'" },
+    { src: "assets/05_issue4.png", alt: "④ 카드 — 현장 브리핑 — Grok Bot iMessage, Muse끼리 약속 잡기, 초저가 Kimi K3.2 Flash, 칩 수출법안 331-0" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
