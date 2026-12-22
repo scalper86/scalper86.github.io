@@ -556,6 +556,20 @@ class Renderer:
         if not groups and block.get("items"):
             groups = [{"list_type": block.get("list_type", "plain"), "items": block.get("items")}]
         for group in groups:
+            if group.get("table"):
+                t = group["table"]
+                thead = t.get("head") or []
+                trows = t.get("rows") or []
+                out.append('          <div class="tbl slide-tbl">')
+                out.append("            <table>")
+                out.append("              <thead><tr>" + "".join(f"<th>{render_inline(c)}</th>" for c in thead) + "</tr></thead>")
+                out.append("              <tbody>")
+                for row in trows:
+                    out.append("                <tr>" + "".join(f"<td>{render_inline(c)}</td>" for c in row) + "</tr>")
+                out.append("              </tbody>")
+                out.append("            </table>")
+                out.append("          </div>")
+                continue
             if group.get("label"):
                 out.append(f'          <span class="slide-group">{render_inline(group["label"])}</span>')
             list_type = group.get("list_type", "plain")
@@ -1108,16 +1122,44 @@ class Renderer:
         groups: list[dict] = []
         note = ""
         current: dict | None = None
-        for line in cleaned[1:]:
+        i = 0
+        lines = cleaned[1:]
+        while i < len(lines):
+            line = lines[i]
             if not line:
+                i += 1
+                continue
+            if line.startswith("|"):
+                # 장표 안의 마크다운 비교표 → .tbl 표로 렌더
+                trows: list[str] = []
+                while i < len(lines) and lines[i].startswith("|"):
+                    trows.append(lines[i].strip())
+                    i += 1
+                cells = []
+                for r in trows:
+                    inner = r
+                    if inner.startswith("|"):
+                        inner = inner[1:]
+                    if inner.endswith("|"):
+                        inner = inner[:-1]
+                    cells.append([c.strip() for c in inner.split("|")])
+                if len(cells) >= 2 and all(re.fullmatch(r":?-{2,}:?", c) for c in cells[1] if c != ""):
+                    thead, tbody = cells[0], cells[2:]
+                else:
+                    thead, tbody = (cells[0] if cells else []), cells[1:]
+                if thead:
+                    groups.append({"label": "", "list_type": "table", "items": [], "table": {"head": thead, "rows": tbody}})
+                    current = None
                 continue
             if line.startswith("※"):
                 note = line.lstrip("※").strip()
+                i += 1
                 continue
             bm = BOLD_ONLY_RE.match(line)
             if bm:
                 current = {"label": bm.group(1).strip(), "list_type": "plain", "items": []}
                 groups.append(current)
+                i += 1
                 continue
             if current is None:
                 current = {"label": "", "list_type": "plain", "items": []}
@@ -1127,19 +1169,24 @@ class Renderer:
                 current["items"].append({"type": "num", "mk": m.group(1), "text": m.group(2)})
                 if not current["label"] and current["list_type"] == "plain":
                     current["list_type"] = "num"
+                i += 1
                 continue
             if line.startswith("□"):
                 current["items"].append({"type": "chk", "mk": "□", "text": line.lstrip("□").strip()})
+                i += 1
                 continue
             if not current["label"] and not current["items"] and not groups[:-1]:
                 # 첫 줄부터 일반 텍스트(그룹 라벨 없는 슬라이드) → 항목
                 current["items"].append({"type": "plain", "text": line})
+                i += 1
                 continue
             if not current["label"] and current["items"] and current is groups[-1]:
                 # 그룹 라벨 없는 슬라이드의 마지막 일반 텍스트는 슬라이드 노트
                 note = line
+                i += 1
                 continue
             current["items"].append({"type": "plain", "text": line})
+            i += 1
         self.render_slide({"tag": tag_no, "title": title, "groups": groups, "note": note})
 
     def _render_example_from_md(self, cleaned: list[str]) -> None:
@@ -1464,6 +1511,8 @@ DIALOGUE_CSS = """  /* ---------- 지문 ---------- */
     color: #EAF3FB;
   }
   .slide-body { padding: 18px 20px 20px; }
+  .slide-body .tbl { margin: 0; }
+  .slide-body .tbl thead th { background: rgba(56, 189, 248, 0.14); }
   .slide-group {
     display: block;
     margin: 0 0 9px;
