@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.22] 저녁 오픈소스·툴 — 코딩 에이전트 토큰값 줄이는 구글 코드 그래프 MCP, SpannerCG | 정리함</title>
+<meta name="description" content="코딩 에이전트는 파일 검색에 토큰 예산의 40~60%를 씁니다. 저장소를 한 번 색인해 그래프 질의로 바꿔 토큰 최대 50%·툴 호출 65%를 줄였다는 구글 SpannerCG(Spanner code graph MCP)의 원리, Spanner 의존·내부 A/B 수치 같은 한계, 언제 안 써도 되는지를 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-22-evening/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.22] 저녁 오픈소스·툴 — 코딩 에이전트 토큰값 줄이는 구글 코드 그래프 MCP, SpannerCG">
+<meta property="og:description" content="코딩 에이전트 토큰값, 코드 그래프로 줄인다 — 구글 코드 그래프 MCP SpannerCG가 푸는 문제, 한 번 색인해 팀이 나눠 쓰는 구조, 한계와 안 쓸 이유까지.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-22-evening/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-22-evening/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-22T20:00:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.22] 저녁 오픈소스·툴 — 코딩 에이전트 토큰값 줄이는 구글 코드 그래프 MCP, SpannerCG">
+<meta name="twitter:description" content="파일 찾기에 쓰는 토큰을 그래프 질의로 바꾸는 구글 코드 그래프 MCP SpannerCG. 무엇을 풀고 언제 안 써도 되는지 정리했습니다.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-22-evening/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.22] 저녁 오픈소스·툴 — 코딩 에이전트 토큰값 줄이는 구글 코드 그래프 MCP, SpannerCG</h1>
+
+    <div class="post-meta">
+      <span>2026.12.22 (화) 저녁 오픈소스·툴</span>
+      <span class="sep">·</span>
+      <span>SpannerCG</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 6분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#오픈소스</span>
+        <span class="tag">#MCP</span>
+        <span class="tag">#코딩에이전트</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="코딩 에이전트 토큰값, 코드 그래프로 줄인다 — 파일 찾기에 쓰는 턴 40~60%를 census·index·sync 3단계 그래프 질의로 바꾸는 SpannerCG 저녁 툴소개 표지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>어제 아침 브리핑에서 Google이 18일 공개한 코드 그래프 MCP 도구 <strong>SpannerCG(Spanner code graph)</strong>를 짧게 다뤘습니다. 코딩 에이전트가 파일을 뒤지느라 쓰는 토큰을 줄여 준다는 도구였죠. 아침에는 "이런 게 나왔다" 정도로 지나갔으니, 저녁에는 한 가지 질문을 붙여 보겠습니다. 내 저장소(과 여러 저장소)에서 이걸 실제로 언제 켜고, 언제 안 켜도 되나요?</p>
+
+      <p>구글 클라우드 블로그가 먼저 던진 숫자가 있습니다. AI 코딩 에이전트가 <code>grep</code>·<code>find</code>·파일 전체 읽기 같은 툴로 코드를 찾는 데 대화 턴과 토큰 예산의 <strong>40~60%</strong>를 쓴다는 것입니다. 게다가 LLM 코딩 세션은 대화가 이어지는 동안 상태를 기억해야 해서, 초반 탐색에서 파일 5만 토큰어치를 읽어 들이면 그 토큰은 뒤의 모든 턴에서 다시 전송되고 다시 과금됩니다. 찾는 데 쓴 값이 작업 내내 따라붙는 셈이죠.</p>
+
+      <p>SpannerCG는 이 탐색 단계를 파일 검색에서 그래프 질의로 바꿉니다. 저장소를 한 번 색인해 심볼·호출 경로·의존성을 그래프로 만들어 두고, 에이전트가 "이 함수가 어디서 불리고, 바꾸면 어디까지 영향이 가나"를 한 번의 질의로 물어보게 하는 거죠. 구글 내부 A/B 테스트에서는 토큰을 최대 <strong>50%</strong>, 툴 호출을 최대 <strong>65%</strong> 줄였다고 합니다.</p>
+
+      <blockquote class="quote">
+        <p><strong>💡 쉽게 말하면?</strong> 도서관에서 책을 찾을 때 서가를 처음부터 끝까지 뒤지는 대신, 사서가 정리해 둔 색인 카드와 서로 참고하는 쪽지 지도를 보는 것입니다. 팀에서 색인 카드를 한 번 만들어 두면, 같은 도서관을 쓰는 모든 사람의 AI가 같은 지도를 봅니다.</p>
+      </blockquote>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 무엇을 풀어 주나 — '찾는 토큰'을 '읽는 토큰'으로 바꾼다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_concept.png" alt="파일을 뒤지는 대신 그래프에 한 번 묻는다 — 저장소 색인·그래프 질의·코드 조각 회수 3단계와 잘 맞는 일·약한 곳을 그린 저녁 툴소개 카드 1" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>정리하면 4대 실무 필터 중 <strong>② 토큰·API 비용</strong>과 <strong>④ 워크플로우 단축</strong>에 걸리는 도구입니다. 예산 한도나 컨텍스트 창에 부딪혀 작업을 끝까지 못 가는 팀의 문제를 직접 겨냥합니다.</p>
+
+      <p>구글 블로그가 꼽은 비용 구조는 세 가지입니다. 첫째, 탐색만 하다가 토큰과 사용량 한도를 다 써 버립니다. 둘째, 앞서 읽은 대형 파일들이 매 턴 다시 과금됩니다. 셋째, 관련 없는 파일이 컨텍스트 창을 채우면 모델 추론 정확도가 떨어지고, 정작 "이 함수를 바꾸면 어느 테스트·서비스까지 깨지는지"(blast radius)를 놓친 채 손을 대게 됩니다.</p>
+
+      <p>SpannerCG는 저장소의 문법 구조, 심볼 정의, 호출 경로, 저장소 간 의존성을 색인해 Spanner 안에 질의 가능한 그래프로 만듭니다. 에이전트는 필요한 코드 조각, 호출자 사슬, 영향 경로만 정확히 받아 갑니다. 소스 코드는 고객 환경 안에 그대로 두고, 그래프 메타데이터만 사설 Spanner 인스턴스에 저장합니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>기본 파일 탐색 (grep · find · 전체 읽기)</th><th>SpannerCG 코드 그래프</th></tr></thead>
+          <tbody>
+            <tr><td>에이전트가 하는 일</td><td>여러 턴에 걸쳐 파일을 뒤진다</td><td>그래프에 한 번 질의해 코드 조각·호출 경로를 받는다</td></tr>
+            <tr><td>비용 구조</td><td>찾은 파일을 매 턴 다시 전송·과금</td><td>필요한 조각만 받아 토큰·툴 호출 절감(내부 A/B 최대 50%·65%)</td></tr>
+            <tr><td>영향 범위</td><td>눈에 띄는 호출부만 보기 쉽다</td><td>호출 사슬·참조·테스트까지 여러 홉 추적</td></tr>
+            <tr><td>안 해 본 저장소</td><td>클론해야 있다</td><td>공유 인스턴스에 있으면 클론 없이 질의</td></tr>
+            <tr><td>전제 조건</td><td>없음</td><td>Spanner(클라우드 또는 로컬 Omni) + CI 색인</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 저장소가 작고 팀이 몇 명 안 된다면 기본 파일 탐색으로도 충분합니다. 반대로 코드 수십만 줄짜리 모노레포나 마이크로서비스 여러 개를 여러 사람이 같은 에이전트로 반복해서 묻는 팀이라면, 한 번 색인해 공유할 값어치가 생깁니다.</p>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 내 일이 어떻게 편해지나 — 한 번 색인하면 팀 전체가 같은 지도를 본다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_team_graph.png" alt="한 번 색인하면 팀 전체가 같은 지도를 본다 — 플랫폼 팀의 census·index·sync와 개발자 연결 방식을 그린 저녁 툴소개 카드 2" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>SpannerCG가 다른 코드 인덱스 도구들과 갈리는 지점은 <strong>역할이 두 갈래</strong>라는 점입니다. 플랫폼 팀이 저장소를 한 번 색인해 공유 인스턴스에 올리고, 개발자는 연결만 해서 그 그래프를 읽습니다.</p>
+
+      <h3 class="sub"><span class="t">플랫폼 팀(그래프를 돌리는 쪽)</span></h3>
+
+      <ol class="steps">
+        <li><code>spannercg setup</code>으로 공유 인스턴스를 만들거나 확인합니다. 기본값은 Enterprise 에디션에 1~3노드로 자동 확장되는 인스턴스입니다.</li>
+        <li>저장소에서 <code>spannercg census</code>를 돌려 색인할 파일과 테스트 픽스처를 가려내고, <code>spannercg index</code>로 그래프를 만듭니다. CI에서 SCIP 산출물(<code>--scip</code>)을 넘기면 심볼 참조가 컴파일러 검증 수준으로 정확해집니다.</li>
+        <li>PR이 머지되면 CI에서 <code>spannercg sync</code>가 바뀐 파일만 옮겨 최신 상태를 유지합니다. 저장소에는 <code>spannercg.json</code>(저장소 ID와 제외 패턴)만 커밋하고, 클라우드 프로젝트·인스턴스 이름은 넣지 않습니다.</li>
+      </ol>
+
+      <h3 class="sub"><span class="t">개별 개발자(그래프를 쓰는 쪽)</span></h3>
+
+      <ol class="steps">
+        <li>Antigravity·Claude Code·Codex에는 플러그인으로 설치하거나, 다른 MCP 지원 에이전트는 <code>npm i -g @google-cloud/spannercg</code> 후 <code>spannercg connect</code>를 한 번 실행합니다.</li>
+        <li>색인된 저장소를 에이전트에서 열고 "결제 요청이 DB까지 어떻게 가나요?" 같은 질문을 하면, 에이전트가 <code>spannercg_explore</code>를 불러 원문 코드·호출 경로·영향 범위를 한 번에 받습니다.</li>
+        <li>클론하지 않은 저장소도 <code>spannercg repos</code>로 목록을 보고 이름을 불러 질문할 수 있습니다. 예를 들어 "<code>acme/inventory</code>에서 주문 취소 시 재고 예약은 어떻게 풀리나요?"처럼요.</li>
+      </ol>
+
+      <p>색인은 CI/CD나 로컬에서만 파싱하고, 그래프 메타데이터는 고객 관리 Spanner 인스턴스에 CMEK·지역 설정과 함께 들어갑니다. 한 번 색인해 두면 그 팀의 모든 개발자와 그들의 에이전트가 같은 절감 효과를 나눠 받는다는 것이 구글의 설명입니다.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 도입 전에 "지금 에이전트가 이 저장소에서 파일 찾기에 몇 턴을 쓰는가"를 먼저 재 두세요. 그 값이 절감의 기준선이 됩니다. 기준선 없이 도입하면 토큰 청구서가 줄었는지 판단할 수 없습니다.
+      </div>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">Google Cloud Blog, "Cut AI coding agent token costs with code graphs on Spanner" (2026-12-18)</a> · <a href="https://github.com/cloudspannerecosystem/spannercg" target="_blank" rel="noopener">GitHub — cloudspannerecosystem/spannercg (MIT)</a></p>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 한계와 안 쓸 이유 — Spanner 의존, 내부 수치, 그리고 작은 저장소</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_limits.png" alt="쓰기 전에 먼저 볼 것, Spanner 의존과 세 가지 한계 — Enterprise 또는 Omni 비용, SCIP 9개 언어, 마지막 sync 기준을 그린 저녁 툴소개 카드 3" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>SpannerCG의 공식 README와 문서가 스스로 인정하거나 조건으로 달아 둔 것부터 봅니다.</p>
+
+      <p><strong>첫째, Spanner가 있어야 합니다.</strong> 클라우드에서 쓰려면 Cloud Spanner <strong>Enterprise 에디션</strong>(속성 그래프 기능 필요) 인스턴스가 필요하고, <code>spannercg setup</code> 기본값은 1~3노드로 자동 확장되는 인스턴스를 만듭니다. 구글 가격 페이지 기준 Enterprise 에디션은 100 처리 단위(PU)당 시간당 0.041달러부터 과금하므로, 켜 둔 시간만큼 비용이 나갑니다. 소규모 팀에는 이 고정비가 토큰 절감액보다 클 수 있어요.</p>
+
+      <p><strong>로컬에서 먼저 써 보려면 Spanner Omni가 필요합니다.</strong> 별도 클라우드 프로젝트 없이 도커 컨테이너로 돌릴 수 있지만, Linux x86_64(또는 macOS의 호스트 네트워킹) 환경과 <code>--cpus=4</code>(16GB RAM 권장) 같은 자원이 필요합니다. 구글 문서(12월 17일 갱신) 기준으로 Omni 개발자 에디션은 단일 서버·4 vCPU 이하면 만료 없이 무료이고, 그보다 크면 90일 뒤 쓰기가 잠깁니다. 블로그와 README는 "90일 개발자 에디션"이라고 소개하니, 조건은 문서에서 직접 확인하는 편이 안전합니다.</p>
+
+      <p><strong>둘째, 절감 수치는 구글 내부 A/B 테스트입니다.</strong> 공개 저장소 대상 내부 테스트에서 최대 50%·65%였고, 구글도 "절감 폭은 코드베이스 구조, 언어, 모델 추론 강도, 에이전트 하네스의 출력 한도에 따라 달라진다"고 적었습니다. 독립 벤치마크가 아니니 우리 저장소의 숫자로 바로 기대하지 말고, 기준선을 재서 비교해야 합니다.</p>
+
+      <p><strong>셋째, 그래프는 컴파일러처럼 정확하지 않을 수 있습니다.</strong> SCIP 산출물로 참조를 컴파일러 검증 수준으로 올리는 것은 TypeScript·JavaScript, Python, Java, Kotlin, C#, Go, Rust, Ruby, C/C++에서 지원됩니다. 나머지 지원 언어(README 기준 35개 이상)는 이름 매칭 기반의 최선 노력(best-effort) 해석입니다.</p>
+
+      <p><strong>넷째, 그래프는 마지막 sync 시점의 코드입니다.</strong> CI에서 sync한 커밋 기준이므로, 아직 커밋하지 않은 로컬 변경은 그래프에 없습니다. 방금 바꾼 함수 시그니처와 호출부를 에이전트가 그래프에서 놓칠 수 있습니다.</p>
+
+      <p><strong>다섯째, 에이전트가 알아서 쓴다는 보장이 없습니다.</strong> README에 따르면 온보딩되지 않은 저장소나 그래프에 없는 질문은 에이전트가 기본 툴로 되돌아갑니다. 평소 쓰는 툴 대신 SpannerCG를 쓰게 하려면 "use spannercg"라고 한 번 말해 줘야 한다고 적혀 있습니다. Hacker News 댓글에서도 에이전트가 이 도구를 학습한 적이 없어 잘 안 쓴다는 이야기가 나왔습니다.</p>
+
+      <p><strong>여섯째, 아직 0.1.x 초기 버전입니다.</strong> 만든 지 한 달이 안 됐고(2026-11-30 저장소 생성), npm 버전은 0.1.19, 별 307개·이슈 23개입니다. MIT 라이선스이지만 다른 프로젝트 CodeGraph(MIT)에서 파생된 오픈소스이고, 실제로는 Spanner 백엔드에 붙는 클라이언트라는 비판도 있습니다. Hacker News 댓글에서도 소규모 저장소에는 Spanner가 과하다는 지적과, 저장소 인덱스를 SQLite로 바꾼 포크가 나오는 등 관리는 여전히 검증 단계입니다.</p>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 언제 안 써도 될까요, 오늘 하나만 바꾼다면</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_when.png" alt="언제 쓰고 언제 안 쓰나, 큰 저장소·여러 사람이 기준이다 — 반복 질의·호출 사슬·작은 저장소 판단 세 질문과 먼저 시험할 것을 그린 저녁 툴소개 카드 4" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <h3 class="sub"><span class="t">언제 굳이 안 써도 될까요</span></h3>
+
+      <ul class="plain">
+        <li><strong>작은 저장소·1인 프로젝트</strong>: 파일이 수십~수백 개라면 grep과 에이전트의 기본 탐색만으로 충분합니다. Spanner 비용과 CI 색인 설정이 더 큽니다.</li>
+        <li><strong>한 번씩 열어 보는 저장소</strong>: 반복 질의가 없는 저장소는 색인 유지 비용이 더 듭니다.</li>
+        <li><strong>예산·폐쇄망 제약이 큰 팀</strong>: 외부 클라우드와 도커 컨테이너가 모두 어렵다면 스킵하고, 이미 쓰는 인덱스나 IDE 도구를 먼저 보세요.</li>
+        <li><strong>정적 그래프로 잡히지 않는 변경</strong>: 커밋 전 임시 작업, 동적 디스패치·리플렉션·매크로가 많은 코드는 그래프가 일부만 봅니다.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 도입 판단은 세 질문으로 좁힙니다. ① 같은 저장소를 여러 사람·여러 에이전트가 반복해서 묻는가. ② 크로스 레포 영향도와 호출 사슬을 자주 확인하는가. ③ Spanner 비용을 낼 만큼 저장소가 큰가.
+      </div>
+
+      <h3 class="sub"><span class="t">오늘 하나만 바꾼다면</span></h3>
+
+      <p>오늘 에이전트에게 "이 함수는 어디서 불리나요?"를 물었을 때 파일을 여러 개 뒤지며 여러 턴이 걸렸다면, 그 저장소가 SpannerCG 후보입니다. 먼저 로컬 Spanner Omni(무료 개발자 에디션)나 가장 작은 Cloud Spanner Enterprise 티어로 한 저장소만 색인해 보고, 에이전트가 파일 탐색에 쓰는 턴 수가 줄어드는지 재 보세요. 색인은 한 번, 혜택은 팀 전체가 나눠 받는다는 점이 이 도구의 핵심입니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Google Cloud Blog, <em>Cut AI coding agent token costs with code graphs on Spanner</em> (2026-12-18)</span> — <a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">cloud.google.com</a></li>
+        <li><span class="src-name">GitHub, <em>cloudspannerecosystem/spannercg</em> (MIT, ★307, v0.1.19)</span> — <a href="https://github.com/cloudspannerecosystem/spannercg" target="_blank" rel="noopener">github.com/cloudspannerecosystem/spannercg</a></li>
+        <li><span class="src-name">npm, <em>@google-cloud/spannercg</em></span> — <a href="https://www.npmjs.com/package/@google-cloud/spannercg" target="_blank" rel="noopener">www.npmjs.com</a></li>
+        <li><span class="src-name">Google Codelabs, <em>Accelerate AI coding agents with Spanner Code Graphs</em></span> — <a href="https://codelabs.developers.google.com/spannercg-code-graphs-ai-agents" target="_blank" rel="noopener">codelabs.developers.google.com</a></li>
+        <li><span class="src-name">Google Cloud Documentation, <em>Spanner Omni editions overview</em> (2026-12-17 갱신)</span> — <a href="https://docs.cloud.google.com/spanner-omni/editions-overview" target="_blank" rel="noopener">docs.cloud.google.com</a></li>
+        <li><span class="src-name">Google Cloud, <em>Spanner pricing</em></span> — <a href="https://cloud.google.com/spanner" target="_blank" rel="noopener">cloud.google.com/spanner</a></li>
+        <li><span class="src-name">Hacker News, <em>Google releases an open-source tool that reduces coding agent token usage</em> (2026-12-19)</span> — <a href="https://news.ycombinator.com/item?id=50967147" target="_blank" rel="noopener">news.ycombinator.com/item?id=50967147</a></li>
+      </ul>
+
+      <p class="article-end">다음 저녁에도 실무에 바로 붙여 볼 만한 오픈소스·툴 하나만 골라 정리해 오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-22-afternoon/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">구현 구조는 다 비슷하다, 결국 '사용성'에서 갈린다 — 4사 개발 가이드 선택 기준</span>
+        <span class="post-nav-date">2026.12.22 (화)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 코딩 에이전트 토큰값, 코드 그래프로 줄인다" },
+    { src: "assets/02_concept.png", alt: "파일을 뒤지는 대신 그래프에 한 번 묻는다 — 저장소 색인·그래프 질의·코드 조각 회수 3단계와 잘 맞는 일·약한 곳을 그린 저녁 툴소개 카드 1" },
+    { src: "assets/03_team_graph.png", alt: "한 번 색인하면 팀 전체가 같은 지도를 본다 — 플랫폼 팀의 census·index·sync와 개발자 연결 방식을 그린 저녁 툴소개 카드 2" },
+    { src: "assets/04_limits.png", alt: "쓰기 전에 먼저 볼 것, Spanner 의존과 세 가지 한계 — Enterprise 또는 Omni 비용, SCIP 9개 언어, 마지막 sync 기준을 그린 저녁 툴소개 카드 3" },
+    { src: "assets/05_when.png", alt: "언제 쓰고 언제 안 쓰나, 큰 저장소·여러 사람이 기준이다 — 반복 질의·호출 사슬·작은 저장소 판단 세 질문과 먼저 시험할 것을 그린 저녁 툴소개 카드 4" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
