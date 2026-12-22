@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.22] 오전 AI 인사이트 — 최상위 모델은 초대장을 받아야 쓴다 | 정리함</title>
+<meta name="description" content="OpenAI Voyager와 GPT-Ada, 가격은 그대로인 Claude Opus 5.6·Sonnet 5.6, Grok 4.8 예고. 같은 날 세 회사가 그은 접근의 두 계층과 개인 개발자·팀이 오늘 확인할 세 가지, 최상위 모델 계약서에 올릴 질문 다섯 가지를 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-22-insight/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.22] 오전 AI 인사이트 — 최상위 모델은 초대장을 받아야 쓴다">
+<meta property="og:description" content="최상위 모델은 초대장부터 — OpenAI Voyager·GPT-Ada, 가격 그대로인 Claude Opus 5.6·Sonnet 5.6, xAI Grok 4.8 로드맵이 가르는 접근의 두 계층. 개인과 팀이 오늘 확인할 것을 정리했습니다.">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-22-insight/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-22-insight/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-22T10:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.22] 오전 AI 인사이트 — 최상위 모델은 초대장을 받아야 쓴다">
+<meta name="twitter:description" content="OpenAI가 최상위 모델을 초대받은 기업에만 여는 Voyager를 시작했습니다. 같은 날 Anthropic은 가격 그대로 Opus 5.6을, xAI는 &#x27;아직 선두가 아닌&#x27; Grok 4.8 예고를 냈습니다. 접근의 두 계층을 정리했습니다.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-22-insight/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.22] 오전 AI 인사이트 — 최상위 모델은 초대장을 받아야 쓴다 — Voyager·Opus 5.6·Grok 4.8의 두 계층</h1>
+
+    <div class="post-meta">
+      <span>2026.12.22 (화) 오전 AI 인사이트</span>
+      <span class="sep">·</span>
+      <span>접근의 두 계층</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 12분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI인사이트</span>
+        <span class="tag">#OpenAI</span>
+        <span class="tag">#Anthropic</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="최상위 모델은 초대장부터 — 같은 값에 더 세진 Opus 5.6·Sonnet 5.6의 동결과 Voyager·GPT-Ada 초대장, xAI 로드맵·속도 제한을 3칸 스트립으로 대비한 오전 AI 인사이트 표지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>12월 21일, OpenAI가 <strong>Voyager</strong>라는 프로그램을 열었습니다. 이름은 우주선처럼 거창한데 조건은 단순합니다. 초대받은 기업만, 가격표는 없이, 조건은 협상입니다. 첫 모델인 <strong>GPT-Ada</strong>는 ChatGPT 구독자에게도, 개인 개발자용 API에도 열리지 않습니다.</p>
+
+      <p>같은 날 Anthropic은 가격을 그대로 둔 Claude Opus 5.6과 Sonnet 5.6을 공개하며 무료 플랜 기본 모델까지 Sonnet 5.6으로 올렸습니다. 대신 생물·사이버·암호분석·사전학습 연구 질문은 이전 모델로 넘긴다고 먼저 밝혔습니다. xAI는 며칠 전 "Grok 4.8은 다음 주에 나오지만 아직 선두 모델은 아니다"라고 미리 말해 두고, 4.9와 3.6T 모델 일정을 공개했습니다.</p>
+
+      <p>하루 사이 세 회사가 서로 다른 방법으로 "누가 최상위 모델을 만질 수 있나"를 다시 그었습니다. 돈을 내면 최신 모델을 누구나 쓸 수 있다는 오래된 전제가 흔들린 날이었어요.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 같은 날 열린 세 개의 문 — 가격 동결, 초대장, 그리고 시간표</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_three_doors.png" alt="같은 날 세 회사가 다른 문을 열었다 — Anthropic 가격 동결·질문 제한, OpenAI Voyager 심사·계약, xAI Grok 4.8 로드맵·API 속도 제한을 정리한 오전 AI 인사이트 카드 1" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>먼저 Anthropic은 같은 값에 더 세진 Opus 5.6·Sonnet 5.6을 내놓으며 무료 기본 모델까지 올렸고, 대신 생물·사이버·암호분석·사전학습 연구 질문은 이전 모델로 넘긴다고 밝혔습니다. 이 변화가 개발자에게 어떻게 닿는지는 ③에서 따로 정리했습니다.</p>
+
+      <p>다음은 OpenAI. Voyager는 소수의 기업과 연구기관에 아직 공개하지 않은 모델과 내부 개발 중인 모델을 먼저 쓰게 해 주는 초대제입니다. 첫 모델 GPT-Ada는 Codex와 OpenAI API, 파트너 플랫폼에서 쓸 수 있고, 자격 심사와 지역 요건을 통과하고 표준 사용 정책보다 엄격한 맞춤형 사전 약관을 받아들여야 합니다. 가격은 공개되지 않았어요. CNBC는 AMD·에픽게임즈·쇼피파이·히그스필드 AI·다이오드 컴퓨터스가 출시 전에 시험했다고 보도했습니다.</p>
+
+      <p>마지막은 xAI. 머스크가 12월 17일(현지시간) X에 올린 로드맵이 전부입니다. 1.7T 모델이 RL(강화학습) 중이고 다음 주에 <strong>Grok 4.8</strong>로 나오는데 "Grok 4.7보다 크게 개선됐지만 아직 선두 모델은 아니다"라고 본인이 적었습니다. 1.8T 모델이 다음 주 학습을 마치고 3~4주 뒤 <strong>Grok 4.9</strong>로 나오며, <strong>Grok 3.6T</strong>는 성탄 전야(12월 24일)에 학습을 시작한다는 일정입니다. 20~21일 기준 공식 문서에 Grok 4.8은 아직 올라 있지 않습니다. 출시 공지가 아니고 로드맵 발언으로 읽어야 해요. 여기에 14일부터 생긴 API 변화가 하나 더 있습니다. 모델 사용량이 갑자기 치솟으면 <code>429</code>와 함께 <code>slow_down</code> 코드를 돌려주는 사용량 속도 제한(ramp limit)입니다. 돈을 내도 속도는 조절된다는 뜻이죠.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>Anthropic (Opus 5.6·Sonnet 5.6)</th><th>OpenAI (Voyager·GPT-Ada)</th><th>xAI (Grok)</th></tr></thead>
+          <tbody>
+            <tr><td>문을 여는 방식</td><td>공개 가격표 그대로, 무료 기본 모델까지 확대</td><td>자격 심사를 통과한 소수 기업·연구기관</td><td>로드맵 공개, API는 사용량 급증 시 속도 제한</td></tr>
+            <tr><td>무엇이 제한되나</td><td>위험 분류에 걸린 연구 질문은 이전 모델로 fallback</td><td>초대받지 못하면 접근 자체가 안 됨</td><td>아직 공식 문서에 4.8 없음, 출시 시점은 '목표'</td></tr>
+            <tr><td>무엇이 공개됐나</td><td>가격 동결, thinking 끄기 오류, fallback 범위</td><td>사용 사례별 심사, 가격 비공개, 맞춤 계약</td><td>4.8→4.9→3.6T 일정 발언, 429 slow_down</td></tr>
+            <tr><td>오늘 개인이 바꿀 것</td><td>API의 thinking·fallback 설정 점검</td><td>없음</td><td>없음(429 백오프만 확인)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 오늘 새로 문을 두드릴 선택지는 없습니다. 개인과 소규모 팀은 공개 모델을 기준으로 하던 대로 쓰고, 바뀐 기본값만 점검하면 돼요. 반대로 팀이나 기업에서 최상위 모델 접근을 계약으로 논의하고 있다면, 아래 ④의 질문 목록을 들고 만나는 편이 안전합니다.</p>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② Voyager는 왜 초대제인가 — 최상위 접근이 '계약 상품'이 된다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_voyager.png" alt="Voyager — 초대받은 기업만 쓰는 최상위 모델의 문. 대상·GPT-Ada 성과·비공개 맞춤 계약과 Axios 9자리 논의, GDPx 추론 모드 불일치 주석을 그린 오전 AI 인사이트 카드 2" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>같은 날 Axios가 단독으로 올린 보도가 이 프로그램의 속내를 잘 보여 줍니다. OpenAI와 Anthropic이 아직 공개하지 않은 프런티어 모델의 접근권을 두고 <strong>9자리(1억 달러 이상) 규모의 계약</strong>을 논의한 사례가 있다는 내용입니다. 조건은 파트너와 사용처에 따라 달라진다고 했어요.</p>
+
+      <p>취재원들의 말이 더 구체적입니다. 일부 잠재 고객은 OpenAI의 제안이 "경쟁사는 돈을 내고 쓸 수 있는데 우리가 거절하면 위험하다"는 식으로 느껴져 압박을 받았다고 했습니다. 또 다른 임원들은 이번 움직임이 "모두에게 열린 프런티어 모델 출시의 끝"이 아닌지 걱정한다고 전했고요. Axios는 Anthropic이 올해 초 사이버 공격 방어 목적의 핵심 고객에게 Mythos를 먼저 열어 준 전례와 비교하며, 이번 OpenAI 제안이 훨씬 상업적이라고 적었습니다. JP모건의 제이미 다이먼 CEO는 최근 FT와의 인터뷰에서 이를 "방화범에게 소화기를 사는 일"에 비유했습니다.</p>
+
+      <p>OpenAI의 반박도 함께 적어 둡니다. "광범위하게 접근 가능한 AI에 대한 약속은 변하지 않았고, 이번 달 공개한 GPT-6.3 Astra가 여전히 일반에 풀린 가장 유능한 모델"이라는 입장입니다. 지지하는 쪽 논리도 있습니다. 엄청난 기술을 만든 회사가 거절해도 되는 표준적인 사업 제안을 하는 것뿐이라는 것이죠. 다만 안전 연구자들은 모델을 문 안에 가둬 둔다고 위험이 사라지지는 않는다고 말합니다. 공개적으로 알려진 가장 큰 사고들은 내부에 배포된 모델에서 나왔다는 지적도 함께 나왔어요.</p>
+
+      <p>그러면 GPT-Ada는 도대체 뭘 했다는 걸까요. OpenAI와 파트너가 공개한 사례는 대부분 개발·하드웨어 영역입니다.</p>
+
+      <ul class="plain">
+        <li><strong>칩 설계</strong>: 글 사양 한 장을 주고 64비트 RISC-V CPU 코어를 처음부터 설계하게 했더니, 최대 추론 설정에서 만든 설계의 90%가 성능·면적·명령어셋 기준을 모두 만족했고 시뮬레이션에서 리눅스가 부팅됐다고 합니다.</li>
+        <li><strong>커널 최적화</strong>: 에이전트 팀이 GPT-6.3 Astra의 Codex 처리량을 30% 넘게 올렸다는 사례가 있습니다.</li>
+        <li><strong>소프트웨어</strong>: 한 엔지니어가 이틀 만에 사내에서 쓰는 자바스크립트 엔진을 만들었고, 물리학 사전논문 2편(M이론 우주 모델·표준모형 입자 시뮬레이션)도 함께 공개됐습니다.</li>
+        <li><strong>비용</strong>: 하드웨어 비용 청구서 1억 달러를 같은 트래픽에 2,800만 달러까지 줄일 수 있다는 SemiAnalysis 검증 수치가 있습니다.</li>
+      </ul>
+
+      <p>조심해서 읽을 부분이 있습니다. 대부분의 벤치마크는 OpenAI나 파트너가 직접 돌린 것이고 독립 재현은 아직 없습니다. 칩 설계 벤치마크 GDPx의 37.1점(Claude Fable 5.2는 15.6점)도 주석을 보면 GPT-Ada·Astra는 Persistent 모드, Fable 5.2·GPT-6.2 Astra는 Max 추론 모드로 돌린 결과라 같은 조건의 비교가 아닙니다. The Register는 "늘 그렇듯 큰 소금 한 줌을 얹어 읽으라"고 적었어요. 안전 평가에서는 사이버보안이 OpenAI 자체 기준(Preparedness Framework)의 'Critical', 생물·화학과 AI 자기개선이 'High' 문턱에 해당한다고 OpenAI는 밝혔습니다. 개인이 신청해서 살 수 있는 물건도 아닙니다. 가격은 비공개이고, OpenAI는 사용량 연동이나 성과 보상(마일스톤), 매출 공유까지 협상 대상으로 언급했습니다(세부 조건은 하단 DataCamp·Axios·VentureBeat 원문 참고).</p>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ Opus 5.6 — 가격은 그대로, 질문의 문턱은 높아졌다</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_opus.png" alt="Opus 5.6 — 가격은 그대로, 질문의 문턱은 높아졌다. 가격 동결·무료 기본 Sonnet 5.6·thinking 끄기 오류와 연구 질문 fallback, 실무 체크포인트를 그린 오전 AI 인사이트 카드 3" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Claude Opus 5.6과 Sonnet 5.6의 API 가격은 전작과 같습니다(Opus 5.6은 100만 토큰당 입력 4달러·출력 20달러, Sonnet 5.6은 입력 2달러·출력 10달러). Sonnet 5.6은 claude.ai 무료 플랜의 기본 모델로 올라갔고요. 성적표만 보면 지능지수 지표에서 Opus 5.6이 최상위권이고, 업무 자동화 벤치마크에서는 Gemini 4 Neon에 뒤졌습니다. 벤치마크마다 강한 곳이 다르다는 건 그대로 기억해 둘 만해요(세부 점수표는 하단 Anthropic 원문 참고).</p>
+
+      <p>개발자가 바로 부딪히는 변화는 세 가지입니다.</p>
+
+      <ul class="plain">
+        <li><strong>thinking을 끄는 요청은 이제 오류입니다.</strong> 두 모델 모두 thinking이 항상 켜져 있고, 끄면 400 오류를 돌려보냅니다. 지금 API에서 thinking을 끄고 쓰던 코드가 있다면 effort를 Low로 두고 <code>max_tokens</code>를 늘리는 방식으로 바꿔야 해요.</li>
+        <li><strong>Sonnet 5.6은 Claude Code 기본 설정에서 약 10% 더 비쌉니다.</strong> 도구를 더 많이 끌어와 작업이 꼼꼼해진 대신입니다. 비용이 민감하면 effort를 Low로 낮춰 비교해 보라고 Anthropic이 안내합니다.</li>
+        <li><strong>위험 분류에 걸린 연구 질문은 이전 모델로 넘어갑니다.</strong> 생물·사이버·암호분석·프런티어 LLM 개발(사전학습 연구 포함) 요청은 자동 분류기가 걸러 Opus 5.5나 Opus 5로 fallback합니다. 앱에서는 자동으로 넘어가지만, API에서는 개발자가 fallback 설정을 직접 켜야 해요. 분류기는 내가 쓴 메시지뿐 아니라 모델이 읽는 기억·커넥터·웹 검색 결과·파일까지 본다는 점도 함께 봐야 합니다.</li>
+      </ul>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 그래서 오늘 누가 무엇을 바꾸나 — 두 시선의 판단 기준</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_today.png" alt="오늘 누가 무엇을 바꾸나 — 개인 개발자는 그대로, 팀·기업은 계약서. 개인 확인 세 가지와 기업 구매 질문 다섯, 마지막 질문을 그린 오전 AI 인사이트 카드 4" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <h3 class="sub"><span class="t">개인 개발자 — 바꿀 건 없지만 오늘 한 번 확인할 세 가지</span></h3>
+
+      <p>공개 API의 기본 최신 모델은 여전히 GPT-6.3 Astra이고, Anthropic의 공개 가격표는 그대로이며, xAI API의 프런티어 모델은 <code>grok-4.7</code>입니다. 개인이 오늘 갈아탈 모델은 없습니다.</p>
+
+      <p>다만 Opus 5.6·Sonnet 5.6을 API로 쓰는 팀이라면 오늘 확인할 게 셋 있습니다. 첫째, thinking을 끄던 코드입니다. <code>thinking: {"type": "disabled"}</code>도, Sonnet 5.5에서만 되던 <code>between_tools</code>도 이제 400 오류입니다. effort Low와 넉넉한 <code>max_tokens</code>로 옮기세요. 둘째, safety fallback입니다. 앱에서는 자동이지만 API는 서버 측 fallback 헤더와 <code>fallbacks</code> 목록을 직접 설정해야 하고, 거절 분류에 따라 돌려보낼 모델도 직접 고르면 됩니다. 셋째, 비용입니다. Claude Code 기본 설정에서 Sonnet 5.6은 5.5보다 약 10% 더 나옵니다. 연휴 사용량 2배(현지시간 1월 3일까지)는 오래 걸리는 리팩터링이나 평가 작업을 몰아 두기 좋은 기간이기도 해요.</p>
+
+      <p>기준선을 만드는 방법도 하나 떠올릴 만합니다. GPT-Ada가 했다는 종류의 일(커널·하드웨어 튜닝, 작은 런타임 만들기)을 지금 쓰는 공개 모델로 먼저 시험해 절감액을 재 두면, 상위 모델이 일반화될 때 비교할 숫자가 생깁니다. Grok을 기다리는 팀이라면 4.8은 "선두 모델이 아니다"라고 본인이 말했으니, 진짜 시험은 1월 중순 Grok 4.9 성적표로 보는 편이 낫고요. API를 쓰는 팀은 <code>429 slow_down</code>에 대한 백오프와 모델 슬러그 고정을 확인해 두세요.</p>
+
+      <h3 class="sub"><span class="t">기업·팀 구매와 기술 리더 — 계약서에 올릴 질문 다섯</span></h3>
+
+      <p>경영·구매·비개발 관리자에게 이번 변화를 한 줄로 옮기면 이렇습니다. "최신 모델이 더 이상 아무나 신청하는 API 요금표에만 있지 않다. 초대받아 협상하는 계약 상품이 하나 생겼다."</p>
+
+      <p>그래서 최상위 모델을 계약으로 논의하게 된다면, 가격보다 먼저 아래 다섯 가지를 질문 목록에 적어 두는 게 좋습니다.</p>
+
+      <ol class="steps">
+        <li><strong>데이터</strong>: 프롬프트와 파일을 얼마나 보관하고, 학습에 쓰는지, 저장 지역은 어디인지.</li>
+        <li><strong>가격·정산</strong>: 토큰 단가인지, 사용량 연동인지, 성과 보상이나 매출 공유가 붙는지, 검증·감사 권한은 있는지.</li>
+        <li><strong>독점 기간</strong>: 이 기능이 우리에게만 먼저 열리는 기간이 얼마인지, 언제 공개 모델로 내려오는지.</li>
+        <li><strong>계약 종료 후</strong>: 산출물·지식재산·워크플로에 대한 사용권이 어떻게 남는지.</li>
+        <li><strong>안전과 사고</strong>: 안전 평가 결과(사이버보안 Critical, 생물·화학 High 같은 등급), 사고 시 통보·중단 절차, 킬 스위치와 감사 로그 접근 권한.</li>
+      </ol>
+
+      <p>여기에 한 가지 태도가 더해집니다. "경쟁사는 돈을 내고 쓸 수 있는데 우리가 거절하면 위험하다"는 문장은 제안하는 쪽의 세일즈 화법일 수 있습니다. 우리 업무에서 측정 가능한 결과가 무엇인지(비용 절감, 기간 단축, 사람이 못 하는 무엇을 대신하는지)를 먼저 정하고, 그 결과로 계약을 재는 편이 안전합니다.</p>
+
+      <h2 class="section" id="section-5">
+        <span class="t">⑤ 두 계층은 새것이 아니다 — 달라진 건 '열리는 날'이 계약 안으로 들어간 것</span>
+      </h2>
+
+      <p>최신 모델이 먼저 비싼 유료 플랜에 열리고, 몇 주 뒤 무료 플랜에 내려오는 일은 예전에도 있었습니다. 이번에 달라진 건 두 가지예요. 하나는 최상위 모델이 공개 일정표 없이 계약 안에서만 머물 수 있다는 점이고, 다른 하나는 "위험한 질문은 이전 모델로"라는 안전 분류기가 똑같이 접근을 두 계층으로 나눈다는 점입니다. 막는 기준이 돈이든, 자격 심사든, 분류기든, 최상위 모델을 만지려면 이제 예전보다 한 겹의 문을 더 통과해야 합니다.</p>
+
+      <p>개인이 오늘 바꿀 건 없습니다. 다만 우리 팀이 모델을 고르는 기준표를 '어디가 제일 똑똑한가'에서 '이 일에 얼마를 쓰고, 무엇으로 잴 것인가'로 옮겨 두면, 다음에 또 이런 발표가 쏟아져도 흔들리지 않을 거예요.</p>
+
+      <p>우리 팀은 모델을 바꾸거나 새 계약을 논의할 때, 가격표 말고 무엇을 먼저 물어보나요? 이번 주에 쓰는 모델 하나를 놓고 "이 일을 어떤 숫자로 잴 것인가"만 한 줄로 적어 보시면 좋겠습니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">OpenAI, "Introducing OpenAI Voyager" (2026-12-21)</span> — <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener">openai.com/index/voyager/</a></li>
+        <li><span class="src-name">OpenAI, "GPT-Ada helps physicists make progress on decades-old problems" (2026-12-21)</span> — <a href="https://openai.com/index/gpt-ada-physics/" target="_blank" rel="noopener">openai.com/index/gpt-ada-physics/</a></li>
+        <li><span class="src-name">OpenAI, "The next generation of game development" (2026-12-21)</span> — <a href="https://openai.com/index/next-generation-game-development/" target="_blank" rel="noopener">openai.com</a></li>
+        <li><span class="src-name">Axios, "Scoop: OpenAI, Anthropic float multimillion-dollar deals for unreleased frontier AI" (2026-12-21)</span> — <a href="https://www.axios.com/2026/12/21/scoop-openai-anthropic-deals-unreleased-models" target="_blank" rel="noopener">www.axios.com</a></li>
+        <li><span class="src-name">CNBC, "OpenAI launches Voyager, bringing advanced models and capabilities to select companies" (2026-12-21)</span> — <a href="https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html" target="_blank" rel="noopener">www.cnbc.com</a></li>
+        <li><span class="src-name">TechCrunch, "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model" (2026-12-21)</span> — <a href="https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/" target="_blank" rel="noopener">techcrunch.com</a></li>
+        <li><span class="src-name">VentureBeat, "OpenAI unveils powerful new model GPT-Ada for math, chip and game design…" (2026-12-21)</span> — <a href="https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program" target="_blank" rel="noopener">venturebeat.com</a></li>
+        <li><span class="src-name">The Register, "OpenAI dangles experimental models in front of ROI-thirsty enterprises" (2026-12-21)</span> — <a href="https://www.theregister.com/ai-and-ml/2026/12/21/openai-dangles-experimental-models-in-front-of-roi-thirsty-enterprises/5318017" target="_blank" rel="noopener">www.theregister.com</a></li>
+        <li><span class="src-name">DataCamp, "OpenAI Voyager and GPT-Ada: Who Is Getting Access" (2026-12-21)</span> — <a href="https://www.datacamp.com/blog/openai-voyager-and-gpt-ada" target="_blank" rel="noopener">www.datacamp.com</a></li>
+        <li><span class="src-name">Anthropic, "Introducing Claude Opus 5.6 and Claude Sonnet 5.6" (2026-12-21)</span> — <a href="https://www.anthropic.com/news/claude-opus-5-6" target="_blank" rel="noopener">www.anthropic.com/news/claude-opus-5-6</a></li>
+        <li><span class="src-name">Anthropic, "Claude Opus 5.6 and Claude Sonnet 5.6 System Card" (2026-12-21)</span> — <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card" target="_blank" rel="noopener">www.anthropic.com</a></li>
+        <li><span class="src-name">Anthropic Docs, "Claude Opus 5.6 migration guide"</span> — <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide" target="_blank" rel="noopener">platform.claude.com</a></li>
+        <li><span class="src-name">Anthropic Docs, "What's new in Claude Sonnet 5.6"</span> — <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6" target="_blank" rel="noopener">platform.claude.com</a></li>
+        <li><span class="src-name">Anthropic Docs, "Thinking configuration"</span> — <a href="https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration" target="_blank" rel="noopener">platform.claude.com</a></li>
+        <li><span class="src-name">Anthropic Support, "Why Claude switched models in your conversation with Opus models" (2026-12-21)</span> — <a href="https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models" target="_blank" rel="noopener">support.claude.com</a></li>
+        <li><span class="src-name">Anthropic Docs, "Server-side fallback requests"</span> — <a href="https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests" target="_blank" rel="noopener">platform.claude.com</a></li>
+        <li><span class="src-name">Anthropic, "Updating Claude's constitution" (2026-12-21)</span> — <a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener">www.anthropic.com</a></li>
+        <li><span class="src-name">Elon Musk on X, Grok roadmap (2026-12-17)</span> — <a href="https://x.com/elonmusk/status/2133751013802668205" target="_blank" rel="noopener">x.com/elonmusk/status/2133751013802668205</a></li>
+        <li><span class="src-name">TIKR, "Musk Says Grok 4.8 Is 'Not Yet a Leading Model.' SpaceX's AI Story Now Rides on Grok 3.6T" (2026-12-18)</span> — <a href="https://www.tikr.com/blog/musk-says-grok-4-8-is-not-yet-a-leading-model-spacexs-ai-story-now-rides-on-grok-3-6t" target="_blank" rel="noopener">www.tikr.com</a></li>
+        <li><span class="src-name">AI Frontier Post, "Musk puts dates on Grok's next three models: 4.8 next week, 4.9 in three to four weeks, a 3.6T run starting Christmas Eve" (2026-12-18)</span> — <a href="https://aifrontierpost.com/articles/musk-grok-4-8-next-week-4-9-3-6t-roadmap-dec17/" target="_blank" rel="noopener">aifrontierpost.com</a></li>
+        <li><span class="src-name">xAI/SpaceXSI Docs, "Release notes" (2026-12-14 갱신)</span> — <a href="https://docs.grok.com/developers/release-notes" target="_blank" rel="noopener">docs.grok.com/developers/release-notes</a></li>
+        <li><span class="src-name">xAI/SpaceXSI Docs, "Terminal UI overview"</span> — <a href="https://docs.grok.com/build/overview" target="_blank" rel="noopener">docs.grok.com/build/overview</a></li>
+        <li><span class="src-name">The Verge, "Anthropic debuts new models with controversial restrictions on AI research" (2026-12-21)</span> — <a href="https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions" target="_blank" rel="noopener">www.theverge.com</a></li>
+      </ul>
+
+      <p class="article-end">내일 오전에도 개발자·빌더에게 바로 쓸 수 있는 실전 인사이트로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-22-morning/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">같은 값에 더 세진 Claude 5.6, 최상위 모델은 '초대장'부터</span>
+        <span class="post-nav-date">2026.12.22 (화)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 최상위 모델은 초대장부터, 세 회사가 그은 접근의 두 계층" },
+    { src: "assets/02_three_doors.png", alt: "같은 날 세 회사가 다른 문을 열었다 — Anthropic 가격 동결·질문 제한, OpenAI Voyager 심사·계약, xAI Grok 4.8 로드맵·API 속도 제한을 정리한 오전 AI 인사이트 카드 1" },
+    { src: "assets/03_voyager.png", alt: "Voyager — 초대받은 기업만 쓰는 최상위 모델의 문. 대상·GPT-Ada 성과·비공개 맞춤 계약과 Axios 9자리 논의, GDPx 추론 모드 불일치 주석을 그린 오전 AI 인사이트 카드 2" },
+    { src: "assets/04_opus.png", alt: "Opus 5.6 — 가격은 그대로, 질문의 문턱은 높아졌다. 가격 동결·무료 기본 Sonnet 5.6·thinking 끄기 오류와 연구 질문 fallback, 실무 체크포인트를 그린 오전 AI 인사이트 카드 3" },
+    { src: "assets/05_today.png", alt: "오늘 누가 무엇을 바꾸나 — 개인 개발자는 그대로, 팀·기업은 계약서. 개인 확인 세 가지와 기업 구매 질문 다섯, 마지막 질문을 그린 오전 AI 인사이트 카드 4" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
