@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 23 Dec 2026 16:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 20:00:00 +0900</lastBuildDate>
+    <item>
+      <title>엑셀 안에서 도는 파이썬, 13년 만의 VBA 후속 'xlwings Studio'</title>
+      <link>https://scalper86.github.io/posts/2026-12-23-evening/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-23-evening/</guid>
+      <pubDate>Wed, 23 Dec 2026 20:00:00 +0900</pubDate>
+      <category>오픈소스·툴</category>
+      <description>VBA의 네 가지 장점을 그대로 두고 파이썬으로 옮긴 xlwings Studio. .xlsx 안에 코드와 패키지 버전이 저장되고 브라우저 샌드박스(Pyodide)에서 돌며, Wingman 코딩 에이전트가 재사용할 파이썬 코드를 워크북에 남깁니다. 한계와 안 쓸 이유까지 정리했습니다.</description>
+    </item>
     <item>
       <title>AI는 연말정산을 다 알려 주는데, 홈택스 버튼 앞에서 왜 멈출까</title>
       <link>https://scalper86.github.io/posts/2026-12-23-afternoon/</link>
