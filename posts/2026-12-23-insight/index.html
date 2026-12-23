@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.23] 오전 AI 인사이트 — 토크나이저는 왜 막혔나 | 정리함</title>
+<meta name="description" content="Claude Opus 5.6 안전장치 첫날 &#x27;Write me a tokenizer&#x27;가 막혔습니다. 문서의 0.1%와 현장의 15.2%가 왜 다른지, 개발자가 오늘 확인할 refusal·fallback·30일 보존, 팀이 남길 안전장치 영수증 네 칸을 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-23-insight/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.23] 오전 AI 인사이트 — 토크나이저는 왜 막혔나">
+<meta property="og:description" content="토크나이저가 막힌 이유와 문서의 0.1%·현장의 15.2% 차이 — Claude 5.6 안전장치가 남기는 청구서">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-23-insight/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-23-insight/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23T10:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.23] 오전 AI 인사이트 — 토크나이저는 왜 막혔나">
+<meta name="twitter:description" content="토크나이저가 막힌 이유와 문서의 0.1%·현장의 15.2% 차이 — Claude 5.6 안전장치가 남기는 청구서">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-23-insight/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.23] 오전 AI 인사이트 — 토크나이저는 왜 막혔나 — &#x27;일단 엄격하게&#x27; 안전장치가 남기는 청구서</h1>
+
+    <div class="post-meta">
+      <span>2026.12.23 (수) 오전 AI 인사이트</span>
+      <span class="sep">·</span>
+      <span>일단 엄격하게의 청구서</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 12분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI인사이트</span>
+        <span class="tag">#Claude56</span>
+        <span class="tag">#AI안전장치</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="토크나이저는 왜 막혔나 — Claude 5.6 안전장치 첫날, 발표 인포그래픽 0.1% 미만과 Terminal-Bench 4.1 대체 15.2%를 대비하고 토크나이저 차단·산술기하 강등·XSS 감사 거절을 3칸 스트립으로 보여 준 오전 AI 인사이트 표지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>12월 21일(현지) Hacker News에 공유 대화 하나가 올라와 하루 종일 상위권에 붙어 있었습니다. 사용자가 던진 말은 다섯 단어였어요. "Write me a tokenizer." Claude Opus 5.6은 바이트 단위 BPE 토크나이저를 순수 파이썬으로 쓰겠다고 답하기 시작했고, 1분 만에 응답이 중간에서 끊겼습니다. 안전 분류기가 멈췄다는 안내와 "오탐일 수 있다"는 문구가 붙었어요. 이 글은 Hacker News에서 2,775점을 받았습니다.</p>
+
+      <p>같은 날 비슷한 장면이 줄줄이 따라붙었습니다. 토론토대 수학과 조교수 Daniel Litt는 산술기하학 질문을 하자 곧바로 Opus 5.5로 내려갔다고 적었고(694점), 자기 웹사이트의 XSS 점검을 부탁한 개발자는 코드베이스를 다 넘겨줬는데도 'Defense Access'가 없이는 공격 스크립트를 만들어 줄 수 없다는 답을 받았습니다(1,567점). tldraw를 만든 Steve Ruiz가 공개 gist를 그대로 돌렸다가 가족력 조사가 막혔다고 올린 글에도 824점이 붙었어요. 댓글에는 소인수분해·조합론·"정수 하나 정렬하는 sieve 구현"에도 걸린다는 보고, 같은 요청이 effort 설정에 따라 통과하기도 하고 Max에서 막히기도 한다는 보고가 섞였습니다.</p>
+
+      <p>Anthropic의 공식 설명은 "지금은 엄격하게 시작하고 오탐을 줄여 나가겠다"였습니다. 그런데 그 '일단'은 공짜가 아니에요. 응답이 중간에 잘리면 사용자가 다시 돌려야 하고, 다시 돌린 요청도 과금되고, 거절이 장애인지 정책인지 팀에서 구분해야 합니다. 안전장치를 켠 회사가 아니라, 켜진 쪽에 남는 청구서를 정리해 봤습니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① "Write me a tokenizer"가 막혔다 — 문서의 0.1%와 현장의 15.2%</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_incident.png" alt="Write me a tokenizer가 막혔다 — 토크나이저 요청 차단, 수학 질문 5.5 강등·XSS 감사 거절, 인포그래픽 0.1% 미만과 Terminal-Bench 4.1 대체 15.2%의 간극을 정리한 오전 AI 인사이트 카드 1" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p><strong>어디에서 걸리나.</strong> Anthropic이 21일 발표문과 시스템 카드에 밝힌 분류기 영역은 다섯 갈래입니다. 생물(바이러스학·독성학·분자 설계 등)은 Opus 5로, 사이버보안(멀웨어 분석·레드팀·리버스 엔지니어링·침투 테스트 등)은 Opus 4.8로, 암호분석·정수론·복잡도 이론·양자 알고리즘과 대수기하·조합론 일부는 Opus 5.5로 넘어갑니다. LLM 사전학습 연구는 Opus 5.6에만 붙은 분류기로, 사전학습 데이터·토크나이저·아키텍처·옵티마이저·스케일링이 대상이에요. 유해 이미지는 다른 모델로 넘기지 않고 막습니다.</p>
+
+      <p>Anthropic은 "일반 코딩·전통적 머신러닝·파인튜닝·사전학습과 무관한 AI 안전 연구·표준 ML 가속기 커널은 막을 의도가 없다"고 적었습니다. 그런데 토크나이저는 사전학습 단어 목록 안에 들어 있어서, '그냥 파이썬 코드'처럼 보이는 요청도 첫날부터 걸렸어요.</p>
+
+      <p><strong>같은 날 같은 문서의 두 숫자.</strong> 발표문 인포그래픽은 생물과 보안이 각각 세션의 0.5% 미만, 암호분석·사전학습·유해 이미지가 0.1% 미만에서 걸린다고 합니다. 그런데 시스템 카드 224~225쪽에는 다른 숫자가 있습니다. 과학·엔지니어링 성격이 강한 명령줄 과제 66개를 모은 Terminal-Bench 4.1에서 Opus 5.6 요청의 15.2%가 이전 모델로 넘어갔고, 13.5%의 시도가 그 영향을 받았습니다(점수는 73.0%로 1위). Sonnet 5.6은 요청의 4.8%, 시도의 6.2%가 넘어갔고, 10개 시도(1.5%)는 안전장치에 막혀 실패했습니다. STEM Professor Bench에서는 분류기가 Opus 시도의 19%, Sonnet 18%를 건드렸고요. CursorBench 4.1에서는 Max 설정에서 Opus의 약 5%가 다른 모델로 대체됐습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>보는 기준</th><th>Anthropic 발표 인포그래픽</th><th>시스템 카드의 기술 과제</th></tr></thead>
+          <tbody>
+            <tr><td>무엇을 세나</td><td>전체 세션</td><td>Terminal-Bench 4.1 등 과학·엔지니어링 과제</td></tr>
+            <tr><td>걸린 비율</td><td>생물·보안 0.5% 미만, 암호분석·사전학습·유해 이미지 0.1% 미만</td><td>Opus 5.6 요청 15.2% 대체 · 시도 13.5% 영향</td></tr>
+            <tr><td>내 경우에</td><td>평범한 대화·웹·앱 개발은 대부분 통과</td><td>토크나이저·ML 도구·보안·수학은 경계선 위</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 두 숫자 모두 맞는 말입니다. 기준이 다른 거예요. 평범한 웹·앱 개발, 문서·데이터 정리, 일상 질의는 지금까지와 크게 다르지 않습니다. 토크나이저·ML 학습 도구·커널·최적화·보안 점검·정수론·대수기하·조합론·유전자 쪽 일을 한다면 걸릴 확률이 확 올라갑니다. 걸리면 덜 강한 모델이 답하거나 응답이 중간에 잘립니다(세부 분류표·벤치마크 표는 하단 시스템 카드와 Benchmark Almanac 정리 참고).</p>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 같은 날 세 회사의 안전장치 — 막는 자리가 다르면 청구서도 다르다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_three_gates.png" alt="같은 날 세 회사가 세운 안전장치 — Anthropic 사전 분류기, OpenAI 안전 사례 승인, DeepMind 실행 직전 보안 감독 에이전트와 각 장치의 빈틈을 정리한 오전 AI 인사이트 카드 2" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>오늘 같은 날, 세 회사가 '안전장치'를 서로 다른 자리에 세웠습니다.</p>
+
+      <p>Anthropic은 응답을 만들기 <strong>전에</strong> 요청을 읽습니다. 분류기가 걸면 덜 강한 모델로 넘기거나 응답을 끊어요. 앱에서는 자동 전환이 기본이고, 한 번 내려간 모델은 대화가 끝날 때까지 그대로입니다. 덜 강한 모델이 답해도 그 요청은 과금되고요. API에서는 대체 모델 전환이 개발자 옵트인이라, 직접 설정하지 않으면 그냥 거절로 끝납니다.</p>
+
+      <p>OpenAI는 작업을 돌리기 <strong>전에</strong> 승인 문서를 봅니다. 22일 공개한 '안전 사례(safety case)' 접근 방식은 추론이 포함된 모든 연구 작업이 실행 전에 세 질문(모델 체크포인트가 얼마나 정렬돼 있나, 외부로 나가는 통로가 막혀 있나, 실행 중 원치 않는 행동을 감시할 수 있나)에 답한 승인 문서를 갖게 하고, Control Room이라는 중앙 시스템이 그걸 자동으로 강제합니다. OpenAI는 안전 사례 도입이 연구 속도를 크게 늦췄다고 인정했고, 9~11월 메인라인 강화학습에서 출력이 멈춘 게 최소 41회였습니다.</p>
+
+      <p>구글 DeepMind는 명령을 실행하기 <strong>직전에</strong> 행동을 봅니다. '보안 감독 에이전트'는 URL을 승인된 목적지 목록과 코드로 대조하고, 패키지는 악성 코드로 알려졌는지 확인하고, 판단이 애매할 때만 AI를 부릅니다. 세션 안에서 파일과 데이터가 어디서 왔는지 추적해서 "파일 읽기 권한과 외부 사이트 접속 권한이 있어도, 그 파일 내용을 그 사이트로 보낼 권한까지 있는 건 아니다"라는 식으로 다단계 공격을 잡아요. 내부에서 7일 동안 툴 호출 3,000만 건을 검토해 65.5%를 LLM 없이 코드 판단만으로 통과시켰고, 실제 업무 흐름에서는 거의 99%가 끊김 없이 지나갔습니다. 다만 세션이 리셋되면 감독자가 이전 기록을 잃어서, 공격을 여러 세션으로 쪼갠 테스트에서는 공격 성공률이 80%로 올라갔습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>Anthropic — 사전 분류기</th><th>OpenAI — 안전 사례 장부</th><th>DeepMind — 실행 직전 검문</th></tr></thead>
+          <tbody>
+            <tr><td>막는 자리</td><td>요청이 들어올 때</td><td>작업을 돌리기 전 승인</td><td>명령을 실행하기 직전</td></tr>
+            <tr><td>무엇을 보나</td><td>메시지·메모리·커넥터·검색 결과·파일</td><td>모델 정렬·외부 통로·실행 중 감시</td><td>URL·패키지·데이터 출처, 그 행동</td></tr>
+            <tr><td>실패하면</td><td>오탐으로 응답이 잘리거나 덜 강한 모델로 강등</td><td>연구·학습 속도가 느려짐</td><td>세션이 끊기면 이전 기록을 잃음</td></tr>
+            <tr><td>오늘 팀이 할 것</td><td>refusal 로그·알림, 예외 창구 정리</td><td>안전 사례 3질문을 문서 틀로 옮기기</td><td>규칙은 코드로, AI는 경계 사례에만 부르기</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 내가 쓰는 도구가 막는 자리는 바꿀 수 없습니다. 대신 우리 팀이 만들거나 고르는 자리에서는 정할 수 있어요. 사용자에게 보이는 제품이라면 사전 분류의 오탐을 안내·재시도 설계로 흡수하고, 사내 에이전트라면 실행 직전 검문을 붙이고, 배포 전에는 안전 사례의 세 질문을 문서 틀로 옮겨 두는 식입니다.</p>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 개발자에게 오는 청구서 — 200 OK인데 거절, 다시 돌려도 과금</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_dev_bill.png" alt="개발자에게 오는 청구서 네 장 — API 거절이 HTTP 200과 stop_reason refusal로 오는 문제, 재시도 과금, 30일 데이터 보존 기본과 ZDR 400/403을 정리한 오전 AI 인사이트 카드 3" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>개발자가 오늘 바로 부딪히는 지점은 네 군데입니다.</p>
+
+      <p><strong>첫째, API의 거절은 오류가 아닙니다.</strong> Anthropic 도움말에 따르면 API의 대체 모델 전환은 개발자가 옵트인해야 하고, 거절은 오류가 아니라 성공(HTTP 200) 응답에 <code>stop_reason: "refusal"</code>로 옵니다. 응답이 중간에 잘릴 수도 있어요. 상태 코드만 보고 성공으로 처리하는 파이프라인은 이 응답을 결과물로 받아들입니다.</p>
+
+      <p><strong>둘째, 분류기는 내가 친 문장만 보지 않습니다.</strong> 검사는 요청과 함께 메모리, 커넥터 내용, 웹 검색 결과, 파일까지 모델이 읽는 모든 것을 훑습니다. 프롬프트는 멀쩡해도, 붙여 둔 파일이나 메모리 안의 단어가 방아쇠가 될 수 있습니다. 같은 대화에서 같은 요청을 다시 굴리면 또 걸릴 수 있고, 직전 메시지를 고쳐 다시 보내면 나아지는 경우가 많다고 안내합니다.</p>
+
+      <p><strong>셋째, 다시 돌린 요청도 과금됩니다.</strong> 대체 모델이 답해도 그 요청은 돈이 나갑니다. 거절→재시도 루프에 상한을 두지 않으면 비용이 조용히 늘어요.</p>
+
+      <p><strong>넷째, 거절보다 먼저 배포를 막는 변경이 있습니다.</strong> Opus 5.6은 30일 데이터 보존이 기본입니다. 제로 데이터 보존(ZDR)을 쓰는데 Opus 5.6을 쓸 자격이 없는 조직은 Claude API에서 400 오류를, Google Cloud 관리 모델에서는 데이터 공유를 켜기 전까지 403 오류를 받습니다. Amazon Bedrock은 계정에 다른 모델용으로 켜 둔 보존 설정이 이 모델에도 적용될 수 있고, GitHub Copilot은 ZDR 조직이 아닌 이상 Opus 5.6이 기본 꺼짐이라 관리자가 정책을 켜야 합니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>확인할 것</th><th>실제로 벌어지는 일</th><th>오늘 바꿀 것</th></tr></thead>
+          <tbody>
+            <tr><td>API 응답</td><td>거절이 HTTP 200과 <code>stop_reason: "refusal"</code>로 온다</td><td>성공 코드만 보는 분기 점검, refusal 분기 추가</td></tr>
+            <tr><td>대체 모델</td><td>API는 개발자가 옵트인해야 한다</td><td>fallback 설정과 돌려보낼 모델 목록 확인</td></tr>
+            <tr><td>재시도</td><td>대체 모델이 답해도 요청은 과금된다</td><td>재시도·비용 상한을 코드로 먼저</td></tr>
+            <tr><td>데이터 보존</td><td>30일 보존이 기본, ZDR 조직은 400/403</td><td>붙이기 전에 워크스페이스·조직 정책 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> API <code>refusal</code> 처리와 fallback 옵트인, 재시도 상한, ZDR 400/403 사전 확인, Copilot 조직 정책, 방어 보안이면 Defense Access 신청까지. 오늘 점검할 다섯 줄입니다.
+      </div>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 팀·관리자에게 오는 청구서 — '거절'과 '장애'를 구분하는 문서</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_team_bill.png" alt="팀·관리자에게 오는 청구서 — 안전장치 도입 영수증 네 칸(차단 기준·로그와 알림·예외 창구·&#x27;일단&#x27;의 유효기간)과 거절과 장애를 구분하는 질문을 정리한 오전 AI 인사이트 카드 4" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>비개발 관리자에게 이번 변화를 한 줄로 옮기면 이렇습니다. "AI가 이제 답을 하다 말고 거절할 수 있다. 일부는 오탐이고, 그 비용은 우리 팀의 일하는 방식에 붙는다."</p>
+
+      <p>그래서 팀이 문서로 남겨 둘 것을 네 칸으로 정리해 봤습니다. 이름을 붙이면 <strong>안전장치 도입 영수증</strong>이에요.</p>
+
+      <ol class="steps">
+        <li><strong>차단 기준</strong>: 어떤 요청·파일·데이터가 걸리는지, 그 기준을 누가 확인하는지.</li>
+        <li><strong>로그와 알림</strong>: 거절을 장애와 다른 이벤트로 기록하고, 사용자에게는 "응답 없음"이 아니라 "정책 거절"이라고 알려 주기. 재시도 횟수와 비용도 같이 세기.</li>
+        <li><strong>예외 창구</strong>: 방어 목적 보안 업무라면 Cyber Verification Program의 Defense Access 등급을, 생물 연구라면 Life Sciences Verification Program을 신청해 둡니다. Anthropic은 Defense Access가 신청 절차를 간소화하고 분류기 오탐을 최소 60% 줄였다고 밝혔습니다.</li>
+        <li><strong>상한선</strong>: 재시도·비용·시간 상한, 대체 모델 정책, 데이터 보존(ZDR) 확인.</li>
+      </ol>
+
+      <p>여기에 하나만 더 얹으면 좋겠습니다. 정책이 엄격해질수록 사용자는 우회로를 찾습니다. Hacker News에는 "I'm canceling my Anthropic Max subscription"(1,077점), "Where did you move to from Claude Code?"(1,036점) 같은 글이 올랐고, Mistral CEO Arthur Mensch는 "남들에게 배운 것을 갚는 방식치고는 좋지 않네요"라는 한 줄을 남겼습니다(1,278점). 사내에서 거절이 잦아지면 개인 계정이나 다른 모델로 조용히 빠지는 사람이 생깁니다. 공식 경로와 예외 창구를 먼저 알려 주지 않으면, 통제는 문서 밖에서 깨져요.</p>
+
+      <h2 class="section" id="section-5">
+        <span class="t">⑤ '일단 엄격하게'의 유효기간 — 지울 계획을 같이 적어 둔다</span>
+      </h2>
+
+      <p>'일단 엄격하게'는 처음에만 통하는 정책입니다. 그렇다면 언제 무엇을 보고 완화할지가 같이 있어야 해요.</p>
+
+      <p>Anthropic이 21일 공개한 14일 파일럿이 그 참고선입니다. 새 모델(Model 8)을 14일 동안 안전 작업에만 쓰고 capability 연구에는 못 쓰게 막았더니, 계산량 기준으로 Model 8 사용의 0.3%(95% 신뢰구간 0.1~1.1%)만 멈춘 capability 작업에 쓰였습니다. 이전 Model 7의 첫 14일 12%(11~14%)와 비교하면 약 98% 줄었다고 해요. 허용한 수학·과학 결과를 학습 데이터에서 빼 두는 규칙은 파일럿 끝에 풀었고, 다음 대규모 사전학습은 최소 6주 미뤘습니다. 바깥 사용자에게 막 걸어 둔 장치를 회사 안에서도 먼저 시험한 셈입니다.</p>
+
+      <p>회사 밖에 걸린 장치도 같은 질문을 받습니다. 오탐률을 무엇으로 재고 있는지, 그 숫자를 얼마나 자주 다시 보는지, 어떤 예외를 인정할지. '일단 엄격하게'를 켜 두고 그 계획을 적어 두지 않으면, 거절은 시간이 지나도 그대로 정책으로 굳습니다.</p>
+
+      <p>개인이 오늘 바꿀 건 많지 않습니다. 다만 팀에서 AI를 쓰고 있다면, 위 영수증 네 칸을 이번 주 회의 안건에 한 번 올려 두시면 좋겠습니다.</p>
+
+      <p>우리 팀은 AI가 '거절'했을 때, 장애와 어떻게 구분하고 있나요? 이번 주에 거절이 몇 건 나왔고, 그중 오탐으로 보이는 게 몇 건인지 한 줄로 세어 보시길 권합니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Anthropic, "Introducing Claude Opus 5.6 and Claude Sonnet 5.6" (2026-12-21)</span> — <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">www.anthropic.com</a></li>
+        <li><span class="src-name">Anthropic, "Claude Opus 5.6 and Claude Sonnet 5.6 System Card" (2026-12-21)</span> — <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card" target="_blank" rel="noopener">www.anthropic.com</a></li>
+        <li><span class="src-name">Anthropic Support, "Why Claude switched models in your conversation with Opus models"</span> — <a href="https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models" target="_blank" rel="noopener">support.claude.com</a></li>
+        <li><span class="src-name">Anthropic, "Expanding our safeguards on AI research" (2026-12-18)</span> — <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">www.anthropic.com</a></li>
+        <li><span class="src-name">Anthropic, "Piloting a speed limit on AI self-improvement" (2026-12-21)</span> — <a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener">www.anthropic.com</a></li>
+        <li><span class="src-name">Claude Changelog, "Claude Opus 5.6 requires data retention by default" (2026-12-21)</span> — <a href="https://claude.com/changelog/claude-opus-5-6-data-retention" target="_blank" rel="noopener">claude.com</a></li>
+        <li><span class="src-name">Claude Platform Docs, "What's new in Claude Opus 5.6"</span> — <a href="https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6" target="_blank" rel="noopener">platform.claude.com</a></li>
+        <li><span class="src-name">Claude Platform Docs, "Claude Opus 5.6 migration guide"</span> — <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide" target="_blank" rel="noopener">platform.claude.com</a></li>
+        <li><span class="src-name">GitHub Changelog, "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot" (2026-12-21)</span> — <a href="https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/" target="_blank" rel="noopener">blog.github.com</a></li>
+        <li><span class="src-name">Hacker News, "I can't give you that tokenizer" (2026-12-21)</span> — <a href="https://news.ycombinator.com/item?id=50999227" target="_blank" rel="noopener">news.ycombinator.com/item?id=50999227</a></li>
+        <li><span class="src-name">Hacker News, "Opus 5.6 blocks any research in number theory and algebraic geometry" (2026-12-21)</span> — <a href="https://news.ycombinator.com/item?id=50999499" target="_blank" rel="noopener">news.ycombinator.com/item?id=50999499</a></li>
+        <li><span class="src-name">Hacker News, "Claude won't finish an XSS audit on my own website without 'Defense Access'" (2026-12-22)</span> — <a href="https://news.ycombinator.com/item?id=51002442" target="_blank" rel="noopener">news.ycombinator.com/item?id=51002442</a></li>
+        <li><span class="src-name">Hacker News, "Anthropic and Opus 5.6 safeguards block researching your own family tree" (2026-12-22)</span> — <a href="https://news.ycombinator.com/item?id=51000903" target="_blank" rel="noopener">news.ycombinator.com/item?id=51000903</a></li>
+        <li><span class="src-name">Benchmark Almanac, "Claude Code harness evaluations" (Terminal-Bench 4.1 fallback 15.2%, system card pp.224-225)</span> — <a href="https://www.benchmarkalmanac.com/harnesses/claude-code/" target="_blank" rel="noopener">www.benchmarkalmanac.com</a></li>
+        <li><span class="src-name">P.K. Sharma, "Claude Opus 5.6 and Sonnet 5.6: price, benchmarks, safeguards" (2026-12-21)</span> — <a href="https://www.pk-sharma.com/briefing/anthropic-opus-5-6-crosses-cb-2-bio-line-opus-5-6-and-sonnet-5-6-fall-back-to-older-models" target="_blank" rel="noopener">www.pk-sharma.com</a></li>
+        <li><span class="src-name">DEV Community, "Claude Opus 5.6 Safeguards: Tokenizer Blocks, API Fallbacks &amp; MITNC" (2026-12-22)</span> — <a href="https://dev.to/axrisi/claude-opus-56-safeguards-tokenizer-blocks-api-fallbacks-mitnc-16fe" target="_blank" rel="noopener">dev.to</a></li>
+        <li><span class="src-name">OpenAI, "An update on OpenAI's approach to safety cases" (2026-12-22)</span> — <a href="https://openai.com/index/openai-safety-cases-update/" target="_blank" rel="noopener">openai.com/index/openai-safety-cases-update/</a></li>
+        <li><span class="src-name">OpenAI, "Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak" (2026-12-21)</span> — <a href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener">openai.com/index/introducing-gpt-6-2-cyber/</a></li>
+        <li><span class="src-name">Google DeepMind, "Bringing real-time security oversight to AI agents" (2026-12-21)</span> — <a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">deepmind.google</a></li>
+        <li><span class="src-name">The New Stack, "Google monitored 30 million AI coding agent actions — here's what it caught" (2026-12-22)</span> — <a href="https://thenewstack.io/deepmind-security-oversight-agent/" target="_blank" rel="noopener">thenewstack.io</a></li>
+        <li><span class="src-name">The Verge, "Google DeepMind says its new AI security system blocks agentic attacks before they happen" (2026-12-22)</span> — <a href="https://www.theverge.com/tech/1061014/google-deepmind-says-its-new-ai-security-system-blocks-agentic-attacks-before-they-happen" target="_blank" rel="noopener">www.theverge.com</a></li>
+      </ul>
+
+      <p class="article-end">내일 오전에도 개발자·빌더에게 바로 쓸 수 있는 실전 인사이트로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-23-morning/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">Claude 안전장치 첫날, 소스 없이 라우터 뚫는 GPT-6.2 Cyber</span>
+        <span class="post-nav-date">2026.12.23 (수)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 토크나이저는 왜 막혔나, '일단 엄격하게'가 남기는 청구서" },
+    { src: "assets/02_incident.png", alt: "Write me a tokenizer가 막혔다 — 토크나이저 요청 차단, 수학 질문 5.5 강등·XSS 감사 거절, 인포그래픽 0.1% 미만과 Terminal-Bench 4.1 대체 15.2%의 간극을 정리한 오전 AI 인사이트 카드 1" },
+    { src: "assets/03_three_gates.png", alt: "같은 날 세 회사가 세운 안전장치 — Anthropic 사전 분류기, OpenAI 안전 사례 승인, DeepMind 실행 직전 보안 감독 에이전트와 각 장치의 빈틈을 정리한 오전 AI 인사이트 카드 2" },
+    { src: "assets/04_dev_bill.png", alt: "개발자에게 오는 청구서 네 장 — API 거절이 HTTP 200과 stop_reason refusal로 오는 문제, 재시도 과금, 30일 데이터 보존 기본과 ZDR 400/403을 정리한 오전 AI 인사이트 카드 3" },
+    { src: "assets/05_team_bill.png", alt: "팀·관리자에게 오는 청구서 — 안전장치 도입 영수증 네 칸(차단 기준·로그와 알림·예외 창구·'일단'의 유효기간)과 거절과 장애를 구분하는 질문을 정리한 오전 AI 인사이트 카드 4" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
