@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 23 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 13:30:00 +0900</lastBuildDate>
+    <item>
+      <title>AI가 파일 10개를 한꺼번에 고쳐 놨어요 — 리뷰 전에 되돌릴 지점부터 만드는 법</title>
+      <link>https://scalper86.github.io/posts/2026-12-23-lunch/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-23-lunch/</guid>
+      <pubDate>Wed, 23 Dec 2026 13:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>에이전트에게 '버그 하나 고쳐 줘' 했더니 파일 10개, diff 600줄이 돌아왔습니다. 후배군과 선배군이 범위 계약서·200~400줄 예산·되돌릴 지점·3단계 리뷰로 다시 굴리는 법을 이야기합니다.</description>
+    </item>
     <item>
       <title>토크나이저는 왜 막혔나 — '일단 엄격하게' 안전장치가 남기는 청구서</title>
       <link>https://scalper86.github.io/posts/2026-12-23-insight/</link>

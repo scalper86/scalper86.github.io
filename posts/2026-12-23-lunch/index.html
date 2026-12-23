@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI가 파일 10개를 한꺼번에 고쳐 놨어요 — 리뷰 전에 되돌릴 지점부터 만드는 법 | 정리함</title>
+<meta name="description" content="에이전트에게 &#x27;버그 하나 고쳐 줘&#x27; 했더니 파일 10개, diff 600줄이 돌아왔습니다. 후배군과 선배군이 범위 계약서·200~400줄 예산·되돌릴 지점·3단계 리뷰로 다시 굴리는 법을 이야기합니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-23-lunch/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="AI가 파일 10개를 한꺼번에 고쳐 놨어요 — 리뷰 전에 되돌릴 지점부터 만드는 법">
+<meta property="og:description" content="파일 10개·diff 600줄이 돌아왔을 때 — AI에게 다시 시키는 5걸음과 리뷰 3단계">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-23-lunch/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-23-lunch/assets/01_cover.png">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23T13:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="AI가 파일 10개를 한꺼번에 고쳐 놨어요 — 리뷰 전에 되돌릴 지점부터 만드는 법">
+<meta name="twitter:description" content="파일 10개·diff 600줄이 돌아왔을 때 — AI에게 다시 시키는 5걸음과 리뷰 3단계">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-23-lunch/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+  /* ---------- 지문 ---------- */
+  .body .narration {
+    margin: 0 0 28px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ---------- 대화 말풍선 ---------- */
+  .dialog { margin: 0 0 8px; }
+  .said {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 14px;
+  }
+  .said:last-child { margin-bottom: 0; }
+  .said .av {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 32%;
+    border: 2px solid var(--line-soft);
+    background: var(--surface);
+  }
+  .said .bubble {
+    max-width: 78%;
+    padding: 12px 16px 13px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+  }
+  .said .who {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .said .bubble p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: #E3EBF6;
+  }
+  .said .bubble p + p { margin-top: 8px; }
+  .said .bubble code { font-size: 0.88em; }
+
+  /* 후배군 — 민트, 왼쪽 */
+  .said.sinip .av { border-color: rgba(52, 211, 153, 0.55); }
+  .said.sinip .who { color: #34D399; }
+  .said.sinip .bubble {
+    background: rgba(52, 211, 153, 0.07);
+    border-color: rgba(52, 211, 153, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 기획군 — 앰버, 왼쪽 */
+  .said.gihoek .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.gihoek .who { color: #FBBF24; }
+  .said.gihoek .bubble {
+    background: rgba(251, 191, 36, 0.06);
+    border-color: rgba(251, 191, 36, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 선배군 — 앰버, 오른쪽 */
+  .said.seonbae { flex-direction: row-reverse; }
+  .said.seonbae .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.seonbae .who { color: #FBBF24; }
+  .said.seonbae .bubble {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.22);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* 개발팀 — 그레이, 오른쪽 */
+  .said.devteam { flex-direction: row-reverse; }
+  .said.devteam .av { border-color: rgba(148, 163, 184, 0.55); }
+  .said.devteam .who { color: #A7B6C9; }
+  .said.devteam .bubble {
+    background: rgba(148, 163, 184, 0.1);
+    border-color: rgba(148, 163, 184, 0.24);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* ---------- 소제목 ---------- */
+  h3.step {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 38px 0 14px;
+    font-size: 17.5px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+    color: #F1F6FC;
+  }
+  h3.step .step-no {
+    flex: none;
+    font-size: 16px;
+    font-weight: 800;
+    color: #FBBF24;
+  }
+  h2.section + .dialog,
+  h3.step + .dialog { margin-top: 0; }
+
+  /* ---------- 장표(슬라이드 요약 카드) ---------- */
+  .slide {
+    margin: 30px 0 36px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background:
+      linear-gradient(180deg, rgba(24, 38, 62, 0.92), rgba(13, 21, 36, 0.94));
+    box-shadow: 0 24px 54px -34px rgba(56, 189, 248, 0.7);
+    overflow: hidden;
+  }
+  .slide-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0));
+    border-bottom: 1px solid var(--line);
+  }
+  .slide-head .tag-no {
+    flex: none;
+    padding: 3px 10px 4px;
+    border-radius: 999px;
+    background: var(--cyan);
+    color: #04121F;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .slide-head .tag-t {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .slide-body { padding: 18px 20px 20px; }
+  .slide-body .tbl { margin: 0; }
+  .slide-body .tbl thead th { background: rgba(56, 189, 248, 0.14); }
+  .slide-group {
+    display: block;
+    margin: 0 0 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+  }
+  .slide-group:not(:first-child) { margin-top: 16px; }
+  .slide-list {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .slide-list:last-child { margin-bottom: 0; }
+  .slide-list li {
+    position: relative;
+    padding-left: 22px;
+    margin: 0 0 7px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #DCE7F5;
+  }
+  .slide-list li:last-child { margin-bottom: 0; }
+  .slide-list li .mk {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 800;
+  }
+  .slide-list li.num .mk { color: #FBBF24; }
+  .slide-list li.arw .mk { color: #38BDF8; }
+  .slide-list li.chk { padding-left: 24px; }
+  .slide-list li.chk .mk { color: #34D399; }
+  .slide-list li code { white-space: normal; }
+  .slide-note {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-soft);
+    font-size: 14px;
+    line-height: 1.6;
+    color: #A9BAD0;
+  }
+
+  /* ---------- 예시 박스 ---------- */
+  .example {
+    margin: 22px 0 26px;
+    border: 1px dashed rgba(251, 191, 36, 0.4);
+    border-radius: 14px;
+    background: rgba(251, 191, 36, 0.05);
+    overflow: hidden;
+  }
+  .example-head {
+    padding: 10px 16px;
+    background: rgba(251, 191, 36, 0.1);
+    border-bottom: 1px dashed rgba(251, 191, 36, 0.28);
+    font-size: 13px;
+    font-weight: 800;
+    color: #FCD34D;
+    letter-spacing: -0.005em;
+  }
+  .example-note { font-weight: 600; color: #C9B37A; }
+  .example-body { padding: 14px 16px 15px; }
+  .example-body p {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-body p:last-child { margin-bottom: 0; }
+  .example-steps {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-steps li { margin: 0 0 5px; }
+  .example-steps li:last-child { margin-bottom: 0; }
+
+  /* ---------- 다음 편 예고 ---------- */
+  .series-next {
+    margin: 34px 0 0;
+    padding: 15px 18px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .series-next b { color: var(--cyan); font-weight: 800; }
+
+  /* ---------- 출처 ---------- */
+  .sources-head {
+    margin: 46px 0 10px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .body ul.sources { margin-top: 8px; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 720px) {
+    .said { gap: 9px; margin-bottom: 12px; }
+    .said .av { width: 36px; height: 36px; }
+    .said .bubble { max-width: 83%; padding: 11px 13px 12px; }
+    .said .bubble p { font-size: 15px; line-height: 1.7; }
+    .said .who { font-size: 11.5px; }
+    h3.step { margin-top: 32px; font-size: 16.5px; }
+    .slide { margin: 26px 0 30px; }
+    .slide-body { padding: 16px 15px 17px; }
+    .slide-head { padding: 11px 15px; }
+    .slide-list li { font-size: 14.5px; }
+    .example-body { padding: 12px 13px 13px; }
+    .example-body p, .example-steps { font-size: 14px; }
+    .narration { font-size: 13.5px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>AI가 파일 10개를 한꺼번에 고쳐 놨어요 — 리뷰 전에 되돌릴 지점부터 만드는 법</h1>
+
+    <div class="post-meta">
+      <span>2026.12.23 (수) 점심 실무 대화형</span>
+      <span class="sep">·</span>
+      <span>후배군 × 선배군</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 9분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI개발</span>
+        <span class="tag">#코드리뷰</span>
+        <span class="tag">#AI에이전트</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="AI가 파일 10개를 한꺼번에 고쳤다면, 읽지 말고 쪼개서 다시 받는다 — 후배군과 선배군이 메신저로 &#x27;읽을 수 있게 다시 쪼개 달라고 해&#x27;라고 말하는 대화형 표지" width="1344" height="756">
+    </figure>
+
+    <div class="body">
+
+      <p class="narration">수요일 점심시간, 후배군이 노트북을 든 채로 선배군 자리로 왔습니다. 화면에는 diff가 떠 있었습니다. 추가된 줄은 초록, 지운 줄은 빨강. 스크롤바가 한참을 내려가도 끝이 보이지 않았습니다.</p>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>선배님, 저 어제 버그 하나 고쳐 달라고 AI한테 맡겼어요. 그랬더니 파일 10개를 한꺼번에 고쳐 놨어요. diff가 600줄이 넘어요. 리뷰를 못 하겠어요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>요청은 뭐라고 했는데?</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>"주문 취소 버튼 눌렀을 때 가끔 에러 난다. 고쳐 줘." 이 한 줄이요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그 한 줄로 파일 열 개를 건드렸다고? 그건 일을 맡긴 게 아니라, 리뷰 숙제를 받은 거야.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>AI 리뷰도 돌려 봤어요. 코멘트가 서른 개 넘게 달리던데, 뭐가 맞는 소리인지 모르겠어요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그러면 순서가 틀린 거야. 리뷰를 잘하는 법보다 먼저, 리뷰할 수 있는 크기로 돌려받는 법부터 배우자.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 1</span>
+          <span class="tag-t">오늘 볼 것</span>
+        </div>
+        <div class="slide-body">
+          <span class="slide-group">1부 · 왜 파일 10개 diff는 리뷰가 막히나</span>
+          <ul class="slide-list">
+            <li>크기 · 의도 · 책임 — 그리고 AI 리뷰 봇의 한계</li>
+          </ul>
+          <span class="slide-group">2부 · AI에게 다시 시키는 5걸음</span>
+          <ul class="slide-list">
+            <li>계획만 먼저 → 범위·예산 고정 → 되돌릴 지점 → 자동 게이트 → 3단계 리뷰</li>
+          </ul>
+          <span class="slide-group">3부 · 이미 바뀐 파일 10개, 되살리는 4단계</span>
+          <ul class="slide-list">
+            <li>기준선 커밋 → 파일별 이유 한 줄 → 범위 밖 잘라내기 → 1목적 단위로 쪼개기</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section first" id="part-1">
+        <span class="num">1부</span>
+        <span class="t">파일 10개가 한꺼번에 바뀌면 왜 리뷰가 막히나</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>AI가 코드를 빨리 써 주니까 파일이 열 개 바뀐 것까지는 좋은 거 아닌가요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>쓴 사람이 빨라졌는데 읽는 사람은 그대로면, 줄 서는 곳이 옮겨질 뿐이야. 실제로 그런 데이터가 있어.</p>
+          </div>
+        </div>
+      </div>
+
+      <p>2026년 12월 공개된 한 연구(arXiv:2607.01904)는 중간 규모 B2B 기업의 CTO가 "1년 안에 PR을 두 배로 늘리자"고 건 목표를 개발자 802명, PR 19만 6,212건으로 따라갔습니다. 목표는 10개월 만에 이뤘고 PR 물량은 <strong>3.1배</strong>로 뛰었어요. 그런데 리뷰하는 개발자는 <strong>1.5배</strong>만 늘었습니다. 결과적으로 리뷰어 한 명이 떠안는 부담이 <strong>2.0배</strong>가 됐고요. 사람이 리뷰를 단 PR은 89%에서 68%로 줄었고, 실제로 코멘트를 남기는 실질 리뷰 비율은 39%에서 21%로 반토막이 났습니다. 도장은 찍히는데 읽고 따지는 사람은 절반으로 준 셈이에요(표본·문항은 하단 원문 참고).</p>
+
+      <p>또 다른 연구(arXiv:2611.18939)는 다국적 기업 개발자 2,590명 설문과 24명 심층 인터뷰로 이 지점을 짚습니다. 응답자의 <strong>71%</strong>가 "리뷰의 초점이 문법·스타일에서 설계와 의도 같은 상위 문제로 옮겨갔다"고 답했어요. 문제는 작성자 본인도 AI가 짠 코드의 세부 흐름을 다 이해하지 못한 채 "테스트 통과했으니 리뷰해 주세요"라고 넘기는 일이 잦아졌다는 겁니다. 그래서 리뷰어가 남의 AI가 짠 코드의 의도를 처음부터 역공학하듯 읽어야 해요. 이 논문이 같이 내놓은 결과가 하나 더 있습니다. <strong>AI 리뷰 도구를 써도 'PR 물량을 따라가기 어렵다'는 피로가 줄었다는 상관관계가 나타나지 않았습니다.</strong></p>
+
+      <p>여기에 크기 문제가 겹칩니다. 2026년 4월 발표된 연구는 AI 코딩 에이전트 5종이 만든 PR 33,078건을 분석했어요. 모든 에이전트에서 PR이 클수록 병합 확률이 떨어졌습니다. 버그 수정은 1,467줄, 기능 추가는 18,234줄에서 병합 확률이 절반으로 떨어진다고 해요. 기능 PR 1만 8천 줄은 사실상 리뷰가 안 된다는 뜻입니다(세부 모델별 수치는 하단 원문 참고).</p>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그럼 파일 10개는 그냥 맞는 게 아니라, 넘치기 쉬운 크기였네요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>맞아. 그래서 리뷰어가 눈에 힘을 더 주는 걸로는 안 돼. 한 번에 넘어오는 양을 줄이고, 무엇을 왜 바꿨는지 먼저 고정해야 해.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 2</span>
+          <span class="tag-t">한꺼번에 바뀐 diff의 세 가지 함정</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="num"><span class="mk">①</span><strong>크기</strong> — PR 3.1배 · 리뷰어 1.5배 → 리뷰어 1인 부담 2배, 실질 리뷰 39%→21%</li>
+            <li class="num"><span class="mk">②</span><strong>의도</strong> — 리뷰 초점이 문법에서 설계·의도로 이동(71%) · 작성자도 모르는 변경</li>
+            <li class="num"><span class="mk">③</span><strong>책임</strong> — AI 리뷰 봇을 써도 물량 부담은 줄지 않음 · 병합 확률은 크기와 함께 떨어짐</li>
+          </ul>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 한꺼번에 큰 diff를 받았다면 "리뷰를 더 열심히"가 아니라 <strong>쪼개서 다시 받기</strong>를 고릅니다. 이미 리뷰가 막혔다면 3부처럼 되살리고, 다음부터는 2부의 순서로 맡기세요.</p>
+
+      <h2 class="section" id="part-2">
+        <span class="num">2부</span>
+        <span class="t">AI에게 다시 시키는 5걸음 — 계획 먼저, 200~400줄 예산, 되돌릴 지점</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그럼 그 AI한테 다시 처음부터 하라고 해야 해요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>아니. 같은 일을 조금 더 좁게, 끊어서 시키는 거야. 첫 번째, 이제 코드 말고 <strong>계획</strong>부터 받아.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>계획요? "어떻게 고칠지 적어 줘" 이렇게요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. 이렇게 말해 봐. "주문 취소 에러를 고치려면 어떤 파일을 보고, 무엇을 바꿀지 파일별로 이유와 위험, 확인할 테스트를 한 장으로 정리해 줘. 코드는 아직 쓰지 마." 그걸 네가 5분 보고 "이건 빠졌다, 이건 빼라"고 고치는 거야. 계획은 고쳐도 싸고, 코드는 고치면 비싸.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>지난번엔 그냥 "고쳐 줘"라고 던졌어요…</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그러면 AI가 가장 손쉬운 방법으로 잔뜩 손대는 거야. 두 번째, 범위를 못 박아. "이번에는 <code>OrderService</code>와 <code>OrderController</code>만 건드려. 다른 파일이 필요하면 말부터 해." 그리고 변경 예산을 정해 둬. 사람이 한 번에 제대로 읽을 수 있는 크기가 200~400줄이라는 실무 지침이 널리 쓰여요. 그보다 커지면 AI한테 "한 번에 1목적씩, 단계별로 커밋 가능한 크기로 나눠 줘"라고 말해.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>200줄이면 파일 세 개 정도는 되겠네요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>세 번째, 시작하기 전에 <strong>되돌릴 지점</strong>을 만들어. 새 브랜치를 파거나, 지금 상태를 커밋해 두는 거야. 중간 체크포인트를 남겨야 "여기까지는 괜찮았는데 다음은 틀렸다"가 가능해져.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>지난번엔 그냥 작업 폴더에서 바로 돌렸죠…</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>네 번째, 단계마다 <strong>자동 게이트</strong>를 먼저 통과시켜. 테스트, 린트, 타입 체크. 사람이 그걸 다 눈으로 보는 게 아니야. 동료 팀 이야기처럼, 테스트 하나 짜고 통과시키고 멈추는 안쪽 문과, 기능 단위가 끝나면 여는 바깥 문을 나눠 두는 방식이 좋아. 다섯 번째, 사람이 리뷰할 때는 4부처럼 전체 → 파일 → 의심 줄 순서로 봐.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 3</span>
+          <span class="tag-t">AI에게 다시 시키는 5걸음</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="chk"><span class="mk">□</span><strong>① 계획만 먼저</strong> — 파일별 이유·위험·테스트 한 장, 코드는 아직 쓰지 마</li>
+            <li class="chk"><span class="mk">□</span><strong>② 1목적 · 200~400줄 예산</strong> — 범위 밖 파일은 말부터 하기, 넘으면 쪼개기</li>
+            <li class="chk"><span class="mk">□</span><strong>③ 되돌릴 지점</strong> — 새 브랜치·커밋으로 시작, 단계마다 체크포인트</li>
+            <li class="chk"><span class="mk">□</span><strong>④ 자동 게이트 먼저</strong> — 테스트·린트·타입 체크 통과 후에 사람이 읽기</li>
+            <li class="chk"><span class="mk">□</span><strong>⑤ 사람 리뷰 3단계</strong> — 전체 → 파일 → 의심 줄</li>
+          </ul>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 다음에 맡길 일이 있다면 ①~③만 먼저 바꿔 보세요. 오늘 바로 효과가 나는 건 "계획 먼저 받기"와 "되돌릴 지점 만들기"입니다. 이미 큰 diff를 받았다면 3부로 갑니다.</p>
+
+      <h2 class="section" id="part-3">
+        <span class="num">3부</span>
+        <span class="t">이미 파일 10개가 바뀌었을 때 — 되살리는 4단계</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>근데 지금은 이미 파일 10개가 바뀌어 있어요. 지우고 다시 해야 해요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>아까워할 것 없어. 4단계로 차분히 돌려놓자. 첫째, 지금 상태를 커밋해 둬. 메시지는 "AI 생성 변경 원본"이라고만 적어도 돼.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>되돌릴 수 있게 보관하는 거네요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래. 둘째, 파일별로 왜 바꿨는지 한 줄씩 받아. AI한테 "변경한 파일마다 이유와 위험을 표로 한 줄씩 정리해 줘. 요청 범위 밖은 '범위 밖'이라고 표시해"라고 시키는 거야. 그러면 열 개 중에서 세 개는 "요청과 무관" 나오더라고.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>아, 그래서 파일이 이렇게 늘었구나.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>셋째, 범위 밖 파일은 잘라내. <code>git checkout -- 파일명</code>으로 되돌리면 끝이야. 나머지는 다시 돌릴 수도 있어. 넷째, 남은 변경을 1목적 단위로 2~3개 커밋으로 쪼개.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>쪼개 달라고는 어떻게 말해요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>"이 변경을 1목적 커밋으로 나눠 줘. 각 커밋마다 테스트가 통과해야 하고, 커밋 메시지에 바뀐 이유를 한 줄 써 줘." 그러면 중간에 어긋난 게 보여. 실험인데 108개 PR 중 86%가 이렇게 '각 단계가 통과하는 스택'으로 쪼개졌다는 결과도 있어. 큰 PR은 쪼갰을 때 같은 리뷰어가 찾아낸 버그 비율이 63%에서 79%로 올랐고요(세부 수치는 하단 EvalEng 원문 참고).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 4</span>
+          <span class="tag-t">파일 10개, 이렇게 나눈다</span>
+        </div>
+        <div class="slide-body">
+          <div class="tbl slide-tbl">
+            <table>
+              <thead><tr><th></th><th>그대로 둘 것</th><th>쪼갤 것</th><th>되돌릴 것</th></tr></thead>
+              <tbody>
+                <tr><td>판단 기준</td><td>요청 범위 안, 단일 목적</td><td>요청 범위 안인데 목적이 섞임</td><td>요청과 무관·계획에 없던 파일</td></tr>
+                <tr><td>예시</td><td>취소 로직 버그 수정</td><td>리네임 + 버그 수정이 섞인 커밋</td><td>안 쓰는 import 정리, 포맷팅, 설정 변경</td></tr>
+                <tr><td>할 일</td><td>테스트·게이트 확인</td><td>1목적 단위 커밋 2~3개로 분리</td><td><code>git checkout -- 파일명</code></td></tr>
+                <tr><td>남는 것</td><td>의미 있는 리뷰 대상</td><td>리뷰 가능한 크기</td><td>깨끗한 변경 목록</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>파일 10개가 3개 커밋으로 줄면 확실히 눈이 덜 아프겠어요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>사람이 5분 안에 읽을 수 있는 크기로 만들어 주는 게 먼저야.</p>
+          </div>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 오늘이라면 ①기준선 커밋과 ②파일별 이유 한 줄만 해도 리뷰 대화가 달라집니다. 리뷰어 한 명이 혼자 감당해야 하는 팀이라면 ③④까지 꼭 해 두세요.</p>
+
+      <h2 class="section" id="part-4">
+        <span class="num">4부</span>
+        <span class="t">리뷰는 3단계로 — 전체 → 파일 → 의심 줄, AI와 사람의 역할은 나눈다</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>쪼갠 다음에는 뭐부터 봐야 해요? 위에서부터 차례로 읽으면 되나요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그렇게 읽으면 큰 것에서 지쳐. JetBrains랑 같이 한 연구(ESEM 2026)가 LLM이 만든 여러 파일 변경을 리뷰하는 일을 "차이를 읽는 문제"가 아니라 "신뢰를 맞추는 문제"라고 부르더라고. 읽는 순서를 세 단계로 나누는 거야. 먼저 <strong>전체</strong> — 파일 목록과 변경 요약이 요청과 맞는지. 다음 <strong>파일별 분석</strong> — 파일마다 왜 바꿨는지, 위험이 어디인지. 마지막에 <strong>의심 줄</strong>만 직접.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>AI 리뷰 봇이 단 코멘트는요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그건 순서를 바꿔야 해. 먼저 기계가 확실히 잡는 것 — 테스트, 린트, 타입 체크 — 를 자동 게이트로 돌리고. AI 리뷰는 보안·로직 같은 위험한 곳을 짚어 보는 보조로만 쓰는 거야. 지난 논문에서 AI 리뷰를 써도 물량 부담이 줄지 않았다고 했잖아. 최종 판단은 설계와 의도를 아는 사람이 해야 해.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그럼 제가 의심 줄을 다 읽어야 하나요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>모든 줄이 아니라, "이 파일 왜 바꿨지?", "이 설정 왜 바뀌었지?", "이 의존성 왜 추가됐지?"에서 걸리는 줄만 봐. 그리고 요청과 다르면 되돌리기로 결정해. 판단이 안 설 때만 한 줄씩 따라가면 돼.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 5</span>
+          <span class="tag-t">리뷰 3단계 — 어디에 시간을 쓰나</span>
+        </div>
+        <div class="slide-body">
+          <div class="tbl slide-tbl">
+            <table>
+              <thead><tr><th>단계</th><th>보는 것</th><th>맡는 쪽</th></tr></thead>
+              <tbody>
+                <tr><td>1. 전체</td><td>파일 목록·변경 요약·요청과 맞나</td><td>사람(5분)</td></tr>
+                <tr><td>2. 파일별</td><td>왜 바꿨나·위험·의존성</td><td>AI 보조 + 사람</td></tr>
+                <tr><td>3. 의심 줄</td><td>요청 밖 파일·새 의존성·설정 변경</td><td>사람이 직접</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 6</span>
+          <span class="tag-t">리뷰 전 10분 체크리스트</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="chk"><span class="mk">□</span>변경 파일 수가 요청 범위와 맞나</li>
+            <li class="chk"><span class="mk">□</span>리네임·포맷·락파일 같은 기계적 변경과 동작 변경이 섞였나</li>
+            <li class="chk"><span class="mk">□</span>계획에 없던 파일·의존성·설정 변경이 있나</li>
+            <li class="chk"><span class="mk">□</span>테스트가 실패하는 것을 봤나(통과만 봤나)</li>
+            <li class="chk"><span class="mk">□</span>롤백 지점(커밋·브랜치)이 남아 있나</li>
+            <li class="chk"><span class="mk">□</span>의도와 다른 부분은 되돌리기로 정했나</li>
+          </ul>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 리뷰어가 혼자라면 자동 게이트부터, 리뷰어가 여럿이라면 1단계 전체는 담당자 하나가, 2~3단계는 파일을 나눠 맡는 편이 낫습니다.</p>
+
+      <h2 class="section" id="wrap-up">
+        <span class="num">마무리</span>
+        <span class="t">리뷰는 잘 읽는 게 아니라, 리뷰할 수 있게 돌려받는 것</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>정리하면, 지금 상태를 커밋해 두고, 파일별 이유를 받아서, 범위 밖은 잘라내고, 남은 걸 두세 개로 쪼갠 다음, 전체→파일→의심 줄 순서로 본다… 맞죠?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래. 그리고 다음부터는 계획을 먼저 받고, 200~400줄 예산을 걸고, 브랜치부터 따.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>좀 번거롭네요. 그냥 "고쳐 줘" 하면 안 될까요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>하루는 편한데, 그 편함이 리뷰 시간으로 돌아와. 그리고 리뷰를 못 하면, 누구도 그 코드를 이해하지 못한 채 배포되는 거야.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>…그건 무섭네요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>AI한테 맡기는 건 일을 대신 받는 게 아니야. 내가 읽을 수 있는 크기로 돌려받는 거지.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>오늘 퇴근 전에 커밋부터 찍어 둬야겠어요.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sources-head" id="sources">참고한 현장 기록</h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Hao He, Shyam Agarwal, Yegor Denisov-Blanch, Pavel Azaletskiy, Sanmi Koyejo, Bogdan Vasilescu — <em>AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise "2×" Mandate</em> (arXiv:2607.01904v4, 2026-12-01)</span> — <a href="https://arxiv.org/abs/2607.01904" target="_blank" rel="noopener">arxiv.org/abs/2607.01904</a></li>
+        <li><span class="src-name">Kaia Newman, Christian Bird, Jenna Butler, Emerson Murphy-Hill — <em>Level Up! AI-Driven Challenges and Adaptations to Code Review Practices</em> (arXiv:2611.18939v1, 2026-11-13)</span> — <a href="https://arxiv.org/abs/2611.18939" target="_blank" rel="noopener">arxiv.org/abs/2611.18939</a></li>
+        <li><span class="src-name">Faros AI — <em>The Speed Trap: 8 takeaways from our latest AI engineering research</em> (2026-09-18)</span> — <a href="https://www.faros.ai/blog/ai-speed-trap-takeaways" target="_blank" rel="noopener">www.faros.ai/blog/ai-speed-trap-takeaways</a></li>
+        <li><span class="src-name">Destefanis, de Souza Santos, Ortu, Wessel — <em>The Dose Makes the Agent: Therapeutic Index Analysis of AI Coding Contributions</em> (ACM, 2026-04-13)</span> — <a href="https://doi.org/10.1145/3793302.3793600" target="_blank" rel="noopener">doi.org/10.1145/3793302.3793600</a></li>
+        <li><span class="src-name"><em>Trust-Calibrated Code Review: A Participatory Design Study of Review Workflows for LLM-Generated Multi-File Changes</em> (ESEM 2026, JetBrains 협업)</span> — <a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol394-esem2026/LIPIcs.ESEM.2026.89/LIPIcs.ESEM.2026.89.pdf" target="_blank" rel="noopener">drops.dagstuhl.de</a></li>
+        <li><span class="src-name">EvalEng — <em>Make the PR reviewable: splitting, reordering and walkthroughs, tested</em> (AI Code Review, Measured, Ep. 7, 2026-11-10)</span> — <a href="https://evaleng.com/learn/code-review/07-make-the-pr-reviewable/" target="_blank" rel="noopener">evaleng.com</a></li>
+        <li><span class="src-name">Thoughtworks — <em>How to implement effective review gates for AI-assisted development</em> (2026-04-21)</span> — <a href="https://www.thoughtworks.com/insights/blog/generative-ai/how-to-implement-effective-review-gates-for-ai-assisted-development" target="_blank" rel="noopener">www.thoughtworks.com</a></li>
+        <li><span class="src-name">Google Engineering Practices — <em>Small CLs</em></span> — <a href="https://google.github.io/eng-practices/review/developer/small-cls.html" target="_blank" rel="noopener">google.github.io</a></li>
+        <li><span class="src-name">Ram, Sawant, Castelluccio, Bacchelli — <em>What makes a code change easier to review: an empirical investigation on code change reviewability</em> (FSE 2018)</span> — <a href="https://doi.org/10.1145/3236024.3236080" target="_blank" rel="noopener">doi.org/10.1145/3236024.3236080</a></li>
+      </ul>
+
+      <p class="article-end">읽어 주셔서 고맙습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-23-insight/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">토크나이저는 왜 막혔나 — '일단 엄격하게' 안전장치가 남기는 청구서</span>
+        <span class="post-nav-date">2026.12.23 (수)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <img id="lb-img" src="" alt="">
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 1</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var coverSrc = "assets/01_cover.png";
+  var coverAlt = "표지 — AI가 파일 10개를 한꺼번에 고쳐 놨어요, 리뷰 전에 되돌릴 지점부터 만드는 법";
+
+  function open() {
+    lbImg.src = coverSrc;
+    lbImg.alt = coverAlt;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open();
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
+</body>
+</html>
