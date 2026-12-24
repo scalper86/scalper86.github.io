@@ -16,8 +16,9 @@ max_concurrency = 16
 # 403(봇 차단)·429(요청 제한)는 깨진 링크로 보지 않는다.
 accept = [200, 203, 204, 206, 301, 302, 303, 304, 307, 308, 403, 429]
 
-# 사람이 클릭하면 열리지만 자동 요청을 항상 차단하는 도메인 — 검사에서 뺀다.
+# 사람이 클릭하면 열리지만 자동 요청을 항상 차단하는 도메인 + 배포 전 자기 canonical URL 경합 방지.
 exclude = [
+  "https://scalper86\\.github\\.io/.*",
   "https://x\\.com/.*",
   "https://twitter\\.com/.*",
   "https://www\\.instagram\\.com/.*",
