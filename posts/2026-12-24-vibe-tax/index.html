@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.24] 오후 AI 인사이트 — 요즘 개발은 이렇게 한다 | 정리함</title>
+<meta name="description" content="비개발자도 AI와 함께 업무 시스템을 직접 만듭니다. 화면은 주말 이틀이면 나오지만 나머지 90%는 권한·데이터 구조·배포·실패 처리·테스트에서 청구됩니다. 바이브 택스와 국내 수습 시장(크몽 5~49만 원), 3단계 견적과 인계 기준까지 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-24-vibe-tax/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.24] 오후 AI 인사이트 — 요즘 개발은 이렇게 한다">
+<meta property="og:description" content="비개발자도 시스템 구축이 된다 — 화면 10% 뒤에 오는 운영 90%, 바이브 택스와 크몽 5~49만 원">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-24-vibe-tax/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-24-vibe-tax/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-24T16:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.24] 오후 AI 인사이트 — 요즘 개발은 이렇게 한다">
+<meta name="twitter:description" content="비개발자도 시스템 구축이 된다 — 화면 10% 뒤에 오는 운영 90%, 바이브 택스와 크몽 5~49만 원">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-24-vibe-tax/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.24] 오후 AI 인사이트 — 요즘 개발은 이렇게 한다 — 비개발자도 시스템 구축이 된다, 바이브 택스와 국내 수습 시장(크몽 5~49만 원)</h1>
+
+    <div class="post-meta">
+      <span>2026.12.24 (목) 오후 AI 인사이트</span>
+      <span class="sep">·</span>
+      <span>바이브 택스 · 수습 시장</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 17분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI인사이트</span>
+        <span class="tag">#바이브코딩</span>
+        <span class="tag">#바이브택스</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="요즘 개발은 이렇게 한다, 비개발자도 시스템 구축이 된다 — 화면 10%와 운영 90%를 대비하고 바이브 택스, 크몽 5~49만 원을 1+5칸 스트립으로 보여 준 오후 AI 인사이트 표지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>요즘은 기획자나 사무직도 AI와 함께 자기 업무 시스템을 직접 만듭니다. 주말 이틀이면 화면은 나와요. 접수하고, 목록에 띄우고, 합계가 맞아떨어지는 장면까지요. 비개발자도 시스템 구축이 되는 시대인 건 분명합니다.</p>
+
+      <p>그 화면 10초에 없는 것이 있습니다. 다른 사람이 로그인하면 내 자료가 보이는지, 결제가 중간에 끊기면 돈이 어디에 남는지, 새벽에 오류가 나면 누가 깨어나 무엇을 확인하는지. 화면이 차지하는 몫이 10%라면, 나머지 90%는 "안 터지게 오래 굴리고, 터졌을 때 책임지는" 일입니다.</p>
+
+      <p>그 90%는 시간이 지나 빚처럼 돌아옵니다. JunAI가 크몽 발표(2026년 9월 30일)를 인용한 정리 글에 따르면, 바이브코딩으로 만든 서비스를 이어서 개발해 달라는 문의가 올해 2분기에 전분기 대비 약 <strong>200%</strong>, 지난해 4분기와 비교하면 반년 만에 약 <strong>550%</strong> 늘었습니다. 막힌 곳은 배포·출시가 가장 많았고, 그다음이 DB·데이터 구조, 버그 수정·안정화 순이었다고 해요.</p>
+
+      <p>이렇게 나중에 치르는 추가 비용을 <strong>바이브 택스(Vibe Tax)</strong> 라고 부릅니다. 빠르게 만든 속도만큼 보안 패치, 리팩터링, 테스트, 문서화로 세금이 붙는다는 뜻이에요.</p>
+
+      <p>그 세금이 국내에서 얼마에 팔리고 있는지, 크몽에 실제로 올라온 상품부터 보겠습니다. 바이브코딩이 나쁘다는 얘기를 하려는 건 아닙니다. 같은 도구로도 나중에 세금을 적게 내는 팀과 많이 내는 팀이 어디서 갈리는지가 오늘의 질문이에요.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 화면 10%와 운영 90% — 화면 뒤에 남는 다섯 칸</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_operation90.png" alt="화면은 10%, 나머지 90%는 운영에서 청구된다 — 접근 권한, 데이터 구조, 배포와 운영, 실패 처리, 테스트와 문서 다섯 칸과 200개 앱 감사 91% 취약점을 정리한 오후 AI 인사이트 카드 1" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>ERP 값의 대부분은 화면이 아니라 운영에서 나옵니다. AI와 함께 만든 화면은 가장 눈에 잘 보이는 10%이고, 나머지 90%는 다섯 칸으로 나눠 볼 수 있습니다.</p>
+
+      <p><strong>접근 권한.</strong> 로그인 화면이 뜨면 다 된 것 같지만, 화면에서 숨긴 관리자 버튼은 주소를 직접 치면 다시 열릴 수 있습니다. "내 주문만 보기" 같은 기능도 주문 표에 '누가 주문했는지' 칸이 있고, 행마다 "이 사람만"이라는 열람 규칙이 걸려 있어야 동작합니다. 현관 잠금장치만 달고 각 사무실 문은 열어 둔 건물이 되는 거죠.</p>
+
+      <p><strong>데이터 구조.</strong> 시작할 때 만든 표 한 장이 나중에 될 수 있는 것과 안 되는 것을 정합니다. 반쯤 돌아가는 앱이 가장 자주 막히는 곳도 여기입니다. 크몽에 들어온 문의가 배포 다음으로 DB·데이터 구조에서 많이 멈춘 것도 같은 맥락으로 읽힙니다.</p>
+
+      <p><strong>배포와 운영.</strong> 내 PC에서는 되는데 인터넷에 올리면 하얀 화면이 뜹니다. 환경변수, 도메인, HTTPS, 에러 알림, 백업과 복구 절차가 여기 들어갑니다. 크몽 상품 설명마다 "로컬에서는 되는데 배포하면 하얀 화면이 뜬다"는 증상이 단골로 적혀 있는 게 그 방증이죠.</p>
+
+      <p><strong>실패 처리.</strong> 정상 흐름은 AI도 잘 짭니다. 문제는 결제가 중간에 끊겼을 때, 외부 서비스 호출이 한 번 실패했을 때입니다. 다시 시도하는지, 같은 일을 두 번 처리하지 않는지, 실패를 로그로 남기는지. 평소에는 보이지 않다가 손님이 몰리는 날에 터집니다.</p>
+
+      <p><strong>테스트와 문서.</strong> 무엇을 바꿨는지 기록이 없으면 다음에 기능 하나를 붙이려다 방금 고친 부분이 되돌아갑니다. 새로 온 사람이 아무것도 묻지 않고 하루 안에 띄우고 되돌릴 수 있는지가 마지막 칸입니다.</p>
+
+      <p>이 다섯 칸이 얼마나 자주 비는지 보여 주는 자료가 있습니다. IOV Labs가 2026년 7월 공개한 소규모 실험(코드 40개 규모)에서는 같은 모델에 "빠르게만 짜 달라"고 요청했을 때 취약점이 있는 코드가 20%에서 50%로 늘었습니다. Claude는 10%에서 40%로, GPT는 30%에서 60%로요. 표본이 작아 일반화하기는 이르지만, '빠르게'라는 지시 하나가 안전을 깎는다는 방향은 다른 자료와 같습니다.</p>
+
+      <p>Brainy Neurals가 소개한 2026년 6월 감사는 규모가 더 큽니다. 배포된 바이브코딩 앱 200개를 열어 보니 91%에서 최소 한 개의 취약점이 나왔고, 1,186건 가운데 65.8%가 치명적(Critical)이거나 높음(High) 등급이었다고 합니다. 자주 나오는 유형은 남의 자료를 열 수 있는 권한 구멍, 화면에 그대로 노출된 키, 검증 없는 입력값이었어요.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>다섯 칸</th><th>화면에서 보이는 것</th><th>운영에 들어가면 청구되는 것</th></tr></thead>
+          <tbody>
+            <tr><td>접근 권한</td><td>로그인 화면이 뜬다</td><td>다른 사람 자료를 열 수 있는지, 행마다 열람 규칙</td></tr>
+            <tr><td>데이터 구조</td><td>표가 정리돼 보인다</td><td>'누가, 언제' 칸이 빠져 생기는 재작업과 이관 비용</td></tr>
+            <tr><td>배포·운영</td><td>주소에서 잘 열린다</td><td>환경변수, HTTPS, 알림, 백업과 복구 절차</td></tr>
+            <tr><td>실패 처리</td><td>정상 흐름만 지나간다</td><td>결제가 끊기거나 호출이 실패할 때의 재시도와 기록</td></tr>
+            <tr><td>테스트·문서</td><td>"다 됐습니다"</td><td>새로 온 사람이 하루 안에 띄우고 되돌릴 수 있는지</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 의뢰하는 쪽이라면 화면이 아니라 이 다섯 칸이 문서로 있는지부터 보세요. 수습을 맡는 쪽이라면 견적 전에 이 다섯 칸을 먼저 물어보면 상담이 짧아지고 견적이 정확해집니다.</p>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② "고쳐 주세요"가 가장 어려운 이유 — 비개발자 바이브코딩 코드는 레거시보다 읽기 어렵다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_cleanup_roles.png" alt="고쳐 주세요가 가장 어렵다 — 레거시보다 읽기 어려운 비개발자 바이브코딩 코드, 고칠지 다시 짤지 판단, Vibe Coding Cleanup Specialist와 Rescue AI Engineer 직함을 정리한 오후 AI 인사이트 카드 2" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>남이 손으로 짠 오래된 코드(레거시)는 낡았어도 "왜 이렇게 짰는지"를 짐작할 단서가 남아 있습니다. 한 사람이 몇 년간 같은 규칙으로 쌓았으니까요.</p>
+
+      <p>비개발자가 바이브코딩으로 만든 코드는 다릅니다. 대화할 때마다 AI가 변수 이름, 폴더 구조, 에러 처리 방식, DB 칸 이름을 새로 정합니다. 설계도 개발표준도 그날그날 달라요. 같은 기능을 세 군데에 서로 다른 방식으로 만들어 두는 일도 흔합니다. 나중에 그 기능 하나를 바꾸려면 세 군데를 각자 다른 방식으로 손봐야 하죠.</p>
+
+      <p>요즘IT에서 바이브 코딩 청소를 25개 프로젝트에서 해 봤다는 개발자 '스벨트전도사'가 꼽은 전형적인 증상이 그대로입니다. "대시보드 만들어 줘"라고 하면 화면에 값이 그대로 박힌 껍데기가 나옵니다. 가짜 데이터를 서버(api)와 화면(page)로 나눠 만들어 두면 나중에 서버 쪽만 실제 데이터로 바꾸면 되는데, 값이 화면에 박혀 있으면 연동할 때 손댈 곳이 훨씬 많아져요. Next.js에서 상태를 다루는 방식이나 배포 플랫폼과의 호환 같은 기본 규칙도 자주 빠집니다. 코드가 커지면 AI가 지침 파일을 잊고 평균적인 옛 코드를 따라가기 시작하고요.</p>
+
+      <p>JunAI는 의뢰인이 넘기기 전에 챙겨야 할 준비물로 'AI 작업 기록'을 꼽습니다. 어느 도구로 만들었는지, 규칙 파일이 있었는지, 막혔을 때 AI에게 무엇을 시켰는지입니다. 특히 "에러가 사라지게 해 줘"라고 시켜서 사라진 에러 목록을 남기라고 합니다. 겉으로는 조용해졌지만 원인은 그대로 남은 문제의 지도가 되기 때문이죠.</p>
+
+      <p>그래서 수습을 맡은 개발자가 가장 먼저 하는 판단은 "고칠 수 있나"가 아니라 <strong>"고칠지, 다시 짤지"</strong> 입니다. 테이블 설계가 꼬였거나 로그인 확인을 화면 코드에만 걸어 둔 앱은 땜질보다 새로 쌓는 편이 더 싸고 안전할 때가 많아요.</p>
+
+      <p>해외에는 이 일에 이름이 벌써 붙었습니다.</p>
+
+      <ul class="plain">
+        <li><strong>Vibe Coding Cleanup Specialist</strong> — 가장 흔히 쓰는 이름입니다. AI가 만든 프로토타입을 운영 가능한 시스템으로 정리하는 일이에요. 중복·죽은 코드 정리, 팀 규칙에 맞춘 이름과 스타일, 임시로 때운 API와 데이터 접근 계층 보강, 로그·모니터링, 테스트, 비대해진 파일을 모듈로 나누기가 여기 들어갑니다.</li>
+        <li><strong>Vibe Code Fixer</strong> — 외주 플랫폼에서 많이 쓰는 이름입니다.</li>
+        <li><strong>Rescue AI Engineer</strong> — 책임의 범위가 더 넓은 쪽입니다. 심각도 순으로 정리한 감사 보고서, 모듈별로 유지할지 다시 짤지 판정한 문서, 운영 준비를 위한 하드닝(보안·권한·백업·스테이징 분리), 그리고 인수인계 문서. 이 네 가지를 글로 남겨야 일이 끝난다고 정의합니다.</li>
+        <li><strong>Production Readiness Engineer</strong>, <strong>AI Code Refactoring Engineer</strong> — 채용공고에 붙는 점잖은 이름들입니다.</li>
+      </ul>
+
+      <p>Fonzi의 정리 글은 이 간판을 냉정하게 봅니다. 새로운 직업이라기보다 시니어 엔지니어링 안의 한 특화이고, 몇 년 안에 기존 시니어·스태프 직함으로 다시 흡수될 가능성이 크다는 거예요. 간판이 사라져도 실력은 남는다는 쪽입니다. Brainy Neurals는 이 일을 <strong>버스 팩터를 0에서 2로 올리는 일</strong>이라고 설명합니다. 버스 팩터는 핵심 한 명이 빠졌을 때 일이 멈추는 정도인데, 채팅으로 만든 앱은 '무엇을 해야 하는지'는 알아도 '어떻게 하는지' 설명할 사람이 없이 출발하기 때문이죠.</p>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 국내 수습 시장은 이미 열렸다 — 크몽에 찍힌 실제 단가 5만~49만 원</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_kmong_price.png" alt="국내 수습 시장은 이미 열렸다 — 크몽에 찍힌 단가 5만~49만 원, 틱랩스·먹고코딩하고기도하라·자비스오토랩 상품 가격대와 문의 +200%/+550%를 정리한 오후 AI 인사이트 카드 3" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>시장이 열렸는지는 가격표가 먼저 말해 줍니다. 상품 설명 첫 줄부터 "AI에게 다시 고쳐 달라고 할수록 다른 곳이 깨진다면", "AI가 전체 코드를 다시 짜버려서 오히려 더 망가진 경험" 같은 문장이 나옵니다. 이제는 수리 공방을 내건 사람들이 따로 있을 정도입니다. 2026년 12월 24일 크몽에서 직접 확인한 바이브코딩 수습 상품 세 개를 나란히 놓으면 이렇습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>틱랩스 (gig 817022)</th><th>먹고코딩하고기도하라 (gig 885722)</th><th>자비스오토랩 (gig 961939)</th></tr></thead>
+          <tbody>
+            <tr><td>가장 싼 상품</td><td>49,000원 · 간단 오류 1건 (2일)</td><td>79,000원 · 재현되는 오류 최대 3건 (3일)</td><td>79,000원 · 300줄 이하 스크립트 버그 + 키 분리 (2일)</td></tr>
+            <tr><td>중간 상품</td><td>99,000원 · 코드 분석이 필요한 단일 오류 (3일), 189,000원 · 기능 수정·추가 (5일)</td><td>290,000원 · 배포·안정화, 오류 최대 10건, 키 노출·DB 접근 규칙 점검 (7일)</td><td>190,000원 · 1,000줄 이하 구조 리팩토링 + 재시도·알림 + 토큰 절감 (4일)</td></tr>
+            <tr><td>가장 큰 상품</td><td>프로젝트별 별도 견적</td><td>490,000원 · 월 유지보수 30일, 수정 최대 12건(건당 2시간)</td><td>390,000원 · 파이프라인 안정화 + 트랜잭션 가드레일 + 감사 리포트 (7일)</td></tr>
+            <tr><td>따로 파는 진단</td><td>프로젝트 진단(상태에 따라 별도 비용)</td><td>범위 확인 후 맞는 패키지 안내</td><td>9,000원 진단·견적 설계서</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>표를 가로로 읽으면 세 업체의 가격대가 거의 같습니다. 입구가 5~8만 원, 안정화·리팩토링이 19~29만 원, 큰 묶음이나 월 유지보수가 39~49만 원. 앞서 말한 '크몽 5~49만 원'이 바로 이 세 상품의 실제 가격대입니다.</p>
+
+      <p>결과물을 문서로 남긴다는 점도 셋 다 명시해 두었습니다. 수정 기록 문서화, 소스 코드, 코드 구조 주석, (자비스오토랩은) 변경 내역 Diff와 보안·예외처리 체크 결과서, 재발 방지 매뉴얼까지요. 먹고코딩하고기도하라는 "비밀번호는 받지 않는다, 저장소 협업자 초대로 권한을 받고 끝나면 지운다"는 원칙을 상품 설명에 적어 두었습니다.</p>
+
+      <p>냉정하게 볼 대목도 있습니다. 세 상품 모두 "진단은 요청하신 문제 중심이라 전체 코드 감사가 아니다", "구조 변경이 필요하면 별도 견적", "범위가 넘으면 먼저 안내하고 동의할 때만 진행"이라고 적어 두었어요. 49,000원은 전체 수습의 값이 아니라, 진단과 상담을 거쳐 본 작업으로 들어가는 입구 요금에 가깝습니다. 상담, 재현, 문서화에 들어가는 시간을 넣으면 5만 원짜리 단건 수정의 실제 시급은 크게 떨어집니다. 오픈마켓에서 서로 가격을 보며 내려간 결과로 읽힙니다. 한 상품은 총 거래 8건·만족도 100%로 표시돼 있고 두 곳은 거래 건수가 보이지 않았습니다. 수요가 확인되기 시작했지만 아직 막 커진 시장이라는 얘기예요.</p>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ '수리'가 아니라 '진단 → 부분 보완 → 재구축·인계' — 단가를 지키는 쪼개기</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_handoff.png" alt="수리는 한 줄씩이 아니라 진단·부분 보완·재구축·인계 — 3단계 견적 구조, AI 분석과 가드레일, 25개 청소 12시간→30분~2시간, Wonkyung Lee 25만 줄 ERP의 171→24개와 하루 인수인계 시험을 정리한 오후 AI 인사이트 카드 4" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>만드는 건 1번, 유지보수는 몇 년입니다. AI가 처음 만드는 값을 확 낮췄더니, 고치고 버티는 값이 그만큼 도드라졌습니다. 그런데 '고치는 일'을 한 줄씩 고쳐 주는 심부름으로 팔면 단가를 받기 어렵습니다. 고객은 "고쳐만 달라"며 깎으려 들고, 실제로는 새로 짜는 것보다 오래 걸리는 경우도 많아요.</p>
+
+      <p>JunAI가 국내 크몽 데이터를 정리하며 제안한 견적 구조는 세 단계입니다. <strong>1단계 진단</strong>은 코드 검수, 구조·보안 점검까지 해서 문제 목록과 우선순위, 그리고 "고칠지 다시 짤지" 의견서를 냅니다. <strong>2단계 부분 보완</strong>은 배포 설정, 특정 버그, 기능 하나처럼 증상이 분명한 부분을 변경 내역(PR)과 완료 기준 통과 확인까지 맡습니다. <strong>3단계 재개발</strong>은 전체나 핵심 모듈을 다시 만드는 경우로, 새 설계 문서와 이전 데이터 이전 계획까지 받습니다.</p>
+
+      <p>핵심은 1단계를 별도 계약으로 떼는 것입니다. 진단서가 손에 있으면 2단계 견적을 다른 개발자에게도 받아 비교할 수 있거든요. 진단을 맡기기 전에 정리해 둘 것도 있습니다. JunAI에 따르면 개발자가 남이 만든 코드를 받고 첫 30분에 묻는 것은 다섯 가지입니다. 코드는 어디 있나(저장소), 무엇에 연결돼 있나(키 목록과 계정 지도), 어디에 올라가 있나(배포 위치), 뭐가 문제인가(재현 순서와 기대한 결과, 실제 결과), 그리고 이걸 어떻게 만들었나(AI 작업 기록)입니다. 이 다섯 줄을 미리 적어 두면 상담이 짧아지고 견적도 정확해집니다. JunAI는 크몽 데이터에서도 처음부터 다시 만들어 달라는 요청보다 기존 코드 검수·컨설팅과 일부 보완이 가장 많았다고 짚었습니다. 의뢰인은 아이디어를 넘기는 게 아니라 반쯤 돌아가는 앱을 넘긴다는 뜻이고, 개발자도 열어 보기 전에는 무엇이 묻혀 있는지 모르니 견적에 여유분이 붙기 쉽습니다. 그래서 먼저 들여다본 뒤에 정하자는 의뢰가 많아진 겁니다.</p>
+
+      <p>"새로 짜는 게 빠릅니다"라는 말을 들었을 때의 판별법도 간단합니다. 이유를 글로 달라고 하세요. "DB 구조 때문입니다"가 아니라 "주문 테이블에 사용자 ID가 없어서 권한 정책을 걸 수 없습니다" 수준으로 적어 오면 믿을 만합니다. 시험 삼아 싸게 다시 짜는 걸 권하는 경우도 있으니, 이유를 보고 판단하면 됩니다.</p>
+
+      <p>요즘 수습은 사람이 코드를 한 줄씩 해독하는 방식이 아닙니다. <strong>AI에게 분석시키고, 체크리스트·린터·테스트라는 가드레일 안에서 다시 정리하고 재구축하게 하는 쪽</strong>입니다. 요즘IT 사례가 그랬어요. 이 개발자는 25개 프로젝트의 코드를 직접 고치지 않았습니다. 폴더마다 <code>.ai.md</code> 지침서를 두고, AI가 자주 어기는 규칙을 자동 검사(ESLint 커스텀 룰 15개 넘게)로 옮겼습니다. 반복해서 지적하던 실수는 "리팩토링 스킬"로 묶어 에이전트가 스스로 돌게 했고요.</p>
+
+      <p>숫자도 앞뒤가 있습니다. 처음 손으로 리팩토링할 때는 12시간이 걸렸는데, 지금은 스킬을 돌리면 30분에서 2시간이면 끝납니다. 프로젝트당 도움 요청이 한 번만 들어온다고 합니다. 다만 사람이 놓은 건 두 가지였어요. 무엇이 정상 업무 동작인지 판정하는 것, 그리고 이 코드의 품질을 보고 다시 요청할지 결정하는 것. 이 개발자는 자기가 청소한 일본어 서비스의 정확한 기능은 잘 모른다고 솔직히 적었습니다. 그런데도 청소가 됐다는 게, 읽고 고치는 일을 AI가 대신하는 시대의 특징이죠.</p>
+
+      <p>비개발자가 만든 코드가 다시 유지보수 가능해진 사례도 있습니다. 인사 업무 ERP를 에이전트와 함께 만들어 온 비개발자 Wonkyung Lee가 약 25만 줄, 19개 업무 영역으로 커진 시스템을 모듈로 나눈 기록입니다. 클로드가 설계안을 만들면 코덱스에게 적대적으로 검토를 맡기고, 구조를 조사하고 코드를 옮기는 건 에이전트가 했어요. 성과는 숫자 하나로 보입니다. 발령 영역을 참조하던 파일이 171개에서 24개로 줄었습니다. 다른 영역의 기능을 부를 때는 정해진 진입점을 거치게 하고, 돌고 도는 의존은 검사에서 잡게 했습니다.</p>
+
+      <p>수습의 끝은 "이제 됐습니다"가 아니라 인계입니다. 기준을 하나 들자면 Brainy Neurals의 <strong>하루 인수인계 시험</strong>이 유용합니다. 이 코드를 한 번도 본 적 없는 엔지니어가 아무것도 묻지 않고 하루 안에 복제하고, 로컬에서 돌리고, 스테이징에 배포하고, 다시 되돌리기까지 해내면 끝난 것으로 봅니다. 인수인계 문서에는 실행 절차, 구조도, 결정 기록, 계정 목록, AI가 지킬 규칙 파일이 들어갑니다. 의뢰하는 쪽이라면 이걸 계약의 완료 조건으로 적어 볼 수 있어요.</p>
+
+      <p>열쇠도 함께 정리해야 합니다. JunAI는 계약 전에는 키 값을 하나도 넘기지 말고(목록과 증상만), 계약 중에는 개발용 프로젝트와 샘플 데이터, 환경변수의 비밀 값으로 따로 주고, 끝나면 협업자에서 빼고 키를 새로 발급해 교체하라고 정리합니다. 새 키를 발급해 반영하고 재배포로 확인한 다음에 옛 키를 폐기하는 순서까지요. 키는 한 번 새면 몇 년을 살아남는 물건이라, "믿느냐"의 문제가 아니라 "계약이 끝난 뒤에도 살아 있느냐"의 문제입니다.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 의뢰하는 쪽은 1단계 진단서를 먼저 받고 견적을 비교한다 · 완료 기준과 인수인계 문서를 계약에 넣는다 · 계정은 내 명의, 키는 새로 발급해 교체한다. 맡는 쪽은 진단 → 부분 보완 → 재구축·인계로 쪼개고, 판정과 업무 기준은 사람이 쥔다.
+      </div>
+
+      <h2 class="section" id="section-5">
+        <span class="t">⑤ 반대쪽도 있다 — 바이브코딩이 실제로 해낸 것과, 이 숫자를 읽을 때의 한계</span>
+      </h2>
+
+      <p>이 글이 "바이브코딩은 위험하다"로만 읽히면 반쪽입니다. 같은 자료들이 바이브코딩이 해낸 것도 분명히 말합니다.</p>
+
+      <p>요즘IT 글에 따르면, 기획서를 완벽하게 갖추지 않아도 직접 만들어 보고 다듬을 수 있게 됐습니다. 팀을 꾸리는 순서도 바뀝니다. 아이디어를 먼저 구체화해 확신이 생기면 개발자를 영입하고, 수익이 난 뒤에 고도화해도 됩니다. 글쓴이는 자기가 청소한 프로덕트들이 바이브코딩이 없었다면 세상에 나오지 못했을 것이라고 적었습니다. 개발자가 중간에 조금만 개입해도 훨씬 빨라지고, 한 개발자가 하루에 세 프로젝트를 맡을 수도 있다고요.</p>
+
+      <p>Wonkyung Lee의 ERP 사례도 25만 줄 코드가 기준과 경계를 갖추게 된 쪽입니다. 다만 그 글은 못 잰 것도 같이 적었습니다. 병렬로 돌던 에이전트들이 같은 이름의 함수를 중복으로 만들었고, 공개 진입점을 정리하다 서버용 암호 코드가 화면으로 따라 들어가 번들이 커지는 후속 수정도 있었습니다. 앞으로 작은 기능 하나에도 진입점·연결 규칙·시험·지침을 함께 고쳐야 해서 수정 비용이 늘 수 있다고 봤어요. 개발 시간, 장애, 토큰 사용량이 얼마나 줄었는지는 측정하지 않았습니다. 시험이 통과한 상태에서도 취소된 발령을 잘못 읽거나 여러 줄로 나뉜 휴가 사용량을 잘못 계산한 문제가 리뷰에서 나왔다고 하니, 구조 검사 통과 보고와 업무에 맞게 구현됐다는 보고는 나눠서 들어야 합니다.</p>
+
+      <p>그래서 읽는 법은 이렇습니다. 비개발자 바이브코딩이 안 되는 게 아니라, 정리하는 데 들인 지침과 비용이 결과를 갈랐습니다.</p>
+
+      <h3 class="sub"><span class="t">이 숫자를 읽을 때 조심할 것</span></h3>
+
+      <ul class="plain">
+        <li>크몽 가격은 2026년 12월 24일에 확인한 상품 세 개의 표시 가격입니다. 오픈마켓이라 자주 바뀌고, 판매자마다 품질과 규모 차이가 큽니다. 결제 전 상담에서 범위를 확인하는 게 전제입니다.</li>
+        <li>200%와 550%는 문의 증가율입니다. 실제 거래 금액이나 매출을 말해 주지는 않습니다. JunAI가 크몽 발표(2026-09-30)를 인용한 값이고, 크몽 원문은 직접 열어 확인하지 않았습니다.</li>
+        <li>91%와 65.8%는 Brainy Neurals가 소개한 200개 앱 감사 결과입니다. 원 감사 보고서의 조건(앱 선정 기준, 검사 도구, 기간)까지 확인한 값은 아닙니다. 20%에서 50%로는 코드 40개 규모의 작은 실험입니다. "AI 코드는 다 취약하다"로 넘겨 읽으면 안 됩니다.</li>
+        <li>12시간에서 2시간은 한 개발자가 25개 프로젝트를 청소하며 쌓은 자기 지침·린터·스킬 위에서 나온 숫자입니다. 같은 스킬을 다른 사람이 써도 같은 시간이 나오지는 않습니다.</li>
+        <li>"Vibe Coding Cleanup Specialist"가 몇 년 안에 기존 시니어·스태프 직함으로 흡수될 거라는 건 Fonzi의 전망입니다. 직함보다 그 일이 요구하는 능력으로 읽어야 합니다.</li>
+        <li>이 글의 "90%"는 정확한 측정값이 아니라, 화면에 보이지 않는 일이 대부분이라는 뜻의 비유입니다.</li>
+      </ul>
+
+      <h2 class="section" id="section-6">
+        <span class="t">⑥ 그래서 내 상황엔 뭘 고르나 — 의뢰인·개발자·관리자용 선택 기준</span>
+      </h2>
+
+      <p><strong>이미 고객이나 돈이 붙은 앱을 굴리는 비개발 창업자·실무자.</strong> 49,000원 단건 수리부터 시작하지 마세요. 1단계 진단을 먼저 받는 게 싸게 먹힙니다. 자비스오토랩처럼 9,000원짜리 사전 진단서를 파는 곳도 있어요. 문제 목록과 우선순위, 고칠지 다시 짤지에 대한 의견서를 문서로 받으면, 같은 문서를 들고 다른 개발자에게 2단계 견적을 물어 비교할 수 있습니다. 계약에는 완료 기준, 하자 보수 기간, 소스와 계정 소유권, 인수인계 문서를 넣으세요. 외주 뒤에 AI에게 기능을 붙이게 할 때는 개발자가 고친 부분을 AI가 원래대로 되돌려 놓는 일이 흔하니, 메인에 바로 올리지 말고 변경을 묶음 단위로 받아 확인하고, 바꾼 구조와 손대면 안 되는 곳을 지침 파일에 옮겨 두면 좋습니다.</p>
+
+      <p><strong>이 수습 일로 밥을 벌고 싶은 개발자.</strong> 5만 원 단건 수리 경쟁에 들어가면 상담·재현·문서화 시간을 빼고 남는 게 거의 없습니다. 진단(문제 목록·우선순위·판정) → 부분 보완(변경 내역과 완료 기준) → 재구축·인계(새 설계, 데이터 이전 계획, 인수인계 문서)로 쪼개세요. 일하는 방식은 손으로 해독하기보다 체크리스트·린터·테스트를 가드레일로 두고 AI가 분석하고 고치게 하되, "무엇이 정상 동작인지"와 최종 판정은 사람이 쥐는 쪽이 지금까지는 더 빨랐습니다. 간판은 몇 년 뒤 바뀌어도, 남이든 AI든 망쳐 놓은 코드를 진단해서 운영 가능한 물건으로 만드는 실력은 남습니다.</p>
+
+      <p><strong>비개발 관리자.</strong> 팀 옆에서 누군가 AI로 만든 업무 도구에 기대고 있다면 세 가지를 물어보세요. 계정과 결제 수단이 회사 명의인가. 그 코드가 무엇을 하는지 설명할 수 있는 사람이 둘 이상인가. 배포·복구·키 교체 절차가 문서로 있는가. 하나라도 "아니요"라면, 그 도구를 만든 사람이 오래 자리를 비우는 날이 첫 장애 날짜가 됩니다.</p>
+
+      <p><strong>오늘 하나만 바꾼다면.</strong> 지금 쓰는 앱의 비밀 키 목록을 한 장 적어 보세요. 어느 서비스 키인지, 어디에 쓰는지, 나 말고 누가 아는지. 대답할 수 없다면 다음 할 일은 기능 추가가 아니라 그 목록 정리입니다.</p>
+
+      <p>우리 팀이 쓰는 도구 가운데, 만든 사람 말고 설명할 수 있는 사람이 또 있나요?</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">JunAI — <em>바이브코딩 앱 후속 개발 외주, 넘기기 전 준비물</em> (크몽 2026-09-30 공개 수치 인용, 3단계 견적, 키 관리)</span> — <a href="https://junai.ai/blog/vibe-coding-outsource-handoff-2026/" target="_blank" rel="noopener">junai.ai</a></li>
+        <li><span class="src-name">크몽 — 틱랩스, <em>바이브코딩으로 만든 웹 또는 SaaS 수정 및 유지보수</em> (2026-12-24 확인)</span> — <a href="https://kmong.com/gig/817022" target="_blank" rel="noopener">kmong.com/gig/817022</a></li>
+        <li><span class="src-name">크몽 — 먹고코딩하고기도하라, <em>바이브코딩 오류 수정 AI로 만든 웹 고쳐 드립니다</em> (2026-12-24 확인)</span> — <a href="https://kmong.com/gig/885722" target="_blank" rel="noopener">kmong.com/gig/885722</a></li>
+        <li><span class="src-name">크몽 — 자비스오토랩, <em>AI 바이브코딩 오류 수습 및 보안 패치 비용 최적화</em> (2026-12-24 확인)</span> — <a href="https://kmong.com/gig/961939" target="_blank" rel="noopener">kmong.com/gig/961939</a></li>
+        <li><span class="src-name">요즘IT, 스벨트전도사 — <em>개발자가 바이브 코딩 청소하며 느낀 것들</em> (2026-01-29)</span> — <a href="https://yozm.wishket.com/magazine/detail/3576/" target="_blank" rel="noopener">yozm.wishket.com/magazine/detail/3576/</a></li>
+        <li><span class="src-name">Wonkyung Lee — <em>바이브코딩으로 만든 ERP 시스템 리팩토링 하기</em> (2026-09-08)</span> — <a href="https://wonkyunglee.kr/posts/friends-erp-modularization" target="_blank" rel="noopener">wonkyunglee.kr</a></li>
+        <li><span class="src-name">Fonzi AI, Samara Garcia — <em>Vibe Coding Cleanup Specialist: Inside the Specialization Rescuing AI Codebases</em> (2026-08-29)</span> — <a href="https://fonzi.ai/blog/vibe-code-cleanup" target="_blank" rel="noopener">fonzi.ai/blog/vibe-code-cleanup</a></li>
+        <li><span class="src-name">Brainy Neurals, Mitesh Patel — <em>What Is a Rescue AI Engineer, and When Does Your App Need One?</em> (2026-10-26, 2026-11-17 수정)</span> — <a href="https://brainyneurals.com/rescue-ai-engineer/" target="_blank" rel="noopener">brainyneurals.com/rescue-ai-engineer/</a></li>
+        <li><span class="src-name">IOV LABS, Han Kim — <em>The Vibe Tax: Where AI Coding's Security Risk Moved To</em> (2026-07-17)</span> — <a href="https://labs.iovstudio.kr/en/papers/vibe-security" target="_blank" rel="noopener">labs.iovstudio.kr/en/papers/vibe-security</a></li>
+        <li><span class="src-name">VibeCoding 365 — <em>바이브 택스(Vibe Tax)</em> 용어 정의</span> — <a href="https://vibecoding365days.com/vibe-dictionary/vibe-tax" target="_blank" rel="noopener">vibecoding365days.com</a></li>
+      </ul>
+
+      <p class="article-end">내일도 개발자·빌더에게 바로 쓸 수 있는 실전 인사이트로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-24-lunch/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">옆 친구는 AI로 업무 툴 만든다는데, 나도 해 볼까? — 내 불편 1개부터 고치는 개인화 앱</span>
+        <span class="post-nav-date">2026.12.24 (목)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 요즘 개발은 이렇게 한다, 비개발자도 시스템 구축이 된다 — 바이브 택스와 크몽 5~49만 원" },
+    { src: "assets/02_operation90.png", alt: "화면은 10%, 나머지 90%는 운영에서 청구된다 — 접근 권한, 데이터 구조, 배포와 운영, 실패 처리, 테스트와 문서 다섯 칸과 200개 앱 감사 91% 취약점을 정리한 오후 AI 인사이트 카드 1" },
+    { src: "assets/03_cleanup_roles.png", alt: "고쳐 주세요가 가장 어렵다 — 레거시보다 읽기 어려운 비개발자 바이브코딩 코드, 고칠지 다시 짤지 판단, Vibe Coding Cleanup Specialist와 Rescue AI Engineer 직함을 정리한 오후 AI 인사이트 카드 2" },
+    { src: "assets/04_kmong_price.png", alt: "국내 수습 시장은 이미 열렸다 — 크몽에 찍힌 단가 5만~49만 원, 틱랩스·먹고코딩하고기도하라·자비스오토랩 상품 가격대와 문의 +200%/+550%를 정리한 오후 AI 인사이트 카드 3" },
+    { src: "assets/05_handoff.png", alt: "수리는 한 줄씩이 아니라 진단·부분 보완·재구축·인계 — 3단계 견적 구조, AI 분석과 가드레일, 25개 청소 12시간→30분~2시간, Wonkyung Lee 25만 줄 ERP의 171→24개와 하루 인수인계 시험을 정리한 오후 AI 인사이트 카드 4" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

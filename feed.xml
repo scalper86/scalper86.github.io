@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 24 Dec 2026 13:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 16:30:00 +0900</lastBuildDate>
+    <item>
+      <title>요즘 개발은 이렇게 한다 — 비개발자도 시스템 구축이 된다, 바이브 택스와 국내 수습 시장(크몽 5~49만 원)</title>
+      <link>https://scalper86.github.io/posts/2026-12-24-vibe-tax/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-24-vibe-tax/</guid>
+      <pubDate>Thu, 24 Dec 2026 16:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>비개발자도 AI와 함께 업무 시스템을 직접 만듭니다. 화면은 주말 이틀이면 나오지만 나머지 90%는 권한·데이터 구조·배포·실패 처리·테스트에서 청구됩니다. 바이브 택스와 국내 수습 시장(크몽 5~49만 원), 3단계 견적과 인계 기준까지 정리했습니다.</description>
+    </item>
     <item>
       <title>옆 친구는 AI로 업무 툴 만든다는데, 나도 해 볼까? — 내 불편 1개부터 고치는 개인화 앱</title>
       <link>https://scalper86.github.io/posts/2026-12-24-lunch/</link>
