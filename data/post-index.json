@@ -1,7 +1,32 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 40,
+  "count": 41,
   "posts": [
+    {
+      "slug": "2026-12-24-lunch",
+      "date": "2026-12-24",
+      "time": "13:30",
+      "category": "dialogue",
+      "title": "옆 친구는 AI로 업무 툴 만든다는데, 나도 해 볼까? — 내 불편 1개부터 고치는 개인화 앱",
+      "tags": [
+        "#AI활용",
+        "#업무자동화",
+        "#비개발자"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-24-lunch/",
+      "source_urls": [
+        "https://zapier.com/blog/building-business-software/",
+        "https://www.quickbase.com/pave/state-of-employee-built-apps",
+        "https://www.quickbase.com/news/press-releases/pave-survey-state-of-employee-built-apps-2026",
+        "https://www.wired.com/story/thousands-of-vibe-coded-apps-expose-corporate-and-personal-data-on-the-open-web/",
+        "https://dev.to/alex_simakov_d5176f3977ad/we-checked-573-vibe-coded-apps-for-leaked-api-keys-here-is-what-we-found-1nfc",
+        "https://thehackernews.com/2026/09/attackers-steal-metr-api-key-and.html",
+        "https://retool.com/blog/ai-build-vs-buy-report-2026",
+        "https://owasp.github.io/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM06_ExcessiveAgency",
+        "https://owasp.github.io/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM02_SensitiveInformationDisclosure.html",
+        "https://www.tokenpost.kr/news/insights/374984"
+      ]
+    },
     {
       "slug": "2026-12-24-insight",
       "date": "2026-12-24",

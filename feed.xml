@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 24 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 13:30:00 +0900</lastBuildDate>
+    <item>
+      <title>옆 친구는 AI로 업무 툴 만든다는데, 나도 해 볼까? — 내 불편 1개부터 고치는 개인화 앱</title>
+      <link>https://scalper86.github.io/posts/2026-12-24-lunch/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-24-lunch/</guid>
+      <pubDate>Thu, 24 Dec 2026 13:30:00 +0900</pubDate>
+      <category>대화형</category>
+      <description>옆 친구가 AI로 업무 툴을 만든다는데, 나도 해 볼까 싶다면? 새 서비스 대신 내 작업의 불편함 하나를 골라 작은 개인화 앱으로 고치는 흐름과, 업무에 붙이기 전 안전장치 다섯 가지를 기획군·선배군 대화로 정리했습니다.</description>
+    </item>
     <item>
       <title>6,806 PR을 2명이 — 사람이 쥔 건 코드가 아니라 경계와 규칙</title>
       <link>https://scalper86.github.io/posts/2026-12-24-insight/</link>
