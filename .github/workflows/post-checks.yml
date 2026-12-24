@@ -1,0 +1,68 @@
+name: post-checks
+
+# 발행 글 0토큰 검증 — 문체·AI 티(Vale) + 외부 출처 링크(lychee)
+# 글 HTML(posts/**/index.html)이나 린트 설정이 바뀐 push·PR 에서만 돈다.
+# 토큰/시크릿을 쓰지 않고, 공개 릴리즈 바이너리만 내려받아 검사한다.
+# 로컬에서 같은 검사를 돌릴 때: cd github-blog && python3 scripts/check_post.py <slug>
+
+on:
+  push:
+    paths:
+      - "posts/**/index.html"
+      - "lychee.toml"
+      - ".vale.ini"
+      - "styles/**"
+      - "scripts/check_post.py"
+      - ".github/workflows/post-checks.yml"
+  pull_request:
+    paths:
+      - "posts/**/index.html"
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "changed = 바뀐 글만, all = 전체 글"
+        default: changed
+        type: choice
+        options: [changed, all]
+
+permissions:
+  contents: read
+
+jobs:
+  post-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install vale + lychee (public release binaries, no secrets)
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/vale.tar.gz \
+            https://github.com/errata-ai/vale/releases/download/v3.33.1/vale_3.33.1_Linux_64-bit.tar.gz
+          sudo tar xzf /tmp/vale.tar.gz -C /usr/local/bin vale
+          sudo chmod 755 /usr/local/bin/vale
+          curl -sSL -o /tmp/lychee.tar.gz \
+            https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-musl.tar.gz
+          tar xzf /tmp/lychee.tar.gz -C /tmp
+          sudo install -m 755 /tmp/lychee-x86_64-unknown-linux-musl/lychee /usr/local/bin/lychee
+          vale --version
+          lychee --version
+
+      - name: Check changed posts
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.scope == 'changed' }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 scripts/check_post.py --changed "${{ github.event.pull_request.base.sha }}"
+          else
+            python3 scripts/check_post.py --changed
+          fi
+
+      - name: Check all posts
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.scope == 'all' }}
+        run: python3 scripts/check_post.py --all
