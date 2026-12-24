@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 24 Dec 2026 16:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 20:00:00 +0900</lastBuildDate>
+    <item>
+      <title>암호화 시계가 6개월로 당겨진 날, 내 코드의 암호부터 세는 'Cryptogrep'</title>
+      <link>https://scalper86.github.io/posts/2026-12-24-evening/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-24-evening/</guid>
+      <pubDate>Thu, 24 Dec 2026 20:00:00 +0900</pubDate>
+      <category>오픈소스·툴</category>
+      <description>양자내성 전환의 첫 단계는 내 코드가 쓰는 암호를 세는 일입니다. Trail of Bits가 공개한 정적 분석 도구 Cryptogrep은 26개 라이브러리·9개 언어에서 암호 호출을 찾아 알고리즘·연산·키 길이로 분류하고, SARIF·CycloneDX CBOM·JSON으로 뽑아 줍니다. 한계와 안 쓸 이유까지 정리했습니다.</description>
+    </item>
     <item>
       <title>요즘 개발은 이렇게 한다 — 비개발자도 시스템 구축이 된다, 바이브 택스와 국내 수습 시장(크몽 5~49만 원)</title>
       <link>https://scalper86.github.io/posts/2026-12-24-vibe-tax/</link>
