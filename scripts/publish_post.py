@@ -2491,6 +2491,24 @@ def load_nav_feed_module():
     return mod
 
 
+def load_post_index_module():
+    """build_post_index.py — 발행 인덱스(data/post-index.json) 자동 누적에 쓴다."""
+    path = SCRIPT_DIR / "build_post_index.py"
+    spec = importlib.util.spec_from_file_location("build_post_index_mod", path)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def update_post_index(meta: PostMeta, post_html: str) -> dict:
+    """실제 발행된 글을 data/post-index.json 에 upsert한다(같은 slug는 교체)."""
+    mod = load_post_index_module()
+    entry = mod.entry_from_post_html(post_html, meta.slug, meta.category)
+    mod.upsert_entry(BLOG_ROOT / "data" / "post-index.json", entry)
+    return entry
+
+
 def build_preview_sitemap(meta: PostMeta) -> str:
     mod = load_sitemap_module()
     items = [it for it in mod.collect_posts() if it[0] != f"/posts/{meta.slug}/"]
@@ -2807,7 +2825,7 @@ def main(argv: list[str] | None = None) -> int:
         snapshot: dict[Path, str | None] = {}
         for snap_path in sorted((BLOG_ROOT / "posts").glob("*/index.html")):
             snapshot[snap_path] = snap_path.read_text(encoding="utf-8")
-        for extra_name in ("feed.xml", "sitemap.xml"):
+        for extra_name in ("feed.xml", "sitemap.xml", "data/post-index.json"):
             extra_path = BLOG_ROOT / extra_name
             snapshot[extra_path] = extra_path.read_text(encoding="utf-8") if extra_path.is_file() else None
 
@@ -2903,6 +2921,15 @@ def main(argv: list[str] | None = None) -> int:
                 print("  - " + e, file=sys.stderr)
             return 4
 
+        # 발행 인덱스(data/post-index.json) 자동 누적 — 실패하면 롤백
+        try:
+            update_post_index(meta, post_on_disk)
+            post_index_msg = f"upsert {meta.slug}"
+        except Exception as e:
+            print(f"[오류] data/post-index.json 갱신 실패: {e}", file=sys.stderr)
+            rollback_all()
+            return 6
+
         summary = {
             "mode": meta.mode,
             "slug": meta.slug,
@@ -2912,6 +2939,7 @@ def main(argv: list[str] | None = None) -> int:
             "home_card": "최상단 삽입",
             "sitemap": sitemap_msg,
             "nav_feed": nav_feed_msg,
+            "post_index": post_index_msg,
             "warnings": warnings + warnings2,
             "ok": True,
         }
@@ -2923,6 +2951,7 @@ def main(argv: list[str] | None = None) -> int:
         print("  내비·피드:")
         for line in (nav_feed_msg or "").splitlines():
             print("    " + line)
+        print(f"  글 인덱스: {summary['post_index']} (data/post-index.json)")
         if args.print_summary:
             print(json.dumps(summary, ensure_ascii=False, indent=2))
         return 0

@@ -1,0 +1,13 @@
+extends: existence
+message: "발행 본문 금지 문구 '%s' — 검토 메모·AI 면책·내부 작업 문구는 본문에서 뺍니다 (post-guide.md 7절)"
+level: error
+ignorecase: true
+tokens:
+  - '검토\s*메모'
+  - '\[\s*검토'
+  - '초안을\s*먼저\s*보여'
+  - '발행\s*전에?를?\s*보여\s*드'
+  - '내부\s*작업\s*문구'
+  - 'AI\s*[\(（]?면책'
+  - '본\s*글은\s*AI'
+  - 'AI\s*(?:가|로)\s*(?:작성|생성)했'

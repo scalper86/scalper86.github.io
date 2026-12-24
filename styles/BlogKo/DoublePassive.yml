@@ -1,0 +1,11 @@
+extends: existence
+message: "이중 피동 '%s' — '되다/보이다'로 줄입니다 (post-guide.md 3절 금지 S1)"
+level: error
+ignorecase: true
+tokens:
+  - '되어지'
+  - '보여지'
+  - '쓰여지'
+  - '잊혀지'
+  - '불려지'
+  - '팔려지'

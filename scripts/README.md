@@ -208,6 +208,38 @@ python3 scripts/build_nav_and_feed.py --dry-run  # 변경 요약만 출력
   제목·날짜는 홈 카드, 설명은 글의 `meta description`, 발행 시각은 `article:published_time`을 쓴다.
   `lastBuildDate`는 최신 글 시각으로 고정해 몇 번을 돌려도 같은 파일이 나온다.
 
+## 발행 글 인덱스 (`data/post-index.json` · `build_post_index.py`)
+
+- `python3 scripts/build_post_index.py --write` 로 `posts/*/index.html` 전체를 훑어
+  `data/post-index.json`(`slug, date, time, category, title, tags, url, source_urls`)을 만든다.
+- `publish_post.py` 는 **실제 발행 성공 직후**(`--dry-run` 제외) `upsert_entry()` 로 그 글 항목을 인덱스에 자동 누적한다
+  (같은 slug 는 교체, 날짜·시각 내림차순 정렬). 실패 시 다른 발행 산출물과 함께 롤백한다.
+- `--check` 는 인덱스가 `posts/` 와 최신 상태인지 확인한다(다르면 종료코드 1).
+
+## 발행 전 0토큰 검증 (`check_post.py` · `.vale.ini` · `lychee.toml`)
+
+| 도구 | 역할 | 설정 |
+|---|---|---|
+| `vale` v3.33.1 | 문체·AI 티 린트 (금지 과장어·검토 메모·AI 면책·이중 피동·상투 도입·번역투·메타 날짜 중복) | `.vale.ini`, `styles/BlogKo/*.yml` |
+| `lychee` v0.24.2 | 글 본문 외부 출처 링크 깨짐 점검(403/429 봇 차단 예외) | `lychee.toml` |
+| `check_post.py` | 위 둘을 한 번에 실행하는 러너 | — |
+
+```bash
+cd github-blog
+python3 scripts/check_post.py 2026-12-24-lunch   # slug 하나
+python3 scripts/check_post.py --all              # 전체 글
+python3 scripts/check_post.py --changed          # HEAD~1..HEAD 에서 바뀐 글
+python3 scripts/check_post.py --style            # 문체만
+python3 scripts/check_post.py --links            # 링크만
+```
+
+종료코드: `0` 통과(경고만 있으면 통과), `1` 실패(Vale error 또는 깨진 링크), `2` 입력 오류, `3` 도구 없음.
+Vale 규칙 수준: `error` = post-guide.md 금지 목록(과장어·검토 메모·AI 면책·이중 피동), `warning` = 상투 도입·번역투·메타 날짜 중복.
+
+- 도구는 GitHub 공개 릴리즈 바이너리를 `~/.local/bin` 에 설치해 쓴다(`vale`, `lychee`).
+- CI 워크플로(`.github/workflows/post-checks.yml`)는 `posts/**/index.html`·린트 설정이 바뀔 때만 돌고 git diff 로 바뀐 글만 검사한다.
+  현재 GitHub 연결(Pickle 앱)에 Workflows 권한이 없어 이 파일만 `.gitignore` 로 빼 두었고, 사본은 `workflows/github-post-checks/post-checks.yml` 에 있다.
+
 ## 테스트 후 원복 예시
 
 스크립트 자체는 rollback 옵션을 CLI 로 제공하지 않지만(검증 실패·저장 실패 시 자동 롤백),

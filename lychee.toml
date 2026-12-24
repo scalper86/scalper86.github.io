@@ -1,0 +1,36 @@
+# lychee 링크 체커 설정 (github-blog 글 외부 링크 점검 — 토큰 0원)
+# 실행:  cd github-blog && lychee --config lychee.toml posts/*/index.html
+#        또는  python3 scripts/check_post.py --all
+#
+# 원칙
+# - 404/410/5xx·연결 실패는 '깨진 링크'로 본다.
+# - 봇 차단(403/429)·타임아웃은 링크가 살아 있는 경우가 많아 예외로 둔다.
+#   2026-12-24 실측에서 axios·apnews·news1·androidauthority·reddit 등은
+#   사람 브라우저에서는 열리지만 자동 요청에 403을 돌려줬다.
+
+max_retries = 2
+retry_wait_time = 2
+timeout = 20
+max_concurrency = 16
+
+# 403(봇 차단)·429(요청 제한)는 깨진 링크로 보지 않는다.
+accept = [200, 203, 204, 206, 301, 302, 303, 304, 307, 308, 403, 429]
+
+# 사람이 클릭하면 열리지만 자동 요청을 항상 차단하는 도메인 — 검사에서 뺀다.
+exclude = [
+  "https://x\\.com/.*",
+  "https://twitter\\.com/.*",
+  "https://www\\.instagram\\.com/.*",
+  "https://www\\.facebook\\.com/.*",
+  "https://www\\.linkedin\\.com/.*",
+]
+
+# 기존 글 40편(약 900개 고유 링크) 기준으로, 위 예외를 적용해도 남는
+# 실패는 봇 차단 성격의 사이트라 해당 호스트만 요청 간격을 늘린다.
+[hosts."venturebeat.com"]
+concurrency = 1
+request_interval = "2s"
+
+[hosts."news.ycombinator.com"]
+concurrency = 2
+request_interval = "1s"
