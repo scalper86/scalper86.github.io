@@ -36,3 +36,11 @@ request_interval = "2s"
 [hosts."news.ycombinator.com"]
 concurrency = 2
 request_interval = "1s"
+
+# 2026-12-24: GitHub Actions 러너에서만 간헐 연결 실패(NET) — 호스트 요청 간격을 늘리고 재시도한다.
+[hosts."brainyneurals.com"]
+concurrency = 1
+request_interval = "3s"
+max_retries = 4
+retry_wait_time = 3
+timeout = 30
