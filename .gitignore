@@ -1,6 +1,2 @@
 __pycache__/
 *.pyc
-
-# GitHub 연결(Pickle 앱)에 Workflows 쓰기 권한이 없어 아직 푸시할 수 없음.
-# 권한을 주거나 GitHub 웹에서 직접 올린 뒤 이 줄을 지운다.
-.github/workflows/post-checks.yml
