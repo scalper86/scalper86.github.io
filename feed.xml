@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 24 Dec 2026 07:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <item>
+      <title>6,806 PR을 2명이 — 사람이 쥔 건 코드가 아니라 경계와 규칙</title>
+      <link>https://scalper86.github.io/posts/2026-12-24-insight/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-24-insight/</guid>
+      <pubDate>Thu, 24 Dec 2026 10:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>xAI가 Grok Build의 Android 앱을 두 명의 엔지니어와 7개 Project로 한 달 만에 만들며 PR 6,806개를 합쳤습니다. 사람이 쥔 건 코드가 아니라 경계와 규칙이었습니다. 빌드가 막는 규칙, 뚫린 곳, 관리자가 볼 지표까지 정리했습니다.</description>
+    </item>
     <item>
       <title>Anthropic 내부 감시를 뚫어 본 METR, AI가 찾아낸 취약점 85,077건</title>
       <link>https://scalper86.github.io/posts/2026-12-24-morning/</link>

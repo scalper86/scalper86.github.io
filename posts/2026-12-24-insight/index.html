@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.24] 오전 AI 인사이트 — 6,806 PR을 2명이 | 정리함</title>
+<meta name="description" content="xAI가 Grok Build의 Android 앱을 두 명의 엔지니어와 7개 Project로 한 달 만에 만들며 PR 6,806개를 합쳤습니다. 사람이 쥔 건 코드가 아니라 경계와 규칙이었습니다. 빌드가 막는 규칙, 뚫린 곳, 관리자가 볼 지표까지 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-24-insight/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.24] 오전 AI 인사이트 — 6,806 PR을 2명이">
+<meta property="og:description" content="2명이 한 달에 PR 6,806개 — xAI가 공개한 에이전트 7개 Project 운영법과 빌드가 막는 규칙">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-24-insight/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-24-insight/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-24T10:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.24] 오전 AI 인사이트 — 6,806 PR을 2명이">
+<meta name="twitter:description" content="2명이 한 달에 PR 6,806개 — xAI가 공개한 에이전트 7개 Project 운영법과 빌드가 막는 규칙">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-24-insight/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.24] 오전 AI 인사이트 — 6,806 PR을 2명이 — 사람이 쥔 건 코드가 아니라 경계와 규칙</h1>
+
+    <div class="post-meta">
+      <span>2026.12.24 (목) 오전 AI 인사이트</span>
+      <span class="sep">·</span>
+      <span>사람이 쥔 건 경계와 규칙</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 10분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI인사이트</span>
+        <span class="tag">#AI에이전트</span>
+        <span class="tag">#xAI</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="6,806 PR을 2명이, 경계와 규칙을 쥐었다 — xAI Grok Build Android의 엔지니어 2명과 한 달 PR 6,806개를 대비하고 엔지니어 2명·Project 7개·머지 게이트 5단계를 14칸 스트립으로 보여 준 오전 AI 인사이트 표지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>한 달 동안 합친 PR이 <strong>6,806개</strong>, 하루 평균 약 220개입니다. 태평양 시각 자정부터 오전 6시 사이에 들어온 커밋만 <strong>17%</strong>. 이걸 해낸 사람은 두 명입니다. 12월 22일 xAI가 Grok Build의 Android 앱을 만들며 공개한 기술 글의 숫자예요.</p>
+
+      <p>처음 읽으면 "AI가 코드를 다 썼다"는 이야기로 보입니다. 실제로 두 엔지니어 가운데 한 명은 제품 방향과 '소프트웨어 공장'을, 다른 한 명은 아키텍처와 가드레일을 맡았고 코드 작성·테스트·리뷰·배포는 거의 다 에이전트가 했어요. 그런데 글을 끝까지 읽으면 훨씬 다른 대목이 남습니다. 두 사람이 붙잡고 있던 건 코드가 아니라, <strong>어디까지가 한 팀의 일인지 정하는 경계</strong>와 그 경계를 <strong>빌드가 강제하게 만든 규칙</strong>이었습니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 2명이 7개 팀을 굴렸다 — 거대한 한 무리가 아니라 폴더별 Project</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_projects.png" alt="2명이 7개 팀을 굴렸다 — Requirements &amp; Parity, Android Dev×2, iOS Dev, Android VMs, IAP Health, Mobile Releases 7개 Project와 폴더·시스템 단위 경계, 공통 머지 게이트 5단계를 정리한 오전 AI 인사이트 카드 1" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>xAI는 Grok Build의 <strong>Project</strong> 일곱 개를 나란히 돌렸습니다. Project 하나는 조정자 에이전트, 그가 부리는 일꾼들, 공용 Library와 메모리, 자동화로 이뤄집니다. 일곱 개는 이렇게 나뉘어 있었어요. 요구사항과 iOS·데스크톱·웹 대비 동등성을 관리하는 <strong>Requirements &amp; Parity</strong>, <strong>Android Dev 두 팀</strong>, <strong>iOS Dev</strong>, 에뮬레이터 풀을 돌리는 <strong>Android VMs</strong>, 실제 폰으로 결제를 시험하는 <strong>In-App Purchase Health</strong>, 빌드·릴리스·스토어 등록을 맡는 <strong>Mobile Releases</strong>입니다. Project마다 평소 활성 일꾼은 5~20명이었고, Android Dev 한 팀은 순간적으로 <strong>500명</strong>까지 올라갔습니다.</p>
+
+      <p>가장 눈에 띄는 규칙은 <strong>다른 Project의 코드는 건드리지 않는다</strong>입니다. 각 Project는 폴더나 시스템 하나를 소유하고, 경계를 넘는 일은 코드를 서로 고치는 대신 메시지로 넘깁니다. Android가 iOS의 동작이 궁금하면 iOS Dev에 물어보고, 받은 답은 두 번째 읽는 이가 코드로 다시 확인했어요. 같은 줄을 두 팀이 동시에 잡는 사고가 나면 규칙이 하나 늘었습니다. "폴더 밖 줄을 잡을 땐 먼저 물어라", 코드 PR이 병합돼 문서가 낡으면 "main 기준으로 줄을 다시 읽어라" 같은 식입니다.</p>
+
+      <p>머지 문은 모든 Project가 똑같이 다섯 개를 지납니다. <strong>CI, Bugbot, 최종 커밋의 리뷰봇 검사, 작성자가 아닌 사람이 보는 냉정 리뷰(cold read), 실제 기기 실행</strong>입니다. CI가 한동안 어떤 검사를 빼먹으면 그 규칙이 모든 Project에 한 번에 내려갔고요. 두 엔지니어는 위에서 높은 위험의 결정, 제품 선택, 저장소 밖의 일만 <strong>선택지와 추천이 담긴 짧은 질문 양식</strong>으로 받았습니다. 낮은 위험과 중간 위험 작업은 알아서 나갔습니다.</p>
+
+      <p>Project 안의 계층도 분명했습니다. 맨 위 조정자는 프로덕션 코드를 한 줄도 쓰지 않았어요. 제품 영역별 <strong>줄 관리자(lane coordinator)</strong>는 문서·테스트·코드 PR을 합쳐 프로덕션 코드 <strong>150줄</strong>까지 스스로 올릴 수 있었습니다(처음엔 30줄이었는데 왕복 지연을 줄이려 올렸다고 합니다). 그보다 크거나 설계에 영향을 주는 변경은 맨 위 조정자를 거쳤고요. 그 아래에 일감 하나를 받아 PR 하나를 여는 빌더, 자기가 쓰지 않은 코드를 파고드는 냉정 리뷰어, 실제 테스트 계정으로 라이브 백엔드에 붙어 UI 증거를 붙이는 테스트 담당, 병합 직전 PR을 라이브로 확인하는 병합 문지기가 있었습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>거대한 한 무리(플랫 스웜)</th><th>7개 Project</th></tr></thead>
+          <tbody>
+            <tr><td>일의 경계</td><td>모두가 같은 저장소·같은 파일을 두고 경쟁</td><td>Project마다 폴더·시스템 하나를 소유</td></tr>
+            <tr><td>경계를 넘을 때</td><td>서로의 코드를 직접 수정</td><td>메시지로 묻고, 두 번째 읽는 이가 코드로 확인</td></tr>
+            <tr><td>머지</td><td>제각각</td><td>모든 PR이 같은 머지 게이트 5개를 통과</td></tr>
+            <tr><td>사람의 자리</td><td>중간에 계속 끼어듦</td><td>고위험 결정·제품 선택·저장소 밖의 일만 질문 양식으로</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 에이전트 여러 개를 굴린다면 프롬프트를 더 잘 쓰기 전에, 일감을 폴더·시스템 단위로 먼저 나누세요. 한 사람 팀이라면 작업 종류별 폴더 하나와 "밖은 건드리지 않는다" 규칙 한 줄이면 시작할 수 있습니다.</p>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 규칙은 산문이 아니라 빌드에 — 가장 강한 결정적 검사부터</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_build_rules.png" alt="규칙은 산문이 아니라 빌드에 — 컴파일러 타입·가시성, Bazel 모듈 경계, 린트, 테스트·CI, 리뷰 승격 체계와 302개 Bazel 모듈·7,354개 요구사항 ID·승인자와 만료일 예외를 정리한 오전 AI 인사이트 카드 2" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>xAI가 설계의 출발점으로 삼은 전제가 있습니다. <strong>"에이전트는 파일 몇 개만 읽고 가장 가까운 패턴을 베낀 뒤, 컴파일되고 요구사항을 통과하는 가장 짧은 길을 고른다"</strong>는 것입니다. 사람 팀은 앱 전체를 머릿속에 들고 일하지만, 새로 띄운 에이전트에는 전역 기억이 없습니다. 그래서 Android 코드베이스(Dunedroid)를 그 전제에 맞춰 다시 짰어요. Bazel, Kotlin, detekt, Android Lint가 그 도구입니다.</p>
+
+      <p>처음에는 모듈 하나를 에이전트에게 쓰게 하고 사람이 꼼꼼히 리뷰한 뒤, 받은 피드백을 린트·타입·API 제약 같은 강제 규칙으로 바꾸게 했습니다. 그리고 그 모듈을 지우고 처음부터 다시 생성시켰어요. 한 모듈이 깨끗하게 나오면 세 개씩으로 늘리고, 그다음 실행을 Project 조정자에게 넘겼습니다.</p>
+
+      <p>규칙마다 <strong>가장 강하게 확실히 막을 수 있는 결정적 검사</strong>를 고릅니다. 순서는 컴파일러 타입·가시성 → Bazel 모듈 규칙 → 자동 린트 → 테스트·CI → 코드 리뷰·문서 가운데 가장 강한 쪽입니다. 코드 리뷰 같은 약한 검사에서 같은 실수가 두 번 잡히면 그 규칙은 더 강한 검사로 승격됩니다. 사람 리뷰에서 걸린 패턴이 detekt 검사, Bazel 규칙, 요구사항 ID가 됐고요.</p>
+
+      <p>구체적으로는 이렇습니다. 앱을 <code>core/</code>와 <code>feature/</code> 아래 <strong>Bazel 모듈 302개</strong>로 쪼개 feature끼리 내부 구현을 서로 참조하지 못하게 했습니다. <code>core/</code>는 <code>feature/</code>에 의존하지 않고요. Gson·Guava·kotlin-reflect 같은 라이브러리는 전이 의존성까지 막았고, 네트워킹·크래시 리포팅·피처 플래그처럼 무거운 라이브러리는 소유 모듈 안에만 둡니다. Kotlin의 explicit API 모드로 가시성을 전부 명시하고 기본을 internal로 두어, 리뷰어가 공개 표면에만 집중할 수 있게 했어요.</p>
+
+      <p>예외에는 <strong>승인자와 만료일</strong>을 적게 했습니다. 허용 목록을 넓히는 PR에는 <code>approved-by</code> 줄과 <code>until</code> 날짜가 없으면 통과하지 않고, 그 날짜가 지나면 모든 PR이 빌드에서 실패합니다. 누군가 지우거나 갱신할 때까지요. 요구사항은 <strong>7,354개의 고정 ID</strong>(예: R3.8-4, M22-7)로 관리했고, ID의 뜻은 바뀌지 않으며 문서와 코드가 어긋나면 코드를 기준으로 삼았습니다. iOS와 Android의 차이는 <strong>편차 행(gap row)</strong> 파일 하나로 두고 상태(built·plug·missing·out·deviation)와 심각도(High·Medium·Low)를 CI가 검사했어요. Low는 기록만 하고, High와 Medium만 릴리스를 막았습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>문서·말로 한 규칙</th><th>빌드가 막는 규칙</th></tr></thead>
+          <tbody>
+            <tr><td>누가 읽나</td><td>읽을지 말지 에이전트 마음</td><td>컴파일러·빌드가 예외 없이 읽음</td></tr>
+            <tr><td>어길 때</td><td>다음 리뷰에서나 발견</td><td>그 PR이 즉시 빌드에서 실패</td></tr>
+            <tr><td>반복되면</td><td>또 지적한다</td><td>더 강한 검사로 승격해서 다시 못 하게</td></tr>
+            <tr><td>예외</td><td>말로 허용, 끝나도 남음</td><td>승인자와 만료일을 적어야 하고, 지나면 전 PR 실패</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> Bazel까지 갈 필요는 없습니다. 지금 손에 있는 가장 강한 검사 두세 개(타입 체크·린트·테스트)부터 규칙을 옮기고, 예외에는 승인자와 만료일을 적으세요. 문서에만 적힌 규칙은 에이전트가 안 읽으면 그냥 통과합니다.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 에이전트별 소유 폴더 분리, 경계를 넘는 수정은 메시지·질문으로, 같은 실수 두 번이면 린트·타입으로 승격, 예외에는 승인자·만료일, 요구사항 ID와 편차 행을 CI로 검사, 빌드 대기 시간을 지표로.
+      </div>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 그래도 뚫린 곳 — iOS 최적화를 베껴 온 실수, 느린 빌드에 침묵한 에이전트</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_what_broke.png" alt="초록 CI 뒤에도 남은 세 가지 — iOS 프리페치 이식으로 느려진 Android 시작, 느린 빌드에 침묵한 에이전트, 편차 행과 공개하지 않은 항목을 정리한 오전 AI 인사이트 카드 3" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>규칙을 잘 세워도 초록 CI 뒤에 남는 실패가 있습니다. xAI가 글에서 솔직하게 적은 세 가지를 봅시다.</p>
+
+      <p><strong>iOS를 맹목적으로 따라 하면 다른 최적화를 베낍니다.</strong> iOS는 화면에 보이는 에이전트 채팅을 미리 메모리에 읽어 두는(prefetch) 방식으로 반응을 빠르게 합니다. 에이전트들이 그걸 Android에 그대로 옮겼는데, Android의 로컬 저장 구조에는 필요 없는 일이었습니다. 벤치마크해 보니 프리페치를 안 넣을 때보다 앱 시작이 오히려 느려졌습니다. 이후 동등성 기준을 사용자에게 보이는 동작으로 좁히고, 최적화는 대상 플랫폼에서 벤치마크한 뒤에만 반영했어요. 의도한 차이는 편차 행으로 남겨 에이전트가 다시 맞추려 들지 않게 했습니다.</p>
+
+      <p><strong>에이전트는 느린 빌드를 불평하지 않습니다.</strong> 작은 빌드 회귀가 수십 개 병렬 에이전트 사이에서 쌓였는데, 아무도 신고하지 않았습니다. 사람이 손으로 돌려 보기 전까지 몰랐다고 합니다. 그래서 에이전트가 빌드·테스트를 기다리는 시간을 1급 지표로 재기 시작했고, 느려지면 다른 빌드 실패와 똑같이 다룹니다.</p>
+
+      <p><strong>iOS가 정답이 아닐 때도 있습니다.</strong> iOS 동작에 엣지 케이스 버그가 있거나 Android에 맞지 않을 때, 에이전트는 세 가지 선택지(맞추기·편차 기록·Android 유지 후 iOS도 갱신)를 사람에게 가져오게 했습니다. 세 번째를 고르면 iOS Dev Project에 자동으로 갱신이 갔습니다.</p>
+
+      <p>회사가 적지 않은 것도 있습니다. <strong>전체 코드 줄 수, 시작·종료일, 컴퓨트 비용, 결함률, 사람이 리뷰한 PR 비중은 공개하지 않았습니다.</strong> 6,806개에는 문서·테스트 PR도 들어 있고 평균 PR 크기도 알 수 없습니다. 회사가 자기 제품을 홍보하며 쓴 글이라는 점도 감안해야 해요. 합친 PR 수는 활동량을 보여 줄 뿐 품질을 보여 주지는 않습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>실패</th><th>고친 방법</th></tr></thead>
+          <tbody>
+            <tr><td>iOS 프리페치를 Android에 이식해 시작이 느려짐</td><td>동등성은 사용자 동작만, 최적화는 대상 플랫폼에서 벤치마크, 의도한 차이는 편차 행</td></tr>
+            <tr><td>빌드가 느려져도 에이전트가 불평하지 않음</td><td>빌드·테스트 대기 시간을 1급 지표로</td></tr>
+            <tr><td>iOS 동작이 Android에 안 맞음</td><td>세 선택지 질문 양식, 결정은 편차 행·iOS 갱신으로</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 이 사례를 베낀다면 성공 사례만이 아니라 실패를 회복하는 장치까지 같이 가져가세요. 편차 기록, 대상 환경 벤치마크, 빌드 대기 시간 지표가 없이 "하루 220 PR"만 따라 하면 느린 빌드와 숨은 부채만 남습니다.</p>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 관리자에게 남는 질문 — 사람은 무엇을 쥐고 있나, 무엇으로 성과를 재나</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_manager_view.png" alt="관리자에게 남는 질문 — PR 수 말고 머지 게이트 통과율·빌드 대기 시간·편차 행·예외 승인자와 만료일로 성과를 보는 지표, OWASP Excessive Agency 원칙을 정리한 오전 AI 인사이트 카드 4" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>글에서 두 엔지니어가 시간을 쓴 곳은 코드가 아니었습니다. 어디까지가 한 Project의 일이고 다음 Project는 어디부터인지 정하기, 반복된 리뷰 지적을 다음 빌드를 실패시키는 검사로 바꾸기, 동등성이 얼마나 줄었는지 보기였습니다.</p>
+
+      <p>팀 성과를 PR 수로 재면 에이전트가 만든 작은 PR만 늘어납니다. 이 사례에서 봐야 할 지표는 <strong>머지 게이트 통과율, 빌드·테스트 대기 시간, 의도적 편차 행 수, 예외 허용 목록의 승인자·만료일, 사람에게 올라온 질문 양식의 수</strong>입니다. PR 수가 아니라 "규칙이 지켜졌나"를 보는 지표들이죠.</p>
+
+      <p>비개발 관리자에게 이번 글을 한 줄로 옮기면 이렇습니다. "AI에게 하지 말라고 문서에 적어 두는 것과, 도구가 아예 못 누르게 막아 두는 것의 차이가 큽니다. 일을 맡길 때 규칙을 어디에 박아 둘지 같이 정하는 게 새 역할이에요."</p>
+
+      <p>OWASP는 LLM 에이전트의 '과도한 권한(Excessive Agency)'을 다룰 때 기능·권한·자율성을 최소화하고, 고위험 행동은 사람 승인을 거치게 하고, 활동을 로그로 남기고 속도 제한을 걸라고 말합니다. xAI의 사례는 그 원칙을 빌드와 조직 구조로 옮긴 예로 읽힙니다.</p>
+
+      <h2 class="section" id="section-5">
+        <span class="t">⑤ 내 팀에 옮길 다섯 가지 — 오늘 하나만 바꾼다면</span>
+      </h2>
+
+      <ol class="steps">
+        <li><strong>거대한 하나의 무리가 아니라 폴더·시스템 단위로 나눈다.</strong> Project마다 소유하는 곳을 한 줄로 적는다.</li>
+        <li><strong>경계를 넘는 수정은 직접 편집이 아니라 메시지·질문으로.</strong> 서로의 코드를 고치지 않는다.</li>
+        <li><strong>규칙은 문서가 아니라 컴파일러·빌드·린트로 강제한다.</strong> 가장 강한 결정적 검사부터.</li>
+        <li><strong>같은 실수가 두 번 나오면 더 강한 검사로 승격한다.</strong> 사람 리뷰 지적을 린트·타입·테스트로 옮긴다.</li>
+        <li><strong>사람은 고위험 결정·제품 선택·저장소 밖의 일만 받는다.</strong> 예외에는 승인자와 만료일을 적는다.</li>
+      </ol>
+
+      <p><strong>오늘 하나만 바꾼다면.</strong> 지난 두 주 코드 리뷰에서 두 번 이상 나온 지적을 하나 고르세요. 그걸 린트 규칙이나 타입, 테스트 가운데 하나로 옮기면 끝입니다. 에이전트든 사람이든 그 실수는 다음부터 빌드에서 막힙니다.</p>
+
+      <p>우리 팀은 에이전트가 어디까지 건드려도 되는지 한 장으로 적어 두었나요? 이번 주 회의에서 그 한 장을 같이 채워 보시길 권합니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">xAI (Grok Build News), Jeff Hurray·Vladimir Tagakov, "Bringing order to agents: 6,806 PRs in a month for Android" (2026-12-22)</span> — <a href="https://grok.com/news/how-we-built-grok-android" target="_blank" rel="noopener">grok.com/news/how-we-built-grok-android</a></li>
+        <li><span class="src-name">Grok Docs — Grok Build Projects</span> — <a href="https://docs.grok.com/build/agents-window/help/ai-features/projects" target="_blank" rel="noopener">docs.grok.com</a></li>
+        <li><span class="src-name">vibecoding.inc, "xAI details how swarms of Grok Build agents wrote its Android app" (2026-12-23)</span> — <a href="https://vibecoding.inc/articles/xai-details-how-swarms-of-grok-build-agents-wrote-its-android-app" target="_blank" rel="noopener">vibecoding.inc</a></li>
+        <li><span class="src-name">Cocoloop, "xAI: Two Engineers Merged 6,806 PRs in a Month" (2026-12-23, 한계 정리)</span> — <a href="https://news.cocoloop.cn/en/2026/12/grok-android-6806-prs-two-engineers/" target="_blank" rel="noopener">news.cocoloop.cn</a></li>
+        <li><span class="src-name">Crypto Briefing, "xAI says two engineers built Grok's Android app with 6,806 merged PRs in a month" (2026-12-22)</span> — <a href="https://cryptobriefing.com/xai-grok-android-app-6806-prs-month/" target="_blank" rel="noopener">cryptobriefing.com</a></li>
+        <li><span class="src-name">OWASP GenAI Security Project, "LLM06:2025 Excessive Agency"</span> — <a href="https://owasp.github.io/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM06_ExcessiveAgency" target="_blank" rel="noopener">owasp.github.io</a></li>
+      </ul>
+
+      <p class="article-end">내일 오전에도 개발자·빌더에게 바로 쓸 수 있는 실전 인사이트로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-24-morning/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">Anthropic 내부 감시를 뚫어 본 METR, AI가 찾아낸 취약점 85,077건</span>
+        <span class="post-nav-date">2026.12.24 (목)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 6,806 PR을 2명이, 사람이 쥔 건 코드가 아니라 경계와 규칙" },
+    { src: "assets/02_projects.png", alt: "2명이 7개 팀을 굴렸다 — Requirements & Parity, Android Dev×2, iOS Dev, Android VMs, IAP Health, Mobile Releases 7개 Project와 폴더·시스템 단위 경계, 공통 머지 게이트 5단계를 정리한 오전 AI 인사이트 카드 1" },
+    { src: "assets/03_build_rules.png", alt: "규칙은 산문이 아니라 빌드에 — 컴파일러 타입·가시성, Bazel 모듈 경계, 린트, 테스트·CI, 리뷰 승격 체계와 302개 Bazel 모듈·7,354개 요구사항 ID·승인자와 만료일 예외를 정리한 오전 AI 인사이트 카드 2" },
+    { src: "assets/04_what_broke.png", alt: "초록 CI 뒤에도 남은 세 가지 — iOS 프리페치 이식으로 느려진 Android 시작, 느린 빌드에 침묵한 에이전트, 편차 행과 공개하지 않은 항목을 정리한 오전 AI 인사이트 카드 3" },
+    { src: "assets/05_manager_view.png", alt: "관리자에게 남는 질문 — PR 수 말고 머지 게이트 통과율·빌드 대기 시간·편차 행·예외 승인자와 만료일로 성과를 보는 지표, OWASP Excessive Agency 원칙을 정리한 오전 AI 인사이트 카드 4" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
