@@ -276,6 +276,9 @@
   }
   .example-steps li { margin: 0 0 5px; }
   .example-steps li:last-child { margin-bottom: 0; }
+  .example-body .tbl { margin: 0; border-color: rgba(251, 191, 36, 0.2); background: rgba(15, 23, 42, 0.5); }
+  .example-body .tbl thead th { background: rgba(251, 191, 36, 0.1); }
+  .example-body .tbl + p { margin-top: 10px; }
 
   /* ---------- 다음 편 예고 ---------- */
   .series-next {
@@ -315,6 +318,8 @@
     .slide-list li { font-size: 14.5px; }
     .example-body { padding: 12px 13px 13px; }
     .example-body p, .example-steps { font-size: 14px; }
+    .example-body .tbl table { font-size: 12.5px; }
+    .example-body .tbl th, .example-body .tbl td { padding: 7px 8px; }
     .narration { font-size: 13.5px; }
   }
 </style>
@@ -420,12 +425,11 @@
         <div class="slide-body">
           <ul class="slide-list">
             <li><strong>1부 · 왜 신입에게 AI가 더 위험한가</strong> — 답은 주는데 기준을 안 준다</li>
-          </ul>
-          <span class="slide-group">4부 · 습관 ③ 규칙은 남의 100줄 복붙이 아니라 실수할 때 한 줄</span>
-          <ul class="slide-list">
+            <li><strong>2부 · 습관 ① 코드 고치기 전 '길 찾기'부터</strong> — 경로·호출 순서·진입점을 먼저 그리기</li>
+            <li><strong>3부 · 습관 ② 1분 안에 리뷰할 크기로 끊기</strong> — 한 파일, 한 목적, 30줄 안팎</li>
+            <li><strong>4부 · 습관 ③ 규칙은 남의 100줄 복붙이 아니라 실수할 때 한 줄</strong></li>
             <li><strong>5부 · 습관 ④ PR 전 셀프 리뷰 파트너로 쓰기</strong> — 리뷰어 입장에서 시키고, 요약은 내가 쓰기</li>
           </ul>
-          <div class="slide-note"><strong>3부 · 습관 ② 1분 안에 리뷰할 크기로 끊기</strong> — 한 파일, 한 목적, 30줄 안팎</div>
         </div>
       </div>
 
@@ -738,11 +742,16 @@
       <div class="example">
         <div class="example-head">✏️ 예시 · 첫 주에 만들어 볼 실패 일지</div>
         <div class="example-body">
-          <p>| 언제 | 무슨 실수 | 규칙 한 줄 | 옮길 검사 |</p>
-          <p>|---|---|---|---|</p>
-          <p>| 화요일 | 테스트 명령을 몰라 엉뚱한 명령 실행 | "테스트는 <code>npm test -- --runInBand</code>" | <code>package.json</code> 스크립트 |</p>
-          <p>| 수요일 | AI가 <code>infra/</code> 폴더 파일까지 수정 | "<code>infra/</code>는 이 작업에서 수정하지 않음" | 범위 검사·리뷰 체크리스트 |</p>
-          <p>| 금요일 | 없는 함수 이름을 만들어 냄 | "함수·파일 이름은 만들지 말고 확인 후 사용" | 타입 체크·린트 |</p>
+          <div class="tbl example-tbl">
+            <table>
+              <thead><tr><th>언제</th><th>무슨 실수</th><th>규칙 한 줄</th><th>옮길 검사</th></tr></thead>
+              <tbody>
+                <tr><td>화요일</td><td>테스트 명령을 몰라 엉뚱한 명령 실행</td><td>"테스트는 <code>npm test -- --runInBand</code>"</td><td><code>package.json</code> 스크립트</td></tr>
+                <tr><td>수요일</td><td>AI가 <code>infra/</code> 폴더 파일까지 수정</td><td>"<code>infra/</code>는 이 작업에서 수정하지 않음"</td><td>범위 검사·리뷰 체크리스트</td></tr>
+                <tr><td>금요일</td><td>없는 함수 이름을 만들어 냄</td><td>"함수·파일 이름은 만들지 말고 확인 후 사용"</td><td>타입 체크·린트</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 

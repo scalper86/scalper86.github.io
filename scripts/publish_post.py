@@ -85,6 +85,7 @@ CHAR_ALIASES = {
 
 DIALOG_RE = re.compile(r"^\*\*([^*]{1,20})\*\*\s*:\s*(.+)$")
 BOLD_ONLY_RE = re.compile(r"^\*\*([^*]+)\*\*$")
+PART_HEADING_RE = re.compile(r"^(?:\d+\s*부|[①②③④⑤⑥⑦⑧⑨⑩]|Part\s*\d+)")
 
 FORBIDDEN_PATTERNS = [
     (re.compile(r"<audio\b", re.I), "오디오 태그(<audio>) 금지 — 블로그 본문에 오디오 없음"),
@@ -622,6 +623,17 @@ class Renderer:
         paragraphs = block.get("paragraphs") or []
         for p in paragraphs:
             out.append(f"          <p>{render_inline(p)}</p>")
+        tbl = block.get("table")
+        if tbl:
+            out.append('          <div class="tbl example-tbl">')
+            out.append("            <table>")
+            out.append("              <thead><tr>" + "".join(f"<th>{render_inline(c)}</th>" for c in tbl.get("head") or []) + "</tr></thead>")
+            out.append("              <tbody>")
+            for row in tbl.get("rows") or []:
+                out.append("                <tr>" + "".join(f"<td>{render_inline(c)}</td>" for c in row) + "</tr>")
+            out.append("              </tbody>")
+            out.append("            </table>")
+            out.append("          </div>")
         steps = block.get("steps") or block.get("items") or []
         if steps:
             tag = "ol" if block.get("ordered", True) else "ul"
@@ -1156,7 +1168,7 @@ class Renderer:
                 i += 1
                 continue
             bm = BOLD_ONLY_RE.match(line)
-            if bm:
+            if bm and not PART_HEADING_RE.match(bm.group(1).strip()):
                 current = {"label": bm.group(1).strip(), "list_type": "plain", "items": []}
                 groups.append(current)
                 i += 1
@@ -1180,7 +1192,7 @@ class Renderer:
                 current["items"].append({"type": "plain", "text": line})
                 i += 1
                 continue
-            if not current["label"] and current["items"] and current is groups[-1]:
+            if not current["label"] and current["items"] and current is groups[-1] and i == len(lines) - 1 and not line.startswith("**"):
                 # 그룹 라벨 없는 슬라이드의 마지막 일반 텍스트는 슬라이드 노트
                 note = line
                 i += 1
@@ -1201,12 +1213,30 @@ class Renderer:
         body = [x for x in cleaned[1:] if x]
         steps = []
         paragraphs = []
+        table = None
+        trows = [x for x in body if x.startswith("|")]
+        body = [x for x in body if not x.startswith("|")]
+        if trows:
+            cells = []
+            for r in trows:
+                inner = r.strip()
+                if inner.startswith("|"):
+                    inner = inner[1:]
+                if inner.endswith("|"):
+                    inner = inner[:-1]
+                cells.append([c.strip() for c in inner.split("|")])
+            if len(cells) >= 2 and all(re.fullmatch(r":?-{2,}:?", c) for c in cells[1] if c != ""):
+                thead, tbody = cells[0], cells[2:]
+            else:
+                thead, tbody = (cells[0] if cells else []), cells[1:]
+            if thead:
+                table = {"head": thead, "rows": tbody}
         ordered = bool(body) and all(re.match(r"^\d+\.\s+", x) for x in body)
         if ordered:
             steps = [re.sub(r"^\d+\.\s+", "", x) for x in body]
         else:
             paragraphs = body
-        self.render_example({"title": header_text, "note": note, "paragraphs": paragraphs, "steps": steps, "ordered": True})
+        self.render_example({"title": header_text, "note": note, "paragraphs": paragraphs, "steps": steps, "ordered": True, "table": table})
 
     # ---- 스펙 블록 ----
     def render_blocks(self, blocks: list) -> None:
@@ -1592,6 +1622,9 @@ DIALOGUE_CSS = """  /* ---------- 지문 ---------- */
   }
   .example-steps li { margin: 0 0 5px; }
   .example-steps li:last-child { margin-bottom: 0; }
+  .example-body .tbl { margin: 0; border-color: rgba(251, 191, 36, 0.2); background: rgba(15, 23, 42, 0.5); }
+  .example-body .tbl thead th { background: rgba(251, 191, 36, 0.1); }
+  .example-body .tbl + p { margin-top: 10px; }
 
   /* ---------- 다음 편 예고 ---------- */
   .series-next {
@@ -1631,6 +1664,8 @@ DIALOGUE_CSS = """  /* ---------- 지문 ---------- */
     .slide-list li { font-size: 14.5px; }
     .example-body { padding: 12px 13px 13px; }
     .example-body p, .example-steps { font-size: 14px; }
+    .example-body .tbl table { font-size: 12.5px; }
+    .example-body .tbl th, .example-body .tbl td { padding: 7px 8px; }
     .narration { font-size: 13.5px; }
   }"""
 
