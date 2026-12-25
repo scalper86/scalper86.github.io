@@ -1,7 +1,31 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 47,
+  "count": 48,
   "posts": [
+    {
+      "slug": "2026-12-25-evening",
+      "date": "2026-12-25",
+      "time": "20:00",
+      "category": "oss",
+      "title": "[2026.12.25] 저녁 오픈소스·툴 — 리드 에이전트 없이 16개가 스스로 일을 나눈다, Microsoft Research의 Agensh 1.5",
+      "tags": [
+        "#AI에이전트",
+        "#멀티에이전트",
+        "#오픈소스"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-25-evening/",
+      "source_urls": [
+        "https://arxiv.org/abs/2612.26966",
+        "https://github.com/microsoft/Agensh",
+        "https://agens-harness.github.io/project/v1-5/",
+        "https://arxiv.org/abs/2609.26781",
+        "https://github.com/microsoft/Agensh/blob/main/REPRODUCE.md",
+        "https://github.com/microsoft/Agensh/tree/main/tasks/software_project_example",
+        "https://www.marktechpost.com/2026/12/24/microsoft-agensh-1-5-multi-agent-harness/",
+        "https://news.sulat.com/2026/12/18/agensh/",
+        "https://blog.remixt.app/en/p/7110/"
+      ]
+    },
     {
       "slug": "2026-12-25-afternoon",
       "date": "2026-12-25",
