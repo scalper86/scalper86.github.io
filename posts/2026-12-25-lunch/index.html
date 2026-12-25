@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개발 막 시작했는데 AI 쓰라네요 — 첫 주에 안 망하는 AI 작업 습관 네 가지 | 정리함</title>
+<meta name="description" content="입사 첫 주, 팀에서 AI로 먼저 해 보라고 합니다. 바로 코드를 맡겼다가 리뷰에서 갈린 후배군에게 선배군이 알려 주는 네 가지 순서 — 길 찾기 질문, 한 파일·한 목적·30줄로 끊기, 실수할 때마다 규칙 한 줄, PR 전 셀프 리뷰.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-25-lunch/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="개발 막 시작했는데 AI 쓰라네요 — 첫 주에 안 망하는 AI 작업 습관 네 가지">
+<meta property="og:description" content="개발 막 시작했는데 AI 쓰라네요 — 첫 주에 안 망하는 AI 작업 습관 네 가지">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-25-lunch/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-25-lunch/assets/01_cover.png">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-25T13:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="개발 막 시작했는데 AI 쓰라네요 — 첫 주에 안 망하는 AI 작업 습관 네 가지">
+<meta name="twitter:description" content="개발 막 시작했는데 AI 쓰라네요 — 첫 주에 안 망하는 AI 작업 습관 네 가지">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-25-lunch/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+  /* ---------- 지문 ---------- */
+  .body .narration {
+    margin: 0 0 28px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ---------- 대화 말풍선 ---------- */
+  .dialog { margin: 0 0 8px; }
+  .said {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 14px;
+  }
+  .said:last-child { margin-bottom: 0; }
+  .said .av {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 32%;
+    border: 2px solid var(--line-soft);
+    background: var(--surface);
+  }
+  .said .bubble {
+    max-width: 78%;
+    padding: 12px 16px 13px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+  }
+  .said .who {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .said .bubble p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: #E3EBF6;
+  }
+  .said .bubble p + p { margin-top: 8px; }
+  .said .bubble code { font-size: 0.88em; }
+
+  /* 후배군 — 민트, 왼쪽 */
+  .said.sinip .av { border-color: rgba(52, 211, 153, 0.55); }
+  .said.sinip .who { color: #34D399; }
+  .said.sinip .bubble {
+    background: rgba(52, 211, 153, 0.07);
+    border-color: rgba(52, 211, 153, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 기획군 — 앰버, 왼쪽 */
+  .said.gihoek .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.gihoek .who { color: #FBBF24; }
+  .said.gihoek .bubble {
+    background: rgba(251, 191, 36, 0.06);
+    border-color: rgba(251, 191, 36, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 선배군 — 앰버, 오른쪽 */
+  .said.seonbae { flex-direction: row-reverse; }
+  .said.seonbae .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.seonbae .who { color: #FBBF24; }
+  .said.seonbae .bubble {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.22);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* 개발팀 — 그레이, 오른쪽 */
+  .said.devteam { flex-direction: row-reverse; }
+  .said.devteam .av { border-color: rgba(148, 163, 184, 0.55); }
+  .said.devteam .who { color: #A7B6C9; }
+  .said.devteam .bubble {
+    background: rgba(148, 163, 184, 0.1);
+    border-color: rgba(148, 163, 184, 0.24);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* ---------- 소제목 ---------- */
+  h3.step {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 38px 0 14px;
+    font-size: 17.5px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+    color: #F1F6FC;
+  }
+  h3.step .step-no {
+    flex: none;
+    font-size: 16px;
+    font-weight: 800;
+    color: #FBBF24;
+  }
+  h2.section + .dialog,
+  h3.step + .dialog { margin-top: 0; }
+
+  /* ---------- 장표(슬라이드 요약 카드) ---------- */
+  .slide {
+    margin: 30px 0 36px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background:
+      linear-gradient(180deg, rgba(24, 38, 62, 0.92), rgba(13, 21, 36, 0.94));
+    box-shadow: 0 24px 54px -34px rgba(56, 189, 248, 0.7);
+    overflow: hidden;
+  }
+  .slide-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0));
+    border-bottom: 1px solid var(--line);
+  }
+  .slide-head .tag-no {
+    flex: none;
+    padding: 3px 10px 4px;
+    border-radius: 999px;
+    background: var(--cyan);
+    color: #04121F;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .slide-head .tag-t {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .slide-body { padding: 18px 20px 20px; }
+  .slide-body .tbl { margin: 0; }
+  .slide-body .tbl thead th { background: rgba(56, 189, 248, 0.14); }
+  .slide-group {
+    display: block;
+    margin: 0 0 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+  }
+  .slide-group:not(:first-child) { margin-top: 16px; }
+  .slide-list {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .slide-list:last-child { margin-bottom: 0; }
+  .slide-list li {
+    position: relative;
+    padding-left: 22px;
+    margin: 0 0 7px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #DCE7F5;
+  }
+  .slide-list li:last-child { margin-bottom: 0; }
+  .slide-list li .mk {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 800;
+  }
+  .slide-list li.num .mk { color: #FBBF24; }
+  .slide-list li.arw .mk { color: #38BDF8; }
+  .slide-list li.chk { padding-left: 24px; }
+  .slide-list li.chk .mk { color: #34D399; }
+  .slide-list li code { white-space: normal; }
+  .slide-note {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-soft);
+    font-size: 14px;
+    line-height: 1.6;
+    color: #A9BAD0;
+  }
+
+  /* ---------- 예시 박스 ---------- */
+  .example {
+    margin: 22px 0 26px;
+    border: 1px dashed rgba(251, 191, 36, 0.4);
+    border-radius: 14px;
+    background: rgba(251, 191, 36, 0.05);
+    overflow: hidden;
+  }
+  .example-head {
+    padding: 10px 16px;
+    background: rgba(251, 191, 36, 0.1);
+    border-bottom: 1px dashed rgba(251, 191, 36, 0.28);
+    font-size: 13px;
+    font-weight: 800;
+    color: #FCD34D;
+    letter-spacing: -0.005em;
+  }
+  .example-note { font-weight: 600; color: #C9B37A; }
+  .example-body { padding: 14px 16px 15px; }
+  .example-body p {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-body p:last-child { margin-bottom: 0; }
+  .example-steps {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-steps li { margin: 0 0 5px; }
+  .example-steps li:last-child { margin-bottom: 0; }
+
+  /* ---------- 다음 편 예고 ---------- */
+  .series-next {
+    margin: 34px 0 0;
+    padding: 15px 18px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .series-next b { color: var(--cyan); font-weight: 800; }
+
+  /* ---------- 출처 ---------- */
+  .sources-head {
+    margin: 46px 0 10px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .body ul.sources { margin-top: 8px; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 720px) {
+    .said { gap: 9px; margin-bottom: 12px; }
+    .said .av { width: 36px; height: 36px; }
+    .said .bubble { max-width: 83%; padding: 11px 13px 12px; }
+    .said .bubble p { font-size: 15px; line-height: 1.7; }
+    .said .who { font-size: 11.5px; }
+    h3.step { margin-top: 32px; font-size: 16.5px; }
+    .slide { margin: 26px 0 30px; }
+    .slide-body { padding: 16px 15px 17px; }
+    .slide-head { padding: 11px 15px; }
+    .slide-list li { font-size: 14.5px; }
+    .example-body { padding: 12px 13px 13px; }
+    .example-body p, .example-steps { font-size: 14px; }
+    .narration { font-size: 13.5px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>개발 막 시작했는데 AI 쓰라네요 — 첫 주에 안 망하는 AI 작업 습관 네 가지</h1>
+
+    <div class="post-meta">
+      <span>2026.12.25 (금) 점심 실무 대화형</span>
+      <span class="sep">·</span>
+      <span>후배군 × 선배군</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 9분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI활용</span>
+        <span class="tag">#신입개발자</span>
+        <span class="tag">#AI에이전트</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="개발 막 시작했는데 AI 쓰라네요, 첫 주에 안 망하는 네 가지 습관 — 후배군과 선배군이 메신저로 &#x27;AI가 나쁜 답을 준 건 아니야. 네가 그 답을 가려낼 기준이 없었던 거지&#x27;라고 말하는 대화형 표지" width="1344" height="756">
+    </figure>
+
+    <div class="body">
+
+      <p class="narration">금요일 점심, 후배군이 노트북을 들고 선배군 자리로 왔습니다. 입사한 지 일주일 된 후배군의 화면에는 어제 AI에게 맡긴 코드가 떠 있었습니다.</p>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>선배님, 저 이거 진짜 모르겠어요. 팀에서 "요즘 다 AI로 한다, AI가 짜 주는 대로 빨리 써 봐"라고 해서 어제 첫 버그를 맡겼거든요. AI가 고쳐 준 대로 올렸는데 리뷰에서 싹 갈렸어요. 제가 뭘 바꾼 건지도 설명을 못 했고요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>어떤 걸 시켰는데?</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>"주문 취소할 때 가끔 오류 난다니까 고쳐 줘"라고 했어요. 파일 세 개가 바뀌었고, 관련 없는 함수 이름도 같이 바뀌어 있었어요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>AI가 나쁘게 대답한 건 아니야. 너에게는 아직 "이게 맞는 답인지" 가려낼 자가 없었던 게 문제지. 신입에게 AI는 면접관이 없는 시험이에요. 답안지는 빠르게 오는데, 채점은 리뷰어가 처음부터 다 해야 해요.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그럼 첫 주에는 AI를 아예 안 쓰는 게 나아요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>아니. 쓰긴 쓰되, 순서를 바꿔. 오늘 그 네 순서만 가져가. 길 찾기부터 코드까지, 한 번에 한 칸씩.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 1</span>
+          <span class="tag-t">오늘 볼 것</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li><strong>1부 · 왜 신입에게 AI가 더 위험한가</strong> — 답은 주는데 기준을 안 준다</li>
+          </ul>
+          <span class="slide-group">4부 · 습관 ③ 규칙은 남의 100줄 복붙이 아니라 실수할 때 한 줄</span>
+          <ul class="slide-list">
+            <li><strong>5부 · 습관 ④ PR 전 셀프 리뷰 파트너로 쓰기</strong> — 리뷰어 입장에서 시키고, 요약은 내가 쓰기</li>
+          </ul>
+          <div class="slide-note"><strong>3부 · 습관 ② 1분 안에 리뷰할 크기로 끊기</strong> — 한 파일, 한 목적, 30줄 안팎</div>
+        </div>
+      </div>
+
+      <h2 class="section first" id="part-1">
+        <span class="num">1부</span>
+        <span class="t">왜 신입에게 AI가 더 위험한가 — 답은 주는데 기준을 안 준다</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>저는 AI가 틀린 코드를 준다고 해도, 돌려 보면 에러가 나니까 알 수 있지 않을까요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>에러가 나는 AI 코드는 오히려 고맙지. 문제는 <strong>에러가 안 나는데 틀린 코드</strong>야. 문법도 맞고, 테스트도 통과하는데, 다른 조건에서는 조용히 잘못 도는 코드. 그걸 가려내려면 "이 줄이 왜 이렇게 생겼는지"를 네가 읽을 수 있어야 해.</p>
+          </div>
+        </div>
+      </div>
+
+      <p>실제로 실험 결과가 있어. 2026년 11월, 앤스로픽 펠로우로 활동한 연구자들이 처음 써 보는 비동기 파이썬 라이브러리로 코딩 과제를 주고 무작위로 AI를 쓰게 한 집단과 안 쓴 집단을 비교했어요. AI를 쓴 집단은 개념 이해·코드 읽기·디버깅 평가 점수가 <strong>15.4% 낮았고</strong>, 평균적인 완료 속도는 오히려 유의미하게 빨라지지 않았습니다. 코드를 다 AI에게 맡긴 사람은 과제를 조금 빨리 끝냈지만, 그 라이브러리를 배우지는 못했어요. 반대로 설명을 요구하고 개념을 묻는 식으로 쓴 사람들은 배움을 지켰고요(세부 통계는 하단 원문 참고).</p>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>빠르지도 않은데 배움만 가져간 사람도 있다는 거네요…</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그렇지. 같은 연구에서 어떤 참가자는 과제 시간의 30% 넘게 질문을 쓰는 데만 썼어. 질문이 길어지면 느려지고, 질문이 짧으면 받아 적기만 하게 돼. 그래서 순서가 중요해.</p>
+          </div>
+        </div>
+      </div>
+
+      <p>신입 쪽 조사도 비슷해요. 2026년 8월, 실무 1~2년 차 개발자 75명에게 물었더니 <strong>77.3%가 매일</strong> LLM 도구를 썼습니다. 그런데 잘 쓰는 사람들이 공통으로 쓴 바탕은 AI가 아니라 디버깅·테스트·구조 추론이었고, 거기에 검증과 꾸준한 감시가 붙어 있었어요. 대학에서 LLM 실무를 제대로 배웠다고 답한 사람은 거의 없었고요. 다른 68편 연구를 모은 리뷰는 아예 "신입은 LLM을 쓸 준비가 아직 안 됐다"는 연구 35편, "배울 기회를 잃는다"는 연구 31편을 따로 묶어 두었습니다.</p>
+
+      <p>바이브 코딩을 쓰는 개발자 116명 설문과 14명 관찰 연구(2026년 11월)에서는 <strong>99.1%가 나중에야 미묘한 버그가 드러난 AI 코드를 받아들인 적이 있었고, 93.1%는 AI가 해결한 문제를 스스로 설명하지 못한 적</strong>이 있었습니다. 그런데 이 연구에서 코드를 꼼꼼히 읽는 습관이 있는 사람은 자동화 편향이 적고 받아들이는 버그도 적었어요. 이해도는 연차가 아니라 "이 코드를 누가 썼는지, 팀 규칙이 뭔지"를 따라갔습니다.</p>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>연차가 높아서 잘 읽는 게 아니라, 읽는 사람이 잘 읽는 거군요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>맞아. 그래서 신입일수록 "읽을 수 있는 크기로 받는 것"이 실력이야. 오늘 네 순서 네 가지가 그걸 위한 거고.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 2</span>
+          <span class="tag-t">왜 신입에게 AI가 더 위험한가</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="chk"><span class="mk">□</span>비동기 라이브러리 실험 — AI 사용 집단 개념·읽기·디버깅 점수 <strong>15.4%↓</strong>, 평균 속도 이득 유의미하지 않음 (arXiv:2601.20245)</li>
+            <li class="chk"><span class="mk">□</span>실무 1~2년 차 75명 — <strong>77.3%가 매일</strong> LLM 사용 · 대학에서 실무 교육을 받았다는 응답 거의 없음 (arXiv:2609.27973)</li>
+            <li class="chk"><span class="mk">□</span>68편 리뷰 — '신입 준비 부족' 35편 · '배움 기회 상실' 31편 (arXiv:2503.07556)</li>
+            <li class="chk"><span class="mk">□</span>바이브 코딩 116명 — <strong>99.1%가 나중에 버그가 드러난 AI 코드를 수락</strong>, 93.1%가 설명 못 한 해결을 경험 (arXiv:2611.36449)</li>
+            <li class="chk"><span class="mk">□</span>꼼꼼히 읽는 습관 → 자동화 편향 적고 받아들인 버그 적음</li>
+          </ul>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 신입이라면 "AI를 얼마나 빨리 쓰나"보다 <strong>"AI가 준 코드를 내가 얼마나 설명할 수 있나"</strong>를 기준으로 삼으세요. 설명이 안 되는 코드는 아직 내 것이 아닙니다.</p>
+
+      <h2 class="section" id="part-2">
+        <span class="num">2부</span>
+        <span class="t">습관 ① 코드 고치기 전에 '길 찾기'부터 — 경로·호출 순서·진입점</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>어제는 바로 "고쳐 줘"라고 했어요. 그럼 뭐라고 물어야 해요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>첫 질문은 코드를 바꾸는 질문이 아니야. <strong>길을 묻는 질문</strong>이야. "버튼을 누르면 서버에서 무슨 일이 일어나는지 화면부터 DB까지 지나가는 길을 그려 줘."</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>코드는 아직 고치지 말고요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. 이렇게 말해 봐. 파일 이름과 줄 번호를 붙이고, 각 단계가 하는 일을 한 줄로 적어 달라고. 그리고 마지막에 "이 중에서 수정이 필요해 보이는 곳 후보 두 개와 이유"를 물어. 그걸 네가 열어서 줄 번호가 맞는지, 이름이 실제로 있는지를 확인하는 거야.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-head">✏️ 예시 · 첫 질문(길 찾기) 템플릿</div>
+        <div class="example-body">
+          <ol class="example-steps">
+          <li>"주문 취소 버튼을 누르면 프론트엔드에서 시작해 DB까지 지나가는 순서를, 파일·함수·줄 번호와 함께 5단계 이내로 정리해 줘. 코드는 아직 수정하지 마."</li>
+          <li>"각 단계에서 오류가 날 수 있는 지점을 후보 두 개로 골라 줘. 근거가 되는 줄을 같이 적어 줘."</li>
+          <li>내가 확인할 것: 그 줄 번호가 실제로 있나? 함수 이름이 하나만 있나? 내가 로그로 확인한 오류 메시지와 같은 단계인가?</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>AI가 만든 경로를 제가 다시 확인해야 하니까 시간이 더 들지 않을까요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>처음엔 조금 더 들어. 대신 리뷰에서 "이건 왜 바꿨어요?"라는 질문을 받을 일이 줄지. 그리고 중요한 건 이거야. <strong>AI가 그린 경로는 틀릴 수 있어.</strong> 없는 파일 이름을 한 줄로 슥 만들기도 해. 그래서 경로는 눈으로만 믿지 말고, 네가 디버거나 로그로 한 번 확인해. 그 확인 한 번이 너에게 그 시스템의 지도를 만들어 줘.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 3</span>
+          <span class="tag-t">습관 ① 길 찾기 질문 4줄</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="chk"><span class="mk">□</span><strong>어디서 시작하나</strong> — 화면 이벤트·URL·엔드포인트부터</li>
+            <li class="chk"><span class="mk">□</span><strong>어디까지 가나</strong> — 서비스 → 저장소 → DB 순서대로, 파일·함수·줄 번호와 함께</li>
+            <li class="chk"><span class="mk">□</span><strong>어디서 틀어지나</strong> — 오류 후보 두 개와 근거 줄</li>
+            <li class="chk"><span class="mk">□</span><strong>코드는 아직 쓰지 마</strong> — 내가 확인한 다음에 다음 단계</li>
+          </ul>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 모르는 기능을 맡았다면 첫 프롬프트를 "고쳐 줘"가 아니라 <strong>"이 기능이 지나가는 길을 그려 줘"</strong>로 시작하세요. 5분 안에 끝나고, 이 5분이 리뷰에서 설명할 재료가 됩니다.</p>
+
+      <h2 class="section" id="part-3">
+        <span class="num">3부</span>
+        <span class="t">습관 ② 1분 안에 리뷰할 수 있는 크기로 끊기 — 한 파일, 한 목적, 30줄 안팎</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>길을 찾았어요. 이제 고쳐 달라고 하면 되나요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그 전에 크기를 정해. 네가 1분 안에 다 읽을 수 있는 양으로 끊어. 실무 감각으로는 <strong>한 번에 한 파일, 한 가지 목적, 30줄 안팎</strong>. 넘어가면 AI에게 멈추고 물어보게 해.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>AI가 알아서 잘 나눠 주지 않나요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>AI는 시키는 대로 해. "고쳐 줘"라고 하면 빠르고 짧은 길을 고르고, 그 길에 자주 관련 없는 파일까지 같이 손대. 그래서 범위를 먼저 못 박아. "이번에는 이 파일 하나만. 다른 파일이 필요하면 고치지 말고 말부터 해." 그리고 diff를 세 줄로 설명해 달라고 해. <strong>무엇을 바꿨나, 왜 바꿨나, 안 바꾼 것은 무엇인가.</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-head">✏️ 예시 · 두 번째 질문 <span class="example-note">(작은 단위로 끊기)</span></div>
+        <div class="example-body">
+          <ol class="example-steps">
+          <li>"2부에서 찾은 경로에서 <code>cancelOrder</code> 함수 한 파일만 수정해. 다른 파일은 건드리지 마. 필요하면 멈추고 말해."</li>
+          <li>"수정은 30줄 안팎으로. 넘을 것 같으면 나눠서 하나씩 보여 줘."</li>
+          <li>"마친 뒤에 '무엇을 바꿨나 / 왜 / 일부러 안 바꾼 것은 무엇인가'를 각각 한 줄로 적어 줘."</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>30줄이면 파일 하나도 못 끝낼 때가 있을 텐데요…</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그러면 한 목적만 남기고 나눠. "이번 커밋은 이름 정리만, 다음 커밋은 오류 처리만" 이런 식으로. 작게 자르면 각각 따로 되돌릴 수 있어서, 리뷰에서 "이 부분만 다시"가 가능해져. 크게 받으면 틀렸을 때 다 버려야 해.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>네. 그리고 저 어제는 diff를 혼자 읽다가 포기했어요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그건 5부에서 다시 다룰게. 우선은 "작게 받는 것"이 먼저야. 크면 읽을 수가 없어.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 4</span>
+          <span class="tag-t">습관 ② 크기를 끊는 기준</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="chk"><span class="mk">□</span><strong>한 파일</strong> — 이번 수정에서 건드릴 파일은 하나. 필요하면 멈추고 물어보게</li>
+            <li class="chk"><span class="mk">□</span><strong>한 목적</strong> — 이름 정리 / 오류 처리 / 화면 문구를 섞지 않는다</li>
+            <li class="chk"><span class="mk">□</span><strong>30줄 안팎</strong> — 넘을 것 같으면 나눠서 하나씩. 커밋도 하나씩</li>
+            <li class="chk"><span class="mk">□</span><strong>세 줄 요약</strong> — 무엇을 바꿨나 · 왜 · 일부러 안 바꾼 것은 무엇인가</li>
+          </ul>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> diff가 한 화면을 넘어가면, 리뷰를 열심히 하기 전에 <strong>AI에게 "다시, 한 파일·한 목적·30줄로 나눠 줘"</strong>라고 말하세요. 받은 뒤에 하는 것이 훨씬 쌉니다.</p>
+
+      <h2 class="section" id="part-4">
+        <span class="num">4부</span>
+        <span class="t">습관 ③ 규칙은 남의 100줄 복붙이 아니라, 실수할 때 한 줄씩</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>팀에서 쓰는 AI 규칙 파일(<code>CLAUDE.md</code> 같은)이 있던데, 강사가 준 100줄짜리도 인터넷에 있더라고요. 그걸 그대로 넣으면 좋을까요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>남이 쓴 100줄은 네 팀 저장소를 모르고 쓴 글이야. 대부분 문장이 예쁘고 내용이 비어 있지. 그보다 지금 시작할 건 <strong>실패 일지 하나</strong>야. 네가 AI 때문에 실수할 때마다 규칙을 딱 한 줄씩 늘려.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>어떤 식으로요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>예를 들면 화요일에 테스트 명령이 뭔지 몰라서 엉뚱한 명령을 돌렸다고 해. 그때 한 줄 추가: "테스트는 <code>npm test -- --runInBand</code>로 실행한다." 수요일에는 AI가 다른 폴더까지 건드렸다고 해. 한 줄 추가: "<code>infra/</code> 폴더는 이번 저장소에서 수정하지 않는다." 이 두 줄이 네 팀에 맞는 규칙이야.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>같은 실수를 두 번 하면 추가하면 되겠네요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>맞아. 그리고 규칙은 짧을수록 잘 지켜져. 100줄 규칙 파일은 아무도 검증하지 않아. 위에서 본 연구에서도 팀들이 쓰는 규칙 파일을 아무도 검증하지 않는 게 문제로 나왔어. 그래서 규칙은 "같은 실수가 두 번 나왔을 때", 그리고 가능하면 다음엔 빌드·린트·테스트처럼 <strong>자동으로 막히는 검사로 옮기는 것</strong>이 제일 좋아.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-head">✏️ 예시 · 첫 주에 만들어 볼 실패 일지</div>
+        <div class="example-body">
+          <p>| 언제 | 무슨 실수 | 규칙 한 줄 | 옮길 검사 |</p>
+          <p>|---|---|---|---|</p>
+          <p>| 화요일 | 테스트 명령을 몰라 엉뚱한 명령 실행 | "테스트는 <code>npm test -- --runInBand</code>" | <code>package.json</code> 스크립트 |</p>
+          <p>| 수요일 | AI가 <code>infra/</code> 폴더 파일까지 수정 | "<code>infra/</code>는 이 작업에서 수정하지 않음" | 범위 검사·리뷰 체크리스트 |</p>
+          <p>| 금요일 | 없는 함수 이름을 만들어 냄 | "함수·파일 이름은 만들지 말고 확인 후 사용" | 타입 체크·린트 |</p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>규칙 파일을 저 혼자 만들어도 되나요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>팀 파일이 있으면 거기에 한 줄 추가 제안부터 해. "이런 실수가 있어서 이 한 줄 추가하면 좋겠어요"라고. 그리고 그 한 줄이 진짜 도움이 됐는지는 다음 주에 다시 봐. 안 쓰이는 규칙은 지워. 규칙도 코드처럼 관리하는 거야.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 5</span>
+          <span class="tag-t">습관 ③ 규칙은 실수할 때 한 줄씩</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="chk"><span class="mk">□</span>남의 100줄 규칙 파일을 복붙하지 않는다 — 우리 저장소를 모르는 글이다</li>
+            <li class="chk"><span class="mk">□</span><strong>같은 실수가 두 번 나오면</strong> 규칙 한 줄을 추가한다</li>
+            <li class="chk"><span class="mk">□</span>가능하면 말이 아니라 <strong>린트·타입·테스트 같은 자동 검사</strong>로 옮긴다</li>
+            <li class="chk"><span class="mk">□</span>안 쓰이는 규칙은 지운다 — 규칙도 코드처럼 관리한다</li>
+          </ul>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 오늘부터 노션·메모장이든 어디든 좋으니 <strong>"실수 한 번 = 규칙 한 줄"</strong> 표를 하나 여세요. 첫 주에 세 줄이면 다음 주부터 같은 실수를 덜 하게 됩니다.</p>
+
+      <h2 class="section" id="part-5">
+        <span class="num">5부</span>
+        <span class="t">습관 ④ PR 전 셀프 리뷰 파트너로 쓰기</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>이제 거의 다 됐어요. PR 올리기 전에 뭐 해야 해요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>순서가 있어. 먼저 <strong>내가 diff를 직접 읽어.</strong> 1분 안에 읽히는 크기니까 읽을 수 있어야 해. 읽으면서 막히는 줄이 하나면 거기서 멈춰. 그다음 AI에게 리뷰어 입장에서 봐 달라고 해.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>"이 코드 괜찮아?"라고 물으면 되나요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>아니, 그렇게 물으면 칭찬부터 해. 이렇게 물어. "너는 이 저장소의 시니어 리뷰어다. 이 diff에서 (1) 버그 가능성, (2) 빠진 테스트, (3) 이번 목적 밖의 변경 세 가지만 찾아서 파일·줄·이유로 적어 줘. 칭찬은 빼고." 그리고 AI가 찾은 것을 전부 고치지는 말고, <strong>네가 납득한 것만</strong> 고쳐.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>AI가 "테스트 통과했다"고 하면 믿어도 되나요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>"테스트를 통과했다"는 말과 "테스트를 돌렸다"는 말은 다른 얘기야. 직접 돌려 보고, 출력에서 통과한 개수와 실패가 없는지를 네 눈으로 봐. 그리고 PR 설명은 네가 써. "무엇을 / 왜 / 어디까지 바꿨고, 무엇을 일부러 안 바꿨는지" 세 줄. 그 세 줄을 쓰다가 막히면, 아직 네가 그 변경을 이해하지 못한 거야.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-head">✏️ 예시 · 셀프 리뷰 요청문</div>
+        <div class="example-body">
+          <ol class="example-steps">
+          <li>"너는 이 저장소의 시니어 리뷰어다. 아래 diff에서 버그 가능성 · 빠진 테스트 · 목적 밖 변경만 파일과 줄, 이유로 적어 줘. 칭찬은 빼."</li>
+          <li>"네가 지적한 것 중 이번 PR에서 고칠 것과 다음 PR로 미룰 것을 나눠 줘. 이유도 한 줄씩."</li>
+          <li>내가 확인할 것: 테스트를 직접 돌렸나? 통과 개수가 맞나? PR 설명 세 줄을 내 말로 썼나?</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>리뷰어가 저를 어렵게 보진 않을까요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>오히려 반대야. "이 줄은 이래서 이렇게 바꿨습니다"라고 말할 수 있는 신입은 리뷰어가 편해. 리뷰어 입장에서 힘든 건 코드가 지저분한 게 아니라, <strong>왜 바뀐 건지 아무도 설명하지 못하는 변경</strong>이야. 네가 세 줄로 설명할 수 있으면, 그게 신입에게 가장 큰 신뢰예요.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 6</span>
+          <span class="tag-t">습관 ④ PR 전 셀프 리뷰</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="chk"><span class="mk">□</span><strong>내가 먼저 읽는다</strong> — 막히는 줄이 있으면 거기서 멈춘다</li>
+            <li class="chk"><span class="mk">□</span><strong>리뷰어 입장에서 시킨다</strong> — 버그 가능성 · 빠진 테스트 · 목적 밖 변경만, 칭찬은 빼고</li>
+            <li class="chk"><span class="mk">□</span><strong>납득한 것만 고친다</strong> — 고칠 것과 미룰 것을 나눈다</li>
+            <li class="chk"><span class="mk">□</span><strong>테스트는 직접 돌려</strong> 통과 개수를 내 눈으로 본다</li>
+            <li class="chk"><span class="mk">□</span><strong>PR 설명 세 줄은 내가 쓴다</strong> — 무엇을 · 왜 · 어디까지(안 바꾼 것은 무엇인가)</li>
+          </ul>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> PR을 올리기 전에 3분만 쓰세요. <strong>1분 내가 읽기 → 1분 리뷰어 입장 요청 → 1분 PR 설명 세 줄 쓰기.</strong> 이 3분이 리뷰에서 오가는 시간을 훨씬 줄여 줍니다.</p>
+
+      <h2 class="section" id="wrap-up">
+        <span class="num">마무리</span>
+        <span class="t">첫 주에 할 세 가지</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>정리하면 길 찾기 → 작은 단위 → 규칙 한 줄 → 셀프 리뷰네요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. 첫 주에는 셋만 해. <strong>첫째</strong>, 오늘 맡은 기능 하나로 길 찾기 질문을 써 보기. <strong>둘째</strong>, 실패 일지에 한 줄 이상 적기. <strong>셋째</strong>, 다음 PR 전에 리뷰어 입장 요청 한 번 보내 보기. 이 셋만 해도 리뷰에서 "왜 바꿨어요?"보다 "설명 감사해요"를 더 듣게 될 거야.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>저는 AI를 잘 쓰는 게 프롬프트 예쁘게 쓰는 건 줄 알았어요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>예쁜 프롬프트는 금방 배워. 어렵고 오래 가는 건 <strong>내가 검증할 수 있는 만큼만 시키는 습관</strong>이야. 오늘 그걸 배운 거지.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>좋아요. 오늘 오후에는 먼저 길 찾기부터 시켜 봐야겠어요.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sources-head" id="sources">참고한 현장 기록</h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Judy Hanwen Shen, Alex Tamkin — <em>How AI Impacts Skill Formation</em> (arXiv:2601.20245v3, 2026-11-23, 앤스로픽 펠로우 연구)</span> — <a href="https://arxiv.org/abs/2601.20245" target="_blank" rel="noopener">arxiv.org/abs/2601.20245</a></li>
+        <li><span class="src-name"><em>Understanding LLM Usage Among Early-Career Software Engineers in Practice</em> (arXiv:2609.27973, 2026-08-24, 실무 1~2년 차 75명 설문)</span> — <a href="https://arxiv.org/abs/2609.27973" target="_blank" rel="noopener">arxiv.org/abs/2609.27973</a></li>
+        <li><span class="src-name">Samuel Ferino 외 — <em>Novice Developers' Perspectives on Adopting LLMs for Software Development: A Systematic Literature Review</em> (arXiv:2503.07556, 68편 리뷰)</span> — <a href="https://arxiv.org/abs/2503.07556" target="_blank" rel="noopener">arxiv.org/abs/2503.07556</a></li>
+        <li><span class="src-name">Sabbir Bin Abdul Latif 외 — <em>Why Johnny Can't Vibe: The Competence Paradox of AI-Assisted Software Development</em> (arXiv:2611.36449, 2026-11-26, 116명 설문·14명 관찰)</span> — <a href="https://arxiv.org/abs/2611.36449" target="_blank" rel="noopener">arxiv.org/abs/2611.36449</a></li>
+        <li><span class="src-name">Google DORA — <em>State of AI-assisted Software Development 2025</em> (약 5,000명 · 90% 사용 · 30% 낮은 신뢰)</span> — <a href="https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf" target="_blank" rel="noopener">services.google.com</a></li>
+        <li><span class="src-name">Google DORA — <em>Balancing AI tensions: Moving from AI adoption to effective SDLC use</em> (2026-03-10, 검증 비용)</span> — <a href="https://dora.dev/insights/balancing-ai-tensions/" target="_blank" rel="noopener">dora.dev/insights/balancing-ai-tensions/</a></li>
+      </ul>
+
+      <p class="article-end">읽어 주셔서 고맙습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-25-insight/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">공격은 30달러, 방어는 모든 자산 — 에이전트 시대 보안 비용의 비대칭</span>
+        <span class="post-nav-date">2026.12.25 (금)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <img id="lb-img" src="" alt="">
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 1</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var coverSrc = "assets/01_cover.png";
+  var coverAlt = "표지 — 개발 막 시작했는데 AI 쓰라네요, 첫 주에 안 망하는 네 가지 습관";
+
+  function open() {
+    lbImg.src = coverSrc;
+    lbImg.alt = coverAlt;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open();
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
+</body>
+</html>

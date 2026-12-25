@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 25 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 13:30:00 +0900</lastBuildDate>
+    <item>
+      <title>개발 막 시작했는데 AI 쓰라네요 — 첫 주에 안 망하는 AI 작업 습관 네 가지</title>
+      <link>https://scalper86.github.io/posts/2026-12-25-lunch/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-25-lunch/</guid>
+      <pubDate>Fri, 25 Dec 2026 13:30:00 +0900</pubDate>
+      <category>대화형</category>
+      <description>입사 첫 주, 팀에서 AI로 먼저 해 보라고 합니다. 바로 코드를 맡겼다가 리뷰에서 갈린 후배군에게 선배군이 알려 주는 네 가지 순서 — 길 찾기 질문, 한 파일·한 목적·30줄로 끊기, 실수할 때마다 규칙 한 줄, PR 전 셀프 리뷰.</description>
+    </item>
     <item>
       <title>공격은 30달러, 방어는 모든 자산 — 에이전트 시대 보안 비용의 비대칭</title>
       <link>https://scalper86.github.io/posts/2026-12-25-insight/</link>

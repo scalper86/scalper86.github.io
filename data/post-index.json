@@ -1,7 +1,28 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 45,
+  "count": 46,
   "posts": [
+    {
+      "slug": "2026-12-25-lunch",
+      "date": "2026-12-25",
+      "time": "13:30",
+      "category": "dialogue",
+      "title": "개발 막 시작했는데 AI 쓰라네요 — 첫 주에 안 망하는 AI 작업 습관 네 가지",
+      "tags": [
+        "#AI활용",
+        "#신입개발자",
+        "#AI에이전트"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-25-lunch/",
+      "source_urls": [
+        "https://arxiv.org/abs/2601.20245",
+        "https://arxiv.org/abs/2609.27973",
+        "https://arxiv.org/abs/2503.07556",
+        "https://arxiv.org/abs/2611.36449",
+        "https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf",
+        "https://dora.dev/insights/balancing-ai-tensions/"
+      ]
+    },
     {
       "slug": "2026-12-25-insight",
       "date": "2026-12-25",
