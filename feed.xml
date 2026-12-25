@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 25 Dec 2026 07:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <item>
+      <title>공격은 30달러, 방어는 모든 자산 — 에이전트 시대 보안 비용의 비대칭</title>
+      <link>https://scalper86.github.io/posts/2026-12-25-insight/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-25-insight/</guid>
+      <pubDate>Fri, 25 Dec 2026 10:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>5일 동안 모델 호출 17,000번, 토큰 16억 개, 추론 비용 30달러로 금융기관 25곳을 노린 공격자 로그가 공개됐습니다. 같은 해 침해 1건 평균 비용은 499만 달러. 공격은 싸게 반복되고 방어는 모든 자산을 덮어야 하는 비대칭을 방어 비용을 낮추는 순서와 관리자 지표로 정리했습니다.</description>
+    </item>
     <item>
       <title>결혼식을 올린 17개 에이전트와 5일 30달러짜리 공격자 로그</title>
       <link>https://scalper86.github.io/posts/2026-12-25-morning/</link>

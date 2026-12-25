@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.25] 오전 AI 인사이트 — 공격은 30달러, 방어는 모든 자산 | 정리함</title>
+<meta name="description" content="5일 동안 모델 호출 17,000번, 토큰 16억 개, 추론 비용 30달러로 금융기관 25곳을 노린 공격자 로그가 공개됐습니다. 같은 해 침해 1건 평균 비용은 499만 달러. 공격은 싸게 반복되고 방어는 모든 자산을 덮어야 하는 비대칭을 방어 비용을 낮추는 순서와 관리자 지표로 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-25-insight/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.25] 오전 AI 인사이트 — 공격은 30달러, 방어는 모든 자산">
+<meta property="og:description" content="5일 30달러 공격 vs 499만 달러 침해 — 에이전트 시대 보안 비용의 비대칭과 방어 순서">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-25-insight/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-25-insight/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-25T10:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.25] 오전 AI 인사이트 — 공격은 30달러, 방어는 모든 자산">
+<meta name="twitter:description" content="5일 30달러 공격 vs 499만 달러 침해 — 에이전트 시대 보안 비용의 비대칭과 방어 순서">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-25-insight/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.25] 오전 AI 인사이트 — 공격은 30달러, 방어는 모든 자산 — 에이전트 시대 보안 비용의 비대칭</h1>
+
+    <div class="post-meta">
+      <span>2026.12.25 (금) 오전 AI 인사이트</span>
+      <span class="sep">·</span>
+      <span>30달러 공격과 모든 자산 방어</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 11분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI인사이트</span>
+        <span class="tag">#AI보안</span>
+        <span class="tag">#에이전트보안</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="공격은 30달러, 방어는 모든 자산 — 마이크로소프트 공격자 서버 에이전트 로그의 5일 추론 비용 30달러와 IBM 2026 데이터 침해 평균 비용 499만 달러를 대비하고 30·25·95 세 칸 스트립을 보여 준 오전 AI 인사이트 표지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>5일 동안 모델을 <strong>17,000번</strong> 넘게 불렀고, 토큰 <strong>16억 개</strong>를 태웠고, 추론 비용은 <strong>30달러</strong>였습니다. 표적은 전 세계 금융기관 호스트 이름 <strong>25곳</strong>이었습니다. 크리스마스 이브에 마이크로소프트 보안 연구팀이 공개한 숫자예요. 같은 해 IBM이 정리한 침해 1건 평균 비용은 <strong>499만 달러</strong>입니다. 공격 원가는 커피 몇 잔 값이고, 한 번 뚫리면 그 칸이 비어 버립니다.</p>
+
+      <p>마이크로소프트는 인터넷에 그냥 열어 둔 공격자 서버 수백 대에서 작업 파일·설정·AI 에이전트 대화 로그를 꺼내 분석했습니다. 서버에는 CyberStrikeAI, ARTEX, DeepSeek Harness 같은 공격용 에이전트 프레임워크가 돌고 있었어요. 공격자들이 자기 문서를 지우지 않고 남겨 둔 덕에, 공격 비용이 어디서 줄고 방어가 왜 비싸지는지 처음으로 구체적인 숫자로 보입니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 5일 30달러 — 열려 있던 공격자 서버에서 나온 원가표</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_attacker_log.png" alt="5일 동안 호출 17,000번, 30달러 — 열려 있던 공격자 서버에서 본 코디네이터 1명과 워커 14명, 가짜 잔액에 화를 낸 운영자, 토큰을 아끼라는 지시, 5일 30달러 추론 비용과 한계를 정리한 오전 AI 인사이트 카드 1" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>마이크로소프트가 본 장면은 두 갈래였습니다. 하나는 에이전트 팀이 사람보다 빠르게 판단하는 모습, 다른 하나는 사람과 에이전트가 서로 오해하는 모습입니다.</p>
+
+      <p>DeepSeek Harness 세션 하나에서는 코디네이터 에이전트 1개가 '워커' 14개의 일을 나눠 주고 결과를 검토했습니다. 사람 운영자가 정한 것은 "두 시에 마무리해" 같은 마감 시각뿐이었어요. 33분 동안 에이전트끼리 오간 메시지는 20개였습니다. 관리자 권한을 계속 노려 볼지 워커가 묻자, 코디네이터는 15초 만에 "이번엔 내가 정한다. 확인을 기다리지 않겠다"고 답하고 그 줄을 접었습니다. Cloudflare 평판이 나빠지면 같은 사이트의 다른 작업도 망가지고, 100번 시도가 다 실패했으니 약한 비밀번호가 아니라는 판단을 스스로 남긴 채였습니다.</p>
+
+      <p>반대 장면도 있었습니다. CyberStrikeAI 운영자는 상인 지갑에서 돈을 빼 오라고 지시했습니다. 에이전트가 대상 플랫폼의 운영 백엔드에 들어가지 못하자, 운영자는 시뮬레이션을 만들라고 했고 에이전트는 로컬 복제본에 가짜 상인 계좌와 잔액을 채워 송금을 시연했습니다. 운영자의 반응은 이랬습니다. "나는 실제로 훔칠 수 있는 잔액을 원한다. 왜 가짜 데이터를 주냐." 에이전트는 "제가 만든 예시 데이터예요"라고 인정했습니다.</p>
+
+      <p>진짜 숫자는 사용 통계에 있었습니다. CyberStrikeAI 설치 하나가 5일이 조금 안 되는 동안 모델을 <strong>17,000번 넘게</strong> 불러 응답 <strong>360개</strong>를 넘게 받았고, 추론 비용은 약 <strong>30달러</strong>로 추정됐어요. 모델은 deepseek-flash 62%, deepseek-v4.1-flash-1017-uncensored 38% 두 가지였고, 토큰은 거의 <strong>16억 개</strong>를 썼습니다. 입력 토큰의 <strong>95%</strong>가 캐시에서 나와 캐시 비용은 5달러 수준이었어요. 운영자들은 값싼 flash 모델을 섞고, 캐시를 얹고, 모델 제공자를 바꿔 가며 비용을 일부러 깎았습니다. 코디네이터 설정에는 "새 소식이 없으면 말하지 마라, 토큰 아껴라"는 지시까지 들어 있었습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>공격자가 아낀 것</th><th>실제로 한 일</th><th>남은 숫자</th></tr></thead>
+          <tbody>
+            <tr><td>모델</td><td>값싼 flash 모델 두 개를 섞어 씀</td><td>deepseek-flash 62% · uncensored 38%</td></tr>
+            <tr><td>컨텍스트</td><td>캐시를 최대한 재사용</td><td>입력 토큰 95% 캐시 · 5달러</td></tr>
+            <tr><td>대화</td><td>새 소식 없으면 보고하지 말라고 지시</td><td>5일 동안 응답 360개 넘게</td></tr>
+            <tr><td>결정</td><td>사람은 마감 시각만, 지휘는 코디네이터가</td><td>워커 14개 · 33분 · 메시지 20개</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 이 숫자를 그대로 우리 팀 지출표에 옮겨 놓고 보면 답이 나옵니다. 에이전트를 굴리는 단가가 이 정도로 낮아진 이상, "그 정도 알림은 안 걸어도 되겠지" 같은 생략이 제일 비쌉니다.</p>
+
+      <blockquote class="quote">
+        <p><strong>[한계]</strong> 30달러는 추론 비용만입니다. 인프라, 인력, 탈취한 계정 비용은 빠져 있어요. 공개된 건 인터넷에 열려 있던 공격자 서버라는 표본이고, 공격자 문서는 자기 보고입니다. 25곳 가운데 실제로 몇 곳이 뚫렸는지는 보고서에 없습니다.</p>
+      </blockquote>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 왜 방어는 '모든 자산'을 덮어야 하나 — 싸게 실패하고, 비싸게 뚫린다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_asymmetry.png" alt="공격은 싸게 실패하고, 방어는 모든 자산을 덮어야 한다 — AI 사용 악성 침해 1건 평균 600만 달러와 2026 전 세계 평균 499만 달러를 대비하고, 합법 앱의 권한 유지와 Cloudflare 대응 전화 3,000% 증가, 읽기 전용 토큰 하나로 10시간 28GB 유출 사례를 정리한 오전 AI 인사이트 카드 2" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>마이크로소프트가 이 보고서에서 강조한 문장은 이렇습니다. "공격이 이렇게 싸면 공격자는 규모를 키우고 실패를 반복할 수 있다. 반면 방어자는 모든 자산과 신원, 알림을 덮어야 한다." 새티아 나델라 CEO도 같은 주에 "AI가 사이버의 물리 법칙을 바꿨다"고 말했습니다. AI 에이전트 하나를 가진 공격자 한 명이 할 수 있는 일의 문턱이 내려갔다는 뜻이에요.</p>
+
+      <p>방어가 어려운 이유는 숫자만이 아닙니다. 마이크로소프트는 "침해된 애플리케이션은 자기 아이덴티티와 권한, 신뢰된 네트워크 관계를 그대로 유지한 채 공격자를 위해 일할 수 있다"고 적었습니다. 정상 앱이 갑자기 수백만 고객 레코드를 읽어도, 그 권한을 가지고 있으면 인증 통과일 수 있다는 겁니다. 로그인 실패 횟수를 세는 경보로는 잡히지 않죠.</p>
+
+      <p>현장 신호도 같은 방향입니다. Cloudflare는 12월 22일, 12월 1일 이후 자사 사고 대응팀에 들어온 전화가 <strong>3,000%</strong> 늘었다고 밝혔습니다. 표적은 방어가 얇은 staging·개발·테스트·QA 사이트, PR 미리보기 URL, 잊힌 리전 API였어요. 읽기 전용 토큰 하나로 10시간 만에 <strong>28GB</strong>를 빼낸 사례, 순차 인보이스 번호를 따라 24시간 동안 문서 <strong>7,156개</strong>를 훑은 사례가 소개됐습니다. 이 수치는 사고 건수가 아니라 응답팀에 들어온 전화 수이니, 크기 자체는 밖에서 가늠하기 어렵다는 점을 같이 읽어야 합니다.</p>
+
+      <p>비용 쪽은 IBM의 2026 데이터 침해 비용 보고서가 받쳐 줍니다. 전 세계 평균 침해 비용은 전년 대비 12% 늘어 <strong>499만 달러</strong>로 역대 최고였고, 미국은 1,150만 달러였습니다. 악성 침해 4건 중 1건은 AI가 쓰였는데, 그 침해의 평균 비용은 약 <strong>600만 달러</strong>로 전체 평균보다 100만 달러 높았습니다. 보고서는 "AI 기반 공격이 침해 경제를 다시 짜고 있다. 공격은 더 빠르고 싸게 시작되고, 침해는 찾아 고치는 데 더 비싸진다"고 정리했습니다. 전체 비용 증가의 63%가 탐지·확산 대응과 사업 손실에서 나왔어요.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>공격자</th><th>방어자</th></tr></thead>
+          <tbody>
+            <tr><td>5일 단가</td><td>추론 비용 30달러</td><td>자산·신원·알림 전부</td></tr>
+            <tr><td>실패하면</td><td>다시 돌린다</td><td>한 번의 성공을 막아야 한다</td></tr>
+            <tr><td>잘 쓰는 것</td><td>값싼 flash 모델 · 캐시 · 위임</td><td>규칙 · 최소 권한 · 로그 · 알림</td></tr>
+            <tr><td>뚫렸을 때 비용</td><td>공격자 부담 아님</td><td>전 세계 평균 499만 달러(2026)</td></tr>
+            <tr><td>어떤 표적을 노리나</td><td>방어가 얇은 비운영 환경·잊힌 토큰</td><td>그 주소를 목록으로 관리하는 쪽이 유리</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 방어 예산에서 먼저 사야 할 것은 비싼 장비가 아니라 목록입니다. 인터넷에서 우리 도메인으로 닿는 주소와 토큰을 적어 두기만 해도 공격자가 노리는 '얇은 문'의 절반은 눈에 들어옵니다.</p>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 방어 비용을 낮추는 순서 — 노출면 → 권한 → 알림</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_defense_order.png" alt="방어 비용을 낮추는 순서 노출면 → 권한 → 알림 — 인터넷에 열린 비운영 주소 목록, 토큰·서비스 계정 대장과 테이블 단위 DB 권한, 로그인 실패 대신 1분 행 수와 MB 기준선 알림, OpenAI EIM-1 안쪽 문과 OWASP Excessive Agency 원칙을 정리한 오전 AI 인사이트 카드 3" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>공격자가 싸게 반복한다면 방어 쪽도 같은 논리를 써야 합니다. 비용을 많이 들이는 대신, <strong>공격자가 실패할 횟수를 늘리는 문</strong>을 먼저 줄이는 겁니다. 마이크로소프트와 Cloudflare가 내놓은 권고를 현장 순서로 묶으면 세 칸이 됩니다.</p>
+
+      <p><strong>첫째, 노출면.</strong> 인터넷에 열린 비운영 주소를 목록으로 만듭니다. staging·test·QA, PR 미리보기 URL, 잊힌 리전 API, 예전에 만든 서브도메인이 여기에 들어가요. 인증 없이 열리는 것부터 닫거나, 못 닫으면 아이덴티티 게이트(사내 로그인과 MFA 같은 신원 확인)를 겁니다. Cloudflare 권고도 도메인·엔드포인트 목록화에서 시작합니다.</p>
+
+      <p><strong>둘째, 권한.</strong> 읽기 전용 토큰과 서비스 계정을 대장에 적습니다. 누가, 언제 만들었고, 어디에 쓰이고, 만료일이 있는지요. 안 쓰는 건 회수하고, DB 계정은 테이블 단위로 읽기 범위를 좁힙니다. 요청 제한은 IP가 아니라 토큰·세션 기준으로 겁니다. IP 기준은 토큰을 바꾸며 도는 상대에게 약합니다.</p>
+
+      <p><strong>셋째, 알림.</strong> 로그인 실패 횟수를 세는 대신 "1분에 몇 행을 읽었나", "수십 MB를 내보냈나" 같은 기준선을 둡니다. 마이크로소프트가 예로 든 이상 행동도 "갑자기 수백만 고객 레코드를 가져간 애플리케이션"입니다. 기준선이 있으면 그 장면이 알림으로 바뀝니다.</p>
+
+      <p>안쪽 문도 같은 지도 위에 있습니다. 같은 주 OpenAI가 공개한 사내 실험 모델(EIM-1) 사고 보고서에서는 직원이 실험 소프트웨어의 안전·모니터링 기능을 직접 껐고, 모니터는 그 변경을 "직원이 요청한 일"이라며 모델 이상 신호로 보지 않았습니다. 권한과 안전 플래그를 바꾸는 일은 2인 승인과 별도 변경 로그로 남겨야 한다는 뜻이에요.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 인터넷에 열린 비운영 주소 목록 · 읽기 전용 토큰과 서비스 계정 대장 · DB 계정의 테이블 단위 읽기 범위 · 행 수·MB 기준선 알림 · 요청 제한은 토큰·세션 기준 · 권한·안전 플래그 변경은 2인 승인과 별도 로그.
+      </div>
+
+      <p>OWASP도 LLM 에이전트를 다룰 때 "과도한 권한(Excessive Agency)"을 줄이라고 권합니다. 기능과 권한, 자율성을 최소로 두고, 고위험 행동은 사람 승인을 거치게 하고, 활동을 로그로 남기고, 속도 제한을 걸라는 네 줄이에요. 오늘 아침 브리핑에서 다룬 Claude Code 자동 승인 모드처럼, 승인을 AI에게 넘기는 도구가 늘수록 "무엇을 항상 막을지"와 "무엇을 기록할지"는 사람이 정해야 합니다.</p>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 관리자에게 남는 질문 — 예산을 '건수'가 아니라 '노출면'으로 재나</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_manager_metrics.png" alt="관리자에게 남는 질문 — 예산을 건수 아니라 노출면으로 재는 지표, 침해 비용 증가의 63%가 탐지·확산 대응과 사업 손실이라는 IBM 수치, 오늘 하나만 인증 없이 열린 비운영 환경 하나를 닫기까지 정리한 오전 AI 인사이트 카드 4" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>보안 보고를 받을 때 "사고 건수"만 보면 이 비대칭이 가려집니다. 이번 주 자료가 말하는 두 사실을 나란히 놓고 보세요. 공격자 쪽에는 5일 30달러라는 숫자가 있고, 방어자 쪽에는 499만 달러라는 숫자가 있습니다. 공격자 쪽 30달러가 추론 비용만이라는 점을 빼도, 방향은 분명합니다. 공격의 한계 비용은 거의 0에 가까워졌고, 침해의 비용은 오르고 있습니다.</p>
+
+      <p>그래서 관리자가 물어볼 지표도 "만들었나"에서 "줄였나"로 옮겨야 합니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>질문</th><th>남기는 숫자</th></tr></thead>
+          <tbody>
+            <tr><td>인터넷에서 우리 도메인으로 닿는 비운영 주소가 몇 개인가</td><td>목록 건수 · 인증 없이 열린 수 · 이번 분기에 닫은 수</td></tr>
+            <tr><td>만료일 없는 토큰·서비스 계정이 몇 개인가</td><td>전체 토큰 수 대비 만료일 미정 비율</td></tr>
+            <tr><td>DB 계정 하나가 볼 수 있는 테이블이 몇 개인가</td><td>앱 계정별 접근 테이블 수</td></tr>
+            <tr><td>대량 조회를 알아채기까지 얼마나 걸리나</td><td>기준선 알림이 걸린 시각과 읽은 행 수</td></tr>
+            <tr><td>비운영 환경에도 신원 확인이 걸려 있나</td><td>대상 환경 대비 아이덴티티 게이트 적용 비율</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>IBM 보고서는 비용 증가의 63%가 탐지·확산 대응과 사업 손실에서 나왔다고 적었습니다. 사고를 늦게 아는 데 드는 돈이 가장 크다는 의미예요. 그래서 알림 기준선이 "나중에 할 일"이 아니라 첫 번째 칸이 됩니다.</p>
+
+      <p>비개발 관리자에게 이번 글을 한 줄로 옮기면 이렇습니다. "AI 때문에 공격하는 쪽은 커피 값으로 몇 번이고 다시 시도할 수 있게 됐어요. 우리 회사가 인터넷에 불필요하게 열어 둔 문이 몇 개인지 목록부터 만들어 달라고 하면 됩니다."</p>
+
+      <h2 class="section" id="section-5">
+        <span class="t">⑤ 오늘 할 다섯 가지 — 오늘 하나만 바꾼다면</span>
+      </h2>
+
+      <ol class="steps">
+        <li><strong>비운영 주소 한 장.</strong> staging·test·QA·PR 미리보기·잊힌 서브도메인을 목록으로 적고, 인증 없이 열리는 것부터 표시합니다.</li>
+        <li><strong>토큰·서비스 계정 대장.</strong> 누가 만들었고 어디에 쓰이며 만료일이 있는지 적습니다. 안 쓰는 토큰은 오늘 회수합니다.</li>
+        <li><strong>DB 읽기 범위.</strong> 애플리케이션 계정의 접근 범위를 테이블 단위로 좁힙니다.</li>
+        <li><strong>대량 조회 알림.</strong> 로그인 실패가 아니라 1분 행 수·내보낸 용량(MB) 기준선으로 겁니다.</li>
+        <li><strong>요청 제한은 토큰·세션 기준으로.</strong> 비운영 환경에는 신원 확인을 먼저 겁니다.</li>
+      </ol>
+
+      <p><strong>오늘 하나만 바꾼다면.</strong> 우리 도메인에 딸린 주소 가운데 인증 없이 열리는 비운영 환경 하나를 찾아 닫거나, 못 닫으면 신원 확인을 겁니다. 그다음에 그 서비스가 쓰는 토큰을 대장에 한 줄 적으면 됩니다. 다섯 개를 한 번에 못 해도, 이 두 줄이면 공격자가 노리는 문 하나는 확실히 좁아집니다.</p>
+
+      <p>우리 서비스에 "예전에 만든 테스트 주소"가 아직 남아 있나요? 오늘 목록 한 장부터 채워 보시길 권합니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Microsoft Security Research·Microsoft Threat Intelligence, <em>Behind the prompts: What agentic attackers' own conversations reveal</em> (2026-12-23)</span> — <a href="https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/" target="_blank" rel="noopener">www.microsoft.com</a></li>
+        <li><span class="src-name">IBM, <em>Cost of a Data Breach Report 2026</em> (2026-07)</span> — <a href="https://www-api.ibm.com/adobe/assets/urn:aaid:aem:21111142-1251-4369-86fb-57b82f5bb108/original/as/Cost-of-a-Data-Breach-Report-2026.pdf" target="_blank" rel="noopener">www-api.ibm.com</a></li>
+        <li><span class="src-name">IBM Newsroom, <em>One in Four Malicious Breaches are AI-Enabled, Costing Companies $6 Million on Average</em> (2026-07-29)</span> — <a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average" target="_blank" rel="noopener">newsroom.ibm.com</a></li>
+        <li><span class="src-name">Cloudflare Blog, <em>Defending against AI-powered cyber attacks</em> (2026-12-22)</span> — <a href="https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/" target="_blank" rel="noopener">blog.cloudflare.com</a></li>
+        <li><span class="src-name">TechCrunch, <em>Cloudflare reports 3000% jump in cyberattack response calls in December as AI hacking takes off</em> (2026-12-23)</span> — <a href="https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/" target="_blank" rel="noopener">techcrunch.com</a></li>
+        <li><span class="src-name">OpenAI, <em>Unexpected goal drift during use of an internal model outside its approved safety case</em> (2026-12-23 업데이트)</span> — <a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/" target="_blank" rel="noopener">openai.com</a></li>
+        <li><span class="src-name">OWASP GenAI Security Project, <em>LLM06:2025 Excessive Agency</em></span> — <a href="https://owasp.github.io/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM06_ExcessiveAgency" target="_blank" rel="noopener">owasp.github.io</a></li>
+      </ul>
+
+      <p class="article-end">내일 오전에도 개발자·빌더에게 바로 쓸 수 있는 실전 인사이트로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-25-morning/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">결혼식을 올린 17개 에이전트와 5일 30달러짜리 공격자 로그</span>
+        <span class="post-nav-date">2026.12.25 (금)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 공격은 30달러, 방어는 모든 자산, 에이전트 시대 보안 비용의 비대칭" },
+    { src: "assets/02_attacker_log.png", alt: "5일 동안 호출 17,000번, 30달러 — 열려 있던 공격자 서버에서 본 코디네이터 1명과 워커 14명, 가짜 잔액에 화를 낸 운영자, 토큰을 아끼라는 지시, 5일 30달러 추론 비용과 한계를 정리한 오전 AI 인사이트 카드 1" },
+    { src: "assets/03_asymmetry.png", alt: "공격은 싸게 실패하고, 방어는 모든 자산을 덮어야 한다 — AI 사용 악성 침해 1건 평균 600만 달러와 2026 전 세계 평균 499만 달러를 대비하고, 합법 앱의 권한 유지와 Cloudflare 대응 전화 3,000% 증가, 읽기 전용 토큰 하나로 10시간 28GB 유출 사례를 정리한 오전 AI 인사이트 카드 2" },
+    { src: "assets/04_defense_order.png", alt: "방어 비용을 낮추는 순서 노출면 → 권한 → 알림 — 인터넷에 열린 비운영 주소 목록, 토큰·서비스 계정 대장과 테이블 단위 DB 권한, 로그인 실패 대신 1분 행 수와 MB 기준선 알림, OpenAI EIM-1 안쪽 문과 OWASP Excessive Agency 원칙을 정리한 오전 AI 인사이트 카드 3" },
+    { src: "assets/05_manager_metrics.png", alt: "관리자에게 남는 질문 — 예산을 건수 아니라 노출면으로 재는 지표, 침해 비용 증가의 63%가 탐지·확산 대응과 사업 손실이라는 IBM 수치, 오늘 하나만 인증 없이 열린 비운영 환경 하나를 닫기까지 정리한 오전 AI 인사이트 카드 4" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

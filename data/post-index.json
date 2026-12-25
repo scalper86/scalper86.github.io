@@ -1,7 +1,29 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 44,
+  "count": 45,
   "posts": [
+    {
+      "slug": "2026-12-25-insight",
+      "date": "2026-12-25",
+      "time": "10:30",
+      "category": "insight",
+      "title": "[2026.12.25] 오전 AI 인사이트 — 공격은 30달러, 방어는 모든 자산 — 에이전트 시대 보안 비용의 비대칭",
+      "tags": [
+        "#AI인사이트",
+        "#AI보안",
+        "#에이전트보안"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-25-insight/",
+      "source_urls": [
+        "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+        "https://www-api.ibm.com/adobe/assets/urn:aaid:aem:21111142-1251-4369-86fb-57b82f5bb108/original/as/Cost-of-a-Data-Breach-Report-2026.pdf",
+        "https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average",
+        "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+        "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+        "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+        "https://owasp.github.io/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM06_ExcessiveAgency"
+      ]
+    },
     {
       "slug": "2026-12-25-morning",
       "date": "2026-12-25",
