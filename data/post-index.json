@@ -1,7 +1,33 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 46,
+  "count": 47,
   "posts": [
+    {
+      "slug": "2026-12-25-afternoon",
+      "date": "2026-12-25",
+      "time": "16:30",
+      "category": "insight",
+      "title": "[2026.12.25] 오후 AI 가이드·포스팅 — 이슈 해결·데이터 추출만 하던 SM의 다음 스텝, 현업 안에서 FDE처럼 일하기",
+      "tags": [
+        "#SM",
+        "#SI개발자",
+        "#FDE",
+        "#업무자동화"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-25-afternoon/",
+      "source_urls": [
+        "https://www.reveliolabs.com/news/tech/forward-deployed-engineer-jobs-salary",
+        "https://www.samsungsds.com/kr/insights/the-rise-of-the-forward-deployed-engineer.html",
+        "https://www.sedaily.com/article/20039400",
+        "https://www.joongang.co.kr/article/25422555",
+        "https://challengekim.com/insights/%EA%B3%A0%EA%B0%9D-%EA%B3%81%EC%97%90%EC%84%9C-%EC%A0%9C%ED%92%88%EC%9D%84-%EB%A7%8C%EB%93%9C%EB%8A%94-fde-ai-%EA%B8%B0%EC%97%85%EC%9D%80-%EC%99%9C-%EC%B1%84%EC%9A%A9%EC%9D%84-%EB%8A%98%EB%A6%AC%EB%82%98",
+        "https://www.tokenpost.kr/news/insights/374984",
+        "https://aws.amazon.com/ko/blogs/tech/customize-ai-dlc-for-system-maintenance/",
+        "https://brunch.co.kr/@supims/939",
+        "https://www.samsungsds.com/kr/insights/future-of-software-development-agentic-ai.html",
+        "https://owasp.github.io/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM06_ExcessiveAgency"
+      ]
+    },
     {
       "slug": "2026-12-25-lunch",
       "date": "2026-12-25",

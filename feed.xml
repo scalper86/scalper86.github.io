@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 25 Dec 2026 13:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 16:30:00 +0900</lastBuildDate>
+    <item>
+      <title>이슈 해결·데이터 추출만 하던 SM의 다음 스텝, 현업 안에서 FDE처럼 일하기</title>
+      <link>https://scalper86.github.io/posts/2026-12-25-afternoon/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-25-afternoon/</guid>
+      <pubDate>Fri, 25 Dec 2026 16:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>매달 같은 자료 요청에 터지면 불려 가 고치는 일만 하던 SM. 같은 현장의 동료 SM은 반복 요청을 '구조'로 보고 스크립트로 줄인 뒤 요청자에게 '왜, 어디에' 묻기 시작했습니다. 현업 안에서 FDE처럼 일하는 네 가지 행동과 권한 없이 1쪽 보고서로 신뢰를 만드는 순서, 30일 체크리스트를 정리했습니다.</description>
+    </item>
     <item>
       <title>개발 막 시작했는데 AI 쓰라네요 — 첫 주에 안 망하는 AI 작업 습관 네 가지</title>
       <link>https://scalper86.github.io/posts/2026-12-25-lunch/</link>

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.25] 오후 AI 가이드·포스팅 — SM의 다음 스텝, 현업 안에서 FDE처럼 일하기 | 정리함</title>
+<meta name="description" content="매달 같은 자료 요청에 터지면 불려 가 고치는 일만 하던 SM. 같은 현장의 동료 SM은 반복 요청을 &#x27;구조&#x27;로 보고 스크립트로 줄인 뒤 요청자에게 &#x27;왜, 어디에&#x27; 묻기 시작했습니다. 현업 안에서 FDE처럼 일하는 네 가지 행동과 권한 없이 1쪽 보고서로 신뢰를 만드는 순서, 30일 체크리스트를 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-25-afternoon/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.25] 오후 AI 가이드·포스팅 — SM의 다음 스텝, 현업 안에서 FDE처럼 일하기">
+<meta property="og:description" content="이슈 해결·데이터 추출만 하던 SM의 다음 스텝 — 현업 안에서 FDE처럼 일하기. 네 가지 이유와 네 가지 행동, 1쪽 보고서·30일 체크리스트">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-25-afternoon/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-25-afternoon/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-25T16:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.25] 오후 AI 가이드·포스팅 — SM의 다음 스텝, 현업 안에서 FDE처럼 일하기">
+<meta name="twitter:description" content="이슈 해결·데이터 추출만 하던 SM의 다음 스텝 — 현업 안에서 FDE처럼 일하기. 네 가지 이유와 네 가지 행동, 1쪽 보고서·30일 체크리스트">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-25-afternoon/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+  /* ---------- 지문 ---------- */
+  .body .narration {
+    margin: 0 0 28px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ---------- 대화 말풍선 ---------- */
+  .dialog { margin: 0 0 8px; }
+  .said {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 14px;
+  }
+  .said:last-child { margin-bottom: 0; }
+  .said .av {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 32%;
+    border: 2px solid var(--line-soft);
+    background: var(--surface);
+  }
+  .said .bubble {
+    max-width: 78%;
+    padding: 12px 16px 13px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+  }
+  .said .who {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .said .bubble p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: #E3EBF6;
+  }
+  .said .bubble p + p { margin-top: 8px; }
+  .said .bubble code { font-size: 0.88em; }
+
+  /* 후배군 — 민트, 왼쪽 */
+  .said.sinip .av { border-color: rgba(52, 211, 153, 0.55); }
+  .said.sinip .who { color: #34D399; }
+  .said.sinip .bubble {
+    background: rgba(52, 211, 153, 0.07);
+    border-color: rgba(52, 211, 153, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 기획군 — 앰버, 왼쪽 */
+  .said.gihoek .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.gihoek .who { color: #FBBF24; }
+  .said.gihoek .bubble {
+    background: rgba(251, 191, 36, 0.06);
+    border-color: rgba(251, 191, 36, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 선배군 — 앰버, 오른쪽 */
+  .said.seonbae { flex-direction: row-reverse; }
+  .said.seonbae .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.seonbae .who { color: #FBBF24; }
+  .said.seonbae .bubble {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.22);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* 개발팀 — 그레이, 오른쪽 */
+  .said.devteam { flex-direction: row-reverse; }
+  .said.devteam .av { border-color: rgba(148, 163, 184, 0.55); }
+  .said.devteam .who { color: #A7B6C9; }
+  .said.devteam .bubble {
+    background: rgba(148, 163, 184, 0.1);
+    border-color: rgba(148, 163, 184, 0.24);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* ---------- 소제목 ---------- */
+  h3.step {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 38px 0 14px;
+    font-size: 17.5px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+    color: #F1F6FC;
+  }
+  h3.step .step-no {
+    flex: none;
+    font-size: 16px;
+    font-weight: 800;
+    color: #FBBF24;
+  }
+  h2.section + .dialog,
+  h3.step + .dialog { margin-top: 0; }
+
+  /* ---------- 장표(슬라이드 요약 카드) ---------- */
+  .slide {
+    margin: 30px 0 36px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background:
+      linear-gradient(180deg, rgba(24, 38, 62, 0.92), rgba(13, 21, 36, 0.94));
+    box-shadow: 0 24px 54px -34px rgba(56, 189, 248, 0.7);
+    overflow: hidden;
+  }
+  .slide-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0));
+    border-bottom: 1px solid var(--line);
+  }
+  .slide-head .tag-no {
+    flex: none;
+    padding: 3px 10px 4px;
+    border-radius: 999px;
+    background: var(--cyan);
+    color: #04121F;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .slide-head .tag-t {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .slide-body { padding: 18px 20px 20px; }
+  .slide-body .tbl { margin: 0; }
+  .slide-body .tbl thead th { background: rgba(56, 189, 248, 0.14); }
+  .slide-group {
+    display: block;
+    margin: 0 0 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+  }
+  .slide-group:not(:first-child) { margin-top: 16px; }
+  .slide-list {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .slide-list:last-child { margin-bottom: 0; }
+  .slide-list li {
+    position: relative;
+    padding-left: 22px;
+    margin: 0 0 7px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #DCE7F5;
+  }
+  .slide-list li:last-child { margin-bottom: 0; }
+  .slide-list li .mk {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 800;
+  }
+  .slide-list li.num .mk { color: #FBBF24; }
+  .slide-list li.arw .mk { color: #38BDF8; }
+  .slide-list li.chk { padding-left: 24px; }
+  .slide-list li.chk .mk { color: #34D399; }
+  .slide-list li code { white-space: normal; }
+  .slide-note {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-soft);
+    font-size: 14px;
+    line-height: 1.6;
+    color: #A9BAD0;
+  }
+
+  /* ---------- 예시 박스 ---------- */
+  .example {
+    margin: 22px 0 26px;
+    border: 1px dashed rgba(251, 191, 36, 0.4);
+    border-radius: 14px;
+    background: rgba(251, 191, 36, 0.05);
+    overflow: hidden;
+  }
+  .example-head {
+    padding: 10px 16px;
+    background: rgba(251, 191, 36, 0.1);
+    border-bottom: 1px dashed rgba(251, 191, 36, 0.28);
+    font-size: 13px;
+    font-weight: 800;
+    color: #FCD34D;
+    letter-spacing: -0.005em;
+  }
+  .example-note { font-weight: 600; color: #C9B37A; }
+  .example-body { padding: 14px 16px 15px; }
+  .example-body p {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-body p:last-child { margin-bottom: 0; }
+  .example-steps {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-steps li { margin: 0 0 5px; }
+  .example-steps li:last-child { margin-bottom: 0; }
+  .example-body .tbl { margin: 0; border-color: rgba(251, 191, 36, 0.2); background: rgba(15, 23, 42, 0.5); }
+  .example-body .tbl thead th { background: rgba(251, 191, 36, 0.1); }
+  .example-body .tbl + p { margin-top: 10px; }
+
+  /* ---------- 다음 편 예고 ---------- */
+  .series-next {
+    margin: 34px 0 0;
+    padding: 15px 18px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .series-next b { color: var(--cyan); font-weight: 800; }
+
+  /* ---------- 출처 ---------- */
+  .sources-head {
+    margin: 46px 0 10px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .body ul.sources { margin-top: 8px; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 720px) {
+    .said { gap: 9px; margin-bottom: 12px; }
+    .said .av { width: 36px; height: 36px; }
+    .said .bubble { max-width: 83%; padding: 11px 13px 12px; }
+    .said .bubble p { font-size: 15px; line-height: 1.7; }
+    .said .who { font-size: 11.5px; }
+    h3.step { margin-top: 32px; font-size: 16.5px; }
+    .slide { margin: 26px 0 30px; }
+    .slide-body { padding: 16px 15px 17px; }
+    .slide-head { padding: 11px 15px; }
+    .slide-list li { font-size: 14.5px; }
+    .example-body { padding: 12px 13px 13px; }
+    .example-body p, .example-steps { font-size: 14px; }
+    .example-body .tbl table { font-size: 12.5px; }
+    .example-body .tbl th, .example-body .tbl td { padding: 7px 8px; }
+    .narration { font-size: 13.5px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.25] 오후 AI 가이드·포스팅 — 이슈 해결·데이터 추출만 하던 SM의 다음 스텝, 현업 안에서 FDE처럼 일하기</h1>
+
+    <div class="post-meta">
+      <span>2026.12.25 (금) 오후 AI 가이드·포스팅</span>
+      <span class="sep">·</span>
+      <span>현업 안에서 FDE처럼 일하기</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 8분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#SM</span>
+        <span class="tag">#SI개발자</span>
+        <span class="tag">#FDE</span>
+        <span class="tag">#업무자동화</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="이슈 해결·자료 추출만 하던 SM, 현업 안에서 FDE처럼 일하기 — 지금 SM의 &#x27;처리&#x27;와 현업 FDE처럼의 &#x27;구조&#x27;를 대비하고 요청 일지·1쪽 보고서·권한 없이 가능·30일 체크리스트를 보여 준 오후 AI 가이드·포스팅 표지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>매달 같은 날이면 같은 부서에서 같은 메일이 옵니다. "이번 달 거래처별 실적 자료 뽑아 주세요." 뽑아서 보내면 다음 달에 또 옵니다. 이슈가 터지면 불려 가서 로그를 열고, 화면을 고치고, 다시 올립니다. 잘 고치면 "역시 SM 담당자가 잘해 줘요"로 끝나고요. 다음 주에 또 이슈가 오면 또 부릅니다.</p>
+
+      <p>같은 현장에 새로 들어온 동료 SM 한 명은 달랐습니다. 발령받은 첫 주에 업무 목록부터 훑더니, 자기가 매일 반복하던 확인과 취합 일을 하나씩 자동화했습니다. 그렇게 개인 업무 시간을 눈에 띄게 줄였어요. 그때는 아직 AI가 활성화되기 전이라, 쓴 것은 AI가 아니라 스크립트와 반복 도구 같은 평범한 자동화였습니다. 같은 시스템, 같은 고객, 같은 권한이었습니다. 다른 건 일을 보는 방향이었습니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① SM이 AI 시대에 불리해진 진짜 이유 네 가지</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_why.png" alt="SM이 AI 시대에 불리해진 이유, 네 가지가 있습니다 — 터진 뒤에만 불리는 반응형 구조, M/M 머리 수 계산, 단순 쿼리·화면 수정·로그·FAQ를 대신하는 AI, 프로세스 권한 부재와 다섯 번째 길을 정리한 오후 AI 가이드 카드 1" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>AI가 개발자를 대체하느냐는 질문은 SM 현장에서 조금 다르게 다가옵니다. 대체보다 먼저, SM이 가진 강점이 덜 보이게 되는 일이 벌어집니다. 현장에서 자주 보는 네 가지를 짚어 봤습니다.</p>
+
+      <p><strong>첫째, 터진 뒤에만 불립니다.</strong> SM은 시스템이 살아 있는 동안은 조용합니다. 장애가 나고, 요구가 들어오고, 감리가 지적해야 불려 나옵니다. 반응형 구조에서는 "미리 막은 일"이 성과로 잡히지 않습니다.</p>
+
+      <p><strong>둘째, 잘할수록 가치가 안 보입니다.</strong> 계약은 M/M(맨먼스, 사람×개월) 머리 수로 계산되는 경우가 많습니다. 문제를 막아서 이슈가 없는 달에는 "일이 없었다"로 보이고, 팀은 머리 수를 줄이는 계산을 하게 됩니다. 잘할수록 존재감이 옅어지는 역설이죠.</p>
+
+      <p><strong>셋째, 단순 쿼리·화면 수정·로그 확인·FAQ부터 AI가 대신합니다.</strong> "이 조건으로 데이터 뽑아 주세요", "이 화면 문구만 바꿔 주세요", "이 로그 무슨 뜻이에요?" 같은 일은 이제 상용 AI나 사내 챗봇이 상당 부분 초안을 만들어 줍니다. 고칠 수 있는 능력만으로는 단가를 지키기 어려워졌습니다.</p>
+
+      <p><strong>넷째, 고칠 수는 있어도 프로세스를 바꿀 권한이 없습니다.</strong> SM은 고객사 시스템 안에 들어가 있지만 설계와 업무 절차를 바꿀 결정권은 없습니다. 그래서 매번 "이 부분은 원래 이렇게 쓰고 있습니다"로 돌아오고, 같은 요청이 내년에도 반복됩니다.</p>
+
+      <p>이 네 가지는 개인의 노력만으로는 메울 수 없습니다. 그런데 다섯 번째 길이 하나 있습니다. ②에서 그 동료 이야기를 이어 보겠습니다.</p>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 그 옆자리 SM은 뭘 다르게 했나 — 반복 요청을 '이슈'가 아니라 '구조'로 본다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_structure.png" alt="옆자리 SM은 반복 요청을 &#x27;이슈&#x27;가 아니라 구조로 봤다 — 반복 조각 자르기, AI 활성화 이전 스크립트·양식으로 작은 자동화, &#x27;하루 40분 → 5분&#x27; 숫자 기록, 요청자에게 묻기와 AWS SM 파일럿 16건을 정리한 오후 AI 가이드 카드 2" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>그 SM이 발령받은 지 얼마 안 돼 한 일은 코드 작성이 아니었습니다. 업무 목록을 먼저 적었어요. 누가, 어떤 요청을, 언제, 얼마나 자주, 한 번에 얼마나 걸리는지. 거기서 매주 반복되는 확인 절차와, 매달 같은 형식으로 들어오는 자료 요청이 눈에 들어왔습니다.</p>
+
+      <p>그 뒤에 한 일은 네 가지입니다.</p>
+
+      <ol class="steps">
+        <li><strong>반복되는 조각을 잘랐습니다.</strong> 매일 아침 로그에서 같은 오류를 찾아 요약하는 일, 매주 같은 엑셀 파일 세 개를 합치는 일처럼, 내용은 조금씩 달라도 모양이 같은 작업을 골라냈습니다.</li>
+        <li><strong>작은 자동화를 직접 만들었습니다.</strong> 그때는 AI가 활성화되기 전이라, AI 없이 본인 PC에서 스크립트·양식·체크리스트를 직접 만들어 썼습니다. 처음부터 거창한 시스템이 아니라 자기가 매일 쓰는 작은 도구였습니다. 지금이라면 AI에게 초안을 받아 훨씬 빨리 시작할 수 있을 겁니다. 다만 AI는 이미 해 둔 이 태도를 더 쉽게 해 줄 뿐, 대신 만들어 주지는 않습니다.</li>
+        <li><strong>결과를 숫자로 남겼습니다.</strong> "이 작업, 전에는 하루 40분, 지금은 5분" 같은 식으로요. 남에게 보여 주기 위한 기록이 아니라, 다음에 무엇을 더 줄일지 고르기 위한 기록이었습니다.</li>
+        <li><strong>요청자에게 물었습니다.</strong> "이 자료를 어디에 쓰세요? 그중에 꼭 필요한 항목이 뭔가요?"라고요. 답을 들으면 열두 개 파일을 합쳐 보내던 일이, 세 칸짜리 표준 양식을 한 번 만들어 두는 일로 바뀌기도 합니다.</li>
+      </ol>
+
+      <div class="example">
+        <div class="example-head">예시 · 매달 오던 자료 요청을 구조로 없앤다면</div>
+        <div class="example-body">
+          <ol class="example-steps">
+          <li>요청: "이번 달 거래처별 실적 자료 뽑아 주세요" (매월 5일, 지난해 12번)</li>
+          <li>물어보기: "어디에 쓰시나요, 그중 꼭 필요한 항목이 뭔가요?" → 보고서 표의 세 칸</li>
+          <li>바꾸기: 세 칸을 표준 양식으로 고정하고, 데이터는 한 번 만들어 링크로 공유</li>
+          <li>결과: 요청 메일이 사라지고, 확인에 쓰던 30분도 함께 사라짐</li>
+          </ol>
+        </div>
+      </div>
+
+      <p>핵심은 '이슈 해결 + 데이터 제공'에서 멈추지 않은 것입니다. 같은 요청이 왜 매달 오는지 보고, 구조로 없애는 쪽으로 한 발 옮겼어요. AI가 없어도 가능했던 건 도구가 아니라 일을 보는 방향이었고, AI는 그걸 더 쉽게 해 줄 뿐입니다. AWS가 올해 8월 공개한 SM(System Maintenance) 파일럿도 비슷한 결이었습니다. 5개 시스템에서 한 달간 변경요청 16건에 AI 개발 워크플로우를 적용했더니 표준 공수를 밑돌았고, 반복 패턴이 뚜렷한 작업일수록 효과가 컸다고 합니다.</p>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 당장 큰 자동화를 만들 필요는 없습니다. 오늘 받은 요청 하나를 골라 "누가·얼마나 자주·몇 분" 세 칸으로 적어 보세요. 그 기록이 있으면 다음에 무엇을 없앨지가 보입니다.</p>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ FDE가 뭔지 몰라도 된다 — 현업 안 FDE의 네 가지 행동</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_actions.png" alt="FDE가 뭔지 몰라도 된다, 현장에 필요한 네 가지 행동 — 요청이 아니라 업무로 받기, 측정하기, 작게 만들고 검증하기, 규칙과 구조로 남기기와 FDE 공고 60배·AI 파일럿 95%를 정리한 오후 AI 가이드 카드 3" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>FDE(Forward Deployed Engineer)는 팔란티어가 고객사 현장에 엔지니어를 상주시켜 문제를 함께 정의하고 그 자리에서 도구를 만든 데서 시작했습니다. 삼성SDS가 정리한 글에 따르면 원형 FDE는 고객이 업무 절차를 설명할 수도 없고 데이터를 밖으로 내보낼 수도 없던 제약을 풀려고, 엔지니어가 분석가 옆자리에 앉아 같은 책상에서 일하며 도구를 만들고 즉시 검증하는 방식이었습니다.</p>
+
+      <p>그리고 2026년에는 이 이름이 아주 뜨거워졌습니다. Revelio Labs가 12월 22일 내놓은 집계를 보면, FDE 신규 공고는 2025년 초 150개 미만에서 2026년 10월 7,500개 넘게, 60배 이상 늘었습니다. 같은 글은 FDE를 올해의 직업으로 꼽았고요. 삼성SDS가 인용한 MIT NANDA 집계에서는 기업 AI 파일럿의 95%가 측정 가능한 손익 효과를 내지 못했습니다. 모델이 부족해서가 아니라, 데모 뒤에 실제 업무 흐름과 데이터, 권한 제약에 안착시키는 마지막 구간이 비어서입니다.</p>
+
+      <p>그런데 SM은 이미 그 마지막 구간 안에 있습니다. 고객사 업무를 가장 가까이에서 보고, 데이터가 어디에 어떤 모양으로 있는지 알며, 장애가 났을 때 제일 먼저 불리는 사람이 SM입니다. FDE라는 간판이 없어도 FDE처럼 일할 재료는 현장에 이미 있어요. 필요한 건 네 가지 행동의 전환입니다.</p>
+
+      <p><strong>하나, 요청이 아니라 업무로 받습니다.</strong> "이 화면 에러 고쳐 주세요"라는 요청 뒤에 "왜 이 화면을 쓰는지, 어떤 업무가 막히는지"를 먼저 묻습니다. FDE도 고객이 말한 기능을 그대로 만들기보다 해결하려는 문제를 먼저 파악한다고 합니다.</p>
+
+      <p><strong>둘, 측정합니다.</strong> 요청 빈도, 소요 시간, 오류와 재작업 건수를 숫자로 남깁니다. "많이 반복된다"가 아니라 "매월 5일, 40분씩"이라고 적는 순간 우선순위와 보고가 쉬워집니다.</p>
+
+      <p><strong>셋, 작게 만들고 검증합니다.</strong> AI에게 계획과 코드 초안을 받고 내가 검증합니다. 테스트 데이터로 먼저 돌리고, 로그와 알림을 붙입니다. 메타콘 2026에서 한 개발자는 "관측 없는 자동화는 눈을 감고 운전하는 것과 같다"고 말했습니다.</p>
+
+      <p><strong>넷, 규칙과 구조로 남깁니다.</strong> 내가 아는 것을 나만 쓰는 스크립트로 두지 않고 체크리스트·템플릿·자동 검사·위키 문서로 남깁니다. FDE가 현장에서 만든 것을 제품으로 되돌리듯, SM이 현장에서 만든 것을 팀 자산으로 돌려놓는 겁니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>전통적 SM</th><th>현업 FDE처럼 일하는 SM</th></tr></thead>
+          <tbody>
+            <tr><td>일의 출발점</td><td>들어온 요청, 터진 장애</td><td>반복되는 업무의 구조</td></tr>
+            <tr><td>성과의 증거</td><td>처리 건수, 응답 시간</td><td>줄어든 반복 시간·오류·요청 수</td></tr>
+            <tr><td>결과물</td><td>수정된 화면, 뽑아 준 자료</td><td>바뀐 규칙·템플릿·작은 자동화</td></tr>
+            <tr><td>권한 밖일 때</td><td>"권한이 없어요"로 멈춤</td><td>근거와 작은 시제품으로 제안</td></tr>
+            <tr><td>30분이 남으면</td><td>다음 요청을 기다림</td><td>다음 반복 요청을 미리 적음</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 새 직함이나 큰 프로젝트가 필요한 게 아닙니다. 오늘 받은 요청 하나를 골라 세 줄 기록부터 시작하면 됩니다. 팀에 FDE라는 이름이 없다면, 그냥 '반복 요청을 구조로 없애는 SM'이라고 부르면 돼요.</p>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 권한이 없어도 할 수 있는 것 — 작은 자동화로 신뢰를 만드는 순서</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_report.png" alt="권한이 없어도 된다, 1쪽 보고서로 신뢰를 만드는 순서 — 지금(매월 5일, 40분, 오류 2건), 내가 해 본 것(복사본 기준 5분), 안전장치, 제안 4줄과 허락 없이 할 일·허락을 받아야 할 일을 정리한 오후 AI 가이드 카드 4" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>SM 현장에서 가장 자주 듣는 말은 "그건 권한이 없어서요"입니다. 틀린 말은 아닙니다. 그런데 권한이 생기기를 기다리다 보면 1년이 갑니다. 권한 없이도 할 수 있는 일과, 먼저 허락을 받아야 하는 일을 나눠 보세요.</p>
+
+      <p><strong>먼저 허락 없이 해도 되는 일.</strong> 내 PC에서 내 반복 작업을 자동화하는 일입니다. 매일 아침 로그 파일에서 특정 오류만 세는 스크립트, 매주 받는 엑셀 세 개를 합치는 양식, 자주 받는 질문의 답변 초안. 운영 시스템은 읽기만 하고, 결과는 로컬 파일로만 남깁니다. 고객·개인정보가 밖으로 나가지 않는 범위에서요.</p>
+
+      <p><strong>먼저 허락을 받아야 하는 일.</strong> 운영 DB에 쓰기, 권한 변경, 고객 데이터 외부 전송, 화면·API·배포 변경, 계약에 없는 도구나 모델 도입입니다. 팀장과 고객사 담당자, 보안 담당의 확인이 필요합니다. 폐쇄망이라면 외부 AI에 소스를 보내는 것도 여기 포함됩니다.</p>
+
+      <p>권한을 받는 방법은 <strong>1쪽 보고서</strong>입니다. 완성품을 들고 가서 "이거 도입해 주세요"라고 하면 반대가 먼저 나옵니다. 대신 이렇게 보여 주세요.</p>
+
+      <ol class="steps">
+        <li><strong>지금</strong>: "매월 5일, 거래처 자료 12개 합치는 데 40분, 오류 2건"</li>
+        <li><strong>내가 해 본 것</strong>: "내 PC에서 읽기만 하는 스크립트로 복사본 기준 5분, 손 계산한 샘플과 합계 일치"</li>
+        <li><strong>안전장치</strong>: "원본 수정 없음, 작업 로그 남김, 외부 전송 없음, 실패하면 기존 방식으로 되돌림"</li>
+        <li><strong>제안</strong>: "이번 달 한 번 같이 돌려 보고, 괜찮으면 팀 표준 양식으로 만들겠습니다"</li>
+      </ol>
+
+      <p>이 순서는 FDE가 고객과 신뢰를 쌓는 방식과 같습니다. 첫째는 거창한 시스템이 아니라, 상대의 업무를 정확히 아는가입니다. 자동화에 AI를 붙일 때도 원칙은 같아요. 권한은 최소로, 고위험 행동은 사람이 승인하게, 활동은 로그로 남기고, 속도 제한을 둡니다. OWASP가 LLM 에이전트의 '과도한 권한(Excessive Agency)'을 다룰 때 말하는 원칙 그대로입니다.</p>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 권한을 기다리지 말고, 내 PC에서 읽기만 하며 되돌릴 수 있는 작은 자동화 하나를 먼저 만들어 보세요. 1쪽 보고서에 넣을 숫자가 생기면, 그때 권한을 이야기하는 자리가 생깁니다.</p>
+
+      <h2 class="section" id="section-5">
+        <span class="t">⑤ SM의 다음 스텝 — 30일 체크리스트</span>
+      </h2>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>주차</th><th>할 일</th><th>남기는 것</th></tr></thead>
+          <tbody>
+            <tr><td>1주차</td><td>요청 일지: 요청자·내용·빈도·내가 쓴 시간을 매번 적기</td><td>반복 요청 목록 상위 3개</td></tr>
+            <tr><td>2주차</td><td>1개 골라 설계도 한 장(입력·규칙·출력) + AI로 작은 자동화 초안, 복사본으로 시험</td><td>1쪽 전·후 비교</td></tr>
+            <tr><td>3주차</td><td>손 계산과 비교, 로그·알림 붙이기, 팀장에게 1쪽 보고</td><td>승인 범위와 되돌리기 절차</td></tr>
+            <tr><td>4주차</td><td>요청자에게 "왜, 어디에 쓰나" 묻고 양식·뷰·규칙으로 요청 자체 줄이기</td><td>없어진 요청 수, 표준 양식</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>한 달 뒤에 목표하는 건 앱이 아니라 <strong>없어진 반복 요청 1개</strong>입니다. 결과가 없어진 요청이면 보고도 쉽습니다.</p>
+
+      <p>관리자에게도 한마디 덧붙입니다. SM의 AI 자동화를 볼 때 '처리 건수'보다 '없어진 반복 요청 수'와 '재발한 이슈 수'를 보세요. M/M을 머리 수만으로 계산하면, 잘하는 SM이 줄여 놓은 요청만큼 성과를 증명할 자리가 없어집니다.</p>
+
+      <p><strong>오늘 하나만 바꾼다면.</strong> 오늘부터 일주일간 들어오는 "자료 뽑아 주세요, 확인해 주세요" 요청을 메모장에 적어 보세요. 요청자·빈도·내가 쓴 시간, 세 칸이면 됩니다. 일주일 뒤 그 목록에서 한 줄을 골라 2주차로 넘어가면 됩니다.</p>
+
+      <p>우리 현장에 매달 같은 요청이 몇 번 오나요? 그중 하나는 없앨 수 있을까요?</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Revelio Labs, Stephanie Hao — <em>Forward Deployed Engineer Jobs Up 60-Fold Since 2025</em> (2026-12-22)</span> — <a href="https://www.reveliolabs.com/news/tech/forward-deployed-engineer-jobs-salary" target="_blank" rel="noopener">www.reveliolabs.com</a></li>
+        <li><span class="src-name">삼성SDS — <em>FDE의 부상: 엔터프라이즈 AI 도입 모델은 어떻게 바뀌고 있는가</em> (2026-07-01)</span> — <a href="https://www.samsungsds.com/kr/insights/the-rise-of-the-forward-deployed-engineer.html" target="_blank" rel="noopener">www.samsungsds.com</a></li>
+        <li><span class="src-name">서울경제, 김태영 — <em>AI 시대에 채용 8배 폭증…BCG·네이버·크래프톤도 찾는 'FDE'가 뭐길래</em> (2026-05-01)</span> — <a href="https://www.sedaily.com/article/20039400" target="_blank" rel="noopener">www.sedaily.com/article/20039400</a></li>
+        <li><span class="src-name">중앙일보, 홍상지·오현우 — <em>AI 뜨자 채용률 800% 늘었다…연봉 4억 일자리 'FDE' 뭐길래</em> (2026-04-22)</span> — <a href="https://www.joongang.co.kr/article/25422555" target="_blank" rel="noopener">www.joongang.co.kr/article/25422555</a></li>
+        <li><span class="src-name">challengekim — <em>고객 곁에서 제품을 만드는 FDE, AI 기업은 왜 채용을 늘리나</em> (Lenny's Podcast 정리, 2026-12-06)</span> — <a href="https://challengekim.com/insights/%EA%B3%A0%EA%B0%9D-%EA%B3%81%EC%97%90%EC%84%9C-%EC%A0%9C%ED%92%88%EC%9D%84-%EB%A7%8C%EB%93%9C%EB%8A%94-fde-ai-%EA%B8%B0%EC%97%85%EC%9D%80-%EC%99%9C-%EC%B1%84%EC%9A%A9%EC%9D%84-%EB%8A%98%EB%A6%AC%EB%82%98" target="_blank" rel="noopener">challengekim.com</a></li>
+        <li><span class="src-name">TokenPost, 하이레 — <em>[메타콘 2026] '노동'은 AI, '책임'은 사람이...AI 에이전트 시대의 개발 조직</em> (2026-07-04)</span> — <a href="https://www.tokenpost.kr/news/insights/374984" target="_blank" rel="noopener">www.tokenpost.kr/news/insights/374984</a></li>
+        <li><span class="src-name">AWS 기술 블로그 — <em>AWS AI-DLC를 System Maintenance 환경에 맞게 커스터마이징하기</em> (2026-08-10)</span> — <a href="https://aws.amazon.com/ko/blogs/tech/customize-ai-dlc-for-system-maintenance/" target="_blank" rel="noopener">aws.amazon.com</a></li>
+        <li><span class="src-name">Brunch, supims — <em>AX, SI업계의 공정변화는? part 4</em> (2026-10-15)</span> — <a href="https://brunch.co.kr/@supims/939" target="_blank" rel="noopener">brunch.co.kr/@supims/939</a></li>
+        <li><span class="src-name">삼성SDS — <em>AI는 개발자의 역할을 어떻게 바꾸고 있나</em> (2026-06-01)</span> — <a href="https://www.samsungsds.com/kr/insights/future-of-software-development-agentic-ai.html" target="_blank" rel="noopener">www.samsungsds.com</a></li>
+        <li><span class="src-name">OWASP GenAI Security Project — <em>LLM06:2025 Excessive Agency</em></span> — <a href="https://owasp.github.io/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM06_ExcessiveAgency" target="_blank" rel="noopener">owasp.github.io</a></li>
+      </ul>
+
+      <p class="article-end">다음 포스팅에서도 현장에 바로 붙일 수 있는 AI 가이드로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-25-lunch/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">개발 막 시작했는데 AI 쓰라네요 — 첫 주에 안 망하는 AI 작업 습관 네 가지</span>
+        <span class="post-nav-date">2026.12.25 (금)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 이슈 해결·자료 추출만 하던 SM, 현업 안에서 FDE처럼 일하기" },
+    { src: "assets/02_why.png", alt: "SM이 AI 시대에 불리해진 이유, 네 가지가 있습니다 — 터진 뒤에만 불리는 반응형 구조, M/M 머리 수 계산, 단순 쿼리·화면 수정·로그·FAQ를 대신하는 AI, 프로세스 권한 부재와 다섯 번째 길을 정리한 오후 AI 가이드 카드 1" },
+    { src: "assets/03_structure.png", alt: "옆자리 SM은 반복 요청을 '이슈'가 아니라 구조로 봤다 — 반복 조각 자르기, AI 활성화 이전 스크립트·양식으로 작은 자동화, '하루 40분 → 5분' 숫자 기록, 요청자에게 묻기와 AWS SM 파일럿 16건을 정리한 오후 AI 가이드 카드 2" },
+    { src: "assets/04_actions.png", alt: "FDE가 뭔지 몰라도 된다, 현장에 필요한 네 가지 행동 — 요청이 아니라 업무로 받기, 측정하기, 작게 만들고 검증하기, 규칙과 구조로 남기기와 FDE 공고 60배·AI 파일럿 95%를 정리한 오후 AI 가이드 카드 3" },
+    { src: "assets/05_report.png", alt: "권한이 없어도 된다, 1쪽 보고서로 신뢰를 만드는 순서 — 지금(매월 5일, 40분, 오류 2건), 내가 해 본 것(복사본 기준 5분), 안전장치, 제안 4줄과 허락 없이 할 일·허락을 받아야 할 일을 정리한 오후 AI 가이드 카드 4" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
