@@ -1,7 +1,32 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 49,
+  "count": 50,
   "posts": [
+    {
+      "slug": "2026-12-26-insight",
+      "date": "2026-12-26",
+      "time": "10:30",
+      "category": "insight",
+      "title": "[2026.12.26] 오전 AI 인사이트 — AI 해킹이 공공으로 넘어왔다 — 관세청 86만 건이 남긴 다섯 가지",
+      "tags": [
+        "#AI인사이트",
+        "#공공보안",
+        "#개인정보"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-26-insight/",
+      "source_urls": [
+        "https://www.yna.co.kr/view/AKR20261225038052002",
+        "https://zdnet.co.kr/view/?no=20261225215652",
+        "https://www.donga.com/news/Economy/article/all/20261225/135266522/1",
+        "https://imnews.imbc.com/news/2026/econo/article/10003185_36932.html",
+        "https://dfirwire.com/articles/korea-customs-breach-may-have-exposed-860-000-travellers-data",
+        "https://kathmandupost.com/world/2026/12/25/south-korea-says-suspected-ai-hack-exposes-data-of-860-000-travellers",
+        "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8745683",
+        "https://www.yna.co.kr/view/AKR20261122042851003",
+        "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9",
+        "https://www.easylaw.go.kr/CSA/template/hwp/csm/1257/3-2-3-11/parsed/content.view.html?v=20261127"
+      ]
+    },
     {
       "slug": "2026-12-26-morning",
       "date": "2026-12-26",

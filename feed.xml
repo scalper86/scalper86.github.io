@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 26 Dec 2026 07:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <item>
+      <title>AI 해킹이 공공으로 넘어왔다 — 관세청 86만 건이 남긴 다섯 가지</title>
+      <link>https://scalper86.github.io/posts/2026-12-26-insight/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-26-insight/</guid>
+      <pubDate>Sat, 26 Dec 2026 10:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>관세청 여행자 휴대품 세관신고 웹이 AI 활용 해킹으로 뚫려 약 86만 명의 이름·생년월일·여권번호 앞 3자리가 샌 것으로 추정됩니다. 5년치가 그대로 남아 있던 자리를 두고 위탁 운영·보관 최소화·접근 통제·판단 유보·72시간 사고 공지 기준을 정리했습니다.</description>
+    </item>
     <item>
       <title>'AI 활용 해킹'이 공공으로 온 날, 조르면 17%로 꺾이는 챗봇과 70%에서 멈춘 에이전트</title>
       <link>https://scalper86.github.io/posts/2026-12-26-morning/</link>
