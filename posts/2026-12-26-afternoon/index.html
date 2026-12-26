@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.26] 오후 AI 가이드·포스팅 — 160억짜리 공공 AI 두고 왜 공무원들은 챗GPT를 쓸까 | 정리함</title>
+<meta name="description" content="행안부 첫 전수조사에서 공공 AI 서비스는 1,118건, 그중 범정부 공통기반은 1.4%이고 LLM 기반의 76.9%가 외산 모델이었습니다. 공무원이 챗GPT로 돌아가는 네 가지 이유와 정부가 바꾼 제도, 국내 개발자·SI가 들어갈 네 개의 문을 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-26-afternoon/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.26] 오후 AI 가이드·포스팅 — 160억짜리 공공 AI 두고 왜 공무원들은 챗GPT를 쓸까">
+<meta property="og:description" content="공공 AI 1,118건, 76.9%는 외산 모델 — 왜 공무원은 챗GPT를 쓸까">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-26-afternoon/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-26-afternoon/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-26T16:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.26] 오후 AI 가이드·포스팅 — 160억짜리 공공 AI 두고 왜 공무원들은 챗GPT를 쓸까">
+<meta name="twitter:description" content="공공 AI 1,118건, 76.9%는 외산 모델 — 왜 공무원은 챗GPT를 쓸까">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-26-afternoon/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.26] 오후 AI 가이드·포스팅 — 160억짜리 공공 AI 두고 왜 공무원들은 챗GPT를 쓸까</h1>
+
+    <div class="post-meta">
+      <span>2026.12.26 (토) 오후 AI 가이드·포스팅</span>
+      <span class="sep">·</span>
+      <span>행안부 첫 전수조사와 공공 AI의 현실</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 11분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#공공AI</span>
+        <span class="tag">#SI</span>
+        <span class="tag">#공무원AI</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="공공 AI 1,118건, 76.9%는 외산 모델 — 행안부 첫 전수조사의 16건(1.4%) 공통기반과 475건(76.9%) 외산 LLM을 대비한 오후 AI 가이드 표지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>행정안전부가 12월 24일 처음으로 공공부문 AI 활용 서비스를 전수조사해 공개했습니다. 1,094개 기관을 다 뒤졌더니 397개 기관이 <strong>1,118건</strong>의 AI 서비스를 돌리고 있었어요. 그런데 이 가운데 범정부 AI 공통기반을 쓰는 건 <strong>16건(1.4%)</strong>뿐이었고, 대규모언어모델(LLM) 기반 서비스 617건 중 <strong>76.9%인 475건이 외산 모델</strong>이었습니다.</p>
+
+      <p>한편 정부가 160억 원 넘게 들여 만든 공공 AI를 "자주 쓴다"고 답한 공무원은 <strong>0명</strong>이었는데, 같은 설문에서 "해외 상용 AI를 쓴다"고 답한 사람은 <strong>100%</strong>였습니다. 표본이 18명이라 전체를 대표하진 않지만, 방향은 전수조사와 똑같습니다. 나라가 만든 AI가 있는데 현장은 다른 AI를 쓰고 있는 거죠.</p>
+
+      <p>왜 이렇게 됐을까요. 그리고 이 간극이 국내 개발자와 SI 회사에는 어떤 문을 열어 줄까요. 숫자부터 현장의 이유, 정부가 바꾼 것, 개발자가 들어갈 네 개의 문 순서로 봅니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 1,118건이 말해 주는 것 — 절반은 올해, 10건 중 6건은 직원용</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_census.png" alt="행안부 첫 전수조사 — 1,094개 기관 중 397개 기관이 1,118건 운영, 내부 직원용 702건, 범정부 AI 공통기반 16건" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>12월 23일 행안부가 내놓은 첫 전수조사 결과가 이렇게 생겼습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>항목</th><th>숫자</th></tr></thead>
+          <tbody>
+            <tr><td>조사 대상</td><td>1,094개 기관 (중앙부처·지자체·교육청·공공기관·지방공기업)</td></tr>
+            <tr><td>서비스 운영</td><td>397개 기관(36.3%), <strong>1,118건</strong></td></tr>
+            <tr><td>최근 2년 내 시작 / 올해 새로 시작</td><td>874건(78.2%) / <strong>580건(51.9%)</strong></td></tr>
+            <tr><td>이용 대상</td><td>내부 직원용 702건(62.8%) vs 국민 대상 349건(31.2%)</td></tr>
+            <tr><td>활용 목적</td><td>내부 행정 효율화 593건(53.1%) vs 대국민 375건(33.5%)</td></tr>
+            <tr><td>LLM 기반</td><td>617건(55.2%) — 외산 475건(76.9%) vs 국산 142건(23.1%)</td></tr>
+            <tr><td>도입 방식</td><td>상용 구매·구독 568건(50.8%) · 자체 개발 326건(29.2%)</td></tr>
+            <tr><td>범정부 AI 공통기반 활용</td><td><strong>16건(1.4%)</strong></td></tr>
+            <tr><td>인프라</td><td>민간 클라우드 53.1% · 공공 클라우드 46.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>읽는 순서를 바꿔 보세요. 먼저 <strong>1,118건은 많은가요?</strong> 숫자만 보면 많은데, 기관 수로 보면 397개 기관으로 36.3%입니다. 그리고 절반 이상(580건)이 올해 새로 시작했어요. 아직 첫걸음 단계라는 뜻이지요.</p>
+
+      <p>다음, <strong>무엇에 쓰나요?</strong> 데이터 분석 306건, 질의응답 279건, 문서 작성 131건, 행정처리 106건 순입니다. 그래서 이용 대상도 내부 직원이 62.8%로 국민 대상(31.2%)의 두 배예요. 공무원의 업무 효율화에 먼저 쓰이고 있다는 겁니다.</p>
+
+      <p>마지막, <strong>무엇으로 돌리나요?</strong> LLM 기반 617건 중 475건이 외산 모델입니다. 상용 구매·구독이 절반이 넘고, 정부가 3월에 뼈대를 깔아 놓은 범정부 AI 공통기반을 쓰는 건 16건에 그쳤습니다. 행안부는 24일부터 기관별 서비스 목록(서비스명·이용 대상·모델·활용 데이터)을 누리집과 전자관보에 공개했고, 앞으로 매년 다시 조사합니다. 올해는 "무엇을 쓰는지"가 처음으로 공개된 해입니다.</p>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> SI·SM·솔루션 회사라면 이 목록이 내년 사업의 지도입니다. 어떤 기관이 어떤 모델로 무엇을 하는지가 드러났으니, 거기에 후속 과제를 제안할 수 있어요. 특히 외산 LLM 의존도가 높은 기관일수록 국산 모델 전환·폐쇄망 배치·모델 라우팅 수요가 남아 있습니다.</p>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 160억 공공 AI를 두고도 챗GPT로 돌아가는 네 가지 이유</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_why_mismatch.png" alt="공무원이 챗GPT로 돌아가는 네 가지 이유 — 보도자료·법령 학습, 행정문서 91.1% HWP·스캔 PDF, 67.5% 외부망, 계정만 뿌린 온AI 접속률 54.7%" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <h3 class="sub"><span class="t">학습한 자료가 보도자료와 법령뿐이었다</span></h3>
+
+      <p>산업통상부 직원들이 범정부 AI를 안 쓰는 이유로 직접 적은 답은 이랬습니다. "보도자료나 법령 등 범용 자료 중심으로만 학습돼 있어 산업부 전문 업무를 처리하는 데 부적합하다."</p>
+
+      <p>비유하면 신입사원에게 보도자료와 법령집만 읽혀 두고 내일부터 통상협상 전략을 쓰라고 하는 겁니다. 말은 되지만 회사 일은 모릅니다. 현장에서는 사내 문서를 찾아 모델에게 같이 건네주는 RAG(검색증강생성)를 붙이는데, 그 사서가 뒤지는 창고 상태가 문제였어요.</p>
+
+      <h3 class="sub"><span class="t">행정문서의 91.1%가 AI가 읽기 어려운 형식이다</span></h3>
+
+      <p>전국 행정기관 종사자 1만 4,208명에게 물었더니 <strong>91.1%가 행정문서를 HWP나 이미지·스캔 PDF</strong>로 만든다고 답했습니다. LLM에 바로 넣을 수 있는 TXT·HTML·docx로 관리한다는 답은 8.9%였어요.</p>
+
+      <p>기술적으로 무슨 일이 벌어지나면요. HWP는 문서를 이진 구조로 저장해서 기계가 "이건 제목, 이건 표의 세 번째 열"이라고 집어내려면 별도 파서가 필요합니다. HWPX는 XML 기반이라 같은 문서라도 구조가 태그로 드러나 추출이 쉽고요. 스캔 PDF는 페이지가 그냥 그림이라 OCR을 돌려야 합니다. 표와 도장과 손글씨가 섞인 공문서에서 OCR 정확도는 깔끔한 인쇄물만큼 나오지 않습니다.</p>
+
+      <p>무서운 건 실패가 시끄럽지 않다는 점입니다. 스캔 문서 하나가 파싱에 실패하면 그 문서는 검색 결과에 안 나옵니다. 오류 메시지가 뜨는 게 아니라 그냥 없는 문서가 돼요. 사용자는 "AI가 답을 못 한다"고 느끼고, 개발자는 로그에서 아무것도 못 봅니다.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 공공 RAG를 붙일 때 가장 먼저 잴 숫자는 모델 성능이 아니라 <strong>파싱 성공률과 표 구조 보존율</strong>입니다. 문서 200건을 무작위로 뽑아 "표의 행·열이 원본과 같은가"를 눈으로 대조해 보면, 이후 3개월의 장애를 미리 알 수 있습니다.
+      </div>
+
+      <h3 class="sub"><span class="t">일하는 곳과 쓸 수 있는 곳이 다르다</span></h3>
+
+      <p>2025년 조사에서 공무원의 68.9%가 이미 생성형 AI를 업무에 쓰고 있었고, 그중 <strong>67.5%가 외부 인터넷망</strong>에서 썼습니다. 폐쇄된 업무망 안에서만 쓴 사람은 32.5%였어요. 업무망과 인터넷망이 갈라져 있고, 민감한 자료는 업무망에만 있습니다. 폐쇄망용 AI는 국가정보원 보안성 검증과 클라우드보안인증(CSAP)을 통과해야 행정망에 들어갑니다.</p>
+
+      <p>이 검증은 안전을 위한 장치인데, 검증을 통과한 모델과 기능은 최신 상용 모델보다 뒤처질 수밖에 없습니다. 외부에서는 되던 기능이 행정망 안에서는 안 되고, 계정 발급과 권한 신청이 한 겹 더 붙어요. 사용자 입장에서는 "보안 때문에 되는 게 없다"로 체감됩니다. 회사 금고 앞에 복사기를 놓아둔 것과 같습니다. 복사기가 아무리 좋아도 금고 안 문서는 못 복사하니, 사람들은 금고 밖으로 나가 개인 카드로 문구점 복사를 합니다. 그게 지금의 챗GPT 구독 결재입니다.</p>
+
+      <h3 class="sub"><span class="t">계정만 보급하고 성과는 재지 않았다</span></h3>
+
+      <p>설문에서 AI 활용 교육을 받은 적 없다고 답한 공무원이 59.4%였습니다. 프롬프트 교육을 연 4회 이상 받는다는 사람은 1.3%였고요. 그런데도 계정은 먼저 뿌렸습니다. 시범 운영 15개 기관의 3주간 주간 평균 활성계정 비율은 <strong>54.7%</strong>였고, 행안부는 40.4%, 질병관리청은 25.1%, 농촌진흥청은 87.0%로 기관별 격차가 60%포인트를 넘었어요. 서울시가 약 20억 원 들여 만든 자체 AI는 10월 기준 실사용자가 1,887명, 이용률 18.9%였습니다. 도입 초기 24.2%에서 오히려 내려갔고요.</p>
+
+      <p>같은 도구를 같은 방식으로 보급했는데 어떤 곳은 거의 다 쓰고 어떤 곳은 열 명 중 여섯 명이 한 주에 한 번도 안 열었습니다. 도구의 문제라기보다 업무에 얹히는 방식의 문제라는 신호예요. 도구를 주고 교육과 예산과 측정을 안 주면 현장은 가장 익숙한 도구로 돌아갑니다.</p>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 정부는 무엇을 바꿨나 — 기계가 읽는 문서와 과제 단위 사업</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_reforms.png" alt="정부가 바꾼 것 — 온나라 개방형 문서 의무화와 통합메일 hwp 제한, 공공AX 600억, 모두의 AI 2,500억 중 특화 에이전트 500억" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>이 문제를 정부도 모르지 않았습니다. 지난 1년 사이 병목으로 지목된 지점들이 하나씩 제도로 바뀌었어요.</p>
+
+      <p><strong>문서 형식.</strong> 2026년 5월 12일 국무회의에서 「행정업무 운영 및 혁신에 관한 규정」 개정안이 의결됐습니다. 전자문서를 작성할 때 개방형 문서 형식을 지키도록 의무화한 것입니다. 5월 18일부터 온나라에 개방형 문서만 첨부할 수 있게 됐고, 10월부터는 공직자 통합메일에서 hwp 첨부가 제한됐습니다. 11월에는 대통령이 "아직도 기계가 읽을 수 없는 문서를 생산한다는 게 말이 되나"라고 다시 질타했고, 행안부는 연말까지 HWPX 전면 전환을 검토하고 있습니다.</p>
+
+      <p><strong>돈과 창구.</strong> 과기정통부와 행안부가 각각 AX 지원센터를 열었습니다. 올해 전 부처 수요조사에서 15개 기관이 39건을 냈고, 3.9대 1의 경쟁을 거쳐 10개 과제가 선정됐어요. 국립환경과학원의 환경영향평가, 권익위의 전화상담 허브, 건강보험공단의 재난적의료비 AI-OCR 같은 과제들입니다. 2월 공고한 공공AX 프로젝트는 8개 과제에 사업비 600억 원을 걸었고, 1~4분과는 AI 중소·중견기업만 주관할 수 있게 했습니다.</p>
+
+      <p><strong>실제로 나온 사례.</strong> 법제처 'AI 법령비서'는 기존 법령 RAG에 자치법규와 업무지침을 얹어 약 2주 만에 나왔고, 범정부 AI 공통기반에는 기관·시스템별로 70개가 넘는 개발 환경이 생겼어요. 그 환경에는 정부 부처뿐 아니라 사업을 수행하는 개발사도 별도 계정으로 접속합니다. 2주 만에 서비스가 나온 건 모델이 좋아서가 아니라 데이터가 정리돼 있었고, 붙일 자리가 정해져 있었고, 결정하는 사람이 그 자리에 있었기 때문입니다.</p>
+
+      <p><strong>모두의 AI.</strong> 12월 14일 공개한 전 국민 AI 서비스로, 내년 예산은 2,500억 원입니다. GPU 등 연산 자원 임차 1,700억, 세 컨소시엄(SKT·KT·카카오) 운영비 300억, 나머지 <strong>500억</strong>은 민간 특화 AI 에이전트 개발과 연계에 씁니다. 국산 모델 비중 조건(독자 파운데이션 모델 50% 이상, 타사 국내 기업 모델 30% 이상)과 무료 원칙도 정해 두었습니다.</p>
+
+      <p>여기서 개발자가 먼저 봐야 할 숫자는 1,700억이 아니라 500억입니다. 1,700억은 세 컨소시엄의 추론 비용이고, 새로 들어갈 자리는 500억 쪽에 있어요. 다만 KTX 예매 API가 세 컨소시엄에만 열리면서 작은 팀들이 밀려난 형평성 논쟁도 함께 붙었습니다. 공공기관 API 개방 기준과 민간 플랫폼의 외부 에이전트 승인 기준은 아직 공개되지 않았습니다.</p>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 국내 개발자·SI가 실제로 들어갈 수 있는 네 개의 문</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_four_doors.png" alt="국내 개발자·SI가 들어갈 네 개의 문 — AI-Ready 문서 파이프라인, 도메인 RAG, 폐쇄망 권한·감사, 모두의 AI 500억과 현장 엔지니어" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>문</th><th>누구에게 열려 있나</th><th>지금 돈이 걸린 곳</th><th>먼저 챙길 것</th></tr></thead>
+          <tbody>
+            <tr><td>① AI-Ready 파이프라인</td><td>문서 파싱·OCR 경험이 있는 팀</td><td>HWPX 전환·온나라 연계</td><td>파싱 성공률·표 구조 보존율</td></tr>
+            <tr><td>② 도메인 RAG·특화 에이전트</td><td>1~4분과는 AI 중소·중견기업 주관</td><td>공공AX 프로젝트 600억</td><td>부처 문서의 위치·형식부터 정리</td></tr>
+            <tr><td>③ 폐쇄망·권한·감사</td><td>CSAP·보안성 검증을 맞출 수 있는 팀</td><td>행정망 AI·지능형 업무관리</td><td>문서 등급 메타데이터·검색 필터</td></tr>
+            <tr><td>④ 생태계 연계</td><td>컨소시엄 밖 기업·현장 엔지니어</td><td>모두의 AI 500억 특화 에이전트</td><td>기관 API 규약·업무 해석</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>① 문서를 AI가 읽게 만드는 일.</strong> 온나라와 통합메일에서 hwp 첨부가 막혔고, 지자체에는 수십 년치 HWP 문서가 쌓여 있습니다. 새 문서는 HWPX로 바뀌지만 기존 문서는 누군가 변환해야 해요. 실제로 팔리는 물건은 표의 병합 셀·각주까지 살려내는 HWPX 파서, 스캔 PDF OCR 후처리, 문서 메타데이터 정규화, 전자결재 연계 어댑터입니다. 단가는 '문서 장수'가 아니라 '구조 보존율'로 협상하세요. "표 구조 보존율 95% 이상, 실패 문서 리포트 제공"은 견적을 낼 수 있는 팀이 드뭅니다.</p>
+
+      <p><strong>② 부처의 일을 아는 AI.</strong> 2026년 공공AX 프로젝트는 과제당 12억 5,000만 원(1~4분과)에서 40억 원(5~8분과)까지 지원하고, 1~4분과는 주관기관을 AI 중소·중견기업으로 제한합니다. 국세 상담·경찰 민원처럼 보안 요구가 큰 과제는 대기업 문이고, 국가유산 해설·소상공인 자문처럼 도메인 데이터가 승부를 가르는 과제는 중소기업 문입니다. 제안서에서 이기는 팀은 모델 얘기를 먼저 꺼내지 않고, 어떤 문서가 어디에 어떤 형식으로 있는지부터 보여줍니다.</p>
+
+      <p><strong>③ 폐쇄망·권한·감사.</strong> 행정망에 들어가려면 CSAP과 국정원 보안성 검증이 필요하고, 인증 기간만큼 늦게 뛰면 기회를 잃습니다. 대신 이 벽을 넘으면 그 안에는 경쟁자가 별로 없어요. 폐쇄망용 모델 서빙, 문서 등급에 따라 검색 결과를 잘라내는 권한 필터, 누가 어떤 질문에 어떤 문서가 근거로 쓰였는지 남기는 감사 로그, 부처별 토큰 한도 관리가 필요한 일입니다. 폐쇄망 AI 사고는 대개 모델이 아니라 권한에서 납니다.</p>
+
+      <p><strong>④ 생태계 연계와 현장 엔지니어.</strong> 모두의 AI의 500억 원은 세 플랫폼에 분야별 에이전트를 붙이는 데 쓰입니다. 여기에 공공 현장에서 늘어난 직업이 FDE(전방배치엔지니어)입니다. 네이버클라우드는 기관 현장에 엔지니어를 넣어 업무를 분석하고 에이전트를 만든다고 밝혔고, 삼성SDS도 같은 일을 하고 있습니다. 모델을 잘 아는 사람보다 업무를 읽고 요구사항을 문서로 바꾸는 사람이 더 필요한 자리입니다.</p>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 문서 처리와 파싱 역량이 있다면 ①, 특정 업종 데이터가 있다면 ②, 보안 인증을 이미 갖췄다면 ③, 컨소시엄에 못 들어갔다면 ④가 현실적입니다.</p>
+
+      <h2 class="section" id="section-5">
+        <span class="t">⑤ 언제 하지 말아야 하나 — 그리고 남는 한계</span>
+      </h2>
+
+      <p>기회만 세면 광고가 됩니다. 손대지 않는 게 나은 경우도 분명히 있습니다.</p>
+
+      <p><strong>범용 챗봇을 새로 만드는 일.</strong> 2,500억 원 중 상당 부분이 세 컨소시엄의 추론 비용으로 갑니다. 같은 것을 더 작게 만들어 무료 서비스와 경쟁하는 구조는 오래 못 갑니다. 작은 팀이 이기는 자리는 범용이 아니라 특정 업무 하나입니다.</p>
+
+      <p><strong>모델을 직접 만드는 일.</strong> 공모 조건이 국산 모델 비중을 요구한다고 해서 자체 모델을 만들어야 한다는 뜻은 아닙니다. 타사 국산 모델을 충분히 쓰면 조건을 충족할 수 있다고 정부가 정리했습니다. 모델을 만드는 데 1년을 쓰는 대신, 그 모델을 업무에 붙이는 데 1년을 쓰는 쪽이 공공 시장에서는 대개 남습니다.</p>
+
+      <p><strong>PoC만 하고 끝나는 계약.</strong> 파일럿 예산만 받고 운영 이관 계획이 없는 계약은 다음 단계에서 대기업에 넘어갑니다. 계약서에 운영 전환 조건과 데이터 귀속 조항을 처음부터 넣어야 합니다.</p>
+
+      <p><strong>숫자 읽을 때의 한계도 짚을게요.</strong> 1,118건은 397개 기관(36.3%)의 숫자이고 절반 이상이 올해 도입된 초기 단계입니다. "LLM 기반 76.9% 외산"은 파이낸셜뉴스가 공개 자료를 분석한 수치이고, 18명 설문과 1만 4,208명 조사는 시점이 다릅니다. 산업부 한 곳의 0%·100%를 전체로 일반화할 수는 없지만, 방향은 전수조사와 같습니다.</p>
+
+      <h2 class="section" id="section-6">
+        <span class="t">정리 — 병목은 모델이 아니라 문서와 권한과 측정이다</span>
+      </h2>
+
+      <p>지난 1년의 숫자를 한 줄로 줄이면 이렇습니다. 정부는 AI를 만드는 데는 성공했고, 그 AI가 일할 수 있는 환경을 만드는 데는 아직 진행 중입니다. 문서의 91%가 기계가 읽기 어려운 형식이었고, 그 문서를 쓰는 사람의 67%가 보안 경계 밖에서 AI를 썼고, 계정을 준 사람의 절반 가까이가 한 주에 한 번도 접속하지 않았습니다.</p>
+
+      <p>모델 성능을 올려도 이 세 가지는 그대로입니다. 그래서 개발자가 값어치를 인정받는 지점도 바뀝니다. 프롬프트를 잘 쓰는 능력보다 깨진 문서를 구조로 되살리는 능력, 좋은 모델을 고르는 능력보다 권한 없는 사람에게 답이 새지 않게 막는 능력, 데모를 잘 만드는 능력보다 썼는지 안 썼는지를 재는 지표를 설계하는 능력이 더 남습니다.</p>
+
+      <p>정부가 만든 AI를 공무원이 안 쓰는 이유는 결국 하나입니다. 그 AI가 일하는 자리에 없었기 때문입니다. 그 자리를 옮기는 일이 남았고, 그 일은 대개 모델 회사가 아니라 문서와 권한을 다루는 사람들이 합니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">행정안전부 보도자료, <em>행안부, 12월 24일(목) '공공기관 AI 활용 서비스' 전수조사 결과 발표</em> (2026-12-23 등록)</span> — <a href="https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&amp;nttId=132022" target="_blank" rel="noopener">www.mois.go.kr</a></li>
+        <li><span class="src-name">연합뉴스, <em>1천건 넘는 공공부문 AI 서비스…절반 이상 올해 도입</em> (2026-12-23)</span> — <a href="https://www.yna.co.kr/view/AKR20261223033100530" target="_blank" rel="noopener">www.yna.co.kr/view/AKR20261223033100530</a></li>
+        <li><span class="src-name">파이낸셜뉴스, <em>공공부문 AI 서비스 1118개…국민용은 31% 그쳐, LLM 기반 77% 외산</em> (2026-12-23)</span> — <a href="https://www.fnnews.com/news/202612231355073251" target="_blank" rel="noopener">www.fnnews.com/news/202612231355073251</a></li>
+        <li><span class="src-name">연합뉴스, <em>최수진 "해외 AI 쓰는 산업부…'160억 투입' 국산 이용률은 저조"</em> (2026-09-29)</span> — <a href="https://www.yna.co.kr/view/AKR20260928126300001" target="_blank" rel="noopener">www.yna.co.kr/view/AKR20260928126300001</a></li>
+        <li><span class="src-name">문화일보, <em>정부 챗봇, 160억 쏟아부었는데… 산업부 공무원 100% '해외 AI 쓴다'</em> (2026-09-29)</span> — <a href="https://www.munhwa.com/article/11620189" target="_blank" rel="noopener">www.munhwa.com/article/11620189</a></li>
+        <li><span class="src-name">연합뉴스, <em>공무원 10명 중 7명 AI 사용…행정문서 90% 'AI가 못 읽는 포맷'</em> (2025-10-13)</span> — <a href="https://www.yna.co.kr/view/AKR20251013065800530" target="_blank" rel="noopener">www.yna.co.kr/view/AKR20251013065800530</a></li>
+        <li><span class="src-name">내외경제TV, <em>김선민 "계정만 늘려선 AI행정 안 돼, 업무효과 검증하라"</em> (2026-10-23)</span> — <a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4026456" target="_blank" rel="noopener">www.nbntv.co.kr</a></li>
+        <li><span class="src-name">뉴스핌, <em>박계홍 시의원 "20억 서울시 AI, 공무원 80% 안 쓴다"</em> (2026-11-13)</span> — <a href="https://ir.newspim.com/news/view/20261113000299" target="_blank" rel="noopener">ir.newspim.com/news/view/20261113000299</a></li>
+        <li><span class="src-name">행정안전부 보도자료, <em>인공지능이 읽는 행정 문서 시대 열린다 '개방형 문서 형식' 준수 의무화</em> (2026-05-12)</span> — <a href="https://mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&amp;nttId=125938" target="_blank" rel="noopener">mois.go.kr</a></li>
+        <li><span class="src-name">연합뉴스, <em>'AI 못 읽는 hwp 줄인다'…정부, 개방형 hwpx로 전환</em> (2026-04-24)</span> — <a href="https://www.yna.co.kr/view/AKR20260423082600017" target="_blank" rel="noopener">www.yna.co.kr/view/AKR20260423082600017</a></li>
+        <li><span class="src-name">조선비즈, <em>[단독] 李 거듭 질타한 'AI가 못 읽는 HWP'… 정부, 연내 공공문서 HWPX 전면 전환 검토</em> (2026-11-09)</span> — <a href="https://biz.chosun.com/it-science/ict/2026/11/09/GINQ6LJRWRECXNZWDS7CKZLNGQ/" target="_blank" rel="noopener">biz.chosun.com</a></li>
+        <li><span class="src-name">전자신문, <em>[기획] 정부 AX '원스톱 지원'…공공 AX 10개 과제 밑그림</em> (2026-11-16)</span> — <a href="https://www.etnews.com/20261116000407" target="_blank" rel="noopener">www.etnews.com/20261116000407</a></li>
+        <li><span class="src-name">NIPA, <em>2026년도 공공AX 프로젝트 사업 신규과제 모집 공고</em> (2026-02-11)</span> — <a href="https://www.nipa.kr/home/2-2/16471" target="_blank" rel="noopener">www.nipa.kr/home/2-2/16471</a></li>
+        <li><span class="src-name">디지털데일리, <em>183억 행안부 '2026년 지능형 업무관리 플랫폼 구축사업', 삼성SDS 컨소시엄 품으로</em> (2026-06-15)</span> — <a href="https://www.ddaily.co.kr/page/view/2026061510361178608" target="_blank" rel="noopener">www.ddaily.co.kr</a></li>
+        <li><span class="src-name">전자신문, <em>공공 업무플랫폼 '온AI' 확산 속도…삼성SDS·네이버, 47개 기관 놓고 경쟁</em> (2026-07-21)</span> — <a href="https://www.etnews.com/20260721000259" target="_blank" rel="noopener">www.etnews.com/20260721000259</a></li>
+        <li><span class="src-name">과기정통부 보도자료, <em>'모두의 AI' 출시 행사(Unpack) 개최</em> (2026-12-14)</span> — <a href="https://www.korea.kr/common/download.do?fileId=198610241&amp;tblKey=GMN" target="_blank" rel="noopener">www.korea.kr</a></li>
+        <li><span class="src-name">연합뉴스, <em>모두의 AI 첫 공개…'전국민 넘어 세계인 쓰는 플랫폼으로'(종합)</em> (2026-12-14)</span> — <a href="https://www.yna.co.kr/view/AKR20261214060351017" target="_blank" rel="noopener">www.yna.co.kr/view/AKR20261214060351017</a></li>
+        <li><span class="src-name">IT조선, <em>'모두의 AI' 인프라 지원비 1700억원…이용자 수 따라 차등 배분</em> (2026-12-14)</span> — <a href="https://it.chosun.com/news/articleView.html?idxno=3000000003325" target="_blank" rel="noopener">it.chosun.com</a></li>
+        <li><span class="src-name">뉴스핌, <em>피클은 안되고...정부표 '모두의 AI', 민간 시장 잠식 우려</em> (2026-12-15)</span> — <a href="https://newspim.com/news/view/20261215000649" target="_blank" rel="noopener">newspim.com/news/view/20261215000649</a></li>
+        <li><span class="src-name">디지털타임스, <em>[사설] 민간 '피클'은 막고 '모두의 AI'에 기차표 예매 독점 길 터준 KTX</em> (2026-12-07)</span> — <a href="https://www.dt.co.kr/article/12099373" target="_blank" rel="noopener">www.dt.co.kr/article/12099373</a></li>
+        <li><span class="src-name">디지털데일리, <em>행정망 파고든 네이버 AI…공무원 업무환경 바꾼다</em> (2026-08-14)</span> — <a href="https://www.ddaily.co.kr/page/view/2026081317502210787" target="_blank" rel="noopener">www.ddaily.co.kr</a></li>
+        <li><span class="src-name">전자신문, <em>시도새올 1527억원 본사업 발주 임박…SI 업계 '누구와 손잡나'</em> (2026-12-23)</span> — <a href="https://www.etnews.com/20261223000313" target="_blank" rel="noopener">www.etnews.com/20261223000313</a></li>
+        <li><span class="src-name">지방자치혁신뉴스, <em>공무원 AI 구독료 결재문서 164건, 대부분 1인 정가 결제</em> (2026-10-05)</span> — <a href="https://www.jachinews.kr/news/articleView.html?idxno=291" target="_blank" rel="noopener">www.jachinews.kr</a></li>
+        <li><span class="src-name">지방자치혁신뉴스, <em>전국 지자체, '챗GPT' 등 생성형 AI 구독료로 연 4억원 지출</em> (2025-03-08)</span> — <a href="https://www.yna.co.kr/view/AKR20250308032800530" target="_blank" rel="noopener">www.yna.co.kr/view/AKR20250308032800530</a></li>
+      </ul>
+
+      <p class="article-end">검색으로 다시 찾아오실 수 있는 실무 가이드로 정리했습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-26-lunch/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">AI로 만든 포트폴리오, 면접에서 '어떻게 썼냐'고 물으면 — 3분 답변 네 칸</span>
+        <span class="post-nav-date">2026.12.26 (토)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 공공 AI 1,118건, 76.9%는 외산 모델" },
+    { src: "assets/02_census.png", alt: "행안부 첫 전수조사 — 1,094개 기관 중 397개 기관이 1,118건 운영, 내부 직원용 702건, 범정부 AI 공통기반 16건" },
+    { src: "assets/03_why_mismatch.png", alt: "공무원이 챗GPT로 돌아가는 네 가지 이유 — 보도자료·법령 학습, 행정문서 91.1% HWP·스캔 PDF, 67.5% 외부망, 계정만 뿌린 온AI 접속률 54.7%" },
+    { src: "assets/04_reforms.png", alt: "정부가 바꾼 것 — 온나라 개방형 문서 의무화와 통합메일 hwp 제한, 공공AX 600억, 모두의 AI 2,500억 중 특화 에이전트 500억" },
+    { src: "assets/05_four_doors.png", alt: "국내 개발자·SI가 들어갈 네 개의 문 — AI-Ready 문서 파이프라인, 도메인 RAG, 폐쇄망 권한·감사, 모두의 AI 500억과 현장 엔지니어" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

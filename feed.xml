@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 26 Dec 2026 13:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 16:30:00 +0900</lastBuildDate>
+    <item>
+      <title>160억짜리 공공 AI 두고 왜 공무원들은 챗GPT를 쓸까</title>
+      <link>https://scalper86.github.io/posts/2026-12-26-afternoon/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-26-afternoon/</guid>
+      <pubDate>Sat, 26 Dec 2026 16:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>행안부 첫 전수조사에서 공공 AI 서비스는 1,118건, 그중 범정부 공통기반은 1.4%이고 LLM 기반의 76.9%가 외산 모델이었습니다. 공무원이 챗GPT로 돌아가는 네 가지 이유와 정부가 바꾼 제도, 국내 개발자·SI가 들어갈 네 개의 문을 정리했습니다.</description>
+    </item>
     <item>
       <title>AI로 만든 포트폴리오, 면접에서 '어떻게 썼냐'고 물으면 — 3분 답변 네 칸</title>
       <link>https://scalper86.github.io/posts/2026-12-26-lunch/</link>

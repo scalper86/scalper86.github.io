@@ -1,7 +1,46 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 51,
+  "count": 52,
   "posts": [
+    {
+      "slug": "2026-12-26-afternoon",
+      "date": "2026-12-26",
+      "time": "16:30",
+      "category": "insight",
+      "title": "[2026.12.26] 오후 AI 가이드·포스팅 — 160억짜리 공공 AI 두고 왜 공무원들은 챗GPT를 쓸까",
+      "tags": [
+        "#공공AI",
+        "#SI",
+        "#공무원AI"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-26-afternoon/",
+      "source_urls": [
+        "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=132022",
+        "https://www.yna.co.kr/view/AKR20261223033100530",
+        "https://www.fnnews.com/news/202612231355073251",
+        "https://www.yna.co.kr/view/AKR20260928126300001",
+        "https://www.munhwa.com/article/11620189",
+        "https://www.yna.co.kr/view/AKR20251013065800530",
+        "https://www.nbntv.co.kr/news/articleView.html?idxno=4026456",
+        "https://ir.newspim.com/news/view/20261113000299",
+        "https://mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=125938",
+        "https://www.yna.co.kr/view/AKR20260423082600017",
+        "https://biz.chosun.com/it-science/ict/2026/11/09/GINQ6LJRWRECXNZWDS7CKZLNGQ/",
+        "https://www.etnews.com/20261116000407",
+        "https://www.nipa.kr/home/2-2/16471",
+        "https://www.ddaily.co.kr/page/view/2026061510361178608",
+        "https://www.etnews.com/20260721000259",
+        "https://www.korea.kr/common/download.do?fileId=198610241&tblKey=GMN",
+        "https://www.yna.co.kr/view/AKR20261214060351017",
+        "https://it.chosun.com/news/articleView.html?idxno=3000000003325",
+        "https://newspim.com/news/view/20261215000649",
+        "https://www.dt.co.kr/article/12099373",
+        "https://www.ddaily.co.kr/page/view/2026081317502210787",
+        "https://www.etnews.com/20261223000313",
+        "https://www.jachinews.kr/news/articleView.html?idxno=291",
+        "https://www.yna.co.kr/view/AKR20250308032800530"
+      ]
+    },
     {
       "slug": "2026-12-26-lunch",
       "date": "2026-12-26",
