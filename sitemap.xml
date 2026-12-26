@@ -2,9 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://scalper86.github.io/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://scalper86.github.io/posts/2026-12-26-morning/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://scalper86.github.io/posts/2026-12-25-morning/</loc>

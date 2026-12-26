@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 25 Dec 2026 20:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 07:30:00 +0900</lastBuildDate>
+    <item>
+      <title>'AI 활용 해킹'이 공공으로 온 날, 조르면 17%로 꺾이는 챗봇과 70%에서 멈춘 에이전트</title>
+      <link>https://scalper86.github.io/posts/2026-12-26-morning/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-26-morning/</guid>
+      <pubDate>Sat, 26 Dec 2026 07:30:00 +0900</pubDate>
+      <category>AI 이슈</category>
+      <description>관세청 86만 명 정보 유출 추정과 'AI 활용 해킹'(수법·기술 근거·해커는 비공개), 《사이언스》 챗봇 아부 실험 96%→17%, 구글 딥마인드 MultiVerse 에이전트 70% 천장과 29.5% 무단 추정, Ling-3.3-flash·nano-code2video·Omni-CoWork·Grok 4.8 — 12/26 아침 AI 이슈.</description>
+    </item>
     <item>
       <title>리드 에이전트 없이 16개가 스스로 일을 나눈다, Microsoft Research의 Agensh 1.5</title>
       <link>https://scalper86.github.io/posts/2026-12-25-evening/</link>
