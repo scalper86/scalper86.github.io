@@ -1,7 +1,33 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 50,
+  "count": 51,
   "posts": [
+    {
+      "slug": "2026-12-26-lunch",
+      "date": "2026-12-26",
+      "time": "13:30",
+      "category": "dialogue",
+      "title": "[2026.12.26] 점심 실무 대화형 — AI로 만든 포트폴리오, 면접에서 '어떻게 썼냐'고 물으면 — 3분 답변 네 칸",
+      "tags": [
+        "#대화형",
+        "#AI면접",
+        "#포트폴리오"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-26-lunch/",
+      "source_urls": [
+        "https://www.bairesdev.com/files/Exec_Summary_Dev_Barometer_Q2_2026.pdf",
+        "https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/",
+        "https://coderpad.io/wp-content/uploads/2026/10/coderpad-the-raw-materials-early-career-hiring-in-the-ai-era.pdf",
+        "https://arxiv.org/html/2604.06342v1",
+        "https://vithushansylvester.com/writing/is-the-coding-interview-dead",
+        "https://formation.dev/blog/how-technical-interviews-are-evolving-with-ai",
+        "https://anjor.xyz/writing/2026/02/22/interviewing-in-the-age-of-ai/",
+        "https://provn.co/blog/2026/06/ai-native-interview-questions",
+        "https://www.highsignalhiring.com/p/they-built-it-but-can-t-explain-it",
+        "https://www.digitalclubb.com/writing/graduate-pipeline",
+        "https://slapform.com/blog/the-hidden-bias-in-interviewing-for-ai-coding-experience"
+      ]
+    },
     {
       "slug": "2026-12-26-insight",
       "date": "2026-12-26",

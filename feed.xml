@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 26 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 13:30:00 +0900</lastBuildDate>
+    <item>
+      <title>AI로 만든 포트폴리오, 면접에서 '어떻게 썼냐'고 물으면 — 3분 답변 네 칸</title>
+      <link>https://scalper86.github.io/posts/2026-12-26-lunch/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-26-lunch/</guid>
+      <pubDate>Sat, 26 Dec 2026 13:30:00 +0900</pubDate>
+      <category>대화형</category>
+      <description>시니어 개발자 16%만 '주니어가 AI 생성 코드를 완전히 이해한다'고 답했습니다. 면접에서 '어떻게 썼냐'고 물으면 내가 정한 것·AI가 낸 것·내가 확인한 것·내가 버린 것 네 칸으로 답하고, AI가 틀린 적 한 건과 README에 남길 증거까지 준비하는 대화입니다.</description>
+    </item>
     <item>
       <title>AI 해킹이 공공으로 넘어왔다 — 관세청 86만 건이 남긴 다섯 가지</title>
       <link>https://scalper86.github.io/posts/2026-12-26-insight/</link>
