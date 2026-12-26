@@ -1,7 +1,33 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 52,
+  "count": 53,
   "posts": [
+    {
+      "slug": "2026-12-26-evening",
+      "date": "2026-12-26",
+      "time": "20:00",
+      "category": "oss",
+      "title": "[2026.12.26] 저녁 오픈소스·툴 — 장면 설명 한 장이 3D 영상이 된다 — 엔비디아 nano-code2video",
+      "tags": [
+        "#오픈소스",
+        "#AI에이전트",
+        "#3D"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-26-evening/",
+      "source_urls": [
+        "https://github.com/NVlabs/nanolize",
+        "https://nvlabs.github.io/nanolize/",
+        "https://arxiv.org/abs/2612.10354",
+        "https://nvlabs.github.io/nanolize/doc",
+        "https://github.com/NVlabs/nanolize/tree/main/nano-code2video/harness/docs",
+        "https://github.com/NVlabs/nanolize/blob/main/nano-code2video/harness/docs/releases/v0.1.0.md",
+        "https://nanolize.github.io/nanolize-code2video-page/",
+        "https://github.com/NVlabs/nanolize/pull/89",
+        "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/",
+        "https://gogashare.com/en/news/nvidia-nano-code2video-harness-20261225/",
+        "https://thereelstack.com/lab/nvidia-nano-code2video-harness-open-source-gpt-ada-rally-film"
+      ]
+    },
     {
       "slug": "2026-12-26-afternoon",
       "date": "2026-12-26",

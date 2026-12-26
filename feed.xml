@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 26 Dec 2026 16:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 20:00:00 +0900</lastBuildDate>
+    <item>
+      <title>장면 설명 한 장이 3D 영상이 된다 — 엔비디아 nano-code2video</title>
+      <link>https://scalper86.github.io/posts/2026-12-26-evening/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-26-evening/</guid>
+      <pubDate>Sat, 26 Dec 2026 20:00:00 +0900</pubDate>
+      <category>오픈소스·툴</category>
+      <description>엔비디아 연구소가 Apache-2.0으로 공개한 nano-code2video는 여러 코딩 에이전트가 블렌더로 3D 장면을 짓고 심사 에이전트가 그림만 보고 고르는 영상 하네스입니다. 40초 영상에 515 세션·4,518달러가 든 공개 표와 연구용 미리보기의 한계를 정리했습니다.</description>
+    </item>
     <item>
       <title>160억짜리 공공 AI 두고 왜 공무원들은 챗GPT를 쓸까</title>
       <link>https://scalper86.github.io/posts/2026-12-26-afternoon/</link>
