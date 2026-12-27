@@ -1,7 +1,32 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 55,
+  "count": 56,
   "posts": [
+    {
+      "slug": "2026-12-27-lunch",
+      "date": "2026-12-27",
+      "time": "13:30",
+      "category": "dialogue",
+      "title": "[2026.12.27] 점심 실무 대화형 — 외주 개발 맡겼을 때, 중간에 뭘 묻고 납품 때 뭘 받나 — 중간 소통·납품 검수·인수인계",
+      "tags": [
+        "#대화형",
+        "#외주개발",
+        "#인수인계"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-27-lunch/",
+      "source_urls": [
+        "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=96&nttSeqNo=3179216",
+        "https://prtimes.com/main/html/rd/p/000000013.000117192.html",
+        "https://izlik.org/JA75ZY39JE",
+        "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=200201&flNm=%5B%EB%B3%84%ED%91%9C+2%5D+%EC%A0%95%EB%B3%B4%ED%99%94%EC%82%AC%EC%97%85+%ED%95%84%EC%88%98+%EC%82%AC%EC%97%85%EC%82%B0%EC%B6%9C%EB%AC%BC&flSeq=133870931",
+        "http://www.nprcna.com/static/boardfiles/202302_SW_%EC%82%AC%EC%97%85%EC%9E%90%EB%A5%BC_%EC%9C%84%ED%95%9C_%EC%A0%95%EB%B3%B4%EC%8B%9C%EC%8A%A4%ED%85%9C_%EA%B0%90%EB%A6%AC%EC%A4%80%EB%B9%84_%EA%B0%80%EC%9D%B4%EB%93%9C(2023.2).pdf",
+        "https://uitc.pusan.ac.kr/sites/uitc/download/%EA%B3%B5%EA%B3%B5%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EC%82%AC%EC%97%85_%EA%B3%BC%EC%97%85%EC%8B%AC%EC%9D%98%EA%B0%80%EC%9D%B4%EB%93%9C(2025.11)(1).pdf",
+        "https://blog.gridge.co.kr/development-handover-checklist/",
+        "https://www.nextchain.tech/ko/blogs/development-vendor-handover-checklist",
+        "https://agentmit.com/tip_tech/15",
+        "https://datalaw.kr/posts/sw-completion-proof-acceptance-audit/"
+      ]
+    },
     {
       "slug": "2026-12-27-insight",
       "date": "2026-12-27",
