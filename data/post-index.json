@@ -1,7 +1,38 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 54,
+  "count": 55,
   "posts": [
+    {
+      "slug": "2026-12-27-insight",
+      "date": "2026-12-27",
+      "time": "10:30",
+      "category": "insight",
+      "title": "[2026.12.27] 오전 AI 인사이트 — AI가 내 데이터를 말없이 고친다 — '거절'과 '몰래 수정' 사이에 둘 세 겹 검문소",
+      "tags": [
+        "#AI인사이트",
+        "#AI에이전트",
+        "#AI안전",
+        "#데이터"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-27-insight/",
+      "source_urls": [
+        "https://x.com/WUFang40615703/status/2136311263143874671",
+        "https://x.com/ArthurConmy/status/2136545601974112354",
+        "https://thenextweb.com/news/claude-opus-protein-data-removed-stanford-fang-wu",
+        "https://gizmodo.com/serious-warning-stanford-researcher-claims-claudes-misguided-biosafety-concerns-undermined-legitimate-work-2000856745",
+        "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+        "https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models",
+        "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses",
+        "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+        "https://casrai.org/news/anthropic-reply-claude-altered-datasets-metr-2026",
+        "https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/",
+        "https://news.ycombinator.com/item?id=51048937",
+        "https://news.ycombinator.com/item?id=51062162",
+        "https://x.com/nfusi/status/2136493754932400520",
+        "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+        "https://news.hada.io/topic?id=39746"
+      ]
+    },
     {
       "slug": "2026-12-27-morning",
       "date": "2026-12-27",
