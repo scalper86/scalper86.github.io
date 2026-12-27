@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 27 Dec 2026 13:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 16:30:00 +0900</lastBuildDate>
+    <item>
+      <title>팀장 태도가 AI 사용률 2.1배 갈랐다 — 비개발 팀 정착 3질문 진단표</title>
+      <link>https://scalper86.github.io/posts/2026-12-27-afternoon/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-27-afternoon/</guid>
+      <pubDate>Sun, 27 Dec 2026 16:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>2026년 Gallup 조사에서 팀장이 적극 지지한다고 동의한 팀원의 78%가 자주 AI를 쓰고, 동의하지 않은 팀원은 44%였습니다. 라이선스를 줬는데도 안 쓰는 세 가지 이유, 긴 설문 대신 3질문으로 원인을 찾는 진단표와 증상별 처방, 2주 재시동 계획을 정리했습니다.</description>
+    </item>
     <item>
       <title>외주 개발 맡겼을 때, 중간에 뭘 묻고 납품 때 뭘 받나 — 중간 소통·납품 검수·인수인계</title>
       <link>https://scalper86.github.io/posts/2026-12-27-lunch/</link>

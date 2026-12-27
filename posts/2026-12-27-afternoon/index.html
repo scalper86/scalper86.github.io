@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.27] 오후 AI 가이드·포스팅 — 팀장 태도가 AI 사용률 2.1배 갈랐다 | 정리함</title>
+<meta name="description" content="2026년 Gallup 조사에서 팀장이 적극 지지한다고 동의한 팀원의 78%가 자주 AI를 쓰고, 동의하지 않은 팀원은 44%였습니다. 라이선스를 줬는데도 안 쓰는 세 가지 이유, 긴 설문 대신 3질문으로 원인을 찾는 진단표와 증상별 처방, 2주 재시동 계획을 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-27-afternoon/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.27] 오후 AI 가이드·포스팅 — 팀장 태도가 AI 사용률 2.1배 갈랐다">
+<meta property="og:description" content="팀장 태도가 AI 사용률 2.1배 갈랐다 — 비개발 팀 정착 3질문 진단표">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-27-afternoon/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-27-afternoon/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-27T16:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.27] 오후 AI 가이드·포스팅 — 팀장 태도가 AI 사용률 2.1배 갈랐다">
+<meta name="twitter:description" content="팀장 태도가 AI 사용률 2.1배 갈랐다 — 비개발 팀 정착 3질문 진단표">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-27-afternoon/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.27] 오후 AI 가이드·포스팅 — 팀장 태도가 AI 사용률 2.1배 갈랐다 — 비개발 팀 정착 3질문 진단표</h1>
+
+    <div class="post-meta">
+      <span>2026.12.27 (일) 오후 AI 가이드·포스팅</span>
+      <span class="sep">·</span>
+      <span>비개발 팀 AI 정착 3질문 진단표</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 8분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI활용</span>
+        <span class="tag">#비개발팀</span>
+        <span class="tag">#리더십</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="팀장 태도가 AI 사용률 2.1배 갈랐다 — Gallup 2026 조사에서 팀장 지지에 동의한 팀원 78%와 동의하지 않은 팀원 44%를 대비한 오후 AI 가이드 표지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>"회사에서 ChatGPT 라이선스는 다 줬는데, 우리 팀은 한 주에 한 번도 안 열어요."</p>
+
+      <p>해외에서도, 국내에서도 가장 많이 듣는 하소연입니다. 도구가 없어서가 아니라, <strong>무엇에 쓸지, 써도 되는지, 써 봤는데 별론지</strong> 그 어느 것도 답을 못 받았기 때문이에요. 그리고 그 답을 국내에서 바로 보내 주는 직책이 팀장입니다.</p>
+
+      <p>2026년 2월 Gallup이 미국 직장인 <strong>23,717명</strong>을 조사했더니, 팀장이 AI 사용을 "적극 지지한다"고 강하게 동의한 팀원의 <strong>78%</strong>가 주에 수 회 이상 AI를 썼습니다. 그렇지 않은 팀원은 <strong>44%</strong>였어요. 같은 회사, 같은 도구를 줬는데 34%포인트가 갈렸습니다. 2025년 조사에서는 팀장 지지에 동의한 팀원이 한 주에 수 회 이상 쓸 가능성이 <strong>2.1배</strong> 높았고요.</p>
+
+      <p>그래서 오늘은 시간 낭비를 줄이는 순서로 가겠습니다. 왜 안 쓰게 되는지, 팀장 하나가 무엇을 바꾸는지, <strong>팀원에게 30개 설문 대신 3개만 물어 원인을 찾는 진단표</strong>, 그리고 2주 재시동 순서입니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 라이선스는 샀는데 안 쓰는 이유 — 데이터가 아니라 시간이 없다고?</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_why_idle.png" alt="라이선스는 샀는데 안 쓰는 이유 세 가지 — 지금 방식 그대로가 좋다 46%, 데이터·보안·규정 걱정 43%, 업무엔 도움이 안 될 것 같다 39%, 자주 쓰는 비율 리더 67% vs 현업 46%" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Gallup이 "회사가 AI 도구를 주는데 왜 더 안 쓰나"고 물었더니, 가장 많이 나온 답은 세 가지였습니다. <strong>지금 하는 방식 그대로 일하는 게 좋아서(46%)</strong>, <strong>데이터·보안·규정 걱정(43%)</strong>, <strong>우리 업무에는 AI가 도움이 안 될 것 같아서(39%)</strong>입니다.</p>
+
+      <p>이 숫자를 읽을 때는 한 가지를 같이 봐야 해요. 직급별로 얼마나 쓰는지도 갈립니다. 자주 쓴다고 답한 비율이 <strong>리더 67%, 팀장·관리자 52%, 프로젝트 매니저 50%, 현업 담당자 46%</strong>순이었습니다. 글을 쓰고 기획하고 분석하는 자리일수록 도구가 일과 잘 맞고, 현장 담당자는 그렇지 않다는 뜻이에요.</p>
+
+      <p>비개발 팀이면 이 46%가 출발선입니다. "우린 원래 사무 업무라서 AI랑 안 맞아"가 아니라, <strong>업무와 도구를 이어 줄 다리를 아직 아무도 놓지 않은 것</strong>입니다. 총무·기획·인사·회계·영업 지원은 대부분 문서 읽기와 쓰기, 표 정리, 회의록, 요약으로 채워집니다. 오히려 AI가 잘 붙는 자리예요.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 팀 AI 사용률이 안 오를 때 "교육을 더 받아야 하나"를 먼저 묻지 마세요. 이번 주 실제 업무 중 <strong>"이거 줄이면 좋겠다"는 것 하나를 팀원마다 적게</strong> 해 보는 게 먼저입니다. 아래 1번 질문이 그 시작입니다.
+      </div>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 78 대 44 — 팀장 지지는 "쓴다"와 "안 쓴다"를 한 번에 갈랐다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_manager_gap.png" alt="78 대 44 — 팀장이 적극 지지한다고 동의한 팀원 78%가 자주 쓰고 동의하지 않은 팀원은 44%, 2025년 Gallup 자주 쓸 가능성 2.1배, 팀장 지지 동의 28%에서 36%" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Gallup 2026년 2월 조사에서, 팀장의 지지에 동의하는지에 따라 AI 사용률이 어떻게 달라지는지가 이렇게 나왔습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>팀원이 동의하는 항목</th><th>동의한 팀원의 자주 쓰는 비율</th><th>동의하지 않은 팀원</th></tr></thead>
+          <tbody>
+            <tr><td><strong>팀장이 우리 팀 AI 사용을 적극 지지한다</strong></td><td><strong>78%</strong></td><td>44%</td></tr>
+            <tr><td>AI가 우리 업무 시스템·절차에 잘 맞는다</td><td>88%</td><td>55%</td></tr>
+            <tr><td>회사가 AI 실험을 장려한다</td><td>72%</td><td>44%</td></tr>
+            <tr><td>회사가 안전한 사용 규칙을 명확히 알려 준다</td><td>68%</td><td>47%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>차이가 가장 큰 건 도구 기능도 예산도 아니라 <strong>팀장의 지지</strong>입니다. 2025년 Gallup 조사(WF Q2 2025, 19,043명)에서는 팀장 지지에 강하게 동의한 팀원이 한 주에 수 회 이상 쓸 가능성이 <strong>2.1배</strong>, "회사 AI가 내 업무에 유용하다"고 강하게 동의할 가능성은 <strong>6.5배</strong>, "AI 덕분에 내가 잘하는 일을 더 많이 한다"고 동의할 가능성은 <strong>8.8배</strong>였습니다. 2026년 Gallup은 팀장 지지에 동의한 팀원이 "AI가 일하는 방식을 바꿨다"고 동의할 가능성을 <strong>9.3배</strong>로 봤습니다.</p>
+
+      <p>반대로 현실은 이렇습니다. 팀장이 "적극 지지한다"고 강하게 동의한 팀원은 2025년 <strong>28%</strong>, 2026년 <strong>36%</strong>본에 그쳤습니다. 10명 중 6명은 팀장이 뒤에서 밀어 준다고 느끼지 못하고 있는 겁니다.</p>
+
+      <p>다만 설문은 상관관계입니다. "팀장이 밀어서 쓴다"일 수도 있지만, "이미 잘 쓰는 팀일수록 팀장이 보여 줄 게 있어서 지지를 말한다"일 수도 있어요. 이 조사는 미국의 만 18세 이상 직장인 대상 자기보고 조사이기도 합니다. 그래도 방향은 분명합니다. <strong>팀장이 먼저 써 보이고, 허락하고, 자리를 만들어 주는 팀이 더 빨리 움직입니다.</strong></p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 팀장이 "지지한다"고 말로만 하면 숫자는 안 움직입니다. 팀장이 <strong>자기 업무로 AI를 쓰는 화면</strong>을 팀원이 본 적이 있나요? 없다면 오늘 1번부터 바꿀 것은 팀원의 태도가 아니라 팀장의 시연입니다.
+      </div>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 3질문 진단표 — 30개 설문 대신, 팀원에게 딱 3개만</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_three_questions.png" alt="3질문 진단표 — 이번 주에 줄이고 싶은 일 하나, 써 봤나·안 썼다면 뭐가 막았나, 써도 되는지 헷갈리는 것. 답에 따라 1쪽 규칙표·역할별 과제 하나·시작 프롬프트 3개" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>원인을 모른 채 또 전사 교육을 열면 시간과 돈만 나갑니다. Evolvv가 2026년 12월 정리한 진단법은 단순합니다. 긴 설문 대신 팀 회의나 짧은 폼으로 <strong>세 가지</strong>만 묻습니다.</p>
+
+      <ol class="steps">
+        <li><strong>이번 주에 시간을 줄이고 싶은 일 하나는?</strong> — 일상 업무 중 반복되는 것 하나</li>
+        <li><strong>그 일에 AI를 써 봤나요? 썼다면 어땠나요, 안 썼다면 뭐가 막았나요?</strong></li>
+        <li><strong>AI에 넣어도 되는지 확신이 없는 게 있나요?</strong> — 지금 헷갈리는 정보·자료</li>
+      </ol>
+
+      <p>세 질문의 답은 거의 바로 원인으로 분류됩니다. 아래 표가 그 대응표입니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>들리는 말·보이는 모습</th><th>실제 원인</th><th>먼저 할 일</th></tr></thead>
+          <tbody>
+            <tr><td>"뭘에 쓸지 모르겠어요"</td><td>업무와 도구가 연결이 안 됨</td><td>역할마다 실제 업무 하나를 골라 본인 자료로 직접 시연</td></tr>
+            <tr><td>"고객 정보를 넣어도 되는지 모르겠어요"</td><td>허용 범위가 불명확</td><td>1쪽짜리 '가능·주의·금지' 목록을 공유</td></tr>
+            <tr><td>"써 봤는데 답이 뻔했어요"</td><td>첫 프롬프트가 부족</td><td>자주 쓰는 작업용 시작 프롬프트 3개 공유</td></tr>
+            <tr><td>시작 때 반짝하다 3주 뒤 뚝</td><td>후속·루틴이 없음</td><td>기존 회의에 10분 '이번 주에 통한 것' 자리 추가</td></tr>
+            <tr><td>한 팀은 쓰고 다른 팀은 안 씀</td><td>팀장마다 지지·시연이 다름</td><td>저사용 팀 팀장이 팀 업무로 직접 써 보이기</td></tr>
+            <tr><td>"혼자 하는 게 빠르겠어요"</td><td>도구가 업무 흐름 밖에 있음</td><td>이미 쓰는 앱 안의 요약·초안 과제로 옮기기</td></tr>
+            <tr><td>"시간이 없어요"</td><td>학습 시간이 일로 인정되지 않음</td><td>주 20분을 공식 업무 시간으로 정해서 쓰기</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>이 표를 보면 대부분의 처방이 <strong>교육·예산·새 도구가 아니라 운영 방식</strong>을 건드립니다. 그래서 3질문 진단은 10분이면 끝나고, 답을 표에 대 보면 이번 주에 뭘 먼저 할지가 바로 나옵니다.</p>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 답이 "규칙을 모르겠다" 쪽에 몰리면 1쪽 규칙표부터, "뭘에 쓸지 모르겠다"에 몰리면 역할별 과제 하나 정하기부터, "답이 뻔하다"에 몰리면 시작 프롬프트 3개를 나눠 주는 것부터 하세요. 셋이 섞여 있으면 <strong>규칙표 → 과제 하나 → 시연</strong> 순서가 가장 빨리 먹힙니다.</p>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 답이 나왔으면 처방은 넷 — 과제 하나, 규칙 한 장, 팀장의 시연, 10분</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_two_weeks.png" alt="처방은 넷, 재시동은 2주 — 역할마다 앵커 과제, 1쪽 규칙표, 팀장이 1주 먼저 배우고 먼저 써 보이기, 주 20분을 일로 인정. 규칙표 1일→과제 2일→시연 3일→재확인 14일" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Evolvv와 Lever &amp; Proof가 공통으로 꼽은 것만 추리면 네 가지입니다.</p>
+
+      <p><strong>역할마다 과제 하나(앵커 과제).</strong> "AI로 생산성 올리기"는 화요일 아침에 따라 할 수 있는 지시가 아닙니다. 회계 담당은 "거래처 메일 긴 스레드 요약", 기획 담당은 "회의록을 할 일로 바꾸기", 인사 담당은 "정책 문단을 쉬운 말로 다시 쓰기"처럼 <strong>매주 반복되고, 글이 중심이고, 결과를 쉽게 검토할 수 있는 일 하나</strong>를 골라 2주간 써 보게 합니다. 50가지 쓸 곳을 나열하는 것보다 낫습니다.</p>
+
+      <p><strong>규칙은 1쪽.</strong> 팀원이 알아야 할 건 셋뿐입니다. 어떤 도구를 쓰는지, 어떤 정보를 넣어도 되는지, 결과를 쓰기 전에 무엇을 확인해야 하는지. 이 1쪽이 없으면 안전한 사람일수록 안 씁니다. <strong>재직 중인 좋은 직원이 가장 먼저 멈춥니다.</strong></p>
+
+      <p><strong>팀장이 먼저 써 보이고, 한 주 먼저 배운다.</strong> Lever &amp; Proof는 매니저를 따로 다뤄야 한다고 강조합니다. 팀보다 <strong>적어도 1주 먼저</strong> 매니저에게 방향과 규칙을 알려 주고, 매니저가 자기 업무 두 가지에 먼저 써 보게 해요. 매니저에게는 1쪽 대화 가이드, 팀별 워크플로 카드, 자주 묻는 질문 답, 문제 생겼을 때 올릴 곳을 건네 줍니다. 그리고 매주 1:1에서 5분, "이번 주에 써 봤더니 어땠나"를 묻습니다. Prosci 조사에서는 중간 관리자가 변화에 가장 저항하는 집단이었고, 그다음이 현장 직원이었습니다. <strong>중간에 끼인 팀장을 먼저 설득해야 합니다.</strong></p>
+
+      <p><strong>새 회의를 만들지 말고, 있는 회의에 10분.</strong> 이미 있는 주간 회의 끝에 10분을 붙여 한 사람이 "이번 주에 통한 것, 안 통한 것"을 보여 줍니다. 주 20분 정도는 실제 업무로 연습하는 시간을 '일'로 인정해 줍니다. 60분짜리 강의를 한 번 더 듣는 것보다, 자기 업무로 세 번 써 보는 쪽이 태도를 바꿉니다.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 팀장이 자주 쓴다고 해서 팀원이 쓰게 되는 건 아닙니다. <strong>팀장이 쓰는 걸 팀원이 봤는지</strong>가 핵심입니다. 팀장이 본인 업무로 AI를 쓰고, 결과를 직접 검토하고 고치는 모습을 10분 안에 보여 주면 "지지"가 말이 아니라 행동으로 바뀝니다.
+      </div>
+
+      <h2 class="section" id="section-5">
+        <span class="t">⑤ 2주 재시동과 하지 말아야 할 것 — 그리고 숫자 읽는 한계</span>
+      </h2>
+
+      <p>정착이 멈춘 팀을 다시 돌리는 순서는 2주면 충분합니다. Evolvv가 8명짜리 사무 팀을 예로 든 계획을 옮겨 봤습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>날짜</th><th>할 일</th><th>누가</th></tr></thead>
+          <tbody>
+            <tr><td>1일</td><td>1쪽 규칙표 공유 — 쓰는 도구, 금지 정보(주민번호·계좌번호·고객 연락처), 보내기 전 확인할 것(이름·날짜·금액)</td><td>팀장</td></tr>
+            <tr><td>2일</td><td>팀원마다 앵커 과제 하나 정하기 — 3질문 답에서 고르기</td><td>팀장 × 팀원</td></tr>
+            <tr><td>3일</td><td>30분 시연 — 팀장이 실제 업무로 써 보고, 약한 프롬프트와 좋은 프롬프트를 나란히 비교</td><td>팀장</td></tr>
+            <tr><td>4일</td><td>시작 프롬프트 3개를 공용 문서에 공유</td><td>팀원</td></tr>
+            <tr><td>5~10일</td><td>각자 앵커 과제에 최소 3번 써 보고, 통한 것·안 통한 것 메모</td><td>팀원</td></tr>
+            <tr><td>8일</td><td>주간 회의 10분 — 두 사람이 한 결과씩 보여 주기</td><td>돌아가며</td></tr>
+            <tr><td>14일</td><td>사용량 보고서를 다시 보고, 3질문 다시 묻기</td><td>팀장</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>하지 말아야 할 것.</strong> 첫째, 전사 교육 강의를 하나 더 여는 것. "규칙을 모른다"가 원인인 팀에 또 일반 강의를 돌리는 건 가장 흔한 시간 낭비입니다. 둘째, 도구를 하나 더 까는 것. 이미 깔린 도구의 사용률이 안 오르는데 새 도구를 깔면 원인만 가려집니다. 셋째, <strong>사용률로 개인 평가하기.</strong> 사용률로 평가하면 사람들은 쓸모를 보고 쓰는 게 아니라 실적을 보고 씁니다. 1차의 측정은 "이번 주에 업무 하나가 몇 분 줄었나" 같은 작은 변화로 하세요.</p>
+
+      <p><strong>숫자가 가진 한계도 짚을게요.</strong> Gallup 수치는 미국 만 18세 이상 직장인 대상 자기보고 조사이고, 2025년 조사(2.1배, 19,043명)와 2026년 조사(78% 대 44%, 23,717명)는 표본과 문항이 다릅니다. 상관관계가 인과를 뜻하지 않으므로 "팀장이 밀면 무조건 오른다"고 단정할 수 없습니다. 그래도 도구·규칙·절차·실험 장려까지 같은 조사에서 비교했을 때 <strong>가장 큰 차이를 만든 항목이 팀장 지지</strong>였다는 점은 참고할 만합니다.</p>
+
+      <h2 class="section" id="section-6">
+        <span class="t">정리 — 팀장이 바꾸는 세 가지와 오늘 할 세 가지</span>
+      </h2>
+
+      <p>AI 정착은 도구를 사 오는 문제로 끝나지 않습니다. Gallup이 보여 준 건 <strong>팀장의 지지에 따라 자주 쓰는 사람이 78%와 44%로 갈린다</strong>는 것이고, Evolvv가 보여 준 건 <strong>원인은 세 질문이면 찾을 수 있고, 처방은 대개 운영 방식에 있다</strong>는 것입니다.</p>
+
+      <p>팀장이 바꿀 수 있는 세 가지를 꼽으면: <strong>허용 범위를 1쪽으로 분명히 하기</strong>, <strong>역할마다 과제 하나를 정해 주기</strong>, <strong>본인이 먼저 쓰고 검토하는 모습을 보여 주기</strong>입니다. 팀원이 바꾸는 것이 아니라 팀장이 바꾸는 것이라는 점이 출발선입니다.</p>
+
+      <p>오늘 퇴근 전에 셋만 해 보세요. <strong>첫째</strong>, 팀 회의 안건에 3질문을 넣기. <strong>둘째</strong>, '가능·주의·금지' 규칙 1쪽을 지금 쓰기. <strong>셋째</strong>, 기존 회의에 10분 '이번 주에 통한 것' 자리 한 줄 추가하기. 미팅 비용은 0원이고, 다음 주에 달라지는 게 보입니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Gallup, Andy Kemp — <em>Manager Support Drives Employee AI Adoption</em> (2025-11-08, WF Q2 2025 조사 19,043명, 오차 ±1.1%p)</span> — <a href="https://www.gallup.com/workplace/694682/manager-support-drives-employee-adoption.aspx" target="_blank" rel="noopener">www.gallup.com</a></li>
+        <li><span class="src-name">Gallup, Andy Kemp — <em>AI in the Workplace: What Separates Adopters and Holdouts</em> (2026-04-12, 2026-02-04~19 조사 23,717명, 오차 ±0.9%p)</span> — <a href="https://www.gallup.com/workplace/704252/workplace-separates-adopters-and-holdouts.aspx" target="_blank" rel="noopener">www.gallup.com</a></li>
+        <li><span class="src-name">Gallup — <em>AI and Workplace Productivity: What the Data Show</em> (2026-07-27, 팀장 지원 동의 36%, 78% vs 44%, 9.3배)</span> — <a href="https://www.gallup.com/workplace/713063/ai-workplace-productivity.aspx" target="_blank" rel="noopener">www.gallup.com</a></li>
+        <li><span class="src-name">Gallup — <em>Global Indicator: Artificial Intelligence</em> (2026-01-25, 2026년 5월 기준 팀장 지원 동의 36%)</span> — <a href="https://www.gallup.com/699797/indicator-artificial-intelligence.aspx" target="_blank" rel="noopener">www.gallup.com</a></li>
+        <li><span class="src-name">Evolvv, Pete Stevenson — <em>Why Employees Aren't Using AI Tools and What Managers Can Do</em> (2026-12-10, Gallup 2월 조사 인용·3질문 진단·2주 계획)</span> — <a href="https://evolvv.io/insights/why-employees-not-using-ai-tools" target="_blank" rel="noopener">evolvv.io</a></li>
+        <li><span class="src-name">Lever &amp; Proof, Roy Bernheim — <em>AI Change Management: Getting Teams to Actually Use AI</em> (2026-12-17, 매니저 1주 선행·Prosci 중간관리자 저항)</span> — <a href="https://leverandproof.com/blog/ai-change-management-getting-teams-to-actually-use-ai" target="_blank" rel="noopener">leverandproof.com</a></li>
+        <li><span class="src-name">Sinthetix — <em>Rolling out AI to staff: what Gallup's data says drives actual use</em> (2026-06-18, 2026 Gallup 78%·44% 표 정리)</span> — <a href="https://sinthetix.com/blog/rolling-out-ai-to-staff-managers-matter" target="_blank" rel="noopener">sinthetix.com</a></li>
+      </ul>
+
+      <p class="article-end">검색으로 다시 찾아오실 수 있는 실무 가이드로 정리했습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-27-lunch/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">외주 개발 맡겼을 때, 중간에 뭘 묻고 납품 때 뭘 받나 — 중간 소통·납품 검수·인수인계</span>
+        <span class="post-nav-date">2026.12.27 (일)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 팀장 태도가 AI 사용률 2.1배 갈랐다 (비개발 팀 정착 3질문 진단표)" },
+    { src: "assets/02_why_idle.png", alt: "라이선스는 샀는데 안 쓰는 이유 세 가지 — 지금 방식 그대로가 좋다 46%, 데이터·보안·규정 걱정 43%, 업무엔 도움이 안 될 것 같다 39%, 자주 쓰는 비율 리더 67% vs 현업 46%" },
+    { src: "assets/03_manager_gap.png", alt: "78 대 44 — 팀장이 적극 지지한다고 동의한 팀원 78%가 자주 쓰고 동의하지 않은 팀원은 44%, 2025년 Gallup 자주 쓸 가능성 2.1배, 팀장 지지 동의 28%에서 36%" },
+    { src: "assets/04_three_questions.png", alt: "3질문 진단표 — 이번 주에 줄이고 싶은 일 하나, 써 봤나·안 썼다면 뭐가 막았나, 써도 되는지 헷갈리는 것. 답에 따라 1쪽 규칙표·역할별 과제 하나·시작 프롬프트 3개" },
+    { src: "assets/05_two_weeks.png", alt: "처방은 넷, 재시동은 2주 — 역할마다 앵커 과제, 1쪽 규칙표, 팀장이 1주 먼저 배우고 먼저 써 보이기, 주 20분을 일로 인정. 규칙표 1일→과제 2일→시연 3일→재확인 14일" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,29 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 56,
+  "count": 57,
   "posts": [
+    {
+      "slug": "2026-12-27-afternoon",
+      "date": "2026-12-27",
+      "time": "16:30",
+      "category": "insight",
+      "title": "[2026.12.27] 오후 AI 가이드·포스팅 — 팀장 태도가 AI 사용률 2.1배 갈랐다 — 비개발 팀 정착 3질문 진단표",
+      "tags": [
+        "#AI활용",
+        "#비개발팀",
+        "#리더십"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-27-afternoon/",
+      "source_urls": [
+        "https://www.gallup.com/workplace/694682/manager-support-drives-employee-adoption.aspx",
+        "https://www.gallup.com/workplace/704252/workplace-separates-adopters-and-holdouts.aspx",
+        "https://www.gallup.com/workplace/713063/ai-workplace-productivity.aspx",
+        "https://www.gallup.com/699797/indicator-artificial-intelligence.aspx",
+        "https://evolvv.io/insights/why-employees-not-using-ai-tools",
+        "https://leverandproof.com/blog/ai-change-management-getting-teams-to-actually-use-ai",
+        "https://sinthetix.com/blog/rolling-out-ai-to-staff-managers-matter"
+      ]
+    },
     {
       "slug": "2026-12-27-lunch",
       "date": "2026-12-27",
