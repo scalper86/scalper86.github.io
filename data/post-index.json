@@ -1,7 +1,29 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 57,
+  "count": 58,
   "posts": [
+    {
+      "slug": "2026-12-27-evening",
+      "date": "2026-12-27",
+      "time": "20:00",
+      "category": "oss",
+      "title": "[2026.12.27] 저녁 오픈소스·툴 — 화면 보고 0.1초에 클릭하는 오픈 에이전트 — 카네기멜런대 FlashCUA",
+      "tags": [
+        "#오픈소스",
+        "#AI에이전트",
+        "#컴퓨터사용"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-27-evening/",
+      "source_urls": [
+        "https://github.com/Pranjal2041/FlashCUA",
+        "https://cmu-l3.github.io/blog/2026/flashcua/",
+        "https://github.com/Pranjal2041/FlashCUA/blob/main/live/README.md",
+        "https://github.com/Pranjal2041/ril",
+        "https://github.com/Pranjal2041/FlashCUA/blob/main/docs/development.md",
+        "https://cuaspeedrun.com",
+        "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/"
+      ]
+    },
     {
       "slug": "2026-12-27-afternoon",
       "date": "2026-12-27",

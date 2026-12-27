@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.27] 저녁 오픈소스·툴 — 화면 보고 0.1초에 클릭하는 오픈 에이전트 | 정리함</title>
+<meta name="description" content="카네기멜런대가 Apache-2.0으로 공개한 FlashCUA는 학습하지 않은 오픈 모델을 실시간 컴퓨터 사용 에이전트로 바꿉니다. Qwen4를 B300 한 장에 올려 화면 캡처에서 클릭까지 약 100ms, 에임 트레이너 타깃당 219ms로 스카이다이브(504ms)보다 빨랐습니다. 모델별 속도·정확도와 한계를 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-27-evening/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.27] 저녁 오픈소스·툴 — 화면 보고 0.1초에 클릭하는 오픈 에이전트">
+<meta property="og:description" content="화면 보고 0.1초에 클릭하는 오픈 에이전트 — 카네기멜런대 FlashCUA">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-27-evening/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-27-evening/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-27T20:00:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.27] 저녁 오픈소스·툴 — 화면 보고 0.1초에 클릭하는 오픈 에이전트">
+<meta name="twitter:description" content="화면 보고 0.1초에 클릭하는 오픈 에이전트 — 카네기멜런대 FlashCUA">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-27-evening/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.27] 저녁 오픈소스·툴 — 화면 보고 0.1초에 클릭하는 오픈 에이전트 — 카네기멜런대 FlashCUA</h1>
+
+    <div class="post-meta">
+      <span>2026.12.27 (일) 저녁 오픈소스·툴</span>
+      <span class="sep">·</span>
+      <span>실시간 컴퓨터 사용 에이전트 FlashCUA</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 8분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#오픈소스</span>
+        <span class="tag">#AI에이전트</span>
+        <span class="tag">#컴퓨터사용</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="화면 보고 0.1초에 클릭하는 오픈 에이전트 — 카네기멜런대 FlashCUA, Apache-2.0, Qwen4를 B300 한 장에 올려 100ms" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>오늘 아침 현장 브리핑에서 잠깐 다룬 소식이 있습니다. 12월 22일 카네기멜런대(CMU) 연구진이 <strong>FlashCUA</strong>를 Apache-2.0으로 공개했습니다. 따로 학습하지 않은 오픈 비전·언어 모델이 화면을 보고 스스로 클릭하고 타이핑을 하는 <strong>컴퓨터 사용 에이전트</strong>(CUA, Computer-Use Agent)입니다. 저장소는 <code>Pranjal2041/FlashCUA</code>이고, 12월 27일 오전 기준 GitHub 스타 455개, 포크 37개, 커밋 42개예요(12월 18일 생성).</p>
+
+      <p>화제는 숫자 하나입니다. Qwen4-35B-A3B를 B300 GPU 한 장에 올려, 화면 캡처에서 행동까지 <strong>약 100밀리초(0.1초)</strong>를 쟀습니다. 사람의 눈이 보기 직전 화면 한 장에 미리 반응하는 시간이 200ms 안팎인데, 그 속도로 에이전트가 다음 화면을 보고 다음 클릭을 누르는 거예요. 사람이 빨리 누르는 게임인 Human Benchmark 에임 트레이너에서는 타깃당 평균 <strong>219ms</strong>로, 오픈AI 스카이다이브(504ms)보다 두 배 넘게 빨랐습니다.</p>
+
+      <blockquote class="quote">
+        <p><strong>💡 쉽게 말하면?</strong> 화면을 보고 마우스를 움직이는 일을, 사람 대신 <strong>영상 통화로 일하는 초고속 아르바이트생</strong>에게 맡기는 겁니다. 보통 AI 에이전트는 화면을 사진 한 장 찍어 보내고, "이 버튼을 눌러라"를 긴 문장으로 받아서 한 번에 한 동작씩 합니다. FlashCUA는 바뀐 화면 조각만 계속 보내고, 짧게 만든 행동 언어(RIL, 실시간 상호작용 언어)로 "클릭 511,413"처럼 몇 토큰만 돌려받아, 다음 화면이 그려지기 전에 미리 캡처를 준비합니다. 그래서 같은 오픈 모델로도 손이 훨씬 빨라요.</p>
+      </blockquote>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 무엇을 풀어 주나 — 학습 없이 오픈 VLM을 10FPS 루프로 굴리게</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_stack.png" alt="FlashCUA가 100ms를 만드는 일곱 기법 — NVFP4와 메가커널·추측 디코딩으로 1,019 토큰/초, XML 50토큰 대신 RIL 8토큰, 바뀐 픽셀 0.5~1.8%만 보내고 QUIC와 파이프라인으로 겹친다" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>보통의 컴퓨터 사용 에이전트는 정확도를 먼저 챕니다. 화면 한 장을 2,000토큰 넘게 읽고, 클릭 하나를 JSON·XML 도구 호출로 수십 토큰에 적느라 한 동작에 몇 초가 걸립니다. FlashCUA는 반대로 "짧은 동작은 빨라야 한다"로 출발해, 일곱 군데를 손봤습니다.</p>
+
+      <ul class="plain">
+        <li><strong>GPU 안에서 더 빨리</strong>: Qwen4 가중치를 4비트(NVFP4)로 줄여 한 토큰에 읽는 메모리를 약 3.7GB로 줄였고, 여러 층을 한 번에 처리하는 메가커널과 미리 후보 토큰을 뽑아 두는 추측 디코딩을 얹었습니다. 디코딩 속도는 초당 약 1,000토큰, 프리필(화면 읽기)은 약 10만 토큰/초입니다.</li>
+        <li><strong>행동을 짧게</strong>: 클릭 하나가 XML 도구 호출로는 50토큰 가까이 되던 것을, RIL로는 10토큰 아래로 줄였습니다. 같은 1,000토큰/초 기준으로 행동을 적는 시간이 50ms에서 10ms 아래로 줄어요.</li>
+        <li><strong>네트워크</strong>: 전체 화면을 매번 보내지 않고, 바뀐 부분만 델타로 보냅니다. 연속된 100ms 프레임에서 바뀐 픽셀은 0.49~1.83%뿐이었어요(10FPS에서 98% 이상이 그대로). 연결도 매번 새로 맺지 않고 QUIC로 하나만 열어 둡니다. 서버는 클라이언트와 가까운 곳에 둡니다.</li>
+        <li><strong>겹쳐서 보내기</strong>: 1초에 10번 오가는 턴을 순서대로 기다리지 않고, GPU가 1번 행동을 계산하는 동안 이미 2번 화면을 캡처해 올립니다. 턴 하나의 시간은 그대로여도 연속 동작 사이의 간격이 가장 느린 단계만큼 줄어듭니다. 한 턴의 100ms는 캡처·전송 25ms, 비전 인코더 16ms, 프리필 20ms, 디코드 19ms, 되돌아와 실행 20ms로 나뉩니다.</li>
+        <li><strong>쓰면서 보내기</strong>: "Hello"를 타이핑하는 동안에도 토큰이 나오는 대로 글자를 하나씩 입력합니다.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 같은 오픈 모델(Qwen4-35B-A3B)로 100ms를 만든 건 모델 성능이 아니라 <strong>모델 밖의 구간</strong>이었습니다. 문장을 짧게 적기, 바뀐 부분만 보내기, 다음 턴 미리 준비하기. 사내 에이전트가 느릴 때 "모델을 바꿀까"보다 먼저 어느 단계에서 시간이 새는지 한 턴을 쪼개 보라는 예시이기도 합니다.
+      </div>
+
+      <p class="src-line"><strong>원문:</strong> <a href="https://github.com/Pranjal2041/FlashCUA" target="_blank" rel="noopener">github.com/Pranjal2041/FlashCUA</a> · <a href="https://cmu-l3.github.io/blog/2026/flashcua/" target="_blank" rel="noopener">CMU L3 기술 글</a> · <a href="https://github.com/Pranjal2041/FlashCUA/blob/main/live/README.md" target="_blank" rel="noopener">Live 사용 안내</a> · <a href="https://github.com/Pranjal2041/ril" target="_blank" rel="noopener">RIL 저장소</a></p>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 내 일이 어떻게 편해지나 — '화면을 보고 누르는 일'이 초 단위에서 밀리초 단위로</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_models.png" alt="네 오픈 모델 비교 — Qwen4 219ms·OSWorld 75.8%·B300 1장, DeepSeek 225ms·87.6%·B300 4장, Inkling 235ms·Glimmer 383ms" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>같은 스택을 네 오픈 모델에 얹어 봤습니다. 모델마다 필요한 GPU와 속도, 정확도가 갈립니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>모델</th><th>GPU</th><th>디코드</th><th>턴 지연</th><th>에임 트레이너</th><th>OSWorld-50 성공률</th></tr></thead>
+          <tbody>
+            <tr><td>Qwen4-35B-A3B</td><td>1 × B300/B200</td><td>1,019 tok/s</td><td>~100ms</td><td><strong>219ms</strong></td><td>75.8% (37/50)</td></tr>
+            <tr><td>DeepSeek-V4.1-Flash-1214</td><td>4 × B300</td><td>1,340 tok/s</td><td>113.9ms</td><td>225ms</td><td><strong>87.6%</strong></td></tr>
+            <tr><td>Inkling-Small-2-594B</td><td>2 × B300</td><td>450 tok/s</td><td>169.8ms</td><td>235ms</td><td>—</td></tr>
+            <tr><td>Muse-Glimmer-30B</td><td>1 × B300</td><td>651 tok/s</td><td>~200ms</td><td>383ms</td><td>71.6% (34/50)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>표를 읽는 순서를 바꿔 보세요. 먼저 <strong>빠른가?</strong> 에임 트레이너(타깃이 나타나면 눌러야 다음 타깃이 나오는 측정)에서 스카이다이브는 타깃당 504ms, FlashCUA의 Qwen4는 219ms였습니다. 다른 모델들도 225~383ms로 모두 스카이다이브보다 빨랐어요. 다음, <strong>일은 해내나?</strong> 표준 컴퓨터 사용 벤치마크(Osworld-50)에서 Qwen4는 75.8%로 스카이다이브 기본 모드(87.6%)보다 낮았고, 더 큰 오픈 모델인 DeepSeek-V4.1-Flash-1214는 87.6%로 같아졌습니다. 소요 시간 중앙값은 Qwen4 6.36초, DeepSeek 7.83초로 스카이다이브 기본 모드(13.4초)보다 짧았어요.</p>
+
+      <p>그래서 이 툴이 실제로 열어 주는 자리는 이런 곳입니다. <strong>빠른 반응이 필요한 화면 작업의 연구·실험</strong>: 게임·채점·에이전트 벤치마크처럼 "다음 화면이 뜨기 전에 반응"하는 루프를 오픈 모델과 오픈 코드로 돌려 보고 싶을 때입니다. 2,000단어 글쓰기 시연은 <strong>15.2초</strong>에 끝났고, 받아쓰듯 글자가 실시간으로 찍혔습니다. 또 하나, "왜 내 에이전트는 느린가"를 재는 <strong>참고 설계도</strong>로도 값어치가 있습니다. 턴 하나의 100ms를 다섯 구간으로 쪼개 보여 주는 이 글은, 사내 자동화 에이전트의 병목을 찾는 체크리스트로 그대로 쓸 수 있어요.</p>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 오픈 모델로 화면 조작 에이전트를 실험하려는데 GPU가 B300 한 장 있다면 Qwen4 프로파일이 가장 가볍습니다. 정확도부터 챙겨야 한다면 4장짜리 DeepSeek 프로파일이 스카이다이브 기본과 같은 87.6%를 냈지만, 그만큼 GPU가 더 듭니다. 둘 다 "학습 없이 그대로 운영 투입"은 연구진이 권하지 않습니다.</p>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 한계와 안 쓸 이유 — 75.8%와 87.6%, GPU 한 장, 라이브 모드가 남기는 것</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_fit.png" alt="무엇에 맞나 — 화면 조작이 병목인 에이전트 실험, 2,000단어 글쓰기 15.2초 스트리밍 타이핑, 턴 100ms를 다섯 구간으로 쪼개는 에이전트 속도 진단" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>README와 기술 글 마지막의 한계 절이 이 툴의 정직한 설명서입니다.</p>
+
+      <p><strong>첫째, 노트북에서 켜는 도구가 아닙니다.</strong> 실시간 모드는 B300(또는 B200) GPU가 최소 한 장 필요하고, Qwen4 NVFP4 가중치·토크나이저·프로세서 파일은 저장소가 아니라 모델 볼륨에 따로 넣어야 합니다. 예제는 Modal 클라우드에 GPU를 띄우는 방식이고, "이 명령은 유료 GPU를 띄웁니다"라고 README에 적혀 있습니다. 로컬 실행(<code>live/local.sh</code>)은 리눅스 GPU에서 ninfer 서버(포크 브랜치 빌드)로 돌리며, RTX 5090 한 장에서 테스트했다고만 밝힙니다. 스모크 테스트(스크립트 응답으로 클릭만 확인)만 GPU·가중치 없이 돌게 되어 있습니다.</p>
+
+      <p><strong>둘째, 정확도 격차와 미완성 부분이 남아 있습니다.</strong> Qwen4-35B-A3B의 OSWorld-50 75.8%는 스카이다이브 기본 모드보다 12%포인트 가까이 낮습니다. 기술 글은 "우리는 모델을 학습하지 않고 프롬프트만 넣었으므로, 추가 학습 없이 그대로 운영에 배포하는 것은 권하지 않는다"고 적었습니다. Inkling 모델은 클릭 y좌표가 40픽셀 어긋나는 버그가 아직 남아 있고(DeepSeek은 수정), 일부 모델은 메가커널 최적화가 아직 없습니다. 모델은 100ms로 빠른데 운영체제가 느립니다. 예를 들어 맥의 Spotlight가 뜨는 데 1초쯤 걸리면, 10FPS 모델은 "명령이 실패했다"고 오해하고 창을 열고 닫기를 반복하기도 합니다. 그래서 각 화면에 마지막 동작 이후 경과 시간을 붙여 "화면이 바뀔 때까지 기다려라"라고 프롬프트로 달래는데, 예외 상황에서는 더 많은 추론이 필요해 지연이 늘어납니다.</p>
+
+      <p><strong>셋째, 라이브 모드는 기본적으로 화면과 프롬프트를 저장합니다.</strong> 서버는 지시·동작·시간을 세션 JSON에 남기고, <strong>기본값으로 스크린샷·렌더링된 프롬프트·압축 턴의 추론까지</strong> 저장합니다. 이후 세션부터 <code>{"dump":false}</code>로 이 셋을 뺄 수 있고, README는 "신뢰하는 네트워크의 격리된 데스크톱에서 쓰고, 생성된 HTML에 민감한 내용이 들어갈 수 있으니 이 파일들을 비밀로 두라"고 경고합니다. 비용도 만만치 않습니다. 기술 글은 "이 스택 전체를 돌리는 값은 비싸다"고 적고, 여러 사용자 요청을 동시에 돌려 일부 상쇄할 수 있다고만 말합니다. Modal 서버는 터미널을 닫아도 과금이 이어질 수 있어 <code>live/serve.sh stop</code>으로 끄라고 안내합니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>항목</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>실행 환경</td><td>리눅스 x86-64 · Python 3.12 · Rust/Cargo · Xvfb (스모크 테스트는 GPU 없이)</td></tr>
+            <tr><td>실시간 모드</td><td>B300/B200 1장(Qwen4) · 가중치·토크나이저 별도 준비 · Modal 또는 ninfer(RTX 5090 1장 테스트)</td></tr>
+            <tr><td>모델별 GPU</td><td>Qwen4 1× · Glimmer 1× · Inkling 2× · DeepSeek 기본 4× B300</td></tr>
+            <tr><td>정확도</td><td>OSWorld-50: Qwen4 75.8% vs 스카이다이브 기본 87.6% · DeepSeek 87.6%</td></tr>
+            <tr><td>운영 투입</td><td>연구진 "추가 학습 없이 그대로 운영 배포 비권장" · Inkling 40px 좌표 버그 · OS 지연 오인</td></tr>
+            <tr><td>프라이버시</td><td>라이브 모드 기본으로 스크린샷·프롬프트·추론 저장 → <code>{"dump":false}</code>로 해제</td></tr>
+            <tr><td>비용·과금</td><td>"스택 전체가 비싸다" · Modal 서버는 <code>live/serve.sh stop</code> 없으면 계속 과금</td></tr>
+            <tr><td>라이선스·규모</td><td>Apache-2.0 · 스타 455 · 포크 37 · 커밋 42 · 열린 이슈 6 (2026-12-27 오전)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 언제 안 써도 될까요, 오늘 하나만 바꾼다면</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_limits.png" alt="FlashCUA 한계 — B300/B200 한 장과 별도 가중치, 라이브 모드 기본 스크린샷·프롬프트 저장과 dump:false, OSWorld 75.8%로 운영 비권장, Inkling 40px 좌표 버그" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <h3 class="sub"><span class="t">언제 굳이 안 써도 될까요</span></h3>
+
+      <ul class="plain">
+        <li><strong>운영에 바로 투입할 에이전트가 필요하다</strong>: 연구진이 "추가 학습 없이 그대로 운영 배포 비권장"이라고 적었습니다.</li>
+        <li><strong>B300·B200 GPU가 없다</strong>: 실시간 모드는 최소 한 장이 필요하고, 가중치도 따로 받아야 합니다.</li>
+        <li><strong>정확도가 속도보다 중요하다</strong>: OSWorld-50에서 Qwen4는 스카이다이브보다 12%포인트 가까이 낮습니다. 추론 모델(Opus 5.5, GPT-6.1 Terra 등)은 91~96%를 냈지만 과제당 48~88초로 느립니다.</li>
+        <li><strong>회사 PC 화면을 그대로 맡겨야 한다</strong>: 라이브 모드는 기본으로 스크린샷·프롬프트를 저장합니다. 격리된 데스크톱과 신뢰하는 네트워크가 아니면 쓰지 마세요.</li>
+        <li><strong>비용 상한을 관리할 자신이 없다</strong>: Modal은 서버를 멈추지 않으면 계속 과금됩니다.</li>
+      </ul>
+
+      <h3 class="sub"><span class="t">오늘 하나만 바꾼다면 — 설치 없이 가져갈 세 가지</span></h3>
+
+      <ol class="steps">
+        <li><strong>턴을 다섯 구간으로 쪼개 재 보기.</strong> 캡처·전송 → 화면 이해 → 프롬프트 처리 → 동작 생성 → 실행. FlashCUA가 100ms를 만든 것도 이 다섯 칸을 각각 줄인 결과입니다.</li>
+        <li><strong>에이전트의 행동 표현을 짧게.</strong> 클릭 하나가 50토큰짜리 글이 아니라 8토큰짜리 지시면, 같은 모델로도 손이 빨라집니다.</li>
+        <li><strong>자동화하는 화면은 격리하고, 기록되는 것을 먼저 확인하기.</strong> 화면·프롬프트를 저장하지 않는 설정(<code>{"dump":false}</code>)이 있는지, 서버를 끄는 명령이 있는지부터 보세요.</li>
+      </ol>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> FlashCUA가 증명한 건 "오픈 모델도 0.1초에 반응하게 만들 수 있다"까지입니다. 정확도와 운영 안전은 아직 그 속도를 못 따라갔습니다. "빠른 데모에는 쓸 만하고, 운영은 더 학습·검증한 뒤"가 지금의 정직한 자리입니다.
+      </div>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">GitHub — Pranjal2041/FlashCUA (Apache-2.0, README·live/README·docs)</span> — <a href="https://github.com/Pranjal2041/FlashCUA" target="_blank" rel="noopener">github.com/Pranjal2041/FlashCUA</a></li>
+        <li><span class="src-name">Carnegie Mellon University L3 — <em>Turning Open-Source VLMs into Real-Time Computer-Use</em> (2026-12-22)</span> — <a href="https://cmu-l3.github.io/blog/2026/flashcua/" target="_blank" rel="noopener">cmu-l3.github.io/blog/2026/flashcua/</a></li>
+        <li><span class="src-name">FlashCUA — <em>Live computer use</em> 안내 (프로파일·하드웨어·프라이버시와 배포)</span> — <a href="https://github.com/Pranjal2041/FlashCUA/blob/main/live/README.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">FlashCUA — <em>Development guide</em></span> — <a href="https://github.com/Pranjal2041/FlashCUA/blob/main/docs/development.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">Pranjal2041/ril — 실시간 상호작용 언어(RIL) 저장소</span> — <a href="https://github.com/Pranjal2041/ril" target="_blank" rel="noopener">github.com/Pranjal2041/ril</a></li>
+        <li><span class="src-name">CUA-Speedrun — OSWorld-50 리더보드</span> — <a href="https://cuaspeedrun.com" target="_blank" rel="noopener">cuaspeedrun.com</a></li>
+        <li><span class="src-name">The Decoder — <em>FlashCUA is a fast open-source alternative to OpenAI's Skydive for computer use</em></span> — <a href="https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/" target="_blank" rel="noopener">the-decoder.com</a></li>
+      </ul>
+
+      <p class="article-end">내일 저녁에도 직접 확인한 오픈소스·툴로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-27-afternoon/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">팀장 태도가 AI 사용률 2.1배 갈랐다 — 비개발 팀 정착 3질문 진단표</span>
+        <span class="post-nav-date">2026.12.27 (일)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 화면 보고 0.1초에 클릭하는 오픈 에이전트, FlashCUA" },
+    { src: "assets/02_stack.png", alt: "FlashCUA가 100ms를 만드는 일곱 기법 — NVFP4와 메가커널·추측 디코딩으로 1,019 토큰/초, XML 50토큰 대신 RIL 8토큰, 바뀐 픽셀 0.5~1.8%만 보내고 QUIC와 파이프라인으로 겹친다" },
+    { src: "assets/03_models.png", alt: "네 오픈 모델 비교 — Qwen4 219ms·OSWorld 75.8%·B300 1장, DeepSeek 225ms·87.6%·B300 4장, Inkling 235ms·Glimmer 383ms" },
+    { src: "assets/04_fit.png", alt: "무엇에 맞나 — 화면 조작이 병목인 에이전트 실험, 2,000단어 글쓰기 15.2초 스트리밍 타이핑, 턴 100ms를 다섯 구간으로 쪼개는 에이전트 속도 진단" },
+    { src: "assets/05_limits.png", alt: "FlashCUA 한계 — B300/B200 한 장과 별도 가중치, 라이브 모드 기본 스크린샷·프롬프트 저장과 dump:false, OSWorld 75.8%로 운영 비권장, Inkling 40px 좌표 버그" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
