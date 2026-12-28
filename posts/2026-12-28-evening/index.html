@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.28] 저녁 오픈소스·툴 — 내 PC의 CLI 에이전트, 메신저처럼 대화한다 | 정리함</title>
+<meta name="description" content="11월 공개된 셀프호스팅 ADE TaroBird는 Claude Code·Codex·OpenCode 등 공식 CLI 8종을 봇으로 세워 PC와 폰에서 같은 대화를 쓰게 합니다. 릴레이 구조와 봇 협업 기능, AGPL-3.0-only·OS 샌드박스 아님·앱 계층 E2E 미구현 같은 한계를 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-28-evening/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.28] 저녁 오픈소스·툴 — 내 PC의 CLI 에이전트, 메신저처럼 대화한다">
+<meta property="og:description" content="내 PC의 CLI 에이전트, 메신저처럼 대화한다 — 셀프호스팅 ADE TaroBird">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-28-evening/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-28-evening/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-28T20:00:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.28] 저녁 오픈소스·툴 — 내 PC의 CLI 에이전트, 메신저처럼 대화한다">
+<meta name="twitter:description" content="내 PC의 CLI 에이전트, 메신저처럼 대화한다 — 셀프호스팅 ADE TaroBird">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-28-evening/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.28] 저녁 오픈소스·툴 — 내 PC의 CLI 에이전트, 메신저처럼 대화한다 — 셀프호스팅 ADE TaroBird</h1>
+
+    <div class="post-meta">
+      <span>2026.12.28 (월) 저녁 오픈소스·툴</span>
+      <span class="sep">·</span>
+      <span>셀프호스팅 ADE TaroBird</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 8분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#오픈소스</span>
+        <span class="tag">#AI에이전트</span>
+        <span class="tag">#셀프호스팅</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="내 PC의 CLI 에이전트, 메신저처럼 대화한다 — TaroBird 1.15.2, cloveric/tarobird, AGPL-3.0-only, 946 stars, 공식 CLI 8종을 봇으로 모아 PC와 폰에서 같은 대화를 쓰는 저녁 툴소개 표지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>자리를 비운 사이 Claude Code가 "승인 대기"에서 멈춰 서 있는 화면, 다들 한 번쯤 보셨을 겁니다. Codex에 OpenCode까지 쓰는 PC라면 에이전트마다 창을 따로 열어야 하고, 폰에서는 대개 손을 쓸 수 없어요. 11월 5일 공개된 <strong>TaroBird</strong>는 이 CLI 에이전트들을 메신저의 연락처처럼 한 목록에 세우고, PC에서 시작한 대화를 폰에서 이어서 쓰게 하는 <strong>셀프호스팅 ADE</strong>(에이전트 개발 환경)입니다. 저장소는 <code>cloveric/tarobird</code>, 라이선스는 <strong>AGPL-3.0-only</strong>예요.</p>
+
+      <p>12월 28일 오후 기준 GitHub 스타 <strong>946</strong>·포크 117·열린 이슈 21이고, 공개일은 2026년 11월 5일입니다. 최신 릴리스는 12월 28일 09:04(한국시간)에 나온 <strong>v1.15.2</strong>예요. 전날인 27일 하루에 v1.15.0과 v1.15.1이 잇달아 올라왔습니다. TypeScript로 쓰였고 macOS·Windows·Linux 데스크톱, iOS·Android, 웹 클라이언트, 리눅스 서버용 CLI 호스트까지 함께 배포됩니다.</p>
+
+      <blockquote class="quote">
+        <p><strong>💡 쉽게 말하면?</strong> 터미널 안에서만 노는 AI 에이전트를 메신저 연락처(봇) 하나로 등록해 두고, 카카오톡을 쓰듯 대화하는 겁니다. 봇은 실제로는 내 PC(또는 내 서버)에서 공식 CLI를 그대로 돌리고, 기록·파일·로그인은 그 컴퓨터에 남아요. 폰은 그 컴퓨터로 들어가는 리모컨이고요. 봇끼리 메시지를 주고받는 것도 방향마다 내가 허용해야 열리는, 닫힌 사내 메신저 같은 구조입니다.</p>
+      </blockquote>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 무엇을 풀어 주나 — 공식 CLI 여덟 개를 '연락처'처럼 한 메신저에</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_stdio.png" alt="CLI마다 다른 앱 대신 한 메신저에 봇으로 모은다 — Codex·Claude Code·Kimi Code·DeepSeek Harness·Antigravity·Pi·oh-my-pi·OpenCode 8종 공식 CLI, CLI 하나가 봇 하나, PC와 폰이 같은 대화를 본다" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>TaroBird가 하는 일은 크게 셋입니다. <strong>모으기, 이어 쓰기, 봇끼리 협업</strong>이에요.</p>
+
+      <p>먼저 모으기. 에이전트를 새로 구현하지 않고 공식 CLI를 그대로 돌립니다. Codex(<code>codex</code>), Claude Code(<code>claude</code>), Kimi Code(<code>kimi</code>), DeepSeek Harness(<code>dsh</code>), Antigravity(<code>agy</code>), Pi(<code>pi</code>), oh-my-pi(<code>omp</code>), OpenCode(<code>opencode</code>) 여덟 가지예요. 각자 쓰던 계정과 한도로 로그인하면 CLI 하나가 봇 하나가 됩니다. CLI가 업데이트되면 그 이득도 봇이 그대로 따라가요.</p>
+
+      <p>다음 이어 쓰기. PC에서 시작한 대화를 폰에서 같은 화면으로 열어 답장하고 승인합니다. 연결은 같은 네트워크(LAN), Tailscale, 내가 띄운 VPS 릴레이, Cloudflare Tunnel 중에 고릅니다. 폰과 PC는 QR 코드와 5분 동안 유효한 8자리 코드로 페어링하고요. PC 한 대에 대화를 쌓아 두는 게 아니라, 서버(Hub)가 기록·파일·기기 신뢰를 들고 있는 구조라서 리눅스 서버에 CLI 호스트만 올려 웹이나 폰으로 붙는 것도 됩니다.</p>
+
+      <p>마지막으로 협업. 봇끼리 메시지를 주고받으며 리뷰를 부탁하고, 캔버스에 대화를 이어 붙여 워크플로(Team work)로 돌리고, 목표를 티켓으로 쪼개 여러 봇에게 맡기는 슈퍼에이전트(Superagent)가 있습니다. 다른 컴퓨터에 있는 봇과도, 방향별 허용을 켜면 연결됩니다.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> TaroBird가 바꾸는 건 모델이 아니라 <strong>에이전트를 부르는 창구</strong>입니다. "어떤 에이전트가 제일 똑똑한가"보다, "지금 돌고 있는 에이전트에 얼마나 쉽게 승인해 주고 결과를 받아오나"에서 차이가 나죠.
+      </div>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 내 일이 어떻게 편해지나 — 승인은 폰에서, 리뷰는 다른 봇에게</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_benefit.png" alt="승인은 폰에서, 리뷰는 다른 봇에게 — 화면 위 섬에서 승인·답장, Bot Comms·Team work·Superagent로 봇끼리 분담, 봇 프로세스 169MB에서 8.6MB로" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>가장 바로 체감되는 장면은 승인 대기입니다. 1.15.0에서 맥·윈도우 화면 위에 작은 '섬(island)'이 생겨, 봇이 승인을 요청하면 그 자리에서 '한 번 허용/거절'을 고르고, 끝나면 답을 읽고 바로 답장할 수 있습니다. 남은 한도와 초기화 시각도 보여 줍니다. 자리를 비우면 폰으로 같은 대화를 열어 승인하면 되고요. README가 소개하는 장면 그대로, 책상에서 시작한 대화를 트레인에서 열어 코드 푸시를 기다리는 Codex를 승인하는 식이에요.</p>
+
+      <p>두 번째는 여러 에이전트를 한곳에서 굴리는 일입니다. Claude Code 봇에게 초안을 쓰게 하고 그룹에 넣은 Codex 봇에게 리뷰를 맡기면, 누가 뭘 물었고 뭘 돌려줬는지 'Bot Comms' 탭에 남습니다. Team work에서는 대화 카드를 캔버스에 놓고 선(handoff·병렬 broadcast·merge·review_loop)으로 잇습니다. 단계가 질문을 던지면 멈춰서 내 답을 기다리고요. 다른 컴퓨터의 대화도 같은 캔버스에 이을 수 있습니다.</p>
+
+      <p>세 번째는 부담을 덜어 주는 변화입니다. 1.15.0에서 봇마다 붙는 백그라운드 프로세스를 Rust로 다시 썼다고 해요. 프로젝트 테스트 Mac 기준으로 봇 하나가 169MB에서 <strong>8.6MB</strong>로, Claude 봇 여덟 개를 동시에 열면 약 800MB에서 <strong>70MB 아래</strong>로 줄었습니다(에이전트 자체 메모리는 별도). 같은 버전에서 폰의 GitHub 프로젝트 화면(대화·이슈·PR 탭), 히스토리에서 Claude 세션 미리보기·포크, 모바일 연결 진단도 들어왔고요. 1.15.1은 릴레이 설정 안내를 앱 안에 붙였고, 1.15.2는 작업공간 아래에 CPU·메모리 사용량을 한 줄로 보여 줍니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>내 상황</th><th>먼저 고를 것</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Code 하나만, 폰에서 승인·답장만</td><td>Anthropic 공식 Remote Control — README FAQ도 "가장 직접적인 길"이라고 안내</td></tr>
+            <tr><td>Claude Code·Codex·OpenCode 두 종 이상을 한 앱에서</td><td>TaroBird (CLI 하나가 봇 하나)</td></tr>
+            <tr><td>여러 PC·서버의 에이전트를 한 대화에서</td><td>TaroBird (사설 네트워크·방향별 허용)</td></tr>
+            <tr><td>봇끼리 리뷰·빌드 분담을 맡기고 싶다</td><td>TaroBird (Bot Comms·Team work·Superagent)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 에이전트를 하나만 쓴다면 굳이 무거운 셀프호스팅 도구를 새로 둘 이유가 없습니다. 둘 이상을 오가거나, 집 PC·회사 PC·서버에 있는 에이전트를 폰에서 같은 창으로 보고 싶다면 TaroBird가 맞아요.</p>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 한계와 안 쓸 이유 — AGPL-3.0-only, OS 샌드박스 아님, 앱 계층 E2E 암호화 없음</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_limits.png" alt="쓰기 전에 먼저 볼 것 — AGPL-3.0-only 소스 공개 조건, 봇 프로세스는 OS 샌드박스 아님과 기본 권한 완전 접근, 앱 계층 E2E 암호화 없음, 호스트 상시 켜짐" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>README와 라이선스 문서가 스스로 밝히는 한계부터 봅니다.</p>
+
+      <p><strong>첫째, 라이선스가 AGPL-3.0-only입니다.</strong> LICENSE와 LICENSING.md는 "GNU Affero General Public License 버전 3만(AGPL-3.0-only)"이라고 못 박습니다. 사내 업무 도구로 고쳐서 배포하거나 사용자들이 네트워크로 쓸 수 있게 서비스한다면 수정본 소스 공개 조건이 따라붙습니다. 사내에서 고쳐 쓰는 것과 회사 밖으로 내보내는 것은 조건이 다르니 도입 전에 한 번 짚어야 합니다. (Claude Code 연결 도우미에 쓰는 Anthropic SDK 같은 일부 구성 요소는 별도 라이선스입니다.)</p>
+
+      <p><strong>둘째, 봇 프로세스는 OS 샌드박스가 아닙니다.</strong> README는 "같은 폴더를 가리킨 봇들은 같은 파일을 읽고 쓰며, 봇 프로세스는 운영체제 샌드박스가 아니다"라고 적어 둡니다. 게다가 기본 권한이 넓습니다. 문서 기준으로 Codex·DeepSeek Harness는 완전 접근(Bypass), Claude Code·Antigravity는 <code>--dangerously-skip-permissions</code>, Kimi Code는 YOLO가 기본이에요. '승인 모드'를 골라도 그건 승인 절차이지 시스템 격리가 아닙니다. 봇마다 기본 CLI 로그인, 스킬·MCP·메모리가 공유될 수 있고, 파일 접근은 호스트 계정 권한과 엔진의 권한 모드를 따릅니다. 작업 폴더를 따로 줬다고 폴더 밖 접근이 막히지도 않아요. 회사 PC에서 쓰려면 '권한과 승인' 설정을 먼저 좁혀 두세요.</p>
+
+      <p><strong>셋째, 앱 계층 종단간 암호화(E2E)는 없습니다.</strong> 원격 연결은 TLS로 보호하고 VPS 릴레이는 트래픽만 전달하지만, README FAQ는 "애플리케이션 계층 종단간 암호화는 구현되어 있지 않다"고 명시합니다. Cloudflare Tunnel을 고르면 TLS는 Cloudflare 경계에서 끝나고요. Hub를 VPS에 두면 기록·파일도 그 VPS에 남습니다. 프롬프트와 파일은 각 엔진이 쓰는 모델 제공자에게 그대로 갑니다. 셀프호스팅이 모델까지 로컬로 만들어 주지는 않는다는 뜻이에요.</p>
+
+      <p><strong>넷째, 내 PC가 켜져 있어야 합니다.</strong> 봇과 파일이 내 컴퓨터에서 돌기 때문에, 릴레이를 쓰든 말든 호스트를 켜 두고 온라인으로 둬야 합니다. 예약 작업(스케줄)도 고른 봇의 호스트가 온라인이어야 돌고요. PC를 끄고도 굴리려면 VPS나 리눅스 서버에 호스트 전체를 올려야 합니다. 모델 계정과 크레딧도 포함되지 않으니 각 공식 CLI에 직접 로그인해 제공자 요금을 따로 내야 합니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>항목</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>라이선스</td><td>AGPL-3.0-only(SPDX 버전 3만 명시) · 일부 구성 요소 별도 라이선스</td></tr>
+            <tr><td>격리</td><td>봇 프로세스는 OS 샌드박스 아님 · 같은 폴더 봇은 같은 파일 공유</td></tr>
+            <tr><td>기본 권한</td><td>Codex·DeepSeek 완전 접근, Claude·Antigravity <code>--dangerously-skip-permissions</code>, Kimi YOLO</td></tr>
+            <tr><td>암호화</td><td>원격은 TLS · VPS 릴레이는 전달만 · 앱 계층 E2E 미구현</td></tr>
+            <tr><td>데이터</td><td>기록·파일은 내 Hub · 프롬프트·파일은 각 모델 제공자로 전송</td></tr>
+            <tr><td>가용성</td><td>호스트 상시 켜짐 필요(또는 VPS 호스트) · 모델 계정·크레딧 미포함</td></tr>
+            <tr><td>플랫폼</td><td>Windows 설치 파일 서명 없음 · Linux 데스크톱 Phase 1 · iOS는 중국 본토 미등재</td></tr>
+            <tr><td>규모</td><td>스타 946 · 포크 117 · 열린 이슈 21 · 기여자 3명(대부분 1명) (2026-12-28)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 언제 안 써도 될까요, 오늘 하나만 바꾼다면</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_before.png" alt="안 써도 될 때와 도입 전 세 가지 — Claude Code 하나만 쓰면 공식 Remote Control, 권한부터 좁히기, 페어링·AGPL 확인" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <h3 class="sub"><span class="t">언제 굳이 안 써도 될까요</span></h3>
+
+      <ul class="plain">
+        <li><strong>Claude Code 하나만 쓴다</strong>: README FAQ가 "Anthropic의 Remote Control이 가장 직접적인 길"이라고 적어 두었습니다.</li>
+        <li><strong>회사 정책상 외부 릴레이·셀프호스팅이 막혀 있다</strong>: LAN·Tailscale·VPS 릴레이·Cloudflare Tunnel 중 하나는 열려 있어야 합니다.</li>
+        <li><strong>OS 수준 격리(샌드박스)가 필수다</strong>: 봇 프로세스는 OS 샌드박스가 아니고 기본 권한이 넓습니다. 격리된 컨테이너나 별도 계정이 먼저입니다.</li>
+        <li><strong>AGPL 조건이 걸리는 배포를 한다</strong>: 수정본을 배포하거나 네트워크 서비스로 제공할 계획이면 법무·보안 검토가 먼저입니다.</li>
+        <li><strong>모델 요금까지 한 번에 해결하고 싶다</strong>: 모델 계정과 크레딧은 포함되지 않습니다.</li>
+        <li><strong>노트북을 끄고 다닌다</strong>: 호스트가 켜져 있어야 봇이 돕니다. VPS 호스트나 상시 켜 둔 데스크톱이 없다면 계속 멈춰 있게 됩니다.</li>
+      </ul>
+
+      <h3 class="sub"><span class="t">오늘 하나만 바꾼다면 — 도입 전에 해 둘 세 가지</span></h3>
+
+      <ol class="steps">
+        <li><strong>권한부터 좁히기.</strong> 봇을 만들 때 '권한과 승인'에서 기본값을 확인하세요. 대부분 '완전 접근'이라, 작업 폴더와 권한 모드를 정한 다음에 첫 명령을 보내는 편이 안전합니다.</li>
+        <li><strong>페어링·릴레이 경로 확인.</strong> 같은 네트워크나 Tailscale로 먼저 붙어 보고, 밖에서도 쓰려면 VPS 릴레이를 직접 띄우기 전에 문서의 신뢰 모델(TLS, 앱 계층 E2E 없음)을 먼저 읽어 보세요.</li>
+        <li><strong>AGPL·기여자 규모 감안.</strong> 기여자가 사실상 한 명인 초기 프로젝트입니다. 사내 표준 도구로 넣기보다, 여럿이 쓰는 개인·팀 보조 도구로 먼저 써 보고 의존도를 정하는 편이 좋습니다.</li>
+      </ol>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> TaroBird는 "에이전트에게 일을 맡기고 승인하는 모든 순간"을 메신저 하나로 묶어 줍니다. 대신 그 편함이 샌드박스와 E2E 암호화를 공짜로 주지는 않습니다. 셀프호스팅의 통제권은 설정을 직접 잠글 때만 생깁니다.
+      </div>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">GitHub — cloveric/tarobird (README, AGPL-3.0-only)</span> — <a href="https://github.com/cloveric/tarobird" target="_blank" rel="noopener">github.com/cloveric/tarobird</a></li>
+        <li><span class="src-name">GitHub — docs/details.md (Engines·Architecture·Where your data goes)</span> — <a href="https://github.com/cloveric/tarobird/blob/main/docs/details.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub — docs/permissions.md (기본 권한·승인 모드)</span> — <a href="https://github.com/cloveric/tarobird/blob/main/docs/permissions.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub — docs/security-boundaries.md (격리·엔진 홈 경계)</span> — <a href="https://github.com/cloveric/tarobird/blob/main/docs/security-boundaries.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub — LICENSING.md (AGPL-3.0-only·별도 라이선스)</span> — <a href="https://github.com/cloveric/tarobird/blob/main/LICENSING.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub — Release v1.15.2 (2026-12-28)</span> — <a href="https://github.com/cloveric/tarobird/releases/tag/v1.15.2" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub — Release v1.15.1 (2026-12-27)</span> — <a href="https://github.com/cloveric/tarobird/releases/tag/v1.15.1" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub — Release v1.15.0 (2026-12-27)</span> — <a href="https://github.com/cloveric/tarobird/releases/tag/v1.15.0" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">TaroBird 공식 사이트</span> — <a href="https://cloveric.github.io/tarobird-site/" target="_blank" rel="noopener">cloveric.github.io/tarobird-site/</a></li>
+        <li><span class="src-name">TaroBird Relay (셀프호스팅 릴레이)</span> — <a href="https://github.com/cloveric/tarobird-relay" target="_blank" rel="noopener">github.com/cloveric/tarobird-relay</a></li>
+        <li><span class="src-name">Dev.to, Hugo Lange — <em>TaroBird 1.15.0: Remote Control Claude Code and Codex from Your Phone with Lighter Bots</em> (2026-12-27)</span> — <a href="https://dev.to/hugo-lange/tarobird-1150-remote-control-claude-code-and-codex-from-your-phone-with-lighter-bots-jk9" target="_blank" rel="noopener">dev.to</a></li>
+        <li><span class="src-name">Dev.to, Hugo Lange — <em>Self-Hosted Claude Code GUI: Control Antigravity, Claude Code and Codex from Your Phone</em> (2026-12-28)</span> — <a href="https://dev.to/hugo-lange/self-hosted-claude-code-gui-control-antigravity-claude-code-and-codex-from-your-phone-5dp8" target="_blank" rel="noopener">dev.to</a></li>
+      </ul>
+
+      <p class="article-end">내일 저녁에도 직접 확인한 오픈소스·툴로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-28-afternoon/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">AI 시대 개발팀 다섯 직군, 경계는 사라지지 않고 '판단'으로 다시 그어진다</span>
+        <span class="post-nav-date">2026.12.28 (월)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 내 PC의 CLI 에이전트, 메신저처럼 대화한다 (TaroBird)" },
+    { src: "assets/02_stdio.png", alt: "CLI마다 다른 앱 대신 한 메신저에 봇으로 모은다 — Codex·Claude Code·Kimi Code·DeepSeek Harness·Antigravity·Pi·oh-my-pi·OpenCode 8종 공식 CLI, CLI 하나가 봇 하나, PC와 폰이 같은 대화를 본다" },
+    { src: "assets/03_benefit.png", alt: "승인은 폰에서, 리뷰는 다른 봇에게 — 화면 위 섬에서 승인·답장, Bot Comms·Team work·Superagent로 봇끼리 분담, 봇 프로세스 169MB에서 8.6MB로" },
+    { src: "assets/04_limits.png", alt: "쓰기 전에 먼저 볼 것 — AGPL-3.0-only 소스 공개 조건, 봇 프로세스는 OS 샌드박스 아님과 기본 권한 완전 접근, 앱 계층 E2E 암호화 없음, 호스트 상시 켜짐" },
+    { src: "assets/05_before.png", alt: "안 써도 될 때와 도입 전 세 가지 — Claude Code 하나만 쓰면 공식 Remote Control, 권한부터 좁히기, 페어링·AGPL 확인" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
