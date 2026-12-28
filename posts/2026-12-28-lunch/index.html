@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.28] 점심 실무 대화형 — 회사 나가서 프리랜서 해 볼까요? | 정리함</title>
+<meta name="description" content="&quot;AI로 하루면 되는데 왜 5일 값을 주냐&quot;는 말부터 들어옵니다. 초안 시장은 줄고 마무리 수요는 늘어난 지금, 시간 견적 대신 결과물·검증·책임 세 칸 견적서, 읽기 전용 첫 감사, 반복 파이프라인, 계약서 여섯 줄까지 후배군·선배군 대화로 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-28-lunch/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.28] 점심 실무 대화형 — 회사 나가서 프리랜서 해 볼까요?">
+<meta property="og:description" content="회사 나가서 프리랜서 해 볼까요? — AI 시대에 일감과 단가를 지키는 네 가지 준비">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-28-lunch/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-28-lunch/assets/01_cover.png">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-28T13:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.28] 점심 실무 대화형 — 회사 나가서 프리랜서 해 볼까요?">
+<meta name="twitter:description" content="회사 나가서 프리랜서 해 볼까요? — AI 시대에 일감과 단가를 지키는 네 가지 준비">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-28-lunch/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+  /* ---------- 지문 ---------- */
+  .body .narration {
+    margin: 0 0 28px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ---------- 대화 말풍선 ---------- */
+  .dialog { margin: 0 0 8px; }
+  .said {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 14px;
+  }
+  .said:last-child { margin-bottom: 0; }
+  .said .av {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 32%;
+    border: 2px solid var(--line-soft);
+    background: var(--surface);
+  }
+  .said .bubble {
+    max-width: 78%;
+    padding: 12px 16px 13px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+  }
+  .said .who {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .said .bubble p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: #E3EBF6;
+  }
+  .said .bubble p + p { margin-top: 8px; }
+  .said .bubble code { font-size: 0.88em; }
+
+  /* 후배군 — 민트, 왼쪽 */
+  .said.sinip .av { border-color: rgba(52, 211, 153, 0.55); }
+  .said.sinip .who { color: #34D399; }
+  .said.sinip .bubble {
+    background: rgba(52, 211, 153, 0.07);
+    border-color: rgba(52, 211, 153, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 기획군 — 앰버, 왼쪽 */
+  .said.gihoek .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.gihoek .who { color: #FBBF24; }
+  .said.gihoek .bubble {
+    background: rgba(251, 191, 36, 0.06);
+    border-color: rgba(251, 191, 36, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 선배군 — 앰버, 오른쪽 */
+  .said.seonbae { flex-direction: row-reverse; }
+  .said.seonbae .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.seonbae .who { color: #FBBF24; }
+  .said.seonbae .bubble {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.22);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* 개발팀 — 그레이, 오른쪽 */
+  .said.devteam { flex-direction: row-reverse; }
+  .said.devteam .av { border-color: rgba(148, 163, 184, 0.55); }
+  .said.devteam .who { color: #A7B6C9; }
+  .said.devteam .bubble {
+    background: rgba(148, 163, 184, 0.1);
+    border-color: rgba(148, 163, 184, 0.24);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* ---------- 소제목 ---------- */
+  h3.step {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 38px 0 14px;
+    font-size: 17.5px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+    color: #F1F6FC;
+  }
+  h3.step .step-no {
+    flex: none;
+    font-size: 16px;
+    font-weight: 800;
+    color: #FBBF24;
+  }
+  h2.section + .dialog,
+  h3.step + .dialog { margin-top: 0; }
+
+  /* ---------- 장표(슬라이드 요약 카드) ---------- */
+  .slide {
+    margin: 30px 0 36px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background:
+      linear-gradient(180deg, rgba(24, 38, 62, 0.92), rgba(13, 21, 36, 0.94));
+    box-shadow: 0 24px 54px -34px rgba(56, 189, 248, 0.7);
+    overflow: hidden;
+  }
+  .slide-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0));
+    border-bottom: 1px solid var(--line);
+  }
+  .slide-head .tag-no {
+    flex: none;
+    padding: 3px 10px 4px;
+    border-radius: 999px;
+    background: var(--cyan);
+    color: #04121F;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .slide-head .tag-t {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .slide-body { padding: 18px 20px 20px; }
+  .slide-body .tbl { margin: 0; }
+  .slide-body .tbl thead th { background: rgba(56, 189, 248, 0.14); }
+  .slide-group {
+    display: block;
+    margin: 0 0 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+  }
+  .slide-group:not(:first-child) { margin-top: 16px; }
+  .slide-list {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .slide-list:last-child { margin-bottom: 0; }
+  .slide-list li {
+    position: relative;
+    padding-left: 22px;
+    margin: 0 0 7px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #DCE7F5;
+  }
+  .slide-list li:last-child { margin-bottom: 0; }
+  .slide-list li .mk {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 800;
+  }
+  .slide-list li.num .mk { color: #FBBF24; }
+  .slide-list li.arw .mk { color: #38BDF8; }
+  .slide-list li.chk { padding-left: 24px; }
+  .slide-list li.chk .mk { color: #34D399; }
+  .slide-list li code { white-space: normal; }
+  .slide-note {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-soft);
+    font-size: 14px;
+    line-height: 1.6;
+    color: #A9BAD0;
+  }
+
+  /* ---------- 예시 박스 ---------- */
+  .example {
+    margin: 22px 0 26px;
+    border: 1px dashed rgba(251, 191, 36, 0.4);
+    border-radius: 14px;
+    background: rgba(251, 191, 36, 0.05);
+    overflow: hidden;
+  }
+  .example-head {
+    padding: 10px 16px;
+    background: rgba(251, 191, 36, 0.1);
+    border-bottom: 1px dashed rgba(251, 191, 36, 0.28);
+    font-size: 13px;
+    font-weight: 800;
+    color: #FCD34D;
+    letter-spacing: -0.005em;
+  }
+  .example-note { font-weight: 600; color: #C9B37A; }
+  .example-body { padding: 14px 16px 15px; }
+  .example-body p {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-body p:last-child { margin-bottom: 0; }
+  .example-steps {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-steps li { margin: 0 0 5px; }
+  .example-steps li:last-child { margin-bottom: 0; }
+  .example-body .tbl { margin: 0; border-color: rgba(251, 191, 36, 0.2); background: rgba(15, 23, 42, 0.5); }
+  .example-body .tbl thead th { background: rgba(251, 191, 36, 0.1); }
+  .example-body .tbl + p { margin-top: 10px; }
+
+  /* ---------- 다음 편 예고 ---------- */
+  .series-next {
+    margin: 34px 0 0;
+    padding: 15px 18px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .series-next b { color: var(--cyan); font-weight: 800; }
+
+  /* ---------- 출처 ---------- */
+  .sources-head {
+    margin: 46px 0 10px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .body ul.sources { margin-top: 8px; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 720px) {
+    .said { gap: 9px; margin-bottom: 12px; }
+    .said .av { width: 36px; height: 36px; }
+    .said .bubble { max-width: 83%; padding: 11px 13px 12px; }
+    .said .bubble p { font-size: 15px; line-height: 1.7; }
+    .said .who { font-size: 11.5px; }
+    h3.step { margin-top: 32px; font-size: 16.5px; }
+    .slide { margin: 26px 0 30px; }
+    .slide-body { padding: 16px 15px 17px; }
+    .slide-head { padding: 11px 15px; }
+    .slide-list li { font-size: 14.5px; }
+    .example-body { padding: 12px 13px 13px; }
+    .example-body p, .example-steps { font-size: 14px; }
+    .example-body .tbl table { font-size: 12.5px; }
+    .example-body .tbl th, .example-body .tbl td { padding: 7px 8px; }
+    .narration { font-size: 13.5px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.28] 점심 실무 대화형 — 회사 나가서 프리랜서 해 볼까요? — AI 시대에 일감과 단가를 지키는 네 가지 준비</h1>
+
+    <div class="post-meta">
+      <span>2026.12.28 (월) 점심 실무 대화형</span>
+      <span class="sep">·</span>
+      <span>AI 시대 프리랜서 네 가지 준비</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 15분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#대화형</span>
+        <span class="tag">#프리랜서</span>
+        <span class="tag">#AI활용</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="회사 나가서 프리랜서 해 볼까요? — AI 시대에 일감과 단가를 지키는 네 가지 준비 — 후배군과 선배군이 메신저로 &#x27;하루면 되는데 왜 5일 값을 주냐는 말부터 들어와. 시간 견적 말고 결과물·검증·책임 세 칸으로 팔아&#x27;라고 말하는 대화형 표지" width="1344" height="756">
+    </figure>
+
+    <div class="body">
+
+      <p class="narration">월요일 점심, 후배군이 식판을 들고 선배군 맞은편에 앉았습니다. 국을 한 숟갈 뜨다 말고 조심스럽게 꺼냈습니다.</p>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>선배님, 저 이번 프로젝트 끝나면 회사 나가서 프리랜서로 해 볼까 싶어요. 요즘 AI 쓰면 화면도 API도 하루면 뚝딱이잖아요. 혼자서도 먹고살 수 있지 않을까 싶어서요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그 "하루면 뚝딱"이 함정이야. 고객도 이제 같은 AI를 써. 그래서 "하루면 된다는데 왜 5일 값을 주냐"는 말부터 들어와.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>어… 지난주에 본 외주 건이 딱 그랬어요. 고객이 AI로 화면은 다 만들어 와서 "배포만 되게 해 달라"고 하시는데, 그 말투가 꼭 AI로 하루면 되는 거 아니냐는 거였어요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>틀린 말은 아니지. 문제는 네가 '만드는 시간'만 보여 줬다는 거야. 확인하고 고치고 책임지는 시간은 안 보였고.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그럼 프리랜서로 나가는 건 망한 건가요? AI가 다 해 주는데.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>망하는 게 아니라 갈라지는 거야. 싸고 빠른 초안 쪽과, 비싸고 느린 마무리 쪽으로. 지금 시장 숫자가 딱 그렇게 쪼개져 있어.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>숫자로요? 좀 보여 주세요.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 1</span>
+          <span class="tag-t">오늘 볼 것</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li><strong>1부 · AI로 빨라졌는데 왜 단가는 깎이나</strong> — 초안 쪽은 줄고 마무리 쪽은 늘었다</li>
+            <li><strong>2부 · 시간 견적서를 세 칸으로</strong> — 결과물 · 검증 패키지 · 책임 범위</li>
+            <li><strong>3부 · 70%짜리 반제품을 배포되는 상태로</strong> — 첫 감사는 읽기 전용, 점검표 10개</li>
+            <li><strong>4부 · 두 번째 프로젝트부터 마진이 남는 파이프라인</strong> — 점검표 · 자동 점검 · 납품 문서 · 작업 기록</li>
+            <li><strong>5부 · 계약서에 AI 활용·데이터·책임 먼저 적기</strong> — '얼마나 걸렸나'에서 '무엇을 보장하나'로</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section first" id="part-1">
+        <span class="num">1부</span>
+        <span class="t">AI로 빨라졌는데 왜 단가는 깎이나 — 초안 쪽은 줄고 마무리 쪽은 늘었다</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>선배님은 "요즘 프리랜서가 더 힘들어졌다"고 하시는데요. 일이 빨라졌으면 값도 오르는 거 아닌가요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>월급 받는 사람은 빨라져도 월급이 바로 안 깎여. 그런데 건별로 계약하는 프리랜서는 달라. "AI로 금방 처리하는 일"이라는 인식이 곧바로 단가 후려치기로 온다고. 11월에 나온 조사도 그렇고.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>어떤 조사요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>국내 프리랜서·플랫폼 노동자 1,500명을 물었더니 AI를 쓴다고 답한 사람이 81.4%였어. 그중 <strong>41.9%가 "일감이 줄고 있다", 34.8%가 "소득이 줄고 있다"</strong>고 답했고. 번역·통역, 디자인·일러스트처럼 도움도 크고 타격도 큰 직군이 따로 있더라고.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>저는 개발이니까 그거랑은 다르지 않을까요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>IT도 남의 얘기가 아니야. 크몽 거래 데이터를 분석한 KISDI 연구부터 보자.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 2</span>
+          <span class="tag-t">AI 시대 프리랜서 시장은 두 갈래로 쪼개졌다</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li>- <strong>초안 쪽은 줄었어요.</strong> 크몽 데이터 실증분석에서 AI 디자인 직군 프리랜서 외주 거래량이 약 <strong>21.73%</strong>, 해당 직군 월별 총 거래량이 약 <strong>20%</strong> 줄었어요. 개인 고객 비중이 높은 프리랜서 거래가 특히 줄고, 기업 고객 비중이 높은 쪽은 보정 거래가 오히려 늘었죠</li>
+            <li>- <strong>마무리 쪽은 늘었어요.</strong> 크몽 '바이브코딩 후속 개발' 문의가 반년 만에 약 <strong>550%</strong>(6.5배) 늘었고, 많이 막히는 단계는 배포·출시 → DB·데이터 구조 → 버그 수정·안정화 순이었어요</li>
+            <li>- <strong>해외 플랫폼도 같은 갈림길입니다.</strong> 업워크 2026 보고서에서 생성형 AI·크리에이티브 제작 계약은 1년 새 90% 늘었는데 계약당 수익은 13% 줄었고, 실행형 AI 일감 수익은 28% 줄었어요. 반대로 AI를 붙인 전문 서비스는 72% 늘고 수익은 22% 올랐죠</li>
+            <li>- <strong>빨라져도 단가는 그대로였어요.</strong> 일본 IT 프리랜서 조사에서 AI로 일이 빨라졌다고 답한 사람은 <strong>63.7%</strong>인데 월 단가가 오른 사람은 <strong>4.7%</strong>뿐이었어요. 우크라이나 프리랜서 721명 조사도 빨라졌다 77%·소득 증가 22%였고, 46.3%가 "단가를 낮춰 달라"는 요청을 받았다고 했습니다</li>
+            <li>- <strong>또래일수록 먼저 흔들립니다.</strong> 25~29세 프리랜서의 소득 감소 체감은 29.8%, 일자리 상실 불안은 39.4%였어요(19~24세는 13.8%·23.4%)</li>
+          </ul>
+          <div class="slide-note">크몽 집계는 문의 건수 기준이고 거래액이 아닙니다. KISDI 분석은 크몽 패널 261명·관측치 6,525개로 한 플랫폼 데이터라 전체 시장으로 일반화하면 안 됩니다. 크몽·Fiverr·Upwork는 자기 거래 데이터를 홍보용으로 공개하니 성장률은 방향으로만 읽으세요. 일본 수치의 63.7%는 AI 사용자 135명 기준, 4.7%는 응답자 255명 전체 기준입니다(세부 수치·표본은 하단 원문 참고)</div>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>550%요? 거의 6배네요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. 사람들이 AI로 만든 70%짜리 앱을 들고 "이걸 출시되게 해 달라"고 줄을 서. 프리랜서 일이 사라진 건 아니고 모양이 바뀐 거지. 크몽 숫자는 문의 건수 기준이라 금액은 아니야. 그래도 방향은 선명해.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그럼 저는 "AI로 잘 만드는 사람"보다 "끝까지 마무리하는 사람"을 노려야겠네요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>맞아. 그래서 준비할 게 네 가지야.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 3</span>
+          <span class="tag-t">프리랜서가 지킬 네 가지 준비</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="num"><span class="mk">①</span><strong>시간(M/M) 견적을 '결과물 + 검증 패키지'로 바꾸기</strong> — 5일이 아니라 고객이 결제 버튼을 누를 수 있는 상태를 팔아요</li>
+            <li class="num"><span class="mk">②</span><strong>'70%짜리 반제품'을 배포 가능한 상태로 만드는 자리로 이동</strong> — 읽기 전용 감사가 먼저, 고치는 건 그다음이에요</li>
+            <li class="num"><span class="mk">③</span><strong>두 번째 프로젝트부터 마진이 남는 파이프라인</strong> — 점검표·자동 점검 스크립트·납품 문서 세트·내 작업 기록</li>
+            <li class="num"><span class="mk">④</span><strong>계약서에 AI 활용·데이터·책임을 먼저 적기</strong> — '얼마나 걸렸나'가 아니라 '무엇을 보장하나'로 대화의 축을 옮겨요</li>
+          </ul>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 프리랜서로 나가기 전에 <strong>"내가 파는 게 초안이냐, 마무리냐"</strong>부터 정하세요. 초안 쪽 단가에 서 있다면 돈 받는 기준을 '내 시간'에서 <strong>'고객이 결제 버튼을 누를 수 있는 상태'</strong>로 옮기는 게 첫 단추입니다.</p>
+
+      <h2 class="section" id="part-2">
+        <span class="num">2부</span>
+        <span class="t">시간 견적을 '결과물 + 검증 패키지 + 책임 범위' 세 칸으로 바꾼다</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>견적은 어떻게 내요? 제 시간에 단가 곱하면 간단하잖아요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>딱 그 구조가 문제야. AI로 빨라지면 자동으로 청구액이 줄어. 생산성이 두 배가 되면 매출은 그대로고 여유 시간만 늘지.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>손님은 압력솥으로 밥을 지었는데 예전 밥값을 다 내라는 거네요. 아니, 반대로 "10분 걸렸는데 왜 30분 값을 주냐"고 하시고요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>맞아. 그래서 밥값이 아니라 식탁 전체를 팔아야 해. 반찬, 상차림, 설거지, 그리고 '이 집은 위생 점검을 받았다'는 보증까지.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그걸 견적서에 어떻게 적는데요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>세 덩어리로 나눠. 결과물, 검증 패키지, 책임 범위.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 4</span>
+          <span class="tag-t">세 칸짜리 견적서</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li>- <strong>결과물</strong> — "배포 가능한 웹 서비스 1식"처럼 끝 상태로 적어요. 5일이 아니라 '고객이 결제 버튼을 누를 수 있는 상태'가 납품 기준이에요. 화면 수, 기능 목록, 지원 브라우저처럼 셀 수 있는 단위로 잘게 적으면 비교도 쉬워집니다</li>
+            <li>- <strong>검증 패키지</strong> — 테스트 목록, 권한 점검 결과, 의존성 취약점 리포트, 배포 후 3일 모니터링 결과, 인수인계 문서. AI로 만든 결과물일수록 이 칸의 무게가 커져요</li>
+            <li>- <strong>책임 범위</strong> — 무상 수정 2회, 검수 기간 7일, 하자보수 30일, 책임 한도는 계약 금액까지. "AI로 만들었으니 수정은 금방이겠죠"라는 기대를 여기서 잘라요</li>
+          </ul>
+          <div class="slide-note">시간은 사라지지 않아요. 고객에게 보이는 값이 아니라 내 안에서 쓰는 원가 계산 도구가 됩니다</div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-head">✏️ 예시 · 작은 웹 서비스를 맡았을 때 세 칸 견적서</div>
+        <div class="example-body">
+          <p>- <strong>결과물</strong> — 회원가입·로그인, 상품 목록·주문, 관리자 화면 1개. 결제는 테스트 모드까지 (4주)</p>
+          <p>- <strong>검증 패키지</strong> — 테스트 24개 통과 결과, 권한 점검표, 의존성 취약점 리포트, 배포 후 72시간 모니터링, 인수인계 문서 1부</p>
+          <p>- <strong>책임 범위</strong> — 무상 수정 2회, 검수 7일, 하자보수 30일, 배상 한도는 계약 금액. 외부 API 장애·요금 인상·정책 변경은 제외</p>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>근데 고객이 "AI 쓰면 금방 만들겠네요"라고 하시면요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그때 이 한 줄을 넣어. <strong>"이 금액은 만드는 값이 아니라, 실제로 돌아가게 만들고 확인하는 값입니다."</strong> 가격 감각은 어디서 잡는지 알려 줄게.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 5</span>
+          <span class="tag-t">가격은 어느 칸에 서 있나 (크몽 공개 견적 기준)</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li>- 프롬프트 엔지니어링 외주 — 평균 <strong>10만 원 안팎</strong></li>
+            <li>- 생성형 AI 개발 — 최저 20만 원대 초반, 평균 <strong>50만 원대</strong></li>
+            <li>- 모델 튜닝·멀티모달·관리자 화면까지 붙는 상용화 — <strong>200만 원 이상</strong></li>
+            <li>- 일본 IT 프리랜서 시드 조사에서도 'AI를 쓰는 쪽'은 월 54만 엔, 'AI를 만드는 쪽'은 78만 엔이었어요</li>
+            <li>- 같은 'AI 일'인데 <strong>도구 사용법을 파는 쪽은 10만 원대, 시스템을 만들어 책임지는 쪽은 200만 원대</strong>예요</li>
+          </ul>
+          <div class="slide-note">크몽이 2025년 9월 자사 거래 데이터로 공개한 견적 기준입니다. 일본 시드의 금액은 단가 구간 대표값으로 계산한 추정 평균이고, 'AI를 만드는 쪽'은 15명뿐인 참고값입니다(하단 원문 참고)</div>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그럼 저는 어느 칸을 노려야 돼요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>두 번째, 세 번째 칸. "프롬프트 써 드립니다"가 아니라 "시스템 만들어서 배포하고 책임집니다" 쪽. 정리하면 이래. '도구 잘 쓰는 사람'은 싸게 팔리고, '맡은 걸 끝까지 책임지는 사람'은 값을 지켜. 그게 다음 이야기야.</p>
+          </div>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 다음 견적서부터 "5일" 대신 <strong>세 칸(결과물·검증 패키지·책임 범위)</strong>으로 쓰고, 고객이 "AI 쓰면 금방"이라고 하면 <strong>"돌아가게 만들고 확인하는 값"</strong> 한 줄을 넣으세요.</p>
+
+      <h2 class="section" id="part-3">
+        <span class="num">3부</span>
+        <span class="t">'70%짜리 반제품'을 배포되는 상태로 만드는 자리로 간다 — 첫 감사는 읽기 전용</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그럼 고객이 AI로 만든 앱을 "배포만 되게 해 달라"고 할 때, 저는 뭘 봐야 해요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>AI는 화면을 잘 만들어. 그런데 화면이 잘 도는 것과 서비스가 되는 건 다른 문제야. 크몽 후속 개발 문의 1위가 배포·출시, 2위가 DB·데이터 구조, 3위가 버그 수정·안정화인 이유가 그거야.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>조립식 가구네요. 책상 모양은 30분이면 나오는데 서랍이 안 닫히고 다리가 흔들리는.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래. AI는 책상 모양까지 만들어 주고, 사람은 <strong>서랍과 다리와 벽 고정</strong>을 봐야 해.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>정말 그런 의뢰가 많아요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>많아. 우크라이나 프리랜서 조사에서도 지난 반년 사이 고객이 AI로 만든 결과물을 다듬어 달라고 한 일을 받아 봤다는 사람이 61.2%였어. 이제는 "처음부터 만들어 주세요"보다 "이걸 살려 주세요"가 먼저 온다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 6</span>
+          <span class="tag-t">AI가 비워 두기 쉬운 다섯 층</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li>- <strong>접근 규칙</strong> — 테이블마다 누가 읽고 쓸 수 있는지</li>
+            <li>- <strong>인증과 비밀키</strong> — 관리자 화면·API가 열려 있는지, 키가 브라우저 코드에 있는지</li>
+            <li>- <strong>돈과 웹훅</strong> — 실패한 결제, 중복 이벤트, 환불</li>
+            <li>- <strong>데이터 모델</strong> — 백업을 실제로 복구해 봤는지</li>
+            <li>- <strong>테스트와 모니터링</strong> — 장애를 고객이 먼저 알려주는지</li>
+          </ul>
+          <div class="slide-note">2025년 Lovable로 만든 사이트들의 DB 접근 제어(RLS)가 비어 있어 로그인 없이 남의 데이터를 읽고 쓸 수 있다는 취약점(CVE-2025-48757, CVSS 9.3)이 공개됐어요. 제작사는 "각 고객이 자기 앱의 데이터 보호 책임을 진다"며 이견을 표시했습니다. 그 사이에 서 있는 사람이 프리랜서예요</div>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>다섯 층을 한 번에 다 봐야 해요? 시간이 너무 걸릴 것 같은데요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>다 고치겠다고 하면 끝이 없어. 반나절에서 이틀, <strong>읽기 전용 감사</strong>를 고정가로 먼저 팔아. 코드를 안 고치니까 내 위험도 낮고 고객도 부담이 적어. 감사 결과로 범위를 자르고, 결제와 권한처럼 사고가 나면 큰 것부터 처리해. 그리고 <strong>배포 후 2주</strong>를 계약에 넣어.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 7</span>
+          <span class="tag-t">첫 감사 점검표 10개</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="chk"><span class="mk">□</span>DB 테이블마다 접근 규칙이 걸려 있는지, 아니면 공개 키만 있으면 다 읽히는지</li>
+            <li class="chk"><span class="mk">□</span>관리자 화면과 내부 API가 로그인 확인을 하는지</li>
+            <li class="chk"><span class="mk">□</span>API 키·결제 키가 브라우저 코드나 저장소에 그대로 들어 있는지</li>
+            <li class="chk"><span class="mk">□</span>결제 실패·중복 결제·환불 처리가 되어 있는지</li>
+            <li class="chk"><span class="mk">□</span>로그인 세션 만료와 권한 변경이 실제로 반영되는지</li>
+            <li class="chk"><span class="mk">□</span>입력값 검증과 파일 업로드 제한이 있는지</li>
+            <li class="chk"><span class="mk">□</span>백업을 실제로 복구해 본 적이 있는지</li>
+            <li class="chk"><span class="mk">□</span>에러가 났을 때 사람에게 알림이 오는지</li>
+            <li class="chk"><span class="mk">□</span>느린 화면과 첫 로딩 시간이 어느 정도인지</li>
+            <li class="chk"><span class="mk">□</span>이 코드를 다음 사람이 이해할 수 있는 문서가 있는지</li>
+          </ul>
+          <div class="slide-note">열 가지를 표로 만들어 보내는 것만으로도 "이 사람은 겉이 아니라 속을 본다"는 인상이 남습니다</div>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>가격은 어떻게 말해요? "고치는 값"이라고 하면 세게 깎일 것 같아요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>'위험을 없애는 값'이라고 말해. 남이 쓴 코드를 이해하는 비용이 새로 짜는 비용보다 크니까, AI가 만든 코드를 이어받는 일은 싸게 부르면 나만 손해 보는 구조야.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그런데 저는 프론트만 잘하고 백엔드는 자신이 없어요. 그럼 이런 자리는 못 노리나요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>아니야. 프론트만 봐도 돼. 브라우저 개발자 도구에서 "로그인 안 한 상태로 이 요청을 보내면 데이터가 오나"를 확인하는 것부터가 첫 감사야. 디자인이나 번역도 똑같아. "겉은 AI, 마감은 사람." 인쇄 색이 어긋나고 누끼가 지저분하고, 3D는 리깅과 엔진 변환에서 막히잖아. 직군을 가리지 않아.</p>
+          </div>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> "배포만 되게 해 달라"는 의뢰에는 고치기 전에 <strong>읽기 전용 감사(반나절~이틀 고정가)</strong>를 먼저 제안하세요. 감사 결과서가 곧 다음 작업의 범위표가 됩니다.</p>
+
+      <h2 class="section" id="part-4">
+        <span class="num">4부</span>
+        <span class="t">두 번째 프로젝트부터 마진이 남는 파이프라인을 쌓는다</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>매번 처음부터 뜯어보면 첫 프로젝트는 적자 아니에요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래서 파이프라인이야. 두 번째부터 남게 만드는 장치. 우크라이나 프리랜서 조사에서도 수입 1,000~2,000달러 구간의 83.8%가 좁은 전문 분야를 쥐고 있었어. 월 500달러 이하는 61.5%였고. 다 잘하는 사람보다 "이 상황은 내가 처리한다"가 있는 사람이 위로 간다는 거지.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>점검표랑 스크립트 같은 거네요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>응. 매번 손으로 고민하지 않게 미리 쌓아 두는 거야.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 8</span>
+          <span class="tag-t">쌓아 둘 것 네 가지</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li>- <strong>점검표 한 장</strong> — 다섯 층을 30~40개 항목으로 쪼개고, 항목마다 '합격 기준'과 '흔한 실패'를 적어요</li>
+            <li>- <strong>자동 점검 스크립트</strong> — 비밀키 노출, 접근 규칙 누락, 오래된 패키지, 응답 시간을 한 번에 뽑아요. 손으로 30분 걸리던 것을 3분으로 줄이는 것만으로 값이 있어요</li>
+            <li>- <strong>납품 문서 세트</strong> — README, 환경변수 표, 배포 절차, 장애 시 되돌리는 방법, 인수인계 체크리스트. "다음에 누가 봐도 돌아가는 상태"가 다음 고객에게 보여줄 실적이 됩니다</li>
+            <li>- <strong>내 작업 기록</strong> — 어떤 프롬프트로 무엇을 뽑았고 어디가 틀려 어떻게 고쳤는지. 같은 실수를 줄이는 재료이자, 책임 분쟁에서 '사람이 어디를 고쳤는지' 보여주는 증거예요</li>
+          </ul>
+          <div class="slide-note">소득 구간별 전문성 비율 등 세부 수치는 하단 Freelancehunt 원문 참고</div>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>이게 단가를 어떻게 지켜 줘요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>견적서에 "검증 패키지 포함" 한 줄이 들어가는 순간, 경쟁 상대가 나보다 싼 사람이 아니라 아무것도 보장하지 않는 사람으로 바뀌어. 비교할 수 있으면 보장을 보고 고르게 돼.</p>
+          </div>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 회사에서 맡은 프로젝트 하나로 <strong>점검표 초안</strong>을 만들어 두세요. 그게 나중에 견적서에 붙일 '검증 패키지'의 첫 버전이 됩니다.</p>
+
+      <h2 class="section" id="part-5">
+        <span class="num">5부</span>
+        <span class="t">계약서에 AI 활용·데이터·책임을 먼저 적는다</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>이건 좀 무서운데요. AI가 만든 부분은 권리가 어떻게 돼요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>핵심은 하나야. <strong>AI가 혼자 만든 부분은 저작물이 아니라서 '저작권 양도' 조항이 작동하지 않아.</strong> 넘길 권리가 없으니까. "납품물의 저작권 일체를 양도한다"는 문장만으로는 고객이 AI 생성 부분을 독점한다는 보장이 없어.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그러면 어떻게 해요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그 부분은 <strong>독점 이용 약정</strong>으로 따로 묶어. 내가 같은 프롬프트로 비슷한 결과물을 다른 고객에게 팔지 않고, 고객의 이용에 이의를 제기하지 않는다는 약속이야.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 9</span>
+          <span class="tag-t">계약서에 넣을 여섯 줄</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="num"><span class="mk">①</span><strong>AI 활용 고지</strong> — 어떤 도구를 어디까지 썼고, 최종 검수는 사람이 했다는 것</li>
+            <li class="num"><span class="mk">②</span><strong>권리 귀속</strong> — 사람이 창작한 부분은 저작재산권 양도(2차적저작물작성권 포함), AI 생성 부분은 고객 독점 이용·내 재사용 금지, 포트폴리오 게시 권리는 따로</li>
+            <li class="num"><span class="mk">③</span><strong>데이터</strong> — 기밀 자료·개인정보는 사전 승인 없이 외부 AI 서비스에 입력하지 않기, 필요하면 학습에 쓰이지 않는 업무용 요금제나 사내 환경에서만</li>
+            <li class="num"><span class="mk">④</span><strong>검수와 수정</strong> — 무상 수정 2회, 검수 기간 7일</li>
+            <li class="num"><span class="mk">⑤</span><strong>책임 한도</strong> — 고의·중대한 과실이 없는 한 배상은 계약 금액까지</li>
+            <li class="num"><span class="mk">⑥</span><strong>인수인계</strong> — 프롬프트, 수정 이력, 배포 절차를 넘기고 계약 종료 뒤 사본은 파기</li>
+          </ul>
+          <div class="slide-note">2026년 8월 11일 이후 고의 침해에는 손해의 5배까지 배상액이 정해질 수 있고, AI가 만든 부분까지 사람이 만든 것처럼 등록하면 처벌 대상입니다(저작권법 제125조 제4항·부칙, 문화체육관광부·한국저작권위원회 안내서 기준)</div>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>AI를 썼다고 먼저 말하면 일을 못 받지 않을까요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>납품하고 나서 알리면 설명이 아니라 해명처럼 들려. 고객이 알고 싶은 건 "AI를 썼나"보다 "누가 어디까지 확인했나"야. 12월에 나온 칼럼도 <strong>견적 낼 때, 계약할 때, 납품할 때 세 번</strong> 나눠 알리라고 해. "일부 작업에 AI 활용"처럼 뭉뚱그리지 말고, 어느 단계에 쓰고 어느 단계는 사람이 직접 했는지를 적는 거야.</p>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="quote">
+        <p><strong>✏️ 예시 · 견적서에 붙이는 AI 활용 고지 다섯 줄</strong> (개발 작업에 맞게 바꿔 쓴 예) 본 작업은 자료 정리와 코드 초안, 테스트 작성 단계에 생성형 AI 도구를 활용합니다. 설계와 동작 확인, 보안 점검, 최종 검수는 담당자가 직접 수행합니다. 고객사 내부 정보와 사업 판단은 고객사의 최종 확인을 거칩니다. 고객사 자료는 사전 동의 없이 AI 도구에 입력하지 않습니다. AI 없이 진행을 원하시면 계약 전에 알려 주세요. 일정과 견적을 다시 협의하겠습니다.</p>
+      </blockquote>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>고객이 아예 "AI 쓰지 마세요"라고 하면 어쩌죠?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그럴 수도 있지. 12월 말 변호사 칼럼을 보면 "생성형 AI 금지", "기계번역 금지", "외부 서비스에 원문 입력 금지", "사전 승인 없는 자동화 도구 금지"가 다 다른 조항이야. 금지 조항이 있으면 당연히 지키고, 없더라도 보안지침이나 "전 과정 수작업"이라는 사전 설명이 있었으면 다툼이 돼. 그래서 계약 전에 어느 단계에 AI를 쓰는지 글로 남기는 게 안전해. 고객이 꺼리면 이유부터 물어봐. 자료 유출이 걱정이면 자료 입력만 빼고, 품질이 걱정이면 검수 범위를 넓히는 식으로 맞출 수 있어.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>이걸 다 요구하면 상대가 부담스러워하지 않을까요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>처음부터 다 요구하지 말고 두 줄에서 세 줄로 늘려. 계약서는 싸움에서 이기려고 쓰는 게 아니라 <strong>대화의 축을 옮기려고</strong> 써. AI를 썼다고 밝히면 "얼마나 걸렸나"가 아니라 "무엇을 보장하나"를 이야기하게 돼.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-head">✏️ 예시 · 특약사항에 그대로 옮길 수 있는 문장</div>
+        <div class="example-body">
+          <p>"을은 과업 수행에 생성형 AI 도구를 보조 수단으로 활용하되, 최종 결과물의 검수와 정확성 확인은 사람이 직접 수행한다. 갑이 제공한 미공개 자료·개인정보는 갑의 사전 서면 동의 없이 외부 AI 서비스에 입력하지 않는다. 결과물 중 사람이 창작적으로 기여한 부분의 저작재산권(2차적저작물작성권 포함)은 대금 완납 시 갑에게 양도되며, AI가 생성한 부분에 대해서는 을이 제3자에게 재사용·재판매하지 않고 갑의 이용에 이의를 제기하지 않는다. 무상 수정은 2회, 검수 기간은 납품 후 7일로 한다. 고의 또는 중대한 과실이 없는 한 을의 배상 책임은 계약 금액을 한도로 한다."</p>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 다음 계약서 특약에 <strong>두 줄만</strong> 더하세요. "AI는 초안·테스트 작성에 쓰고 최종 검수는 사람이 한다", "고객 자료는 사전 동의 없이 AI에 넣지 않는다". 나머지는 고객이 물으면 꺼내면 됩니다.</p>
+
+      <h2 class="section" id="wrap-up">
+        <span class="num">마무리</span>
+        <span class="t">30일 순서 — 나가기 전에 만들어 둘 네 가지</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>솔직히 좀 많아요. 뭐부터 해야 돼요?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>30일이면 돼. 1주 차엔 지난 프로젝트 견적서를 세 칸으로 다시 쓰고, 2주 차엔 점검표 20항목, 3주 차엔 자동 점검 스크립트와 납품 문서 세트, 4주 차엔 다음 계약 특약에 두 줄 넣기.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>두 줄이면 저도 할 수 있겠어요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>AI가 빨라질수록 사람이 남는 자리는 좁아지는 게 아니라 <strong>뾰족해져</strong>. 넓게 다 하던 사람은 줄고, "여기서 막히면 나를 부르라"고 말할 수 있는 사람이 남아. 그리고 나가기 전에 회사에서 한 번 해 봐. 선배들 코드를 같은 점검표로 훑어보고 인수인계 문서를 하나 만들어 보면, 나가서 첫 고객 앞에서 그게 그대로 네 명함이 돼.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>좋아요. 이번 달은 견적서랑 점검표부터 만들어 볼게요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래. 나갈지 말지는 그다음에 정해도 늦지 않아.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 10</span>
+          <span class="tag-t">30일 순서와 마지막 한 줄</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li>- <strong>1주 차</strong> — 지난 프로젝트 견적서를 세 칸(결과물·검증 패키지·책임 범위)으로 다시 쓰기</li>
+            <li>- <strong>2주 차</strong> — 점검표 20항목 만들기 (내가 지난번에 놓쳤던 것부터)</li>
+            <li>- <strong>3주 차</strong> — 다섯 항목은 자동 점검 스크립트로, 납품 문서 세트를 템플릿으로 저장</li>
+            <li>- <strong>4주 차</strong> — 다음 계약 특약사항에 두 줄 넣어 보기</li>
+          </ul>
+          <div class="slide-note">- 마지막 한 줄: <strong>"5일치가 아니라, 이 상태로 돌아가게 만드는 값입니다."</strong></div>
+        </div>
+      </div>
+
+      <h2 class="sources-head" id="sources">참고한 현장 기록</h2>
+
+      <ul class="sources">
+        <li><span class="src-name">정보통신정책연구원(KISDI) — 「수요자의 AI 기술 수용도 향상과 기술 프리미엄의 소멸: 프리랜서 노동시장의 과업 재편 실증 분석」, KISDI Perspectives 2026 April No.1 (보도자료 2026-04-30, 크몽 거래 데이터 실증분석, 패널 261명·관측치 6,525개)</span> — <a href="https://www.kisdi.re.kr/bbs/view.do?bbsSn=114979&amp;key=m2101113055776" target="_blank" rel="noopener">www.kisdi.re.kr</a></li>
+        <li><span class="src-name">KISDI 공식 블로그 — 같은 보고서 요약 (2026-05-08)</span> — <a href="https://blog.naver.com/PostView.naver?blogId=kisdi_pr&amp;logNo=224279146030" target="_blank" rel="noopener">blog.naver.com</a></li>
+        <li><span class="src-name">아웃소싱타임스 — 「"AI로 빨리 끝내니 단가부터 깍였다"…제도 밖 프리랜서 덮친 '생산성의 역설'」 (2026-11-05; 일하는시민연구소·유니온센터 이슈와쟁점 제137호, 2026-10-27 발표, 2026-09-09~22 설문 1,500명)</span> — <a href="https://www.outsourcing.co.kr/news/articleView.html?idxno=204239" target="_blank" rel="noopener">www.outsourcing.co.kr</a></li>
+        <li><span class="src-name">아이뉴스24 — 크몽 「바이브코딩 후속 개발 문의 반년 새 550% 증가」 (2026-09-30 보도자료)</span> — <a href="https://www.inews24.com/view/2010218" target="_blank" rel="noopener">www.inews24.com/view/2010218</a></li>
+        <li><span class="src-name">벤처스퀘어 — 크몽 바이브코딩 후속 개발 집계 상세 (2026-10-02)</span> — <a href="https://www.venturesquare.net/1117623/" target="_blank" rel="noopener">www.venturesquare.net/1117623/</a></li>
+        <li><span class="src-name">테크M — 크몽 'AI서비스' 카테고리 누적 거래 2,800건 돌파·론칭 두 달 만 (2025-09-04)</span> — <a href="https://www.techm.kr/news/articleView.html?idxno=144020" target="_blank" rel="noopener">www.techm.kr</a></li>
+        <li><span class="src-name">크몽 — 생성형 AI 개발(GPT, LLM기반) 외주 비용·견적 기준 (2025-09-17)</span> — <a href="https://kmong.com/prices/ai-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%84%9C%EB%B9%84%EC%8A%A4" target="_blank" rel="noopener">kmong.com</a></li>
+        <li><span class="src-name">크몽 — 프롬프트 엔지니어링 외주 비용·견적 기준 (2025-09-17)</span> — <a href="https://kmong.com/prices/%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81" target="_blank" rel="noopener">kmong.com</a></li>
+        <li><span class="src-name">Upwork Research Institute — The Future Workforce Index 2026 (2026-07-14; 미국 근로자 2,400명 설문 2026-03~04 + 플랫폼 데이터; 실행형 AI 수익 -28%·전문 서비스 +72%/+22%·계약당 -13%)</span> — <a href="https://www.upwork.com/research/research-future-workforce-index-2026" target="_blank" rel="noopener">www.upwork.com</a></li>
+        <li><span class="src-name">Upwork — Future Workforce Index 2026 보도자료 (2026-07-14; 프리랜서로 일하는 숙련 지식근로자 28%→38%)</span> — <a href="https://www.upwork.com/press/releases/upworks-future-workforce-index-2026-how-ai-is-redefining-the-value-of-work-as-skilled-freelancing-accelerates" target="_blank" rel="noopener">www.upwork.com</a></li>
+        <li><span class="src-name">Upwork — In-Demand Skills 2026 (2026-02-04)</span> — <a href="https://www.upwork.com/research/in-demand-skills-2026" target="_blank" rel="noopener">www.upwork.com</a></li>
+        <li><span class="src-name">Upwork — In-Demand Skills 2026 보도자료 (2026-02-04)</span> — <a href="https://investors.upwork.com/node/12681/pdf" target="_blank" rel="noopener">investors.upwork.com/node/12681/pdf</a></li>
+        <li><span class="src-name">Upwork Research Institute — The Future Workforce Index: Evolving Talent Trends in 2025 and Beyond (2025-04-23)</span> — <a href="https://www.upwork.com/research/future-workforce-index-2025" target="_blank" rel="noopener">www.upwork.com</a></li>
+        <li><span class="src-name">Fiverr — Q3 2025 Shareholder Letter (AI 개발 매출 +199%, P&amp;T +14%)</span> — <a href="https://fiverrinternationalltd.gcs-web.com/static-files/0ecdd481-0a9d-417d-8b29-b315ecf7b233" target="_blank" rel="noopener">fiverrinternationalltd.gcs-web.com</a></li>
+        <li><span class="src-name">Fiverr — Q2 2025 Shareholder Letter (바이브코딩·자동화 도움 수요 6개월 5~10배)</span> — <a href="https://investors.fiverr.com/static-files/342e4729-6a76-467f-9a80-65f23d7d8deb" target="_blank" rel="noopener">investors.fiverr.com</a></li>
+        <li><span class="src-name">Fiverr — Third Quarter 2025 Results (활성 구매자 3.3백만 -11.7%, 구매자당 지출 $330 +11.7%)</span> — <a href="https://investors.fiverr.com/news-releases/news-release-details/fiverr-announces-third-quarter-2025-results" target="_blank" rel="noopener">investors.fiverr.com</a></li>
+        <li><span class="src-name">프리랜서잡(주식회사 Hajimari) — 「AI時代のITフリーランス『効率化と報酬のギャップ』調査」 (2026-06 조사, 255명, 발표 2026-07-28)</span> — <a href="https://freelance-job.com/contents/news/research/3067" target="_blank" rel="noopener">freelance-job.com</a></li>
+        <li><span class="src-name">＠IT — 같은 조사 보도 (2026-09-07, 'AI를 쓰는 쪽' 54만 엔·'만드는 쪽' 78만 엔)</span> — <a href="https://atmarkit.itmedia.co.jp/ait/articles/2609/07/news019.html" target="_blank" rel="noopener">atmarkit.itmedia.co.jp</a></li>
+        <li><span class="src-name">dev.ua — Freelancehunt study: Portrait of a Ukrainian Freelancer 2026 (2026-12-03; 721명, 2026-10~11 조사; 빨라짐 77%·소득 증가 22%·단가 인하 요청 46.3%·AI 결과물 다듬기 61.2%)</span> — <a href="https://dev.ua/en/news/frylans-shi-1796301028" target="_blank" rel="noopener">dev.ua/en/news/frylans-shi-1796301028</a></li>
+        <li><span class="src-name">SBS — 「"AI 작업물, 다듬어달라"…프리랜서들 달라진 업무」 (2026-11-03)</span> — <a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008827264" target="_blank" rel="noopener">news.sbs.co.kr</a></li>
+        <li><span class="src-name">Full Scale — Vibe Coding Cleanup: Who to Hire to Finish an AI-Built App (2026-12-25 업데이트; AI가 비워 두는 다섯 층)</span> — <a href="https://fullscale.io/blog/vibe-coding-cleanup/" target="_blank" rel="noopener">fullscale.io/blog/vibe-coding-cleanup/</a></li>
+        <li><span class="src-name">CVE 기록 — CVE-2025-48757 (Lovable 생성 사이트의 RLS 미흡, CVSS 9.3, 공급사 이견 표시)</span> — <a href="https://www.cve.org/CVERecord?id=CVE-2025-48757" target="_blank" rel="noopener">www.cve.org/CVERecord?id=CVE-2025-48757</a></li>
+        <li><span class="src-name">Matt Palmer — CVE-2025-48757 및 Statement on CVE-2025-48757 (2025-05-29)</span> — <a href="https://mattpalmer.io/posts/2025/05/CVE-2025-48757/" target="_blank" rel="noopener">mattpalmer.io/posts/2025/05/CVE-2025-48757/</a></li>
+        <li><span class="src-name">arXiv 프리프린트 — SWE-WebDevBench: Evaluating Coding Agent Application Platforms as Virtual Software Agencies (2026-05)</span> — <a href="https://arxiv.org/html/2605.04637v1" target="_blank" rel="noopener">arxiv.org/html/2605.04637v1</a></li>
+        <li><span class="src-name">Witscode — The 'Last Mile' Developer: Why AI-Built Apps Need One (2026-05-21)</span> — <a href="https://witscode.com/blogs/last-mile-developer" target="_blank" rel="noopener">witscode.com/blogs/last-mile-developer</a></li>
+        <li><span class="src-name">공동법률사무소 최고 김응철 변호사 — 「생성형 AI로 만든 콘텐츠를 납품할 때 권리 귀속은 어떻게 정하나요?」 (2026-12-01)</span> — <a href="https://www.kim-yoon.com/insights/362" target="_blank" rel="noopener">www.kim-yoon.com/insights/362</a></li>
+        <li><span class="src-name">KALS 칼럼 — 「프리랜서 AI 사용 고객 고지, 견적서 문구와 검수 범위 정하는 법」 (2026-12-09)</span> — <a href="https://www.thekals.com/column/freelancer-ai-use-client-disclosure" target="_blank" rel="noopener">www.thekals.com</a></li>
+        <li><span class="src-name">선우법률사무소 손수혁 변호사(알법) — 「번역·편집 계약의 AI 사용 금지 조항을 어겼다면 확인할 것」 (2026-12-26)</span> — <a href="https://albup.co.kr/lawyers/son-su-hyeok/articles/764/" target="_blank" rel="noopener">albup.co.kr</a></li>
+        <li><span class="src-name">최동준 변호사(로톡) — 버추얼 외주 프리랜서 용역계약서 작성 사례 (2026-12-15)</span> — <a href="https://www.lawtalk.co.kr/posts/228549" target="_blank" rel="noopener">www.lawtalk.co.kr/posts/228549</a></li>
+        <li><span class="src-name">법무법인 원 TIF팀 — 게임 개발사 외부 작업자 용역계약의 결과물 권리귀속·AI 활용·영업비밀 보호 자문 (2026-10-21)</span> — <a href="https://www.minwho.kr/kr/business/business_case_view.php?bgu=view&amp;idx=48557" target="_blank" rel="noopener">www.minwho.kr</a></li>
+        <li><span class="src-name">법무법인 원 TIF팀 — SaaS 외부 개발용역계약 및 지식재산권 귀속·개인정보·AI 활용 리스크 검토 (2026-06-24)</span> — <a href="https://www.minwho.kr/kr/business/business_case_view.php?bgu=view&amp;idx=47979" target="_blank" rel="noopener">www.minwho.kr</a></li>
+      </ul>
+
+      <p class="article-end">다음 점심에는 또 다른 현장 고민으로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-28-insight/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">2,478쪽 증명이 먼저 왔다 — 수학자는 아직 '확정'이라 말하지 않는다</span>
+        <span class="post-nav-date">2026.12.28 (월)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <img id="lb-img" src="" alt="">
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 1</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var coverSrc = "assets/01_cover.png";
+  var coverAlt = "표지 — 회사 나가서 프리랜서 해 볼까요? 일감과 단가를 지키는 네 가지 준비 (AI 시대 프리랜서 준비)";
+
+  function open() {
+    lbImg.src = coverSrc;
+    lbImg.alt = coverAlt;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open();
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
+</body>
+</html>
