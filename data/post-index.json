@@ -1,7 +1,37 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 59,
+  "count": 60,
   "posts": [
+    {
+      "slug": "2026-12-28-insight",
+      "date": "2026-12-28",
+      "time": "10:30",
+      "category": "insight",
+      "title": "[2026.12.28] 오전 AI 인사이트 — 2,478쪽 증명이 먼저 왔다 — 수학자는 아직 '확정'이라 말하지 않는다",
+      "tags": [
+        "#AI인사이트",
+        "#AI수학",
+        "#AI에이전트",
+        "#검증"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-28-insight/",
+      "source_urls": [
+        "https://github.com/openai/math/pull/11",
+        "https://github.com/openai/math/blob/main/history.md",
+        "https://github.com/openai/math/blob/main/README.md",
+        "https://github.com/openai/math/blob/main/lean/docs/387.md",
+        "https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/",
+        "https://math.mit.edu/~drew/full-bsd/",
+        "https://math.mit.edu/~drew/openai-bsd/",
+        "https://math.mit.edu/~drew/abc/",
+        "https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/",
+        "https://www.yna.co.kr/view/AKR20261228002100091",
+        "https://www.claymath.org/news/millennium-prize-problems-update-2/",
+        "https://x.com/gdb/status/2137109245749575957",
+        "https://maccus.fr/openai-preuve-complete-bsd/",
+        "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/"
+      ]
+    },
     {
       "slug": "2026-12-28-morning",
       "date": "2026-12-28",
