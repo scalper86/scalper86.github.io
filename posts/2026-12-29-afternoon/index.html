@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.29] 오후 AI 가이드·포스팅 — 폐쇄망에서의 AI 활용 | 정리함</title>
+<meta name="description" content="폐쇄망에서 AI를 쓰는 법 — 금융권 망분리 완화 좌표, 현대차·SK하이닉스·공공의 데이터 경로 통제, 신한은행·KB금융·KB증권 사내 사례, 막히는 네 개의 관문(통신·권한·통제·모델), Tabby·Continue 이후 오픈소스 생존 기준과 체크리스트.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-29-afternoon/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.29] 오후 AI 가이드·포스팅 — 폐쇄망에서의 AI 활용">
+<meta property="og:description" content="폐쇄망에서의 AI 활용 — 막힌 환경에서 개발자는 어떻게 써야 할까">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-29-afternoon/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-29-afternoon/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-29T16:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.29] 오후 AI 가이드·포스팅 — 폐쇄망에서의 AI 활용">
+<meta name="twitter:description" content="폐쇄망에서의 AI 활용 — 막힌 환경에서 개발자는 어떻게 써야 할까">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-29-afternoon/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.29] 오후 AI 가이드·포스팅 — 폐쇄망에서의 AI 활용 — 막힌 환경에서 개발자는 어떻게 써야 할까</h1>
+
+    <div class="post-meta">
+      <span>2026.12.29 (화) 오후 AI 가이드·포스팅</span>
+      <span class="sep">·</span>
+      <span>폐쇄망 AI의 네 개 관문과 생존 기준</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 14분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#폐쇄망</span>
+        <span class="tag">#AI활용</span>
+        <span class="tag">#보안</span>
+        <span class="tag">#AI에이전트</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="폐쇄망에서 AI를 쓰는 법, 통제할 수 있는 것부터 고른다 — 금융 망분리 완화 1차(6월) 10곳에서 2차 확대 확정(11월) 13곳으로, 2027 1분기 전면해제 TF 예고" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>생성형 AI를 원칙적으로 금지한다고 답한 조직이 있습니다. 그런데 그렇게 답한 조직에 몸담은 보안·IT 담당자 가운데 77.3%가 본인도 업무 중 개인 계정으로 AI를 쓴다고 했습니다. 국내 기업·기관의 AI·IT·보안 담당자를 대상으로 한 파수 AI의 10월 조사입니다(표본·전체 응답 비율은 하단 전자신문 원문 참고).</p>
+
+      <p>비슷한 숫자가 하나 더 있습니다. 삼성SDS가 기업·공공기관 재직자 1,750명을 조사했더니, 회사 승인 없이 개인이 돈을 내고 쓰는 비중이 <strong>38%</strong>였습니다. 회사가 정식 계약해 준 엔터프라이즈 버전을 쓰는 비중(24%)보다 높았어요. 업무용 AI를 하루 두 시간 이상 쓴다는 사람도 반년 만에 18%에서 72%로 늘었습니다(세부 문항은 하단 삼성SDS 원문 참고).</p>
+
+      <p>금지령이 만든 풍경은 이렇습니다. 사내망에서는 아무것도 못 켜는데, 손에는 이미 개인 폰이 들려 있습니다. 개발자 의지의 문제가 아니라 인프라 격차의 문제예요. 회사가 안전한 길을 안 놓아 줬는데, 일은 AI 없이는 못 하게 된 상황이니까요.</p>
+
+      <p>그리고 12월 말의 숫자가 방향을 한 번 더 밀어 줍니다. 행정안전부가 공공기관 1,094곳을 전수조사했더니 AI 서비스 1,118건 가운데 LLM 기반 617건 중 외산이 475건(<strong>77%</strong>)이었습니다. 문서작성에 LLM을 쓴 106건 중에는 95건(<strong>89.6%</strong>)이 외산이었고요. 내년 공공 AI 구축 사업 예산은 <strong>1조 136억 원</strong>으로 처음 1조 원을 넘었습니다. "폐쇄망에서 AI를 어떻게 쓰나"는 이제 특별한 회사의 이야기가 아니라, 공공·금융·SI 현장의 실무 질문입니다.</p>
+
+      <p>그래서 폐쇄망은 "AI를 못 쓰는 곳"이 아니라, <strong>AI를 고르는 기준이 훨씬 엄격한 곳</strong>입니다. 2026년 12월 말 현재 그 기준이 어디까지 왔는지, 무엇이 실제로 열렸고 무엇이 아직 막혀 있는지 정리했습니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 지금 열린 문은 '보안 점검용 AI' 하나뿐이다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_regulation.png" alt="지금 열린 문은 보안 점검용 AI 하나뿐이다 — 1차 테스트 후보 901건 중 유효 458건(50.8%), 2차 망분리 완화 13곳(11월 초 확정), 전면해제 TF는 2027년 1분기. 문이 열린 조건은 기술이 아니라 증명이다" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>금융권부터 보겠습니다. 금융위원회는 6월 17일 대형 금융회사 10곳을 골라 망분리 규제를 1년 한시로 풀어 줬습니다. 단, 목적은 하나로 못 박았습니다. 외부 AI와 보안 SaaS로 <strong>우리 소스코드의 취약점을 찾는 일</strong>입니다. 개발 업무 전반에 AI를 쓰라고 열어 준 문이 아닙니다.</p>
+
+      <p>9월에는 2차 계획이 나왔습니다. 신청 대상은 75개사, 선정 규모는 15개사 이내였는데, 9월 말부터 금융권에 해킹 사고가 잇따르면서 발표가 보류됐고 실제 확정은 11월 초로 밀렸습니다. 결과는 <strong>13곳</strong>이었습니다. NH농협은행과 IBK기업은행이 새로 들어갔고, 카카오페이·토스페이 같은 전자금융업자가 처음 포함됐습니다. KB국민은행은 1차에 이어 2차에서도 빠졌습니다(신청·선정 세부 수치는 하단 금융위·머니투데이 원문 참고).</p>
+
+      <p>왜 이렇게 조심스러웠을까요. 1차 테스트 결과가 12월 10일에 공개됐는데, 숫자가 이야기를 해 줍니다. 참여한 10개사가 AI로 찾아낸 취약점 후보는 901건, 그중 유효한 취약점으로 확인된 건 <strong>458건(50.8%)</strong>입니다. 나머지 절반 가까이는 검증 단계에서 걸러졌습니다. AI가 후보를 빠르게 쏟아내도, 그게 진짜인지 가려내는 일은 결국 사람 몫으로 남는다는 뜻입니다.</p>
+
+      <blockquote class="quote">
+        <p>"정문은 잘 막았지만 쪽문은 제대로 막지 못한 사례입니다."</p>
+      </blockquote>
+
+      <p>권태경 연세대 교수가 9월 금융권 사고를 두고 한 말입니다. 망분리는 문을 하나 더 두는 일이지, 문 안쪽의 권한과 인증을 고쳐 주지는 않습니다. 9월 30일부터 한 달 남짓, 금융권 37개사에서 침해 사고 40건이 신고됐고 약 47만 3천 건의 정보가 유출됐습니다.</p>
+
+      <p>그리고 11월 5일, 방향이 한 번 더 바뀝니다. 금융위가 「전 금융권 보안체계 혁신방안」을 내놓으면서, 보안 목적 AI 테스트를 전자금융감독규정 개정으로 <strong>상시 제도화</strong>하겠다고 밝혔습니다. 매번 비조치의견서를 받지 않아도 된다는 뜻입니다. 같은 발표에서 <strong>망분리 규제 전면해제 TF</strong>도 띄웠습니다. 다만 해제 시점은 2027년 1분기, 그것도 "제로트러스트와 데이터 관리 체계를 갖춘 회사부터"입니다.</p>
+
+      <p>정리하면 12월 현재 좌표는 이렇습니다. <strong>보안 점검에 쓰는 AI는 문이 열렸고, 업무용 생성형 AI는 아직 창문 너머입니다.</strong> 그리고 문이 열린 조건은 기술이 아니라 증명입니다. 대체 통제수단을 갖췄다는 걸 보여 준 회사만 들어갑니다.</p>
+
+      <p>예외는 있습니다. 회사 단위로 혁신금융서비스를 지정받으면, 개발 단말에서 생성형 AI를 쓰는 환경도 승인을 받을 수 있습니다. KB증권이 그 길로 먼저 통과했고요. 아래 ③에서 자세히 다룹니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>구분</th><th>지금 어디까지 열렸나</th></tr></thead>
+          <tbody>
+            <tr><td>보안 점검용 AI(소스 취약점 탐지)</td><td>1차 10개사 → 2차 13곳(11월 초). 11월 5일 방안으로 상시 제도화 추진</td></tr>
+            <tr><td>개발 업무 전반의 생성형 AI</td><td>아직 제한적. 혁신금융서비스 지정(KB증권) 같은 예외 경로만</td></tr>
+            <tr><td>망분리 규제 자체</td><td>전면해제 TF 가동. 해제 시점 2027년 1분기, 제로트러스트·데이터 관리 체계 갖춘 회사부터</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>(세부 수치·선정 기준은 하단 금융위·머니투데이·이데일리·BKL 원문 참고)</p>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 같은 시기 제조업과 공공은 반대로 움직였다 — 기준은 '데이터 경로를 통제할 수 있나'</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_control.png" alt="제조업과 공공도 움직였다, 기준은 데이터 경로를 통제할 수 있나 — 현대차 R&amp;D 외부 AI 차단(사내 젬마만), SK하이닉스 사내 LLM 챗 2만 4천 명·조건부 챗GPT 파일럿. 2027 공공 AI 구축 예산 1조 136억, 차세대 지방행정 2,857억 AI 코딩 공식 개발체계, 외부 LLM API 전송 금지" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>현대자동차는 10월 말부터 자율주행·로보틱스·미래기술처럼 국가핵심기술을 다루는 R&amp;D 조직의 외부 생성형 AI 접근을 끊었습니다. 챗GPT, 클로드, 큐원, 딥시크가 대상입니다. 눈여겨볼 점은 사내 플랫폼 'H챗'을 거쳐 외부 모델로 나가던 우회 경로까지 막았다는 겁니다. 남은 건 사내 서버에 직접 설치하는 구글 젬마 같은 모델뿐입니다. 회사는 "재개 시점은 정해지지 않았다"고 했습니다. H챗은 10월 기준 전 임직원의 70% 이상이 쓰던 도구입니다.</p>
+
+      <p>SK하이닉스는 조금 다릅니다. 폐쇄망 안에 'LLM 챗'을 만들어 2025년 10월에 열었고, 4개월 만에 누적 이용자가 2만 4천 명을 넘었습니다. 전체 구성원의 절반 이상입니다. 그런데 11월에는 챗GPT 엔터프라이즈 파일럿을 돌리기 시작했다는 보도가 나왔습니다. 조건이 붙습니다. 우선 소프트웨어 개발에만 쓰고, 데이터는 사내 서버에 저장하는 방식입니다.</p>
+
+      <p>공공도 같은 기준으로 움직이고 있습니다. 12월 23일 행안부 전수조사에서 공공 LLM의 77%가 외산이었고, 문서작성은 89.6%가 외산이었습니다. 같은 자료를 보면 상용 서비스를 구매·구독한 394건은 80.5%가 외산이었는데, 기관이 자체 인프라에서 운영하는 쪽은 63.9%로 낮았습니다. 데이터와 인프라를 안에 두느냐가 외산 의존도를 가른 셈입니다.</p>
+
+      <p>가장 눈에 띄는 건 11월 13일 행안부가 설명회를 연 <strong>차세대 지방행정공통시스템</strong>(총사업비 2,857억 원, 통합 구축 1,527억 원)입니다. 243개 지방정부 공무원 약 32만 명이 쓰는 시스템을 다시 짓는 사업인데, 대규모 공공정보화 사업에서 <strong>AI 코딩을 공식 개발체계로 명시한 첫 사례</strong>입니다. 조건은 이렇습니다.</p>
+
+      <ul class="plain">
+        <li>AI 모델과 개발 도구는 사업자가 제안하고, AI 활용에 따른 생산성 개선 효과와 코드 품질을 <strong>정량적으로 측정</strong>합니다. AI가 생성·수정한 코드 이력도 관리합니다.</li>
+        <li>AI 개발환경은 <strong>외부 인터넷과 분리된 행정망 내부 폐쇄망</strong>에 구축합니다. 기존 소스코드와 데이터를 외부로 반출하거나 외부 상용 LLM API로 전송하는 것은 금지됩니다.</li>
+        <li>AI 개발환경은 사업자가 마련해 사업 종료까지 운영하는 게 원칙이고, 발주기관에 별도 토큰 비용을 청구할 수 없습니다.</li>
+        <li>2027년부터 2029년까지 3년간 단계적으로 확대하고, 국정원 보안성 검토 결과에 따라 범위와 일정이 조정될 수 있습니다. 첫 개통은 2028년 1월 목표입니다.</li>
+      </ul>
+
+      <p>이 밖에 조달청은 12월 28일 자체 개발한 AI 에이전트 6종과 '조달 AI 업무포털'을 소개했습니다. 콜센터 상담 지원(7월), 민원 답변 도우미·부정당제재 심의안 작성 도우미(8월) 등이고, 심의안 작성은 1주일 이상에서 1~2일로 줄었다고 합니다. 업무포털은 <strong>조달청 행정망 안</strong>에 구축했습니다. 이 에이전트들은 공공기관이 직접 만들고 행정망 안에서 돌린 사례입니다.</p>
+
+      <p>두 회사와 공공기관의 방향은 제각각인데, 판단 기준은 같습니다. <strong>"이 데이터가 나가는 경로를 우리가 통제할 수 있는가."</strong> 통제할 수 있으면 외부 모델도 쓰고, 없으면 사내에 가둡니다. 폐쇄망 개발자가 사내에서 설득할 때 쓸 수 있는 논리도 이 한 줄입니다. "외부 AI를 쓰자는 게 아니라, 데이터가 어디로 가는지 우리가 정하자는 것"이라고요.</p>
+
+      <p>실무에서는 이걸 모델 등급표로 만듭니다. 업무를 공개 가능, 내부 전용, 국가핵심기술 세 등급으로 나누고 등급마다 쓸 수 있는 모델과 저장 위치를 미리 지정해 두는 겁니다. 이 표가 없으면 보안팀은 안전하게 "전부 금지"를 고르고, 현업은 조용히 개인 계정을 켭니다.</p>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 이미 돌아가고 있는 곳들 — 32.7%와 2만 건이 말해 주는 것</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_cases.png" alt="이미 돌아가는 곳들 — 32.7%와 2만 건이 말해 주는 것. 신한은행 테크AI 작업량 32.7% 감소, KB금융 코드 에이전트(Goose·Cline·Continue) 누적 2만 건, KB증권 MCP 허브(점검 보고서 120분→1분). 공통점은 도구가 아니라 조합·사람의 최종 확인·처음부터 만든 통제" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>문이 열린 곳에서는 실제로 숫자가 나오고 있습니다.</p>
+
+      <p>신한은행은 올해 상반기 은행권 최초로 망분리 환경에서 돌아가는 AI 개발 프레임워크 '테크AI(TechAI)'를 만들었습니다. 요구사항 정리, 코드 작성, 코드 리뷰를 단계별로 나눠 맡기는 구조입니다. 이걸 배달앱 '땡겨요' UI·UX 개선 사업에 투입했더니 작업량이 <strong>32.7%</strong> 줄었습니다. 개발자 한 명 기준 4년 7개월이던 일이 3년 1개월이 됐다는 계산입니다.</p>
+
+      <p>여기서 중요한 건 절감분을 어디에 썼는지입니다. 인원을 줄인 게 아니라 기획자, 기술 아키텍트, 소프트웨어 아키텍트를 붙였습니다. 같은 예산으로 결과물의 완성도를 올린 겁니다. 그리고 코드를 검증하고 최종 판단하는 건 여전히 개발자입니다. AI가 만든 산출물을 그대로 통과시키는 구조가 아닙니다.</p>
+
+      <p>KB금융은 4월에 코드 에이전트 세 개를 나란히 들였습니다. 구스(Goose), 클라인(Cline), 컨티뉴(Continue)입니다. VS Code와 IntelliJ에는 적용을 끝냈고, 전체 개발자의 약 77%가 쓰는 이클립스에도 자체 개발한 에이전트로 2분기 안에 붙이겠다고 했습니다. 누적 사용은 2만 건을 넘었고, 사내 개발 표준 프레임워크를 학습 데이터로 써서 자기 환경에 맞추는 중입니다. 개별 도구를 따로 붙인 게 아니라 플랫폼 단에서 권한과 사용량을 통제하는 구조라는 점도 눈에 띕니다(도입 세부 내용은 하단 전자신문 원문 참고).</p>
+
+      <p>여기서 한 가지 짚고 넘어가겠습니다. 이 셋 중 하나는 두 달 뒤에 개발이 끝났습니다. 그 이야기는 뒤의 '정리'에서 이어집니다.</p>
+
+      <p>KB증권은 다른 길을 갔습니다. 금융보안원의 '생성형 AI 연계 이용 보안대책 평가'를 통과해, 사내 시스템과 AI를 잇는 MCP 허브를 깔았습니다. AI가 사내 저장소와 운영 시스템을 직접 보는 대신, 모든 접근이 이 허브를 지나갑니다. 사용자 권한과 업무 목적에 맞는 정보만 나가도록 통제하는 구조입니다. 효과는 운영 업무에서 먼저 나왔습니다. 120분 걸리던 시스템 점검 보고서가 1분, 150분 걸리던 로그 분석이 2분으로 줄었습니다.</p>
+
+      <p>세 사례의 공통점은 도구가 아닙니다. <strong>하나를 고르지 않고 조합했고, 사람이 최종 확인을 남겼고, 통제를 나중에 붙이지 않고 처음부터 기능으로 만들었다</strong>는 점입니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>사례</th><th>무엇을 했나</th><th>남은 숫자</th><th>사람의 자리</th></tr></thead>
+          <tbody>
+            <tr><td>신한은행 테크AI</td><td>망분리 안 AI 개발 프레임워크, 단계별 분담</td><td>작업량 32.7% 감소</td><td>코드 검증·최종 판단은 개발자</td></tr>
+            <tr><td>KB금융 코드 에이전트</td><td>Goose·Cline·Continue + 자체 에이전트</td><td>누적 사용 2만 건, 개발자 약 77%가 쓰는 이클립스까지</td><td>플랫폼 단 권한·사용량 통제</td></tr>
+            <tr><td>KB증권 MCP 허브</td><td>사내 시스템 접근을 허브 하나로</td><td>점검 보고서 120분→1분, 로그 분석 150분→2분</td><td>권한·목적에 맞는 정보만 통과</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 폐쇄망에서 실제로 막히는 네 개의 관문 — 통신·권한·통제·모델</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_gates.png" alt="폐쇄망에서 막히는 네 개의 관문 — 통신(도커 이미지 통째 반입, NCSC 4단계 격리), 권한(에이전트 별도 신원·최소 권한·짧은 수명 자격증명), 통제(사전 승인 + 사후 감시 + 불변 로그), 모델(체크포인트 크기 + KV 캐시 + 동시 사용자). 모델 등급표 한 장부터" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>여기서부터는 현장 이야기입니다. 폐쇄망 AI 프로젝트가 죽는 지점은 대개 네 곳입니다.</p>
+
+      <p><strong>첫째, 통신입니다.</strong> 좋은 오픈소스를 찾았다고 끝이 아닙니다. 폐쇄망에는 <code>pip install</code>이 없습니다. 파이썬 패키지 하나를 쓰려면 의존성 트리를 뽑아 휠 파일을 모으고, CUDA 버전까지 맞춰서 반입 심의를 통과해야 합니다. 실무에서는 도커 이미지를 통째로 반입하는 쪽이 안전합니다. 영국 NCSC가 8월에 낸 에이전트 보안 권고에는 네트워크 격리 수준을 네 단계로 나눠 두는데, 가장 높은 단계가 "외부망 접속 없이 모델을 내부 샌드박스 안에서 돌리는 구성"입니다. 폐쇄망 AI의 최종 목표가 어디인지 문서로 보여 주기 좋은 기준입니다.</p>
+
+      <p><strong>둘째, 권한입니다.</strong> 에이전트가 DB를 봐야 한다고 해서 개발자 개인 계정을 빌려주면, 감사로그에는 그 개발자가 조회한 것으로 남습니다. 사고가 났을 때 사람과 에이전트를 구분할 수 없습니다. NCSC 권고도 에이전트에게 사람과 구분되는 별도 신원을 주고, 업무에 필요한 최소 권한만, 아주 짧은 수명의 자격증명으로 주라고 합니다. KB증권의 MCP 허브가 이 역할을 하는 장치입니다.</p>
+
+      <p><strong>셋째, 통제입니다.</strong> 파일을 고치고 명령을 실행하기 전에 사람이 승인하는 지점이 있어야 하고, 그 기록은 나중에 손댈 수 없어야 합니다. 여기서 헷갈리기 쉬운 게 사람이 매번 버튼을 눌러야 하는지입니다. NCSC는 위험도에 따라 두 방식을 구분합니다. 위험한 행동은 사전 승인(human-in-the-loop), 반복적이고 위험 낮은 작업은 사후 감시(human-on-the-loop)입니다. 전부 승인으로 묶으면 아무도 안 쓰고, 전부 자율로 두면 감사에서 막힙니다.</p>
+
+      <p><strong>넷째, 모델입니다.</strong> 여기가 가장 많이 어긋나는 계산입니다. 흔히 "70B 모델은 FP16으로 140GB"라고 말합니다. 파라미터 하나에 2바이트를 곱한 값입니다. 이 공식대로면 H200 한 장으로도 빠듯하고, 400B급은 GPU 8장 클러스터가 필요합니다. 견적서에 이 숫자만 적으면 프로젝트가 PoC에서 멈춥니다.</p>
+
+      <p>실제로는 다릅니다. 오픈AI가 공개한 gpt-oss-120b는 파라미터가 1,168억 개인데, 체크포인트 크기가 <strong>60.8GiB</strong>입니다. 전문가 일부만 골라 쓰는 MoE 구조에 4비트급 양자화를 적용했기 때문입니다. vLLM 공식 레시피 기준으로 A100 80GB 한 장에서 돌아가고, GPU를 2장·4장·8장으로 늘려 처리량을 올리는 구성까지 나와 있습니다. 120B급을 80GB 한 장에 올린다는 뜻입니다.</p>
+
+      <p>그래서 모델 견적은 파라미터 수가 아니라 <strong>체크포인트 실제 크기 + KV 캐시 + 동시 사용자 수</strong>로 계산해야 합니다. KV 캐시는 대화가 길어질수록 커지는 작업 메모리입니다. 개발자 30명이 긴 파일을 붙여 넣으며 동시에 쓰는 사내 챗을 가정하면, 모델 본체보다 캐시가 더 커지는 일도 생깁니다. 사내 견적서에 "최소 GPU 사양표"와 "동시 사용자 가정"을 같이 적어 두면, 나중에 "왜 이렇게 느리냐"는 이야기가 나올 때 방어할 근거가 됩니다.</p>
+
+      <p>그리고 성능도 정직하게 봐야 합니다. 현대차가 허용한 사내 소형 모델에 대해, 업계에서는 "사내망 모델은 외부 상용 AI보다 추론과 창의성이 떨어져 문서 요약·검색 같은 정적인 RAG 수준에 머무는 경우가 많다"는 지적이 나옵니다. 그래서 모델 등급표가 필요합니다. 모든 업무에 최고 성능이 필요하지 않고, 모든 업무에 사내 모델로 충분하지도 않습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>관문</th><th>막히는 지점</th><th>먼저 준비할 것</th></tr></thead>
+          <tbody>
+            <tr><td>통신</td><td>pip·의존성·CUDA까지 반입 심의</td><td>도커 이미지 통째 반입, NCSC 4단계 격리 기준 확인</td></tr>
+            <tr><td>권한</td><td>개인 계정 빌려주면 감사로그에 사람·에이전트 구분 불가</td><td>에이전트 별도 신원, 최소 권한, 짧은 수명 자격증명</td></tr>
+            <tr><td>통제</td><td>매번 승인은 안 쓰고, 전부 자율은 감사에서 막힘</td><td>위험한 행동은 사전 승인, 낮은 위험은 사후 감시 + 불변 로그</td></tr>
+            <tr><td>모델</td><td>파라미터 수만으로 견적 → PoC에서 멈춤</td><td>체크포인트 실제 크기(예: 60.8GiB) + KV 캐시 + 동시 사용자</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section" id="section-5">
+        <span class="t">정리 — 별 3.3만 개는 유지보수 보증서가 아니다, 남은 네 가지 기준</span>
+      </h2>
+
+      <p>폐쇄망 Copilot을 찾는 사람이면 한 번은 들어 봤을 이름이 있습니다. Tabby입니다. 2023년에 나와 별 <strong>33,912개</strong>(12월 29일 기준)를 모은, 자기 서버에서 돌리는 코드 어시스턴트입니다. 데이터베이스도 클라우드도 필요 없고, 소비자용 GPU에서도 돌아간다고 홍보했습니다.</p>
+
+      <p>이 저장소가 <strong>2026년 12월 9일 아카이브됐습니다.</strong> 읽기 전용이 됐고, 열린 이슈 346개는 그대로 남았습니다. 마지막 정식 릴리스는 v0.32.0(2026년 1월 25일)이고, main 브랜치 마지막 커밋은 6월 30일입니다. 회사 홈페이지는 이제 코드 어시스턴트가 아니라 다른 서비스를 소개하고, 저장소 첫 화면은 다른 제품을 홍보합니다.</p>
+
+      <p>같은 일이 여름에 한 번 더 있었습니다. Continue가 6월에 Cursor에 인수되면서 독립 제품으로서의 개발이 끝났습니다. 마지막 릴리스는 6월 19일 2.0.0이고, 호스팅 허브는 문을 닫았습니다. 코드는 Apache 2.0으로 남아 있어서 지금도 설치하고 쓸 수는 있습니다. 다만 다음에 모델 API가 바뀌어도, 보안 이슈가 나와도, 고쳐 줄 사람이 없습니다.</p>
+
+      <p>여기서 실무적으로 중요한 함정이 하나 있습니다. Continue 저장소에는 아직 <strong>아카이브 배지가 붙어 있지 않습니다</strong>(12월 29일 확인, archived=false). README에 "더 이상 유지보수하지 않음"이라고 적혀 있을 뿐입니다. 아카이브 여부만 확인하는 절차로는 이걸 놓칩니다. Aider도 마지막 릴리스가 2025년 8월입니다. 1년 넘게 릴리스가 없습니다. 폐쇄망에서 인기 있던 이름들이 2026년에 줄줄이 멈춘 겁니다.</p>
+
+      <p>그래서 도구를 고를 때 보는 기준을 네 개로 줄였습니다.</p>
+
+      <p><strong>① 업스트림이 살아 있는가.</strong> 최근 6개월 안에 릴리스가 있었는지, 커밋이 올라오는지, 저장소 주인이 바뀌지 않았는지 봅니다. 참고로 구스는 저장소가 <code>aaif-goose</code>로, 오픈코드는 <code>anomalyco</code>로 옮겨 갔습니다. 이름이 바뀌는 건 나쁜 신호가 아니라 관리 주체가 바뀌었다는 신호이니, 새 주소에서 릴리스가 계속 나오는지를 확인하면 됩니다. 구스는 12월 17일 v1.64.0을 냈습니다. 별 개수는 이 판단에 아무 도움이 안 됩니다.</p>
+
+      <p><strong>② 라이선스 경계가 어디인가.</strong> Tabby는 통째로 오픈소스가 아니었습니다. <code>ee/</code> 디렉터리 밖은 Apache 2.0이지만, 그 안의 관리 UI·인증·인덱싱 같은 기능은 별도 상용 라이선스였습니다. 도입 검토 때 "무료"라고 적어 둔 기능이 유료였던 경우가 여기서 나옵니다. MIT·Apache 2.0만 허용하는 보안팀이라면 FSL 같은 비OSI 라이선스도 미리 걸러야 합니다.</p>
+
+      <p><strong>③ 텔레메트리 기본값이 무엇인가.</strong> Tabby 서버는 사용 통계를 기본으로 수집합니다. 끄려면 <code>TABBY_DISABLE_USAGE_COLLECTION=1</code>을 첫 실행 전에 넣어야 하고, IDE 확장도 익명 통계가 기본 켜짐입니다. 코드와 완성 문장은 보내지 않는다고 문서에 적혀 있지만, 폐쇄망에서 문제가 되는 건 내용이 아니라 <strong>패킷이 밖으로 나간 기록 자체</strong>입니다. 반대로 Continue 2.0은 인증과 익명 통계를 걷어내고 로컬 설정 파일만으로 돌게 만들고 나왔습니다. 서비스가 끝나는 마지막 판에서야 안전한 기본값이 됐다는 게 아이러니합니다.</p>
+
+      <p><strong>④ 우리가 반입하고 고칠 수 있는가.</strong> 사내 미러에 포크를 두고, 오프라인 빌드가 재현되는지, 취약점이 나왔을 때 고칠 사람이 우리 조직 안에 있는지. 이 세 가지에 답을 못 하면 그 도구는 우리 것이 아닙니다.</p>
+
+      <p>앞의 두 사건에서 배울 건 하나입니다. <strong>완성품 하나에 회사 개발 환경을 걸면, 그 회사가 방향을 바꿀 때 우리도 같이 멈춥니다.</strong> 그래서 구조를 나누는 쪽이 오래 갑니다.</p>
+
+      <pre><code class="lang-text">[IDE 클라이언트] → [사내 게이트웨이] → [모델 서버] → [GPU]
+   Cline/Goose        LiteLLM 등        vLLM/Ollama</code></pre>
+
+      <p>모델 서버는 오픈소스로 이미 성숙했습니다. vLLM은 Apache 2.0에 12월 28일에도 커밋이 올라오는 활발한 프로젝트이고(12월 25일 v0.36.0), Ollama는 MIT 라이선스입니다(12월 24일 v0.40.26). 둘 다 오픈AI 호환 API를 제공하기 때문에, 클라이언트 입장에서는 "어느 서버인지"를 몰라도 됩니다.</p>
+
+      <p>이 분리가 주는 이득은 세 가지입니다. 클라이언트가 죽으면 클라이언트만 바꾸면 됩니다. 모델을 바꾸고 싶으면 서버만 바꾸면 됩니다. 그리고 둘 사이에 게이트웨이를 두면, 어떤 팀이 어떤 모델을 얼마나 썼는지 한 곳에서 셀 수 있습니다. 폐쇄망에서 이 사용량 집계는 비용 보고가 아니라 <strong>감사 대응 자료</strong>로 쓰입니다.</p>
+
+      <p>지금 살아 있는 클라이언트는 이렇습니다. 클라인은 Apache 2.0, 파일을 고치거나 명령을 실행하기 전에 사람 승인을 받는 구조가 기본입니다. 구스는 Apache 2.0, 리눅스재단 산하 AAIF(Agentic AI Foundation)로 거버넌스가 옮겨 간 뒤에도 매달 릴리스를 내고 있습니다. 오픈코드는 MIT로, 터미널에서 쓰는 에이전트입니다. 셋 중 무엇을 골라도 위의 네 기준으로는 통과합니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>클라이언트</th><th>라이선스</th><th>지금 상태 (12-29 확인)</th><th>먼저 걸러야 할 경우</th></tr></thead>
+          <tbody>
+            <tr><td>클라인(Cline)</td><td>Apache 2.0</td><td>v4.1.30(12-16), 파일 수정·명령 실행 전 사람 승인 기본</td><td>자동 승인 위주로 쓰고 싶을 때</td></tr>
+            <tr><td>구스(Goose)</td><td>Apache 2.0</td><td>리눅스재단 AAIF 거버넌스, v1.64.0(12-17), 매달 릴리스</td><td>데스크톱 통합도가 우선일 때</td></tr>
+            <tr><td>오픈코드(OpenCode)</td><td>MIT</td><td>v2.6.7(12-22), 터미널 에이전트, 활발한 커밋</td><td>GUI 중심으로 시작해야 할 때</td></tr>
+            <tr><td>컨티뉴(Continue)</td><td>Apache 2.0</td><td>Cursor 인수 후 독립 개발 종료(2.0.0 고정, 아카이브 배지 없음)</td><td>신규 도입</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 이미 VS Code나 JetBrains를 쓰고 승인 게이트가 필요하면 클라인, 데스크톱 앱과 로컬 모델 조합을 원하면 구스, 터미널 안에서 빠르게 굴리고 싶으면 오픈코드가 무난합니다. 기존에 Continue를 깔아 쓰는 곳이라면 2.0.0 최종본을 사내 포크로 고정하고, 업스트림 없이 우리가 패치한다는 전제를 명시해야 합니다(별·릴리스 세부 수치는 하단 각 저장소 원문 참고).</p>
+
+      <p>마지막으로, 이 구조를 들고 사내 보안·인프라 팀에 가져갈 때 쓸 체크리스트입니다. 실무에서 실제로 막히는 순서대로 적었습니다.</p>
+
+      <p><strong>① 반입 목록표.</strong> 패키지, 도커 이미지, 모델 가중치의 버전과 해시를 한 장에 적습니다. 오프라인 설치 스크립트와 SBOM(부품 목록)을 같이 내면 심의가 한 번에 지나갑니다. "나중에 받으면 됩니다"는 한 번도 통과한 적이 없습니다.</p>
+
+      <p><strong>② 나가는 트래픽 목록.</strong> 기본 차단을 전제로, 허용할 목적지를 모델 API 하나로 좁힙니다. 텔레메트리와 자동 업데이트는 설치 전에 꺼 둡니다. Tabby 사례처럼 환경변수 하나로 꺼지는 경우가 많으니, 설치 절차서에 그 줄을 박아 두는 게 좋습니다.</p>
+
+      <p><strong>③ 권한과 감사.</strong> 에이전트 전용 계정, 최소 권한, 짧은 수명 토큰, 사전 승인 지점, 수정 불가 로그. 이 다섯 개를 기능 목록이 아니라 <strong>납품 조건</strong>으로 적습니다.</p>
+
+      <p><strong>④ 교체와 철수 계획.</strong> 모델과 클라이언트를 갈아끼울 수 있는 어댑터, 최소 GPU 사양표, 업스트림이 멈췄을 때 포크를 유지할 담당자. 이 항목을 빼면 3년 뒤에 Tabby 같은 일을 다시 겪습니다.</p>
+
+      <p>남이 만든 완성품을 들여오는 일이 아니라, 우리 환경에서 굴러가고 우리가 고칠 수 있는 조립품을 갖는 일에 가깝습니다. 규제는 생각보다 빠르게 움직이고 있고, 실제로 성과를 낸 팀들은 최고 성능 모델을 먼저 들이지 않았습니다. 통제를 먼저 만들고, 그다음에 모델을 골랐습니다.</p>
+
+      <p>지금 사내에서 쓰는 AI 도구가 있다면, 그 도구의 마지막 릴리스 날짜를 한 번 확인해 보세요. 6개월이 넘었다면 다음 회의 안건은 "교체"가 아니라 <strong>"이걸 누가 유지보수하는가"</strong>입니다. 그 질문에 답이 없다면, 아직 폐쇄망에 AI를 들인 게 아니라 AI를 빌려 쓰고 있는 겁니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">전자신문, 파수 AI 「통제 밖의 지능: 국내 조직의 섀도 AI 사용 실태와 대응 현황」 보도 (2026-10-28, AI·IT·보안 담당자 151명, 77.3%)</span> — <a href="https://www.etnews.com/20261028000298" target="_blank" rel="noopener">www.etnews.com/20261028000298</a></li>
+        <li><span class="src-name">삼성SDS, 「1,750명 조사로 밝혀진 국내 기업 GenAI 사용 실태」 (2026-07-22, 38%·24%·하루 2시간 이상 18%→72%)</span> — <a href="https://www.samsungsds.com/kr/insights/enterprise-genai-usage-survey_part1.html" target="_blank" rel="noopener">www.samsungsds.com</a></li>
+        <li><span class="src-name">ZDNet, 「공공 LLM 서비스 77%가 외산…국산 AI 현주소는」 (2026-12-28, 행안부 전수조사·2027 AI 구축 예산 1조 136억 원)</span> — <a href="https://zdnet.co.kr/view/?no=20261228095228" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20261228095228</a></li>
+        <li><span class="src-name">전자신문, 「공공부문 AI 서비스 1100건 돌파…"절반 이상 올해 도입"」 (2026-12-23, 행안부 전수조사 1,094개 기관·1,118건)</span> — <a href="https://www.etnews.com/20261223000342" target="_blank" rel="noopener">www.etnews.com/20261223000342</a></li>
+        <li><span class="src-name">ZDNet, 「2857억 차세대 지방행정, AI 코딩 공식 도입…공공SW 개발체계 전환 주목」 (2026-11-13)</span> — <a href="https://zdnet.co.kr/view/?no=20261113134630" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20261113134630</a></li>
+        <li><span class="src-name">전자신문, 「조달청, 주요 업무 AI가 바꿨다…1주일 걸리던 심의안 작성 하루 이틀로 단축」 (2026-12-28)</span> — <a href="https://www.etnews.com/20261228000090" target="_blank" rel="noopener">www.etnews.com/20261228000090</a></li>
+        <li><span class="src-name">금융위원회 보도자료, 「제2차 망분리 규제 긴급 완화 조치」 (2026-09-03)</span> — <a href="https://www.fsc.go.kr/no010101/87646" target="_blank" rel="noopener">www.fsc.go.kr/no010101/87646</a></li>
+        <li><span class="src-name">머니투데이, 「망분리 규제 완화 2차 통보…농협·기업은행 등 13곳 선정」 (2026-11-06)</span> — <a href="https://www.mt.co.kr/finance/2026/11/06/2026110615485430166" target="_blank" rel="noopener">www.mt.co.kr</a></li>
+        <li><span class="src-name">헤럴드경제, 「망분리 완화 참여 금융사 뚫리자 2차 규제완화 대상 발표 전격 보류」 (2026-10-06, 권태경 교수 평가 인용)</span> — <a href="https://biz.heraldcorp.com/article/10893903" target="_blank" rel="noopener">biz.heraldcorp.com/article/10893903</a></li>
+        <li><span class="src-name">매일경제, 「금융위, 망분리 규제 전면해제 추진…AI는 AI로 막는다」 (2026-11-05)</span> — <a href="https://www.mk.co.kr/news/economy/12198214" target="_blank" rel="noopener">www.mk.co.kr/news/economy/12198214</a></li>
+        <li><span class="src-name">BKL 법률 뉴스레터, 「全금융권 보안체계 혁신방안 및 전자금융감독규정 개정안」 (2026-11-30, 상시 제도화·전면해제 TF·2027년 1분기)</span> — <a href="https://www.bkl.co.kr/law/insight/newsletter/6874" target="_blank" rel="noopener">www.bkl.co.kr/law/insight/newsletter/6874</a></li>
+        <li><span class="src-name">YEHAVHA, 「망분리 완화, 로드맵서 전면해제 TF까지」 (2026-12-11, 1차 테스트 후보 901건→유효 458건)</span> — <a href="https://yehavha.com/news/articles/2026-12-11-finance-fsc-ai-security-test-458-network-separation" target="_blank" rel="noopener">yehavha.com</a></li>
+        <li><span class="src-name">이데일리, 「망분리 전면해제 TF 가동 초읽기」 (2026-11-25, 37개사 40건·47만3천 건 유출)</span> — <a href="https://www.edaily.co.kr/News/Read?newsId=03578486645649328" target="_blank" rel="noopener">www.edaily.co.kr</a></li>
+        <li><span class="src-name">전자신문, 「현대차 '당분간 외부 AI 사용 마라'」 (2026-11-03)</span> — <a href="https://www.etnews.com/20261103000455" target="_blank" rel="noopener">www.etnews.com/20261103000455</a></li>
+        <li><span class="src-name">매일경제, 「현대차, 해킹 우려에 핵심부서 사용 금지령」 (2026-11-03, 젬마 예외·H챗 우회 경로 차단)</span> — <a href="https://www.mk.co.kr/news/business/12195092" target="_blank" rel="noopener">www.mk.co.kr/news/business/12195092</a></li>
+        <li><span class="src-name">이투데이, 「SK하이닉스 사내 AI 챗, 4개월 만에 직원 절반 썼다」 (2026-06-28)</span> — <a href="https://www.etoday.co.kr/news/view/2597581" target="_blank" rel="noopener">www.etoday.co.kr/news/view/2597581</a></li>
+        <li><span class="src-name">머니투데이방송, 「SK하이닉스, 사내 AI 빗장 푼다…챗GPT 도입」 (2026-11-12)</span> — <a href="https://news.mtn.co.kr/article/2026111214044514208" target="_blank" rel="noopener">news.mtn.co.kr/article/2026111214044514208</a></li>
+        <li><span class="src-name">서울경제(영문판), 「Shinhan Bank's In-House AI Team Cuts Delivery App Workload 32.7%」 (2026-12-15)</span> — <a href="https://en.sedaily.com/finance/2026/12/15/shinhan-banks-in-house-ai-team-cuts-delivery-app-workload" target="_blank" rel="noopener">en.sedaily.com</a></li>
+        <li><span class="src-name">전자신문, 「KB금융, 오픈소스 기반 코드 에이전트 내재화」 (2026-04-22)</span> — <a href="https://www.etnews.com/20260422000091" target="_blank" rel="noopener">www.etnews.com/20260422000091</a></li>
+        <li><span class="src-name">뉴스투데이, 「KB증권, 금융권 첫 MCP 기반 AI 개발환경」 (2026-06-23)</span> — <a href="https://news2day.co.kr/article/20260623500065" target="_blank" rel="noopener">news2day.co.kr/article/20260623500065</a></li>
+        <li><span class="src-name">NCSC, 「Managing the cyber risk of agentic AI」 중간 권고 (2026-08-20)</span> — <a href="https://www.ncsc.gov.uk/sites/default/files/2026-08/Managing-the-cyber-risk-of-agentic-AI_0.pdf" target="_blank" rel="noopener">www.ncsc.gov.uk</a></li>
+        <li><span class="src-name">OpenAI gpt-oss 모델 카드 (116.8B 파라미터·MXFP4·체크포인트 60.8GiB)</span> — <a href="https://deploymentsafety.openai.com/gpt-oss" target="_blank" rel="noopener">deploymentsafety.openai.com/gpt-oss</a></li>
+        <li><span class="src-name">vLLM 레시피, gpt-oss-120b (A100 80GB 단일 카드·TP 2/4/8)</span> — <a href="https://recipes.vllm.ai/openai/gpt-oss-120b" target="_blank" rel="noopener">recipes.vllm.ai/openai/gpt-oss-120b</a></li>
+        <li><span class="src-name">GitHub, TabbyML/tabby — archived=true, 별 33,912, 최종 릴리스 v0.32.0(2026-01-25), 마지막 push 2026-06-30 (12-29 확인)</span> — <a href="https://github.com/TabbyML/tabby" target="_blank" rel="noopener">github.com/TabbyML/tabby</a></li>
+        <li><span class="src-name">Tabby 사용 통계 수집 문서</span> — <a href="https://tabby.tabbyml.com/docs/administration/usage-collection/" target="_blank" rel="noopener">tabby.tabbyml.com</a></li>
+        <li><span class="src-name">Continue 공식 사이트, 「Continue has joined Cursor」</span> — <a href="https://continue.dev/" target="_blank" rel="noopener">continue.dev/</a></li>
+        <li><span class="src-name">The New Stack, 「Cursor quietly acquires Continue」 (2026-06-22)</span> — <a href="https://thenewstack.io/cursor-acquires-continue-coding/" target="_blank" rel="noopener">thenewstack.io</a></li>
+        <li><span class="src-name">GitHub, continuedev/continue — 최종 릴리스 v2.0.0-vscode(2026-06-19), archived=false (12-29 확인)</span> — <a href="https://github.com/continuedev/continue" target="_blank" rel="noopener">github.com/continuedev/continue</a></li>
+        <li><span class="src-name">GitHub, vllm-project/vllm — Apache-2.0, 별 99,779, v0.36.0(12-25)</span> — <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">github.com/vllm-project/vllm</a></li>
+        <li><span class="src-name">GitHub, ollama/ollama — MIT, 별 191,745, v0.40.26(12-24)</span> — <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">github.com/ollama/ollama</a></li>
+        <li><span class="src-name">GitHub, cline/cline — Apache-2.0, 별 72,420, v4.1.30(12-16)</span> — <a href="https://github.com/cline/cline" target="_blank" rel="noopener">github.com/cline/cline</a></li>
+        <li><span class="src-name">GitHub, aaif-goose/goose — Apache-2.0, 별 58,324, v1.64.0(12-17)</span> — <a href="https://github.com/aaif-goose/goose" target="_blank" rel="noopener">github.com/aaif-goose/goose</a></li>
+        <li><span class="src-name">GitHub, anomalyco/opencode — MIT, 별 237,249, v2.6.7(12-22)</span> — <a href="https://github.com/anomalyco/opencode" target="_blank" rel="noopener">github.com/anomalyco/opencode</a></li>
+        <li><span class="src-name">GitHub, Aider-AI/aider — Apache-2.0, 별 50,644, 최종 릴리스 v0.86.0(2025-08-09)</span> — <a href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener">github.com/Aider-AI/aider</a></li>
+      </ul>
+
+      <p class="article-end">필요할 때 다시 꺼내 볼 수 있게, 다음 가이드도 정리해서 올리겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-29-lunch/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">공공사업 제안서에 'AI로 개발' 쓴다면 — 감리·검수가 보는 증빙</span>
+        <span class="post-nav-date">2026.12.29 (화)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 폐쇄망에서 AI를 쓰는 법, 통제할 수 있는 것부터 고른다" },
+    { src: "assets/02_regulation.png", alt: "지금 열린 문은 보안 점검용 AI 하나뿐이다 — 1차 테스트 후보 901건 중 유효 458건(50.8%), 2차 망분리 완화 13곳(11월 초 확정), 전면해제 TF는 2027년 1분기. 문이 열린 조건은 기술이 아니라 증명이다" },
+    { src: "assets/03_control.png", alt: "제조업과 공공도 움직였다, 기준은 데이터 경로를 통제할 수 있나 — 현대차 R&D 외부 AI 차단(사내 젬마만), SK하이닉스 사내 LLM 챗 2만 4천 명·조건부 챗GPT 파일럿. 2027 공공 AI 구축 예산 1조 136억, 차세대 지방행정 2,857억 AI 코딩 공식 개발체계, 외부 LLM API 전송 금지" },
+    { src: "assets/04_cases.png", alt: "이미 돌아가는 곳들 — 32.7%와 2만 건이 말해 주는 것. 신한은행 테크AI 작업량 32.7% 감소, KB금융 코드 에이전트(Goose·Cline·Continue) 누적 2만 건, KB증권 MCP 허브(점검 보고서 120분→1분). 공통점은 도구가 아니라 조합·사람의 최종 확인·처음부터 만든 통제" },
+    { src: "assets/05_gates.png", alt: "폐쇄망에서 막히는 네 개의 관문 — 통신(도커 이미지 통째 반입, NCSC 4단계 격리), 권한(에이전트 별도 신원·최소 권한·짧은 수명 자격증명), 통제(사전 승인 + 사후 감시 + 불변 로그), 모델(체크포인트 크기 + KV 캐시 + 동시 사용자). 모델 등급표 한 장부터" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
