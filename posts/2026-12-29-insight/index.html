@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.29] 오전 AI 인사이트 — Claude 데스크톱은 내 PC에서 무엇을 봤나 — AI 앱에 어디까지 맡길 것인가 | 정리함</title>
+<meta name="description" content="Claude 데스크톱 기기 점검 모듈 &#x27;Umber Finch&#x27; — 오프라인 실행 153개 쿼리·136개 항목, 12-28 새 버전 20.3155.2에서 제거. 비어 있던 고지·동의·범위, 사내 PC 도입 전 보안 검토표 다섯 줄, AI 앱 권한 등급표(허용·승인·금지)와 12/29 오전 AI 인사이트.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-29-insight/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.29] 오전 AI 인사이트 — Claude 데스크톱은 내 PC에서 무엇을 봤나 — AI 앱에 어디까지 맡길 것인가">
+<meta property="og:description" content="내 PC에 153개 질문을 던진 앱, 새 버전에서 빠졌다 — Claude 데스크톱 &#x27;Umber Finch&#x27;와 AI 앱에 어디까지 맡길 것인가">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-29-insight/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-29-insight/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-29T10:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.29] 오전 AI 인사이트 — Claude 데스크톱은 내 PC에서 무엇을 봤나 — AI 앱에 어디까지 맡길 것인가">
+<meta name="twitter:description" content="Claude 데스크톱이 내 PC에서 무엇을 봤을까요. 오프라인 실행에서 153개 쿼리·136개 항목을 물었고 새 버전에서 빠졌습니다. 목적은 있었지만 고지·동의·보존이 비어 있었고, 우리가 정할 것은 앱에 맡길 권한의 경계입니다.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-29-insight/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.29] 오전 AI 인사이트 — Claude 데스크톱은 내 PC에서 무엇을 봤나 — AI 앱에 어디까지 맡길 것인가</h1>
+
+    <div class="post-meta">
+      <span>2026.12.29 (화) 오전 AI 인사이트</span>
+      <span class="sep">·</span>
+      <span>질문과 답</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI인사이트</span>
+        <span class="tag">#Claude</span>
+        <span class="tag">#프라이버시</span>
+        <span class="tag">#AI에이전트</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="내 PC에 153개 질문을 던진 앱, 새 버전에서 빠졌다 — Claude 데스크톱 &#x27;Umber Finch&#x27; 기기 점검" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>12월 24일 나온 Claude 데스크톱 윈도우판(20.3155.1)을 외부 개발자가 뜯어봤습니다. 앱 안에 <code>resources/umber-finch.bin</code>이라는 암호화된 파일이 들어 있었습니다. Anthropic 계정으로 로그인하고 30초쯤 지나면 회사 서버가 열쇠와 "이번엔 무엇을 점검하라"는 목록을 내려 보내고, 앱은 그 열쇠로 파일을 풀어 기기 정보를 읽은 뒤 다시 암호화해 보냅니다. 오프라인에서 따로 돌려 보니 질문이 153개, 보고서 항목이 136개였습니다. 5초 동안의 키보드·마우스 입력 횟수도 그중 하나였습니다. 어떤 키를 눌렀는지는 아니었습니다.</p>
+
+      <p>Anthropic 관계자는 "계정 농장과 접근 권한 재판매를 잡으려던 일부 계정 대상 테스트였고, 채팅은 읽지 않았으며 이미 껐다"고 밝혔습니다. 28일 나온 새 버전 20.3155.2와 19.39161.8에서 이 파일이 빠진 것도 확인됐습니다.</p>
+
+      <p>한 줄로 보면 이렇습니다. 목적은 회사가 밝힌 이용 정책을 지키는 일이었는데, 그 수단에 대한 고지·동의·범위·보존 이야기가 비어 있었습니다. 오늘은 ① 무엇을 물었는지, ② 빈칸이 어디였는지, ③ 사내 PC에 AI 앱을 들이기 전에 무엇을 묻는지, ④ AI 앱에 어디까지 맡기는지 순서로 봅니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 153개 질문, 136개 항목 — 로그인 30초 뒤 앱이 PC에 물은 것</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_device_check.png" alt="기기·보안·네트워크까지 물은 153개 질문·136개 항목 — 오프라인 실행 153개 쿼리, 12-25 실제 캡처 8,291바이트 암호화 보고서 1건·20개 항목, 새 버전 20.3155.2에서 제거. 로그인 30초 뒤 서버가 열쇠와 점검 목록을 내려 보냈고, TPM 키·hosts 변조·열린 포트·VM 흔적·5초 입력 횟수까지 물었으며, 오프라인 153개·136개는 잠재 목록이다" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>외부 개발자와 LiteLoaderCC 프로젝트가 Claude 데스크톱을 뜯어보면서 이 파일을 분석해 공개했습니다. 앱 안의 <code>resources/umber-finch.bin</code>은 처음부터 열린 파일이 아니었습니다. 로그인한 뒤 약 30초가 지나면 앱이 Anthropic 서버의 <code>device_check_token</code> 주소로 요청을 보냅니다. 서버는 열쇠(grant)와 함께 점검 목록을 내려 주고(캡처된 응답 기준 26개 항목), 앱은 그 열쇠로 파일을 풀어 기기 정보를 읽은 뒤 암호화해 돌려보냅니다. 하루에 한 번까지만 돌았다고 보고서는 적었습니다.</p>
+
+      <p>리눅스 배포본에서 12월 15일 처음 발견됐고, 12월 24일 윈도우판 20.3155.1에서 파일이 확인됐습니다. 실제로 잡힌 12월 25일 응답에서 클라이언트는 8,291바이트짜리 암호화 보고서를 보냈습니다(BleepingComputer는 이 보고서에 담긴 항목을 20개로 적었습니다). 오프라인에서 이 스크립트를 따로 돌린 결과가 시스템 쿼리 153개, 보고서 항목 136개입니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>갈래</th><th>앱이 물어본 것</th></tr></thead>
+          <tbody>
+            <tr><td>기기·하드웨어</td><td>기기 고유 ID, TPM 공개키, 메인보드·펌웨어·운영체제·라이선스 상태</td></tr>
+            <tr><td>네트워크</td><td>IP, 열린 포트, DNS·프록시 설정, 인증서 이상, hosts 파일 변조 여부</td></tr>
+            <tr><td>보안 설정</td><td>보안 소프트웨어, 디스크 암호화, 보안 부팅, 원격 접속 설정</td></tr>
+            <tr><td>가상화·샌드박스</td><td>가상머신·샌드박스·클라우드 호스팅 흔적</td></tr>
+            <tr><td>사용자·세션</td><td>사용자 이름, 권한, 그룹, 환경 변수, 5초 동안의 키보드·마우스 입력 횟수</td></tr>
+            <tr><td>디버깅·변조</td><td>불러온 DLL, 디버깅·코드 주입 흔적, 앱 실행 인자, 로컬 데이터 경로</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>처음 보면 "저장해 두는 기기 정보"처럼 느껴집니다.</strong> 그런데 TPM 공개키, hosts 파일 변조 여부, 보안 소프트웨어 상태, 열린 포트는 일반적인 사용 통계 목록에 잘 올라오지 않는 항목입니다. 가상머신이나 여러 계정을 돌려 쓰는 흔적을 찾으려는 구성으로 읽힙니다. LiteLoaderCC 보고서도 수집 항목이 보통의 앱 텔레메트리를 넘어선다고 적었습니다.</p>
+
+      <p>다만 이 목록을 실제 수집량으로 읽으면 안 됩니다. 보고서 스스로 "오프라인 실행은 프로그램이 무엇을 묻는지 보여 주는 것이지 실제 사용자에게서 무엇이 전송됐는지는 말해 주지 않는다"고 선을 그었습니다. 이름이 이상해 보이는 항목이 잔뜩 들어 있었다는 게 논란의 출발점인데, 실제 전송은 서버가 내려 준 점검 목록에 따라 그때그때 달라지는 구조였습니다.</p>
+
+      <p>사용자가 끄는 설정은 없었고, 규정 준수 플래그나 고객 관리 키, 별도 데이터 보존 설정을 쓴 조직은 건너뛰었다고 합니다. macOS판과 이전 윈도우판(19.39161.4)도 정적으로 뜯어보니 비슷한 체인이었고, macOS판에서는 사용 이벤트·크래시 보고서·기기 점검을 포함해 다섯 갈래 보고 경로가 확인됐습니다. Claude Code CLI에는 이 모듈이 따로 없었지만, 요청마다 기기 ID·Git 컨텍스트·세션 데이터를 보내고 있었습니다. 리눅스 이전 배포본에도 있었다는 한 외부 조사가 있었으나 LiteLoaderCC나 Anthropic이 확인한 내용은 아닙니다.</p>
+
+      <p>28일 나온 20.3155.2와 19.39161.8에서 윈도우·macOS·리눅스판 모두 이 모듈과 관련 코드가 빠졌다고 LiteLoaderCC가 확인했습니다. 다만 20.3155.1처럼 아직 업데이트하지 않은 기기에는 파일이 남아 있습니다.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 사내 PC에 Claude 데스크톱이 깔려 있다면 버전부터 20.3155.2나 19.39161.8로 올리고, 기기 로그에 <code>[umber-finch]</code> 항목이 찍히는지 확인하세요. 톰스하드웨어는 "파일이 남아 있는 동안 서버 쪽 설정으로 다시 켜질 수 있다"고 짚었습니다.
+      </div>
+
+      <ul class="plain">
+        <li>원문·보도:</li>
+        <li>BleepingComputer, "Anthropic removes Claude app system scanner after privacy backlash" (2026-12-28 15:23 UTC): https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/</li>
+        <li>The Next Web, "Anthropic removes a hidden Claude check that scanned some computers" (2026-12-28): https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic</li>
+        <li>Tom's Hardware (2026-12-28 15:05 UTC): https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse</li>
+        <li>The Decoder, "Anthropic faces criticism over hidden data collection in Claude apps" (2026-12-28): https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/</li>
+        <li>Gizmodo (2026-12-28 18:45 UTC): https://gizmodo.com/anthropic-pulls-hidden-spyware-module-from-claude-desktop-after-backlash-2000857174</li>
+        <li>Android Authority (2026-12-28 19:11 UTC): https://www.androidauthority.com/claude-desktop-hidden-device-scanner-removed-3750308/</li>
+        <li>LiteLoaderCC 분석 보고서: https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md</li>
+        <li>GitHub, anthropics/claude-code issue #121066 (2026-12-28): https://github.com/anthropics/claude-code/issues/121066</li>
+        <li>Addy Osmani X 글 (2026-12-27 19:55 UTC): https://x.com/addyosmani/status/2137276318526148657 · 후속 글 (12-28 02:38 UTC): https://x.com/addyosmani/status/2137377593381032216</li>
+        <li>Hacker News (2026-12-28, 조회 시점 2,487점·688댓글): https://news.ycombinator.com/item?id=51080837</li>
+      </ul>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② '계정 농장을 잡는 테스트'라는 목적과 비어 있던 세 칸 — 고지·동의·범위</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_gap.png" alt="목적은 맞았다, 그런데 고지·동의·범위가 비어 있었다 — 계정 농장·재판매 탐지라는 목적(11월 12일부터 승인 없는 재판매 금지, 일부 계정 대상 테스트, 채팅 미열람, 종료)과 수단의 빈칸(사용자 고지·끄는 설정 없음, 처리방침 문구에 TPM 키·보안 소프트웨어·hosts 없음, 계정 수·보존 기간 미공개)" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Anthropic이 왜 이 모듈을 넣었는지부터 보면 이해가 쉽습니다. Anthropic 이용 정책은 11월 12일부터 승인 없이 Claude 접근을 재판매하거나 중계하는 행위를 금지합니다. 계정 여러 개를 돌려 쓰거나 남에게 계정 접근을 파는 일을 잡으려면 기기 지문이 필요했을 겁니다. 관계자가 "계정 농장과 재판매자를 잡으려던 일부 계정 대상 테스트"라고 설명한 대목이 그렇습니다. 목적 자체는 회사가 밝힌 정책과 맞습니다.</p>
+
+      <p>문제는 수단이었습니다. 비어 있던 칸이 셋 있습니다.</p>
+
+      <p><strong>첫째, 고지입니다.</strong> 앱은 이 기능을 쓰는지 알려 주지 않았고 끄는 설정도 없었습니다. 파일도 암호화된 채로 설치됐습니다. LiteLoaderCC 보고서에 따르면 서버가 열쇠를 줘야 프로그램이 풀립니다. 모듈을 아는 사람만 어떤 질문 153개가 들어 있는지 알 수 있었다는 뜻입니다. GitHub 이슈 #121066은 무엇을 얼마나 모았는지, 언제 얼마나 보관하는지, 왜 암호화된 상태로 배포했는지, 이 점검 기록이 계정 정지에 쓰였는지, 앞으로도 이런 도구를 공개할지 공개하라는 요청을 올렸습니다.</p>
+
+      <p><strong>둘째, 범위입니다.</strong> Anthropic 개인정보 처리방침은 기기 식별자 등을 사기·남용 방지 목적으로 모은다고 적고 있습니다. 그러나 보안 소프트웨어 상태, TPM 키, hosts 파일 변조 여부 같은 항목은 그 문구에 드러나 있지 않습니다. "기기 식별자"라는 넓은 말 안에 이 모든 항목이 들어간다고 사용자가 짐작하기는 어렵습니다. 정책과 처리방침에 적힌 범위가 실제로 묻는 범위보다 훨씬 좁게 읽혔다는 게 논란의 핵심입니다.</p>
+
+      <p><strong>셋째, 보존과 후속입니다.</strong> 테스트가 계정 몇 개에서 돌았는지, 받은 보고서를 얼마나 보관하는지, 그 기록이 계정 정지에 영향을 줬는지는 밝히지 않았습니다. BleepingComputer가 문의했지만 발행 시점까지 답이 없었습니다. Anthropic 관계자는 "앞으로 더 높은 기준을 세워 달라고 요청했다"고 덧붙였고, 이 모듈이 남용 방지 전략의 일부가 되기로 하면 어떻게 동작하는지 더 공유하겠다고도 했습니다.</p>
+
+      <p>반응은 거셌습니다. 암호학·보안 쪽 비판자들은 이 모듈을 "스파이웨어"라고 불렀고, 레딧에서는 "중국 모델이 했다면 어땠을까"라는 댓글이 추천을 받았습니다. Anthropic은 스스로를 스파이웨어라고 부르지 않았습니다. 톰스하드웨어나 Gizmodo 같은 매체도 기사 제목에 그 표현을 인용부호와 함께 달았습니다.</p>
+
+      <p>사실 경계도 붙여 둡니다. 153개 쿼리와 136개 항목은 오프라인 실행에서 나온 잠재 목록이지, 실제 사용자 기기에서 그만큼 전송됐다는 증거가 아닙니다. 보고서는 채팅 본문을 읽는 호출은 찾지 못했다고 밝혔지만, 일부 단일 문자 네이티브 명령은 해독하지 못했습니다. 계정 수·보존 기간·재도입 여부도 아직 공개되지 않았습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>무엇이 맞았나</th><th>무엇이 비었나</th></tr></thead>
+          <tbody>
+            <tr><td>재판매·계정 농장은 실제로 약관 위반</td><td>사용자 고지, 끄는 설정</td></tr>
+            <tr><td>기기 지문은 이를 잡는 데 쓰이는 수단</td><td>수집 항목이 처리방침 문구에 드러나지 않음</td></tr>
+            <tr><td>새 버전에서 모듈을 제거함</td><td>계정 수, 보존 기간, 정지 영향 여부</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 벤더의 말이 "정책상 문제없는 테스트"라면 다음 질문은 "그 테스트를 쓰는 걸 우리가 어떻게 알 수 있었나"입니다. 목적이 맞다는 말과 사용자가 알고 동의할 수 있었다는 말은 다른 질문입니다.</p>
+
+      <ul class="plain">
+        <li>원문·보도:</li>
+        <li>Anthropic Usage Policy(승인 없는 접근 재판매·중계 금지): https://www.anthropic.com/legal/consumer-terms</li>
+        <li>Anthropic Privacy Policy(기기 식별자·남용 방지 목적): https://www.anthropic.com/legal/privacy</li>
+        <li>BleepingComputer (2026-12-28): https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/</li>
+        <li>GitHub, anthropics/claude-code issue #121066: https://github.com/anthropics/claude-code/issues/121066</li>
+        <li>Android Authority (2026-12-28): https://www.androidauthority.com/claude-desktop-hidden-device-scanner-removed-3750308/</li>
+        <li>Gizmodo (2026-12-28, Nadim Kobeissi·Gary Marcus 비판): https://gizmodo.com/anthropic-pulls-hidden-spyware-module-from-claude-desktop-after-backlash-2000857174</li>
+        <li>The Decoder (2026-12-28): https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/</li>
+        <li>Addy Osmani X 글 (2026-12-27 19:55 UTC): https://x.com/addyosmani/status/2137276318526148657 · 후속 글: https://x.com/addyosmani/status/2137377593381032216</li>
+      </ul>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 사내 PC에 AI 데스크톱 앱을 들이기 전 — 보안 검토표에 넣을 다섯 줄</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_checklist.png" alt="사내 PC에 들이기 전 검토표 다섯 줄을 먼저 채운다 — 버전 20.3155.2·19.39161.8, 기기 로그 [umber-finch], 기업 계약 수집 표. 검토표 1~2 기기 점검·끌 수 있는가, 3~4 보존 기간·처리방침 문구와 실제 항목, 5 다시 켜질 수 있는가" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>이번 일이 기업 입장에서 남긴 교훈은 "Claude를 쓰지 말자"가 아닙니다. 기기 점검을 하는 AI 앱이 이제 흔해질 수 있다는 가정을 두고, 도입 전에 물어야 할 질문을 정해 두자는 쪽입니다. 감사·보안 검토표에 넣을 질문을 다섯 줄로 줄여 봤습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>검토표 질문</th><th>확인 방법</th><th>통과 기준 예시</th></tr></thead>
+          <tbody>
+            <tr><td>1. 기기 점검을 하는가 — 무엇을, 언제, 어떤 조건에</td><td>앱 버전·문서·네트워크 설정 리뷰, 필요하면 로그 확인</td><td>수집 항목 목록이 문서에 있음</td></tr>
+            <tr><td>2. 끌 수 있는가 — 사용자·관리자 설정</td><td>설정 화면·관리 콘솔·계약서 확인</td><td>관리자 단위 옵트아웃 또는 계약상 차단 조항</td></tr>
+            <tr><td>3. 보고서는 누가 얼마나 보관하는가</td><td>개인정보 처리방침·DPA·보존 정책</td><td>보존 기간과 삭제 절차가 문서에 적힘</td></tr>
+            <tr><td>4. 처리방침·DPA 문구와 실제 항목이 맞는가</td><td>수집 항목과 방침 문구 대조</td><td>보안 소프트웨어·키·네트워크 항목이 방침에 드러남</td></tr>
+            <tr><td>5. 다시 켜질 수 있는가 — 원격 제어·자동 업데이트</td><td>서버 제어 여부, 버전 고정·업데이트 정책</td><td>변경 시 사전 공지, 버전·채널 고정 가능</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>1번과 2번이 가장 먼저입니다. 이번 사례에서 앱은 서버가 내려 준 열쇠와 목록으로 돌았고, 사용자가 끄는 설정은 없었습니다. 서버 쪽 토글이라면 지금 버전에서 파일이 빠졌더라도 다음 업데이트에 다시 들어올 수 있습니다. 그래서 "이번 버전에는 없다"가 끝이 아니라, 다음 버전과 서버 설정을 누가 확인할지 정해 두어야 합니다.</p>
+
+      <p>3번과 4번은 계약서에 미리 박아 두는 편이 좋습니다. 개인정보 처리방침은 문서마다 분기가 있습니다. 개인 요금제의 방침과 기업 계약의 DPA가 다르고, 고객 관리 키나 별도 데이터 보존을 쓰는 조직은 이번 점검을 건너뛰었다고 보고서가 적었습니다. 기업 계약에서 "어떤 기기 데이터를, 어떤 목적으로, 얼마나 보관하는지"를 표로 받아 두면 나중에 사내 승인을 받기도 쉽습니다.</p>
+
+      <p>5번은 운영의 영역입니다. AI 데스크톱 앱은 자동 업데이트로 조용히 버전이 바뀝니다. 이번처럼 12월 24일 20.3155.1이 나오고 28일 20.3155.2·19.39161.8이 나오는 속도입니다. 사내 배포를 전부 자동으로 두느냐, 보안팀이 변경 내용을 확인한 뒤 버전을 고정하느냐, 둘 중 하나를 골라야 합니다. 전자의 대가는 "알고 맡긴다"가 아니라 "알지 못한 채 맡긴다"가 됩니다.</p>
+
+      <p>비개발 실무자에게는 이렇게 옮기면 됩니다. "회사 PC에 AI 앱을 깔면, 그 앱이 내 컴퓨터의 어떤 정보를 회사로 보내는지 회사가 설명해 줄 수 있어야 해요. 오늘은 밖에서 뜯어본 사람들이 먼저 찾아냈고, 회사는 새 버전에서 뺐어요. 우리 회사는 다음에 어떤 앱을 깔 때 이걸 누구에게 확인받나요?"</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> ① 버전부터: 20.3155.2·19.39161.8 이상, 기기 로그에 <code>[umber-finch]</code> 확인 ② 검토표 다섯 줄을 도입 체크리스트에 추가 ③ 기업 계약에서 수집 항목·보존 기간 표를 받기 ④ 자동 업데이트와 버전 고정, 둘 중 하나를 명시.
+      </div>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ AI 앱에 어디까지 맡길 것인가 — 허용·승인·금지, 세 칸으로 나눈다</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_permission.png" alt="AI 앱에 어디까지 맡기나, 허용·승인·금지 세 칸으로 나눈다 — 허용(읽기·조회·초안, 업무 계정 SSO), 승인(파일·화면 읽기·쓰기, 사람이 누른 승인 기록), 금지(민감 자료·무승인 실행). 회사가 AI를 금지해도 보안·IT 담당자 77.3%가 개인 계정으로 썼다" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>이번 사건은 "AI 앱은 위험하다"로 끝낼 수 있는 종류가 아닙니다. 회사가 금지해도 현업은 이미 씁니다. 파수 AI가 10월 발표한 조사에서 생성형 AI를 원칙적으로 금지한다고 답한 조직의 보안·IT 담당자 가운데 77.3%가 본인도 업무 중 개인 계정으로 AI를 쓴다고 답했습니다(표본은 AI·IT·보안 담당자 151명). 삼성SDS가 기업·공공기관 재직자 1,750명을 조사했더니 회사 승인 없이 개인이 돈을 내고 쓰는 비중이 38%로, 회사가 정식 계약해 준 엔터프라이즈 버전을 쓰는 비중(24%)보다 높았습니다.</p>
+
+      <p>금지령만 내리면 사람들은 손 안에 있는 개인 계정과 개인 폰을 켭니다. 그래서 남는 선택은 "허용 범위와 기록을 정하는 것"입니다. AI 앱에 무엇을 맡길지 세 칸으로 나눠 보면 이렇게 됩니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>칸</th><th>앱에 맡길 수 있는 것</th><th>예시와 조건</th></tr></thead>
+          <tbody>
+            <tr><td>허용</td><td>읽기·조회, 공개 자료 요약, 초안 작성</td><td>공개 웹 검색, 사내 공개 문서 요약. 업무 계정(SSO) 로그인</td></tr>
+            <tr><td>승인</td><td>파일·화면 읽기, 쓰기·명령 실행, 외부로 내보내기</td><td>사내 저장소 수정, 이메일 발송, 티켓 작성. 사람이 누른 기록 남기기</td></tr>
+            <tr><td>금지</td><td>민감 자료 업로드, 개인 계정 사용, 무승인 자동 실행</td><td>고객 개인정보, 미공개 소스·계약서를 외부 모델로 전송</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>첫 줄은 업무 계정입니다.</strong> 개인 계정으로 회사 자료를 넣으면 회사가 로그도 보존 설정도 통제하지 못합니다. SSO·업무 계정만 허용하고, 기기에는 회사 관리 프로필이나 분리된 계정을 두는 것이 출발점입니다. 이번 사례에서도 기기 점검은 Anthropic 계정(1st-party)으로 로그인한 뒤 돌았습니다. 어떤 계정으로 로그인했는지가 어떤 기능이 켜지는지를 가릅니다.</p>
+
+      <p><strong>둘째는 데이터 등급입니다.</strong> 사내 자료를 공개·내부 전용·민감 세 등급으로 나누고, 등급마다 어느 AI 앱과 어느 모델까지 넣어도 되는지 미리 정해 둡니다. 등급표가 없으면 보안팀은 안전하게 "전부 금지"를 고르고, 현업은 조용히 개인 계정을 켭니다. 등급표가 있으면 현업은 "이 자료는 어디까지 가도 된다"를 스스로 판단할 수 있습니다.</p>
+
+      <p><strong>셋째는 기록과 승인입니다.</strong> AI가 파일을 고치거나 명령을 실행하기 전에 사람이 누르는 승인 지점을 두고, 그 기록(누가·언제·무엇을)을 남깁니다. 이번 사례에서 비판이 몰린 지점도 "허용 범위를 넘어서 봤는가"였지, "기기 정보를 보는 행위 자체"가 금지여야 한다는 데 모인 건 아닙니다. 범위가 사전에 정해져 있고, 그 범위를 넘으면 기록이 남는 구조가 핵심입니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>단계</th><th>개발·보안 담당</th><th>기획·관리자(비개발)</th></tr></thead>
+          <tbody>
+            <tr><td>도입 전</td><td>앱 버전·수집 항목·보존 정책 확인, 검토표 다섯 줄</td><td>어떤 업무에 쓸지, 어떤 자료가 민감한지 등급표 작성</td></tr>
+            <tr><td>도입 직후</td><td>업무 계정·SSO 강제, 기기 분리, 로그 수집</td><td>"금지 목록"보다 "허용 목록"으로 팀에 안내</td></tr>
+            <tr><td>운영 중</td><td>버전 변경·서버 설정 모니터링, 승인 로그 점검</td><td>승인 필요 건은 사람이 확인, 월 1회 사용 현황 확인</td></tr>
+            <tr><td>사고·변경 시</td><td>차단·회수 절차(킬 스위치), 벤더 문의 창구</td><td>"확인 안 한 것" 목록과 다음 조치 보고 받기</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 셋 다 어렵게 느껴지면 <strong>업무 계정 하나와 등급표 한 장</strong>부터 시작하세요. 개인 계정으로 회사 자료를 넣지 않게 하는 것만으로도 절반은 막힙니다. AI 앱에 무조건 맡기거나 무조건 막는 대신, "맡길 일·확인받을 일·맡기지 않을 일"을 팀 언어로 정해 두는 편이 오래 갑니다.</p>
+
+      <h2 class="section" id="section-5">
+        <span class="t">⑤ 오늘 할 다섯 가지 — 하나만 바꾼다면</span>
+      </h2>
+
+      <ol class="steps">
+        <li><strong>버전 확인.</strong> 사내 Claude 데스크톱이 20.3155.2나 19.39161.8 이상인지 보고, 기기 로그에 <code>[umber-finch]</code> 항목이 남았는지 확인합니다. 아직 20.3155.1이면 먼저 업데이트합니다.</li>
+        <li><strong>보안 검토표에 다섯 줄 추가.</strong> 기기 점검 여부·끌 수 있는지·보존 기간·방침 문구와 실제 항목·다시 켜질 수 있는지.</li>
+        <li><strong>AI 앱 권한 등급표 한 장.</strong> 허용·승인·금지 세 칸으로 나누고, 업무 계정(SSO)만 쓰도록 적습니다.</li>
+        <li><strong>기업 계약에서 수집 항목 표를 요청.</strong> 개인 요금제 방침 말고, DPA 기준으로 어떤 기기 데이터를 얼마나 보관하는지 받아 둡니다.</li>
+        <li><strong>"확인 안 한 것" 목록을 남기기.</strong> 이번 사례에서도 153개·136개는 오프라인 잠재 목록이었고 실제 전송량과 보존 기간은 아직 모릅니다. 모르는 항목을 적어 두면 다음 질문이 보입니다.</li>
+      </ol>
+
+      <p><strong>오늘 하나만 바꾼다면.</strong> 지금 회사 PC에 깔린 AI 데스크톱 앱 하나를 골라, "이 앱이 내 컴퓨터에서 읽는 것"을 세 칸 메모로 적어 보세요. "공개 정보", "업무 자료", "내 기기 환경". 세 번째 칸에 무엇이 들어가는지 적다 보면, 이 앱을 어디까지 믿어도 되는지가 보입니다.</p>
+
+      <p>여러분 회사는 AI 데스크톱 앱에 어떤 권한까지 허용하고 있나요?</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">BleepingComputer, "Anthropic removes Claude app system scanner after privacy backlash" (2026-12-28 15:23 UTC)</span> — <a href="https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/" target="_blank" rel="noopener">www.bleepingcomputer.com</a></li>
+        <li><span class="src-name">The Next Web, "Anthropic removes a hidden Claude check that scanned some computers" (2026-12-28)</span> — <a href="https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic" target="_blank" rel="noopener">thenextweb.com</a></li>
+        <li><span class="src-name">Tom's Hardware, "Anthropic disables hidden Claude Desktop device-inspection test following 'spyware' accusations" (2026-12-28 15:05 UTC)</span> — <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse" target="_blank" rel="noopener">www.tomshardware.com</a></li>
+        <li><span class="src-name">The Decoder, "Anthropic faces criticism over hidden data collection in Claude apps" (2026-12-28)</span> — <a href="https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/" target="_blank" rel="noopener">the-decoder.com</a></li>
+        <li><span class="src-name">Gizmodo, "Anthropic Pulls Hidden 'Spyware' Module From Claude Desktop After Backlash" (2026-12-28 18:45 UTC)</span> — <a href="https://gizmodo.com/anthropic-pulls-hidden-spyware-module-from-claude-desktop-after-backlash-2000857174" target="_blank" rel="noopener">gizmodo.com</a></li>
+        <li><span class="src-name">Android Authority, "Anthropic removes hidden device scanner from Claude" (2026-12-28 19:11 UTC)</span> — <a href="https://www.androidauthority.com/claude-desktop-hidden-device-scanner-removed-3750308/" target="_blank" rel="noopener">www.androidauthority.com</a></li>
+        <li><span class="src-name">XDA Developers, "People are accusing Claude of spying on their computers as Anthropic removes test code to catch resellers" (2026-12-28 16:55 UTC)</span> — <a href="https://www.xda-developers.com/people-are-accusing-claude-of-spying-on-their-computers-as-anthropic-removes-test-code-to-catch-resellers/" target="_blank" rel="noopener">www.xda-developers.com</a></li>
+        <li><span class="src-name">GitHub, LiteLoaderCC device-check 보고서</span> — <a href="https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub, anthropics/claude-code issue #121066 (2026-12-28)</span> — <a href="https://github.com/anthropics/claude-code/issues/121066" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">Addy Osmani X 글 (2026-12-27 19:55 UTC): https://x.com/addyosmani/status/2137276318526148657 · 후속 글 (2026-12-28 02:38 UTC)</span> — <a href="https://x.com/addyosmani/status/2137377593381032216" target="_blank" rel="noopener">x.com/addyosmani/status/2137377593381032216</a></li>
+        <li><span class="src-name">Hacker News (2026-12-28, 조회 시점 2,487점·688댓글)</span> — <a href="https://news.ycombinator.com/item?id=51080837" target="_blank" rel="noopener">news.ycombinator.com/item?id=51080837</a></li>
+        <li><span class="src-name">Anthropic Usage Policy: https://www.anthropic.com/legal/consumer-terms · Privacy Policy</span> — <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">www.anthropic.com/legal/privacy</a></li>
+        <li><span class="src-name">전자신문, 파수 AI 조사 "생성형 AI 원칙적 금지 조직의 보안·IT 담당자 77.3%가 개인 계정 사용" (2026-10-28)</span> — <a href="https://www.etnews.com/20261028000298" target="_blank" rel="noopener">www.etnews.com/20261028000298</a></li>
+        <li><span class="src-name">삼성SDS, "1,750명 조사로 밝혀진 국내 기업 GenAI 사용 실태" (2026-07-22)</span> — <a href="https://www.samsungsds.com/kr/insights/enterprise-genai-usage-survey_part1.html" target="_blank" rel="noopener">www.samsungsds.com</a></li>
+      </ul>
+
+      <p class="article-end">내일 오전에도 개발자·빌더에게 바로 쓸 수 있는 실전 인사이트로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-29-morning/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">153개 쿼리·136개 항목, 새 버전에서 빠졌다 · 법정에 선 AI 안전 기준 · OpenAI 4분기 목표 미달</span>
+        <span class="post-nav-date">2026.12.29 (화)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 내 PC에 153개 질문을 던진 앱, 새 버전에서 빠졌다" },
+    { src: "assets/02_device_check.png", alt: "기기·보안·네트워크까지 물은 153개 질문·136개 항목 — 오프라인 실행 153개 쿼리, 12-25 실제 캡처 8,291바이트 암호화 보고서 1건·20개 항목, 새 버전 20.3155.2에서 제거. 로그인 30초 뒤 서버가 열쇠와 점검 목록을 내려 보냈고, TPM 키·hosts 변조·열린 포트·VM 흔적·5초 입력 횟수까지 물었으며, 오프라인 153개·136개는 잠재 목록이다" },
+    { src: "assets/03_gap.png", alt: "목적은 맞았다, 그런데 고지·동의·범위가 비어 있었다 — 계정 농장·재판매 탐지라는 목적(11월 12일부터 승인 없는 재판매 금지, 일부 계정 대상 테스트, 채팅 미열람, 종료)과 수단의 빈칸(사용자 고지·끄는 설정 없음, 처리방침 문구에 TPM 키·보안 소프트웨어·hosts 없음, 계정 수·보존 기간 미공개)" },
+    { src: "assets/04_checklist.png", alt: "사내 PC에 들이기 전 검토표 다섯 줄을 먼저 채운다 — 버전 20.3155.2·19.39161.8, 기기 로그 [umber-finch], 기업 계약 수집 표. 검토표 1~2 기기 점검·끌 수 있는가, 3~4 보존 기간·처리방침 문구와 실제 항목, 5 다시 켜질 수 있는가" },
+    { src: "assets/05_permission.png", alt: "AI 앱에 어디까지 맡기나, 허용·승인·금지 세 칸으로 나눈다 — 허용(읽기·조회·초안, 업무 계정 SSO), 승인(파일·화면 읽기·쓰기, 사람이 누른 승인 기록), 금지(민감 자료·무승인 실행). 회사가 AI를 금지해도 보안·IT 담당자 77.3%가 개인 계정으로 썼다" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
