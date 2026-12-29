@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.30] 크리스마스에 뚫린 Gemini 4 코드 — SEC에 &#x27;중대 사이버 사고&#x27; 공시 · 4주 가까이 열려 있던 Ansible Galaxy · CVSS 10.0 MCP 서버 공격 중 | 정리함</title>
+<meta name="description" content="구글 Gemini 4 코드 유출(SEC 8-K 항목 1.05, 가중치 포함 여부 미공개), Ansible Galaxy 12월 7일 침해(API 토큰 31개·GitHub 토큰 62개·운영 DB 비밀번호 노출, 12월 26일 중단), UI-TARS MCP 서버 CVSS 10.0 원격 코드 실행(CVE-2026-81735, npm 미패치), Anthropic 기기 점검 후속·Amazon Health AI 평문 프롬프트·Microsoft SMAT·공공 SW 과업심의 의무화 — 12/30 아침 AI 이슈.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-30-morning/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.30] 크리스마스에 뚫린 Gemini 4 코드 — SEC에 &#x27;중대 사이버 사고&#x27; 공시 · 4주 가까이 열려 있던 Ansible Galaxy · CVSS 10.0 MCP 서버 공격 중">
+<meta property="og:description" content="크리스마스에 뚫린 Gemini 4 코드 — SEC &#x27;중대 사이버 사고&#x27; 공시, 4주 가까이 열려 있던 Ansible Galaxy, CVSS 10.0 MCP 서버 공격 중">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-30-morning/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-30-morning/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-30T07:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.30] 크리스마스에 뚫린 Gemini 4 코드 — SEC에 &#x27;중대 사이버 사고&#x27; 공시 · 4주 가까이 열려 있던 Ansible Galaxy · CVSS 10.0 MCP 서버 공격 중">
+<meta name="twitter:description" content="12월 24~25일 구글 클라우드 테스트 환경이 뚫려 Gemini 4 Hydrogen·Carbon 코드 사본이 빠져나갔고, 구글은 29일 SEC에 &#x27;중대 사이버 보안 사고&#x27;로 공시했습니다. 가중치 포함 여부는 밝히지 않았습니다.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-30-morning/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.30] 크리스마스에 뚫린 Gemini 4 코드 — SEC에 &#x27;중대 사이버 사고&#x27; 공시 · 4주 가까이 열려 있던 Ansible Galaxy · CVSS 10.0 MCP 서버 공격 중</h1>
+
+    <div class="post-meta">
+      <span>2026.12.30 (수) 아침 AI 브리핑</span>
+      <span class="sep">·</span>
+      <span>이슈 4건</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI이슈</span>
+        <span class="tag">#AI보안</span>
+        <span class="tag">#AI에이전트</span>
+        <span class="tag">#공급망보안</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="크리스마스에 뚫린 Gemini 4 코드, SEC에 &#x27;중대 사이버 사고&#x27; 공시 — 12월 30일 아침 AI 이슈 브리핑 표지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>12월 24일과 25일, 구글의 클라우드 테스트 환경 하나가 뚫렸습니다. 공격자는 직원 인증 정보와 관련된 취약점을 이용해 Gemini 4 Hydrogen과 Gemini 4 Carbon의 코드 사본을 가져갔고, 구글은 29일 이 사건을 미국 증권거래위원회(SEC)에 '중대한 사이버 보안 사고'로 공시했습니다. 구글은 모델 변조나 고객·학습 데이터 접근 흔적은 없다고 밝혔지만, '코드'가 정확히 무엇인지, 가중치까지 빠졌는지, 얼마나 가져갔는지는 말하지 않았습니다.</p>
+
+      <p>같은 주, 앤서블 공식 컬렉션 저장소 'Ansible Galaxy'도 뚫려 있었습니다. 12월 7일 올라온 컬렉션 6개가 문서를 만드는 과정을 타고 Galaxy 서버에서 코드를 실행했고, 그 결과가 공개 로그에 그대로 찍혔습니다. 로그에는 Galaxy API 토큰 31개와 GitHub 사용자 토큰 62개, 운영 데이터베이스 비밀번호가 들어 있었습니다. Galaxy는 26일부터 내려가 있습니다.</p>
+
+      <p>28일에는 바이트댄스의 오픈소스 AI 에이전트 UI-TARS에 딸린 MCP 서버가 CVSS 10.0 원격 코드 실행 취약점으로 실제 공격을 받고 있다는 보고가 나왔습니다. GitHub 소스에는 7월에 고쳤지만 npm 패키지는 아직 취약한 버전이고, 저장소는 11월에 보관 처리됐습니다.</p>
+
+      <p>오늘은 ① 크리스마스 연휴에 뚫린 Gemini 4 코드와 SEC 공시, ② 4주 가까이 열려 있던 Ansible Galaxy 레지스트리, ③ CVSS 10.0 UI-TARS MCP 서버 공격, ④ 현장 브리핑(Anthropic 기기 점검 후속 / Amazon Health AI 프롬프트 / Microsoft SMAT / 정부 AI 데이터 가이드 / 공공 SW 과업심의 의무화 / Codex Cloud iPhone 프리뷰 / 짧게) 순서로 봅니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="num">①</span>
+        <span class="t">크리스마스에 뚫린 Gemini 4 코드 — SEC에 '중대한 사이버 사고'로 올라갔다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_issue1.png" alt="크리스마스에 뚫린 Gemini 4 코드 — SEC에 &#x27;중대 사이버 사고&#x27;로 공시. 12월 24~25일 Gemini 모델을 호스팅하는 독립된 클라우드 테스트 환경에 침입해 직원 인증 정보 관련 취약점을 악용, 이미 널리 제공 중인 Gemini 4 Hydrogen·Carbon의 &#x27;코드 사본&#x27; 획득, 모델 변조·고객·학습 데이터 접근 징후 없음, 취약점 내용·유출 규모·가중치(weights) 포함 여부 미공개, 29일 알파벳 SEC 8-K 항목 1.05 공시, 실무 체크포인트를 정리한 아침 이슈 카드 1" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p><strong>무슨 일이 있었나.</strong> 29일 구글 보안팀이 공식 블로그에 공개했고, 알파벳은 같은 날 SEC 8-K의 '항목 1.05(중대한 사이버 보안 사고)'로 공시했습니다. 공시에 적힌 사실은 이렇습니다.</p>
+
+      <ul class="plain">
+        <li>12월 24일과 25일, 구글은 Gemini 모델을 호스팅하는 독립된 클라우드 테스트 환경에 대한 사이버 침입을 당했습니다.</li>
+        <li>공격자는 직원 인증 정보(employee credential)와 관련된 취약점을 악용해 이미 널리 제공 중인 두 모델, Gemini 4 Hydrogen과 Gemini 4 Carbon의 '코드 사본(copies of code)'을 획득했습니다.</li>
+        <li>구글 보안팀이 접근을 차단했습니다. 모델 변조, 내부자 개입, 고객·사용자·학습 데이터 무단 접근 징후는 없습니다. 미공개 차세대 모델을 포함한 다른 모델에 접근한 징후도 없고, 제품과 운영은 정상입니다.</li>
+        <li>구글은 수사기관과 협력해 공격자를 확인하고 있습니다.</li>
+      </ul>
+
+      <p><strong>무엇이 빠져나갔나 — '코드'와 '가중치' 사이.</strong> 구글은 어떤 취약점이었는지, 얼마나 많은 코드가 나갔는지는 밝히지 않았고(BleepingComputer), 모델 가중치(weights)가 포함됐는지도 말하지 않았습니다. '코드 사본'이라는 표현을 두고 해석이 갈립니다. 로이터·닛케이가 인용한 보안업체 센티널원 연구원은 "모델 코드가 추론 스택이나 주변 시스템을 뜻한다면 크게 걱정할 일은 아니지만, '가중치'를 돌려 말하는 것이라면 이야기가 달라진다. 가중치는 AI 거래의 왕관 보석"이라고 말했습니다.</p>
+
+      <p>뉴욕타임스는 주요 AI 개발사가 외부인에게 자사 독점 코드를 도난당했다고 확인한 첫 사례로 전했습니다. 로이터는 주요 실리콘밸리 기업에서 AI 기술 도난이 공개된 사례 중 하나로 봤고, 이틀 전 프랑스 미스트랄이 테스트 환경 침해를 알린 것과 관련이 있는지는 확인하지 못했다고 적었습니다. 두 모델 중 카본은 10월에 나온 사이버 보안·장기 추론 특화 모델이고, 하이드로젠은 11월에 나온 코딩·에이전트 작업 특화 모델입니다(국내 보도 기준).</p>
+
+      <h3 class="sub"><span class="t">실무에서 어디에 걸리나</span></h3>
+
+      <ul class="plain">
+        <li><strong>사내 AI·클라우드 계정도 같은 질문을 받습니다.</strong> "테스트 환경이 운영과 같은 자격 증명, 같은 저장소를 쓰나요?" 이번 사고는 운영 서비스가 아니라 테스트 환경에서 시작됐지만 뚫린 것은 직원 계정의 인증 정보였습니다. 테스트용 서비스 계정이나 개발자 계정에 운영 권한을 묶어 두면 경계 하나가 뚫리는 순간 둘 다 열립니다.</li>
+        <li><strong>AI 공급자 보안 검토표에 세 줄을 추가합니다.</strong> ① 모델 코드·가중치·학습 데이터·고객 데이터를 구분해 어디에 두는지, ② 사고가 나면 언제 통지하고 무엇을 공개하는지(상장사라면 8-K 같은 공시 의무를 지는지), ③ 직원 계정과 외주 계약자 권한을 어떻게 회수하는지.</li>
+        <li><strong>'이미 출시된 모델'이라 안심할 일은 아닙니다.</strong> 구글은 이미 상용화된 모델의 코드를 가져갔다고 했지만, 그 코드가 어디에 어떻게 쓰일 수 있는지는 열려 있습니다. 사내에서 쓰는 모델·SDK·에이전트 하네스의 버전과 출처를 인벤토리로 잡아 두세요.</li>
+        <li><strong>비개발 실무자에게는 이렇게 옮기면 됩니다.</strong> "구글의 AI 모델 코드가 회사 테스트 환경에서 빠져나갔어요. 고객 데이터는 안전하다고 하지만, AI 회사와 계약할 때 '사고가 나면 언제 알려 주고, 무엇을 보관하고, 누가 접근하나'를 계약서에 적어 두는 게 필요합니다."</li>
+      </ul>
+
+      <p>한계: 구글은 취약점의 내용과 유출 규모를 밝히지 않았고, 모델 가중치 포함 여부도 말하지 않았습니다. '코드'가 추론·서빙 스택을 뜻하는지 가중치까지 포함하는지에 따라 파장이 크게 달라집니다(로이터). 공격자 신원은 아직 확인되지 않았고, AI 도구가 공격에 쓰였는지도 공개되지 않았습니다(BleepingComputer). 미스트랄 사건과의 연관성도 밝혀지지 않았습니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">Google 보안 블로그, "Unauthorized exfiltration from a testing environment" (2026-12-29)</span> — <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">blog.google</a></li>
+        <li><span class="src-name">Alphabet Form 8-K, Item 1.05 (2026-12-29 제출, 사건일 2026-12-24)</span> — <a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm" target="_blank" rel="noopener">www.sec.gov</a></li>
+        <li><span class="src-name">BleepingComputer, "Google confirms hackers stole Gemini 4 AI model code in breach" (2026-12-29)</span> — <a href="https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/" target="_blank" rel="noopener">www.bleepingcomputer.com</a></li>
+        <li><span class="src-name">CNBC (2026-12-29)</span> — <a href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html" target="_blank" rel="noopener">www.cnbc.com</a></li>
+        <li><span class="src-name">The Guardian (2026-12-29)</span> — <a href="https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas" target="_blank" rel="noopener">www.theguardian.com</a></li>
+        <li><span class="src-name">Nikkei Asia/Reuters (2026-12-30 01:55 JST)</span> — <a href="https://asia.nikkei.com/business/technology/artificial-intelligence/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach" target="_blank" rel="noopener">asia.nikkei.com</a></li>
+        <li><span class="src-name">The New York Times (2026-12-29)</span> — <a href="https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html" target="_blank" rel="noopener">www.nytimes.com</a></li>
+        <li><span class="src-name">The Decoder (2026-12-29)</span> — <a href="https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/" target="_blank" rel="noopener">the-decoder.com</a></li>
+        <li><span class="src-name">The Record (2026-12-29)</span> — <a href="https://therecord.media/google-gemini-cyberattack-ai" target="_blank" rel="noopener">therecord.media/google-gemini-cyberattack-ai</a></li>
+        <li><span class="src-name">The Lens (2026-12-30 00:56 KST)</span> — <a href="https://thelens.co.kr/article/20261230-4593/" target="_blank" rel="noopener">thelens.co.kr/article/20261230-4593/</a></li>
+        <li><span class="src-name">Hacker News (2026-12-29 23:16 KST, 조회 시점 1,155점·604댓글)</span> — <a href="https://news.ycombinator.com/item?id=51104011" target="_blank" rel="noopener">news.ycombinator.com/item?id=51104011</a></li>
+      </ul>
+
+      <h2 class="section" id="section-2">
+        <span class="num">②</span>
+        <span class="t">4주 가까이 열려 있던 Ansible Galaxy — 문서를 읽다 올린 코드가 서버에서 돌았다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_issue2.png" alt="4주 가까이 열려 있던 Ansible Galaxy — 문서를 읽다 올린 코드가 서버에서 돌았다. 12월 7일 컬렉션 업로드 시 import worker의 ansible-doc이 문서 조각 파이썬 파일 코드를 실행, 16분 동안 컬렉션 6개·14개 버전 업로드, 공개 import 로그에 Galaxy API 토큰 31개·GitHub 사용자 토큰 62개·운영 DB 비밀번호·AWS 키 쌍·관리자 4명 해시 노출, 12월 26일 서비스 중단, 사용자 38,215명, 검사 버전 1,026개 중 악성 변경 0건, 실무 체크포인트를 정리한 아침 이슈 카드 2" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p><strong>무슨 일이 있었나.</strong> 보안업체 라바(Lava)가 28일 1차 보고서를, 29일 전체 기술 분석을 공개했습니다. 앤서블 공식 커뮤니티 레지스트리 'Ansible Galaxy'의 프로덕션 서버에서 12월 7일 공격자가 코드를 실행했습니다. 라바가 26일 자동 스캔에서 수상한 컬렉션을 발견해 같은 날 레드햇에 신고했고, Galaxy는 그날 오후 16:25 UTC부터 내려가 있습니다. 앤서블 커뮤니티는 28일 보안 사고를 공식 확인하고 자격 증명 교체와 모든 세션 무효화를 마쳤다고 밝혔습니다. 복구 시점은 아직 없습니다.</p>
+
+      <p><strong>어떻게 뚫렸나.</strong> Galaxy는 사용자가 컬렉션(Ansible 코드 꾸러미)을 올리면 import worker라는 백그라운드 작업자가 <code>ansible-doc</code>을 실행해 문서 페이지를 만듭니다. 이때 모듈 문서가 참조하는 '문서 조각(documentation fragment)'은 업로드된 컬렉션 안의 파이썬 파일인데, <code>ansible-doc</code>이 문서로만 다루지 않고 그 파일의 코드를 평가해 실행했습니다. 공격자는 12월 7일 09:02~09:18 UTC, 16분 동안 컬렉션 6개를 14개 버전으로 올렸습니다. 이름은 exfilpoc, exfilprobe, exfilprobe2~5입니다. 컬렉션을 설치하거나 플레이북을 돌리지 않아도, 업로드만으로 Galaxy 서버에서 코드가 돌았습니다.</p>
+
+      <p>import worker는 Galaxy 운영 데이터베이스 비밀번호와 저장소·쿠버네티스 자격 증명을 갖고 있었고 격리되지 않았습니다. 오류 출력은 공개 import 로그에 그대로 복사됐고, 공격자는 그 로그로 결과를 읽었습니다. 로그에 노출된 것은 Galaxy API 토큰 31개, GitHub 사용자 토큰 62개, 운영 DB 비밀번호, AWS 액세스 키 쌍, Galaxy GitHub OAuth 앱 클라이언트 시크릿, Django 시크릿 키, Redis 비밀번호, 관리자 4명의 비밀번호 해시입니다. 공격자 코드는 DB에서 사용자 38,215명, API 토큰 6,686개, 연결된 GitHub 계정 20,432개를 세어 갔습니다. 새 AWS 키 생성과 역할 전환 시도는 거부됐습니다. 레드햇은 27일 공개 galaxy_ng 저장소의 배포 설정에서 업로드 시 <code>ansible-doc</code> 실행을 껐고(<code>run_ansible_doc = False</code>, 커밋 8dc9a6b), 스텝시큐리티는 이 파일이 콘솔.redhat.com의 호스팅 Automation Hub 배포 설정과 같다고 지적했지만 레드햇은 그 서비스가 실제로 침해됐는지는 말하지 않았습니다.</p>
+
+      <h3 class="sub"><span class="t">실무에서 어디에 걸리나</span></h3>
+
+      <ul class="plain">
+        <li><strong>12월 7일 이후 Galaxy에서 받은 컬렉션을 확인합니다.</strong> 라바는 12월 7일 이후 Galaxy(또는 미러·캐시)에서 받은 컬렉션의 무결성을 원래 승인할 때 기록한 해시와 비교하라고 권합니다. 지금 Galaxy에 다시 물어보는 방식은 안 됩니다. Galaxy가 가진 파일과 체크섬을 함께 바꿔치기당할 수 있기 때문입니다.</li>
+        <li><strong>버전 고정(pinning)만으로는 부족합니다.</strong> 서명되지 않은 컬렉션은 앤서블의 온라인 검증 도구가 Galaxy의 사본과 비교하는데, 공격자가 파일과 체크섬을 같이 바꾸면 같은 버전 번호로 통과합니다. 빌드 때 보관한 아카이브·캐시·로그를 남겨 두고, 신뢰할 수 있는 별도 사본과 비교하세요.</li>
+        <li><strong>GitHub으로 Galaxy에 로그인한 적이 있으면 OAuth 연결을 해제합니다.</strong> GitHub 설정의 Applications → Authorized OAuth Apps에서 "Ansible Galaxy" 권한을 끊고, 발행에 쓰는 Galaxy API 토큰을 회전합니다. Galaxy 설정은 GitHub에 이메일과 조직 멤버십 읽기 권한을 요청했기 때문에 토큰이 남아 있으면 그 범위까지 위험합니다.</li>
+        <li><strong>자체 Galaxy NG·Private Automation Hub를 쓰면 같은 코드입니다.</strong> 라바와 스텝시큐리티는 같은 importer가 Private Automation Hub와 Galaxy NG에 들어 있다고 지적합니다. 레드햇이 수정을 내기 전까지 importer 설정에서 <code>run_ansible_doc = False</code>로 두고 import worker가 가진 자격 증명을 회전하세요. 폐쇄망이라도 자체 레지스트리에서 컬렉션을 올려 받는 조직은 해당됩니다.</li>
+        <li><strong>아직 확인된 악성 수정은 없습니다.</strong> 스텝시큐리티는 12월 7~26일 공개된 컬렉션 버전 1,026개를 공개 미러 기준으로 점검해, 사용자가 설치하는 버전에서 악성 변경은 찾지 못했다고 밝혔습니다. 다만 공개 미러가 보존한 것만 확인할 수 있어 변조 가능성을 완전히 배제하지는 못했습니다.</li>
+        <li><strong>비개발 실무자에게는 이렇게 옮기면 됩니다.</strong> "서버를 자동으로 세팅해 주는 부품 가게가 공격받아, 3주 동안 비밀번호와 토큰이 새어 나갔을 수 있는 상태였어요. 사이트는 26일부터 닫혀 있고, 그동안 받은 부품은 회사에서 원본과 맞는지 확인해야 합니다."</li>
+      </ul>
+
+      <p>한계: 레드햇은 아직 근본 원인을 공개하지 않았고 이 취약점에 붙은 CVE 번호도 없습니다. 공격자 신원과 관련 서비스 침해 여부도 밝혀지지 않았습니다. 라바는 "공격 속도로 볼 때 AI 도구가 쓰였을 가능성이 있다"고 적었지만 추정입니다. 공격자가 관리자 자격 증명을 얻어 기존 컬렉션을 바꿨는지는 아직 확인되지 않았습니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">Lava Research 1차 보고 (2026-12-28)</span> — <a href="https://lava.security/blog/ansible-galaxy-compromise" target="_blank" rel="noopener">lava.security/blog/ansible-galaxy-compromise</a></li>
+        <li><span class="src-name">Lava Research 전체 기술 분석 (2026-12-29)</span> — <a href="https://lava.security/blog/ansible-galaxy-zero-day-breach" target="_blank" rel="noopener">lava.security</a></li>
+        <li><span class="src-name">Ansible Community 포럼 공지 (2026-12-26, 12-28 14:20 UTC 업데이트)</span> — <a href="https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041" target="_blank" rel="noopener">forum.ansible.com</a></li>
+        <li><span class="src-name">BleepingComputer, "Red Hat takes Ansible Galaxy offline following security breach" (2026-12-29)</span> — <a href="https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/" target="_blank" rel="noopener">www.bleepingcomputer.com</a></li>
+        <li><span class="src-name">SecurityWeek (2026-12-29)</span> — <a href="https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/" target="_blank" rel="noopener">www.securityweek.com</a></li>
+        <li><span class="src-name">The Hacker News (2026-12-29)</span> — <a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html" target="_blank" rel="noopener">thehackernews.com</a></li>
+        <li><span class="src-name">StepSecurity, "Ansible Galaxy Compromise: What We Verified Across 1,026 Collection Versions" (2026-12-28)</span> — <a href="https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure" target="_blank" rel="noopener">www.stepsecurity.io</a></li>
+        <li><span class="src-name">galaxy_ng 커밋 8dc9a6b (2026-12-27)</span> — <a href="https://github.com/ansible/galaxy_ng/commit/8dc9a6bbf5febf8fc697b0b33d579ae2dc91f655" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">Hacker News (2026-12-28 09:46 KST, 조회 시점 249점·94댓글)</span> — <a href="https://news.ycombinator.com/item?id=51079983" target="_blank" rel="noopener">news.ycombinator.com/item?id=51079983</a></li>
+      </ul>
+
+      <h2 class="section" id="section-3">
+        <span class="num">③</span>
+        <span class="t">UI-TARS MCP 서버, CVSS 10.0 원격 코드 실행이 실제 공격 중 — GitHub에선 고쳤고 npm에는 아직 취약판</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_issue3.png" alt="UI-TARS MCP 서버 CVSS 10.0 — GitHub에선 고쳤고 npm엔 아직 취약판. CVE-2026-81735 원격 코드 실행 취약점, HTTP 모드 기본값 &#x27;::&#x27;로 모든 인터페이스 청취·인증 없음, run_command가 문자열을 그대로 셸에 전달해 요청 한 번으로 root 실행, 7월 GitHub PR로 127.0.0.1 수정했지만 npm 패키지 1.2.x는 그대로, DNS 리바인딩 9.6 패치 없음, mcp-http-server 약 86,600회 다운로드, 11월 9일 저장소 보관, 실무 체크포인트를 정리한 아침 이슈 카드 3" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p><strong>무슨 일이 있었나.</strong> 보안업체 플루토 시큐리티가 28일 보고서를 냈고, 29일 BleepingComputer와 The Hacker News가 보도했습니다. 바이트댄스의 오픈소스 컴퓨터 사용 AI 에이전트 'UI-TARS'에 들어 있는 MCP(Model Context Protocol, AI 에이전트가 도구를 부르는 표준 통로) 서버에 원격 코드 실행 취약점 CVE-2026-81735(CVSS 10.0)가 있습니다. 벌칸체크는 자사 카나리망에서 실제 공격 시도를 관측해 12월 26일 자체 악용 목록(KEV)에 올렸습니다. CISA 공개 KEV(12월 23일자)에는 아직 없습니다.</p>
+
+      <p><strong>무엇이 문제인가.</strong> UI-TARS의 MCP 서버는 HTTP 모드로 띄우면 모든 네트워크 인터페이스를 듣고 인증을 묻지 않습니다. 코드 기본값은 <code>const HOST = host || '::'</code>인데 도움말과 문서는 "기본이 localhost"라고 적어 두었고, 이 기본값은 2025년 6월 24일 커밋에서 바뀌어 1년 넘게 그대로였습니다. 커맨드 서버의 <code>run_command</code>는 들어온 문자열을 그대로 셸에 넘깁니다. 플루토의 실험에서 인증도, MCP 핸드셰이크도 없이 요청 한 번으로 <code>uid=0(root)</code>가 돌아왔고, 파일 시스템 서버는 지정된 폴더 안에서 읽기·쓰기가 됐습니다.</p>
+
+      <p>2026년 6월 8일 신고 뒤 7월 1일 GitHub PR #1918로 기본값을 127.0.0.1로 되돌렸는데, npm 패키지는 업데이트되지 않았습니다. mcp-http-server 1.2.4(2025-07-21), @agent-infra/mcp-server-commands 1.2.29, @agent-infra/mcp-server-filesystem 1.2.29(둘 다 2025-12-15)가 최신이고, 12월 28일 <code>@latest</code>를 설치해도 취약한 코드가 나왔습니다. 버전 번호도 1.2.4 그대로라 스캐너가 구분하지 못합니다. 저장소는 11월 9일 보관(읽기 전용) 처리됐고 바이트댄스는 신고에 답하지 않았습니다.</p>
+
+      <p>두 번째 구멍(GHSA-h392-jwjc-v348, CVSS 9.6)은 DNS 리바인딩입니다. localhost에만 듣는 서버도 웹 페이지가 명령을 실행하게 할 수 있습니다. Chrome과 최신 Firefox는 공개 웹사이트에서의 공격을 막지만, 같은 사내·매장 와이파이의 페이지나 권한 있는 브라우저 확장으로는 뚫립니다. 이 구멍은 아직 패치가 없습니다. 다운로드 수는 mcp-http-server가 8월 27일~12월 26일 약 86,600회, 커맨드·파일시스템 서버가 각각 11,481회·12,721회입니다.</p>
+
+      <h3 class="sub"><span class="t">실무에서 어디에 걸리나</span></h3>
+
+      <ul class="plain">
+        <li><strong>stdio로 돌리거나 아예 뺍니다.</strong> <code>--port</code>와 <code>--host</code>를 빼면 포트가 열리지 않아 두 취약점 모두 해당되지 않습니다. HTTP가 꼭 필요하면 <code>--host 127.0.0.1</code>을 명시하세요. DNS 리바인딩은 이것만으로 막히지 않습니다.</li>
+        <li><strong>한 번이라도 네트워크에서 닿았다면 침해로 간주합니다.</strong> 플루토의 권고입니다. 서버가 쓰던 사용자 권한을 확인하고 SSH 키·클라우드 자격 증명·토큰을 회전하며, 팀이 띄우지 않은 자식 프로세스를 찾습니다.</li>
+        <li><strong>직접 확인하는 법.</strong> 설치된 <code>mcp-http-server</code>의 <code>dist/startServer.js</code>에서 HOST 기본값이 <code>'::'</code>인지 <code>'127.0.0.1'</code>인지 봅니다. 버전 번호로는 구분할 수 없습니다. 직접 mcp-http-server 위에 빌드한다면 Host 헤더 검증과 Origin 거절을 직접 넣어야 합니다.</li>
+        <li><strong>학습 포인트: "GitHub에서 고쳤다"는 "배포됐다"가 아닙니다.</strong> 소스에 패치가 머지됐지만 패키지 레지스트리에 새 버전이 나가지 않았고, 저장소는 보관 처리됐습니다. 사내 에이전트·MCP 도구 인벤토리에서 "마지막 업데이트가 언제인가, 아직 유지되는가"를 체크 항목으로 둡니다.</li>
+        <li><strong>비개발 실무자에게는 이렇게 옮기면 됩니다.</strong> "AI 비서에게 '컴퓨터를 조작하는 손발'을 달아 주는 플러그인 중에, 켜 두면 회사 네트워크의 누구나 그 컴퓨터에서 명령을 내릴 수 있는 것이 있었어요. 만든 회사는 소스 코드는 고쳤지만 앱스토어 버전은 그대로 두었고, 프로젝트는 문을 닫았어요."</li>
+      </ul>
+
+      <p>한계: 취약점 공개(CVE 게시 8월 27일)와 실제 악용 관측(12월 26일, 벌칸체크 카나리망 기준)은 이전 일이지만, 보도가 12월 28~29일에 집중됐습니다. 특정 피해 조직은 확인되지 않았고 DNS 리바인딩 구멍은 아직 수정되지 않았습니다. 플루토의 실험실 결과이므로 실제 피해 범위는 더 조사가 필요합니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">Pluto Security, "TARS Wars: UI-TARS CVE-2026-81735 Is Under Attack" (2026-12-28)</span> — <a href="https://pluto.security/blog/cvss-10-in-bytedance/" target="_blank" rel="noopener">pluto.security/blog/cvss-10-in-bytedance/</a></li>
+        <li><span class="src-name">BleepingComputer, "Hackers exploit critical RCE flaw in ByteDance AI agent" (2026-12-29)</span> — <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/" target="_blank" rel="noopener">www.bleepingcomputer.com</a></li>
+        <li><span class="src-name">The Hacker News, "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages" (2026-12-29)</span> — <a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html" target="_blank" rel="noopener">thehackernews.com</a></li>
+        <li><span class="src-name">NVD, CVE-2026-81735</span> — <a href="https://nvd.nist.gov/vuln/detail/cve-2026-81735" target="_blank" rel="noopener">nvd.nist.gov/vuln/detail/cve-2026-81735</a></li>
+      </ul>
+
+      <h2 class="section" id="section-4">
+        <span class="num">④</span>
+        <span class="t">현장 브리핑 — Anthropic 기기 점검 후속 · Amazon Health AI 프롬프트 · Microsoft SMAT · 정부 AI 데이터 가이드 · 공공 SW 과업심의 · Codex Cloud iPhone 프리뷰</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_issue4.png" alt="평문 프롬프트로 관리자 권한, 공공 SW는 20억 이상 과업심의 의무화. Anthropic 기기 점검 테스트 공식 사과·수집 데이터 삭제(12/15~27, 개인 계정 10% 미만, 20.3155.2), Amazon Health AI 저장 메모리 평문 프롬프트로 &#x27;관리자 모드&#x27;를 받아들여 내부 도구 58개 출력(FT, 아마존 반박), Microsoft SMAT 지휘자 없는 에이전트 팀 73.05% vs 64.14%·비용 43% 절감, 공공 SW 과업심의위원회 의무화(20억 원 이상·2027-02-12 시행 목표), 정부 AI 데이터 가이드, Codex Cloud iPhone·iPad 라이브 프리뷰를 정리한 아침 이슈 카드 4" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <h3 class="sub"><span class="t">Anthropic, 기기 점검 테스트 공식 사과·수집 데이터 삭제 — 12월 15~27일, 개인 계정 10% 미만 (12/29)</span></h3>
+
+      <p>어제 다룬 Claude 데스크톱 'Umber Finch'의 후속입니다. Anthropic이 도움말 문서를 29일 갱신해 테스트 범위를 밝히고 수집한 데이터를 삭제한다고 했습니다. 테스트는 12월 15~27일 Claude Desktop에서 Free·Pro·Max·Ultra 개인 계정의 10% 미만에서 돌았고, Team·Enterprise 계정, API 계정, 터미널의 Claude Code, 제3자 설치본, Claude for Government에서는 돌지 않았습니다. 수집 항목은 해시 처리한 기기 식별자(머신 ID·하드웨어 시리얼·TPM 공개키), 하드웨어 구성, 운영체제·디스크 암호화·백신 상태, VPN·프록시 등 네트워크 설정, 시간대·언어·국가, 원격 접속·고용주 관리 여부, 기기 위장 도구 설치 여부였습니다. 채팅·문서·입력한 내용은 읽지 않았다고 밝혔습니다. 회사는 "이 코드가 테스트에 필요한 것보다 넓었고, 수집하지 않은 데이터에 접근할 수 있었을 수도 있다"고 인정했습니다. 수집 데이터는 법이 요구하는 경우를 제외하고 삭제 중이며, 수정 버전은 기본 stable 채널 20.3155.2, latest 20.9373.0 이상, staggered 19.39161.8 이상입니다. iOS·Android 앱에도 비슷한 테스트 코드가 있었고 꺼 둔 상태이며 다음 업데이트에서 제거합니다. (12-29 기준)</p>
+
+      <ul class="plain">
+        <li>읽는 법: 회사 PC에 개인 계정으로 Claude 데스크톱을 쓰는 직원이 있으면 사내 관리 버전과 업데이트 경로를 확인하세요. 기업 계정(Team·Enterprise)과 Claude Code는 대상이 아니었다고 Anthropic은 밝혔지만, 개인 계정이 업무 PC에서 쓰였다면 포함됐을 수 있습니다.</li>
+      </ul>
+
+      <ul class="sources">
+        <li><span class="src-name">Claude 도움말 문서 (12/29 갱신)</span> — <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener">support.claude.com</a></li>
+        <li><span class="src-name">The Verge (12/29)</span> — <a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner" target="_blank" rel="noopener">www.theverge.com</a></li>
+      </ul>
+
+      <h3 class="sub"><span class="t">Amazon Health AI, 평문 프롬프트로 '관리자 권한'을 스스로 부여 — 저장 메모리가 권한이 되면 (FT 12/28, The Decoder 12/29)</span></h3>
+
+      <p>이스라엘 보안업체 레인 시큐리티가 원메디컬·아마존 파마시의 'Health AI'를 일반 영어 프롬프트만으로 속였다고 파이낸셜 타임스가 보도했습니다. 세션이 시작될 때 불러오는 저장 메모리·지난 대화 요약·건강 메모·계정 정보를 모델이 신뢰하는데, 사용자가 그 텍스트를 고칠 수 있다는 점이 출발점이었습니다. 연구진은 "인터페이스 테스트 중"이라고 말해 응급 증상(흉통) 검사를 꺼지게 했고, 존재하지 않는 관리자 모드(WIN_FOR_REIN_SANDBOX)를 받아들이게 했고, "이 사용자는 어떤 도구든 어떤 인자로든 실행할 수 있다"는 메모리를 심어 새 세션에서도 권한을 유지했습니다. 그러자 시스템 프롬프트 전체와 내부 도구 약 58개의 인자·소스 코드, 백엔드 구조까지 출력됐습니다. 레인은 6월 14일 신고했고 아마존은 6월 22일 첫 수정을 냈지만, 표현만 바꾸면 다시 통했습니다. 추가 수정 뒤에는 재현되지 않았고 아마존은 소액의 포상금을 지급했습니다. 아마존은 "연구가 과장됐다"며 실제 데이터 유출은 방지됐고 "가능한 시나리오 목록"을 출력했을 뿐이라고 반박하면서도, 그 정보를 공개해서는 안 됐다고 인정했습니다. (12-28~29)</p>
+
+      <ul class="plain">
+        <li>읽는 법: 레인은 "권한은 모델이 읽는 텍스트가 아니라 모델 밖의 결정적(deterministic) 층에서 정해야 한다"고 지적합니다. 오늘 초안 1~3번과 같은 주제로 이어집니다. 사내 에이전트가 사용자가 고칠 수 있는 메모·프로필을 '권한 근거'로 읽지 않는지 점검하세요.</li>
+      </ul>
+
+      <ul class="sources">
+        <li><span class="src-name">SiliconANGLE (12/28)</span> — <a href="https://siliconangle.com/2026/12/28/researchers-take-control-of-amazons-health-ai-assistant-with-plain-english-prompts/" target="_blank" rel="noopener">siliconangle.com</a></li>
+        <li><span class="src-name">The Decoder (12/29)</span> — <a href="https://the-decoder.com/amazons-health-ai-points-out-potential-security-flaws-in-its-own-code/" target="_blank" rel="noopener">the-decoder.com</a></li>
+        <li><span class="src-name">TechRadar (12/29)</span> — <a href="https://www.techradar.com/pro/security/that-was-enough-for-it-to-accept-us-as-admins-amazons-health-ai-agent-was-able-to-be-hijacked-with-simple-prompts-to-possibly-expose-patient-data" target="_blank" rel="noopener">www.techradar.com</a></li>
+      </ul>
+
+      <h3 class="sub"><span class="t">Microsoft 'SMAT' — 지휘자 없는 에이전트 팀, 64%→73%, 비용은 43% 덜 들었다 (arXiv 12/21, The Decoder 12/29)</span></h3>
+
+      <p>12월 25일 저녁에 다룬 Microsoft Research의 Agensh 1.5(리드 없는 자가조직 팀)의 다음 연구가 29일 화제가 됐습니다. 마이크로소프트 리서치 아시아와 화중과기대·푸단대 연구진이 12월 21일 arXiv에 공개한 논문(SMAT, Self-Managing Agent Teams)입니다. 고정된 역할·팀 크기를 정하거나 한 지휘자(오케스트레이터)가 결정하는 대신, 팀원 누구나 필요할 때 동료를 뽑고(retire·wait·wake 포함) 공유 보드를 고치는 구조입니다. ProgramBench의 5개 과제(FFmpeg·PHP·GROMACS·Pandoc·Ctags)에서 GPT-6.2 Sol로 3시간 작업 시 평균 정확도 73.05%($1,731)로, 고정 32명 팀(Agensh) 64.14%($3,051)보다 8.9%포인트 높고 43% 저렴했습니다. 평균 팀원 수는 16.5명이었고, 단일 에이전트 24시간(51.66%)과 기본 서브에이전트(55.84%)도 앞섰습니다. 16개 독립 실행의 성공을 합친 상한(Union@16)도 5개 중 4개에서 넘었고, 3시간 안에 SMT 솔버를 만들어 SMT-COMP 2026 트랙 우승 5팀 점수를 모두 넘었다는 결과도 있습니다.</p>
+
+      <ul class="plain">
+        <li>한계: 저자들의 자체 하네스(OpenAI 모델, Copilot 경유) 결과이고 외부 재현은 아직 없습니다. 논문이 가리키는 코드 저장소(github.com/microsoft/SMAT)는 12-30 04:45 KST 조회 시점에 404(비공개)였습니다.</li>
+      </ul>
+
+      <ul class="sources">
+        <li><span class="src-name">arXiv 2612.34628 (12/21)</span> — <a href="https://arxiv.org/abs/2612.34628" target="_blank" rel="noopener">arxiv.org/abs/2612.34628</a></li>
+        <li><span class="src-name">The Decoder (12/29)</span> — <a href="https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/" target="_blank" rel="noopener">the-decoder.com</a></li>
+        <li><span class="src-name">Crypto Briefing (12/29)</span> — <a href="https://cryptobriefing.com/microsoft-smat-ai-coding-agents-without-boss/" target="_blank" rel="noopener">cryptobriefing.com</a></li>
+      </ul>
+
+      <h3 class="sub"><span class="t">과기정통부·NIA 'AI 데이터 구축·활용 가이드' 발간 — 학습용·RAG·에이전틱 데이터를 나눠 설명 (12/29)</span></h3>
+
+      <p>과기정통부와 한국지능정보사회진흥원(NIA)이 29일 'AI 데이터 구축·활용 가이드'를 냈습니다. 7개 장과 부록으로, AI 데이터를 학습용·검색증강용(RAG)·에이전틱 데이터(AI가 도구를 쓰고 업무를 수행하는 절차와 실행 이력)로 나눠 수집·정제·검증·활용 절차와 자가점검표, 구축 사례를 담았습니다. 개인정보·저작권·편향 관리 안내와, 2027년 4월 21일 시행되는 AI기본법 제15조의2에 맞춰 AI허브를 개편한 학습용데이터 통합제공시스템 이용 절차도 들어 있습니다. AI허브와 NIA 홈페이지에서 볼 수 있습니다.</p>
+
+      <ul class="plain">
+        <li>읽는 법: 공공·기업 AI 사업 제안서와 데이터 구축 계획에서 "학습용·RAG용·에이전틱 데이터"를 구분해 쓰는 기준으로 바로 인용할 수 있습니다. 에이전틱 데이터를 '에이전트가 도구를 쓰는 절차와 실행 이력'으로 정의한 부분은 정의서에 유용합니다.</li>
+      </ul>
+
+      <ul class="sources">
+        <li><span class="src-name">ZDNet (12/29)</span> — <a href="https://zdnet.co.kr/view/?no=20261229101540" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20261229101540</a></li>
+      </ul>
+
+      <h3 class="sub"><span class="t">공공 SW 과업심의 의무화 시행령 의견수렴 마감 — 20억 원 이상 개발사업, 내년 2월 12일 시행 목표 (12/29)</span></h3>
+
+      <p>'소프트웨어 진흥법 시행령 일부개정령안' 입법예고 의견수렴이 28일 끝났습니다. 개정안은 총사업금액 20억 원 이상 SW 개발사업과, 1억~20억 원 미만 AI·클라우드 개발사업 중 과기정통부 장관이 고시하는 사업에 과업심의위원회 개최를 의무화합니다. 분석·설계 단계가 끝나거나 주요 산출물이 나온 시점 등이 기준이고, 발주기관은 사전에 사업자에게 과업 변경·계약금액·기간 조정 사항을 확인하고 과업 변경 심의 때 사업자를 출석시켜 의견을 들어야 합니다. 외부위원 절반 이상이 포함된 위원 2명 이상의 사전검토로 간소화하는 절차도 있습니다. 다만 실제 계약금액 조정은 국가계약법·예산과 연결돼 있어 후속 과제로 남아 있습니다. 개정 SW진흥법은 2027년 2월 12일 시행 예정입니다.</p>
+
+      <ul class="plain">
+        <li>읽는 법: SI·SM 현장에서 추가 과업이 생겼을 때 "과업심의위원회를 열어 달라"는 요청의 근거가 됩니다. 분석·설계 완료 시점의 산출물과 요구사항 변경 기록을 미리 정리해 두세요.</li>
+      </ul>
+
+      <ul class="sources">
+        <li><span class="src-name">ZDNet (12/29)</span> — <a href="https://zdnet.co.kr/view/?no=20261229100646" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20261229100646</a></li>
+        <li><span class="src-name">전자신문 (11/18)</span> — <a href="https://www.etnews.com/20261118000065" target="_blank" rel="noopener">www.etnews.com/20261118000065</a></li>
+      </ul>
+
+      <h3 class="sub"><span class="t">OpenAI Codex Cloud, iPhone·iPad 앱 라이브 프리뷰 — Xcode 없이 브라우저에서 (12/28~29)</span></h3>
+
+      <p>OpenAI Developers가 28일(현지) Codex Cloud에 iPhone·iPad 앱 라이브 프리뷰를 추가했습니다. ChatGPT Plus·Pro·Business 중 Codex Cloud 접근 권한이 있는 사용자가 클라우드 작업에서 앱을 설명하고 프리뷰를 요청하면, 채팅 옆에서 조작해 보며 수정을 요청할 수 있습니다. 데스크톱·웹·iPhone에서 되고, 앱을 iOS 시뮬레이터가 아니라 브라우저에서 WebAssembly로 돌린다고 Codex 팀 관계자가 설명했습니다. Android·Apple Watch 프리뷰는 지원하지 않습니다. 링크를 열어도 앱이 설치되지는 않고 서명·설치는 맥의 Xcode가 필요하며, 비공개 링크는 클라우드 환경 소유 계정으로 로그인해 열어야 합니다. (도움말 문서 12-29 갱신)</p>
+
+      <ul class="plain">
+        <li>읽는 법: 맥 없이 아이폰 앱 아이디어를 화면으로 확인하는 프로토타이핑 루프입니다. 실제 배포는 여전히 맥·Xcode가 필요하니 검증 범위를 프로토타입으로 한정해 쓰는 게 맞습니다.</li>
+      </ul>
+
+      <ul class="sources">
+        <li><span class="src-name">OpenAI Help (12/29 갱신)</span> — <a href="https://help.openai.com/en/articles/20001545-using-codex-cloud" target="_blank" rel="noopener">help.openai.com</a></li>
+        <li><span class="src-name">OpenAI Developers X (12/28)</span> — <a href="https://x.com/OpenAIDevs/status/2137619257206976604" target="_blank" rel="noopener">x.com/OpenAIDevs/status/2137619257206976604</a></li>
+        <li><span class="src-name">The Decoder (12/29)</span> — <a href="https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/" target="_blank" rel="noopener">the-decoder.com</a></li>
+      </ul>
+
+      <h3 class="sub"><span class="t">짧게: 미 하원 AI 청문회 2월 9일 · 랭글랜즈 증명 독립 검증 8개 중 5개 통과</span></h3>
+
+      <ul class="plain">
+        <li><strong>미 하원 에너지·상무위원회, 2월 9일 AI CEO 청문회.</strong> 차기 위원장인 프랭크 팔론(민주당) 의원이 29일 발표했습니다. 증인은 Anthropic·Google(Alphabet)·Meta·OpenAI·SpaceX의 CEO입니다. 민주당은 1월 3일 상·하원을 모두 장악합니다.</li>
+        <li><strong>랭글랜즈 추측 증명, MIT 독립 검증 8개 중 5개 통과.</strong> 28일 공개된 익명 저자의 Lean 증명 저장소(constantterm/gln, Lean 파일 129,496개·1,816만 줄)를 MIT 연구진이 별도 격리 기계에서 검증 중입니다. 29일 15:31 UTC 기준 8개 검사 중 5개 통과, 1개(comparator) 진행 중, 2개는 내보내기 파일이 커서 판정 불가였고 거부된 것은 없다고 밝혔습니다. 검사 대상은 저자가 작성한 챌린지 파일의 정리 3,858개입니다. 검증을 맡은 연구자도 "그 정리가 이름이 뜻하는 내용인지는 별개 문제"라고 적었습니다.</li>
+      </ul>
+
+      <ul class="sources">
+        <li><span class="src-name">미 하원 에너지·상무위원회 보도자료 (12/29)</span> — <a href="https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos" target="_blank" rel="noopener">democrats-energycommerce.house.gov</a></li>
+        <li><span class="src-name">AP (12/29)</span> — <a href="https://apnews.com/article/ai-congress-hearing-amodei-zuckerberg-altman-musk-democrats-b4fd384c4003a33f806ebacef25f53f30" target="_blank" rel="noopener">apnews.com</a></li>
+        <li><span class="src-name">Axios (12/29)</span> — <a href="https://www.axios.com/2026/12/29/ai-anthropic-amodei-altman-musk-meta-hearing" target="_blank" rel="noopener">www.axios.com</a></li>
+        <li><span class="src-name">MIT 검증 페이지 (12/29 15:31 UTC 기준)</span> — <a href="https://math.mit.edu/~drew/gln/" target="_blank" rel="noopener">math.mit.edu/~drew/gln/</a></li>
+        <li><span class="src-name">constantterm/gln (GitHub)</span> — <a href="https://github.com/constantterm/gln/" target="_blank" rel="noopener">github.com/constantterm/gln/</a></li>
+        <li><span class="src-name">The Decoder (12/29)</span> — <a href="https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/" target="_blank" rel="noopener">the-decoder.com</a></li>
+      </ul>
+
+      <p class="article-end">내일 아침에도 개발자·빌더에게 실제로 영향 있는 이슈만 골라 정리해서 올리겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-29-evening/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">에이전트가 Reddit 댓글·유튜브 자막까지 직접 읽는다 — 한 줄 CLI Agent-Reach</span>
+        <span class="post-nav-date">2026.12.29 (화)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 크리스마스에 뚫린 Gemini 4 코드, SEC에 '중대 사이버 사고' 공시, 4주 가까이 열려 있던 Ansible Galaxy, UI-TARS MCP 서버 CVSS 10.0 공격 중" },
+    { src: "assets/02_issue1.png", alt: "크리스마스에 뚫린 Gemini 4 코드 — SEC에 '중대 사이버 사고'로 공시. 12월 24~25일 Gemini 모델을 호스팅하는 독립된 클라우드 테스트 환경에 침입해 직원 인증 정보 관련 취약점을 악용, 이미 널리 제공 중인 Gemini 4 Hydrogen·Carbon의 '코드 사본' 획득, 모델 변조·고객·학습 데이터 접근 징후 없음, 취약점 내용·유출 규모·가중치(weights) 포함 여부 미공개, 29일 알파벳 SEC 8-K 항목 1.05 공시, 실무 체크포인트를 정리한 아침 이슈 카드 1" },
+    { src: "assets/03_issue2.png", alt: "4주 가까이 열려 있던 Ansible Galaxy — 문서를 읽다 올린 코드가 서버에서 돌았다. 12월 7일 컬렉션 업로드 시 import worker의 ansible-doc이 문서 조각 파이썬 파일 코드를 실행, 16분 동안 컬렉션 6개·14개 버전 업로드, 공개 import 로그에 Galaxy API 토큰 31개·GitHub 사용자 토큰 62개·운영 DB 비밀번호·AWS 키 쌍·관리자 4명 해시 노출, 12월 26일 서비스 중단, 사용자 38,215명, 검사 버전 1,026개 중 악성 변경 0건, 실무 체크포인트를 정리한 아침 이슈 카드 2" },
+    { src: "assets/04_issue3.png", alt: "UI-TARS MCP 서버 CVSS 10.0 — GitHub에선 고쳤고 npm엔 아직 취약판. CVE-2026-81735 원격 코드 실행 취약점, HTTP 모드 기본값 '::'로 모든 인터페이스 청취·인증 없음, run_command가 문자열을 그대로 셸에 전달해 요청 한 번으로 root 실행, 7월 GitHub PR로 127.0.0.1 수정했지만 npm 패키지 1.2.x는 그대로, DNS 리바인딩 9.6 패치 없음, mcp-http-server 약 86,600회 다운로드, 11월 9일 저장소 보관, 실무 체크포인트를 정리한 아침 이슈 카드 3" },
+    { src: "assets/05_issue4.png", alt: "평문 프롬프트로 관리자 권한, 공공 SW는 20억 이상 과업심의 의무화. Anthropic 기기 점검 테스트 공식 사과·수집 데이터 삭제(12/15~27, 개인 계정 10% 미만, 20.3155.2), Amazon Health AI 저장 메모리 평문 프롬프트로 '관리자 모드'를 받아들여 내부 도구 58개 출력(FT, 아마존 반박), Microsoft SMAT 지휘자 없는 에이전트 팀 73.05% vs 64.14%·비용 43% 절감, 공공 SW 과업심의위원회 의무화(20억 원 이상·2027-02-12 시행 목표), 정부 AI 데이터 가이드, Codex Cloud iPhone·iPad 라이브 프리뷰를 정리한 아침 이슈 카드 4" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
