@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.29] 저녁 오픈소스·툴 — 에이전트가 Reddit 댓글·유튜브 자막까지 직접 읽는다 | 정리함</title>
+<meta name="description" content="에이전트에게 인터넷 눈을 달아 주는 무료 오픈소스 CLI Agent-Reach(Panniantong/Agent-Reach, MIT, v1.6.3, 129,495 stars). 14개 채널(기본 5·선택 6·실험 3), 로컬 vs 클라우드, 한계와 도입 전 세 가지.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-29-evening/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.29] 저녁 오픈소스·툴 — 에이전트가 Reddit 댓글·유튜브 자막까지 직접 읽는다">
+<meta property="og:description" content="에이전트가 Reddit 댓글·유튜브 자막까지 직접 읽는다 — 한 줄 CLI Agent-Reach">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-29-evening/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-29-evening/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-29T20:00:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.29] 저녁 오픈소스·툴 — 에이전트가 Reddit 댓글·유튜브 자막까지 직접 읽는다">
+<meta name="twitter:description" content="에이전트가 Reddit 댓글·유튜브 자막까지 직접 읽는다 — 한 줄 CLI Agent-Reach">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-29-evening/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.29] 저녁 오픈소스·툴 — 에이전트가 Reddit 댓글·유튜브 자막까지 직접 읽는다 — 한 줄 CLI Agent-Reach</h1>
+
+    <div class="post-meta">
+      <span>2026.12.29 (화) 저녁 오픈소스·툴</span>
+      <span class="sep">·</span>
+      <span>에이전트 인터넷 리더 Agent-Reach</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 8분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#오픈소스</span>
+        <span class="tag">#AI에이전트</span>
+        <span class="tag">#CLI</span>
+        <span class="tag">#리서치</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="에이전트가 Reddit 댓글·자막까지 직접 읽는다 — Agent Reach. MIT, 129,495 stars, v1.6.3, 14개 채널" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <blockquote class="quote">
+        <p>2026.12.29 (화) · 저녁 오픈소스·툴 · Panniantong/Agent-Reach (에이전트 인터넷 리더 · MIT)</p>
+      </blockquote>
+
+      <p>검색 결과만으로는 정작 궁금한 내용을 못 볼 때가 있습니다. "Reddit에서 Notion이랑 Obsidian 써 본 사람 후기 찾아줘"라고 시켰더니 AI가 검색 스니펫 몇 줄만 요약해 주고 마는 식이죠. 그런데 궁금한 건 늘 댓글 쪽에 있습니다. <strong>Agent-Reach</strong>는 이 간극을 메우려고 나온 무료 오픈소스 CLI입니다. Claude Code·Codex·Cursor·OpenClaw 같은 에이전트가 한 줄 명령으로 GitHub·YouTube·웹·Reddit·LinkedIn·X·샤오홍슈·Bilibili 같은 채널을 직접 읽고 검색하게 해 줍니다. 저장소는 <code>Panniantong/Agent-Reach</code>, 라이선스는 <strong>MIT</strong>예요.</p>
+
+      <p>12월 29일 저녁 기준 GitHub 스타 <strong>129,495</strong>·포크 11,646·열린 이슈 307입니다. 공개일은 2026년 2월 24일이고, 최신 릴리스는 12월 22일 17:48(한국시간)에 나온 <strong>v1.6.3</strong>이에요(릴리스 총 11건). 마지막 커밋은 12월 28일 18:25(한국시간)의 README 번역 보강이었고, Python 3.10 이상에서 돕니다. 기여자는 5명 이상으로 Panniantong 469커밋에 LohseZSai 18, remote-controlled-man 9, nyxst4ck 9, PettingFishV 6 순입니다.</p>
+
+      <blockquote class="quote">
+        <p><strong>💡 쉽게 말하면?</strong> AI 에이전트에게 인터넷 '눈'을 달아 주는 겁니다. 평소 쓰는 Chrome은 건드리지 않고, 채널마다 전용 브라우저에서 내가 직접 로그인해 둔 세션을 읽기 전용으로 빌려 쓰는 구조예요. 글쓰기·좋아요·메시지는 하지 않습니다. 터미널에 명령어를 치는 게 아니라 "Agent Reach로 이 링크 읽어 줘"처럼 평소 말로 부탁하면 에이전트가 CLI를 불러 줍니다.</p>
+      </blockquote>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 무엇을 풀어 주나 — 한 줄 CLI로 14개 채널을 읽는다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_channels.png" alt="채널마다 다른 도구 대신, 한 줄 CLI로 14개 채널 — 기본 5(설치 직후: GitHub·YouTube·웹·V2EX·Bilibili), 선택 6(요청하면: Reddit·LinkedIn·샤오홍슈·쉐추·BOSS·샤오위저우), 실험 3(예고 없이 멈출 수 있는 X·Facebook·Instagram). v1.6.3도 40개 동작 중 25개만 실측, 15개는 면제" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Agent-Reach가 하는 일은 크게 셋입니다. <strong>검색하기, 링크 읽기, 리소스별로 다른 도구를 하나로 묶기</strong>예요. 저장소 설명이 "Give your AI agent eyes to see the entire internet"인 만큼, 채널마다 제각각인 검색·파싱 도구를 하나의 CLI(<code>agent-reach &lt;channel&gt; &lt;action&gt;</code>)로 감쌌습니다.</p>
+
+      <p>채널은 세 등급으로 나뉩니다. <strong>기본</strong> 채널은 설치 직후 바로 쓸 수 있고, <strong>선택</strong> 채널은 "Reddit을 추가해 줘"처럼 요청하면 에이전트가 필요한 도구를 설치해 켭니다. <strong>실험</strong> 채널은 해당 플랫폼의 자동 접속 제한이 엄격해 예고 없이 멈출 수 있다고 README가 먼저 알립니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>구분</th><th>채널</th><th>주요 기능</th><th>준비 사항</th></tr></thead>
+          <tbody>
+            <tr><td>기본</td><td>GitHub · YouTube · 웹 · V2EX · Bilibili</td><td>저장소·이슈·PR 읽기, 영상 검색·자막, 웹 검색·읽기, 중국 기술 포럼</td><td>없음 (Bilibili 자막은 QR 로그인 필요할 수 있음)</td></tr>
+            <tr><td>선택</td><td>Reddit · LinkedIn · 샤오홍슈 · 쉐추 · BOSS · 샤오위저우</td><td>게시글·상위 댓글 읽기, 채용 공고, 실시간 시세, 팟캐스트 텍스트 변환</td><td>Reddit·LinkedIn은 일부 로그인 없이 가능, 나머지 로그인 또는 Groq 키</td></tr>
+            <tr><td>실험</td><td>X(Twitter) · Facebook · Instagram</td><td>게시물 검색, 프로필·최근 글 조회</td><td>로그인 · 예고 없이 멈출 수 있음</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>워크플로가 단순해진 지점은 이겁니다. 에이전트는 <code>agent-reach read https://www.v2ex.com/t/123</code>처럼 링크를 넘기면 채널을 알아서 골라 읽고, YouTube는 자막을, Reddit은 본문과 상위 댓글을, GitHub은 파일·디렉터리·릴리스 링크까지 읽습니다. v1.6.3에서는 Jina Reader가 429(요청 제한)를 내면 Exa로 자동 우회하고, 404/410 페이지는 성공이 아니라 <code>NOT_FOUND</code>로 돌려주고, Reddit 네트워크 차단 페이지를 본문으로 착각하지 않게 고쳤습니다.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> Agent-Reach가 바꾸는 건 모델이 아니라 <strong>에이전트가 볼 수 있는 인터넷의 범위</strong>입니다. "무엇을 검색했나"보다 "댓글까지 실제로 읽었나"에서 답의 질이 갈립니다.
+      </div>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 내 일이 어떻게 편해지나 — "Reddit 댓글까지 읽어서 비교해 줘"</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_benefit.png" alt="말 한 줄로, 댓글까지 읽는 리서치 — Reddit 댓글까지 직접 읽기(Notion vs Obsidian 후기), YouTube 자막·팟캐스트 전사(음성은 Groq·OpenAI 키), 에이전트가 install.md로 설치. 시장 조사·경쟁사 분석·해외 반응 확인 같은 비개발 리서치에도" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>가장 바로 체감되는 장면은 조사·리서치입니다. README가 드는 예시 그대로, "Notion이랑 Obsidian을 둘 다 써 본 사람들의 후기를 Reddit에서 찾고 추천 많이 받은 댓글도 읽어서 정리해 줘"가 평소 말 한 줄로 됩니다. YouTube 영상 자막 요약, 중국 제품 평을 샤오홍슈·Bilibili에서 찾기, GitHub 이슈·PR의 논의 내용 읽기까지 같은 방식이에요. 개발자를 위한 도구이지만, 시장 조사·경쟁사 분석·해외 반응 확인 같은 <strong>비개발 리서치</strong>에도 바로 쓰입니다.</p>
+
+      <p>두 번째는 설치가 에이전트가 해 줍니다. 터미널에서 설치 명령을 외울 필요 없이 "아래 안내에 따라 Agent Reach를 설치해 줘: https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md"를 에이전트에게 보내면 됩니다. 설치 중에 확인할 건 세 가지뿐이에요. 명령 실행 권한, uv(명령줄 프로그램 설치 도구) 설치, 채널 선택입니다. 이미 설치돼 있으면 같은 문장으로 업데이트하면 됩니다.</p>
+
+      <p>세 번째는 클라우드 선택지입니다. 내 컴퓨터에서 명령을 실행하기 어렵거나, ChatGPT·Claude 웹·모바일처럼 원격 MCP를 지원하는 에이전트에서 쓰고 싶다면 <strong>Agent Reach Cloud</strong>로 연결합니다. 계정을 연결하는 단계만 무료로 확인하고, 유료 조회는 사용자가 허용해야 진행합니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>오픈소스 버전(이 저장소)</th><th>Agent Reach Cloud</th></tr></thead>
+          <tbody>
+            <tr><td>실행 환경</td><td>내 컴퓨터</td><td>Agent Reach 팀 서버</td></tr>
+            <tr><td>지원 범위</td><td>14개 채널</td><td>TikTok·더우인·위챗 공식 계정 등 60개 이상</td></tr>
+            <tr><td>계정·개인정보</td><td>읽기 전용 · 로그인 세션은 내 컴퓨터(<code>~/.agent-reach/</code>)에만</td><td>각 플랫폼의 개인 계정에 접근하지 않음</td></tr>
+            <tr><td>요금</td><td>MIT 무료 (외부 API 키 쓰는 기능은 별도)</td><td>구독료 없이 사용한 만큼. 성공한 호출만 과금, 실패·결과 없음은 무료</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 내 PC에서 명령을 실행할 수 있고 필요한 사이트에 직접 로그인할 수 있으면 오픈소스 버전이 먼저입니다. 설치 없이 ChatGPT·Claude 앱에서 바로 쓰고 싶거나, 샤오홍슈 말고도 TikTok·위챗처럼 더 넓은 소스가 필요하면 클라우드를 보세요.</p>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 한계와 안 쓸 이유 — 실험 채널·계정 제한·이름 사칭 함정</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_limits.png" alt="쓰기 전에 먼저 볼 것 — 실험 채널·계정 제한·이름 사칭. 40개 중 25개만 실측(15개 면제: X 4·Instagram 3·샤오홍슈 3·쉐추 2·Reddit 2·Facebook 1), 부계정 권장(세션은 ~/.agent-reach/), PyPI 동명 패키지 주의(공식은 GitHub 릴리스·agent-reach.ai)" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>README와 릴리스 노트가 스스로 밝히는 한계부터 봅니다.</p>
+
+      <p><strong>첫째, 실험 채널은 언제 멈춰도 이상하지 않습니다.</strong> X·Facebook·Instagram은 "실험"으로 분류돼 자동 접속 제한이 엄격하고 예고 없이 작동을 멈출 수 있습니다. v1.6.3 릴리스 노트도 출시 전 40개 동작 중 25개만 실제 테스트했고, 나머지 15개는 테스트 기기의 로그인 만료나 사이트 차단 때문에 유지보수자 승인으로 테스트를 면제해 배포했다고 적어 두었습니다. X 4개, Instagram 3개, 샤오홍슈 3개, 쉐추 커뮤니티 2개, Reddit 검색·서브레딧 2개, Facebook 검색 1개가 그 면제 항목입니다. "된다"를 전제로 일정을 잡으면 안 된다는 뜻이에요.</p>
+
+      <p><strong>둘째, 계정 제한 위험이 있습니다.</strong> README는 "일부 플랫폼은 자동 접속에 사용한 계정을 제한할 수 있으니 부계정을 쓰라"고 권합니다. 로그인 세션은 전용 브라우저에서 동작하고 평소 쓰는 Chrome·비밀번호 관리자를 건드리지 않지만, 그 세션은 내 컴퓨터의 <code>~/.agent-reach/</code>에 남습니다. 회사 계정이나 개인 주 계정을 그대로 연결하기보다는, 읽기 전용 부계정을 따로 두는 편이 안전합니다. 참고로 평소 Chrome에 OpenCLI 확장이 연결돼 있고 해당 사이트에 로그인돼 있으면 그 쿠키만 한 번 복사해 쓸 수 있다고 합니다.</p>
+
+      <p><strong>셋째, 비용이 붙는 기능이 있습니다.</strong> 오픈소스 버전은 MIT로 무료지만, YouTube·샤오위저우 음성을 글로 옮기는 기능은 Groq 또는 OpenAI API 키가 필요합니다(해당 서비스에서 별도 과금). API 키는 채팅창에 붙여 넣지 말고, 터미널에서 <code>agent-reach configure groq-key</code>를 실행해 직접 입력하라고 안내합니다.</p>
+
+      <p><strong>넷째, 이름 사칭 함정이 있습니다.</strong> PyPI에 등록된 <code>agent-reach</code>는 이름만 같은 별개의 프로젝트입니다. <code>pip</code>로 설치하지 말고 공식 GitHub 릴리스(<code>uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip</code>)나 안내된 install.md를 따르세요. 공식 사이트는 <code>https://agent-reach.ai</code> 도메인만 쓰며, 이름을 내세운 암호화폐 사기(토큰·수수료 지급·지갑 연결)도 있었다고 README가 경고합니다.</p>
+
+      <p><strong>다섯째, 읽기 전용입니다.</strong> 글·댓글 작성, 좋아요, 메시지 전송은 하지 않습니다. 대신 중국어권 채널(V2EX·Bilibili·샤오홍슈·쉐추·BOSS·샤오위저우)이 14개 중 절반을 차지해, 한국 사이트 중심 업무에는 체감 이득이 작을 수 있습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>항목</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>라이선스</td><td>MIT</td></tr>
+            <tr><td>저장소 규모</td><td>스타 129,495 · 포크 11,646 · 열린 이슈 307 · 기여자 5명 이상 (2026-12-29)</td></tr>
+            <tr><td>최신 릴리스</td><td>v1.6.3 (2026-12-22) · 릴리스 11건</td></tr>
+            <tr><td>채널 안정성</td><td>기본 5 · 선택 6 · 실험 3(X·Facebook·Instagram은 예고 없이 멈출 수 있음)</td></tr>
+            <tr><td>테스트 상태</td><td>v1.6.3 출시 전 40개 동작 중 25개 실측, 15개는 유지보수자 승인으로 면제</td></tr>
+            <tr><td>계정·세션</td><td>로그인 세션은 내 PC <code>~/.agent-reach/</code>에만 · 부계정 권장</td></tr>
+            <tr><td>비용</td><td>오픈소스 무료 · 음성 전사는 Groq/OpenAI 키 별도 · 클라우드는 사용량 과금</td></tr>
+            <tr><td>설치 주의</td><td>PyPI의 <code>agent-reach</code>는 다른 프로젝트 · 공식은 GitHub 릴리스와 agent-reach.ai만</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 언제 안 써도 될까요, 오늘 하나만 바꾼다면</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_before.png" alt="안 써도 될 때와, 도입 전 세 가지 — 검색만으로 충분·회사 계정 연결 불가·한국 사이트 위주 업무라면 먼저 걸러내고, 공식 경로로만 설치하고, 부계정으로 기본 채널부터 하나씩 추가한다" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <h3 class="sub"><span class="t">언제 굳이 안 써도 될까요</span></h3>
+
+      <ul class="plain">
+        <li><strong>검색만으로 충분하다</strong>: 공식 문서·블로그·뉴스만 본다면 에이전트 기본 웹 검색으로 충분합니다. 댓글·자막·커뮤니티 반응까지 파야 할 때가 맞습니다.</li>
+        <li><strong>회사 계정을 연결할 수 없다</strong>: 세션을 부계정으로 격리할 수 없거나, 자동 접속이 금지된 업무 계정만 있다면 쓰지 마세요.</li>
+        <li><strong>X·Instagram이 핵심이다</strong>: 실험 채널이고 테스트 면제 항목에도 들어 있습니다. 안 된다는 전제로 계획을 세우세요.</li>
+        <li><strong>한국어 사이트 위주다</strong>: 채널 목록에 한국 사이트는 없습니다. 국내 커뮤니티·뉴스 리서치가 중심이면 체감 이득이 작습니다.</li>
+        <li><strong>로그인이 필요 없는 데이터만 본다</strong>: GitHub·웹·YouTube 자막은 기본 채널로 바로 됩니다. 그 외 채널을 굳이 붙일 이유가 없다면 기본 채널만으로 충분합니다.</li>
+      </ul>
+
+      <h3 class="sub"><span class="t">오늘 하나만 바꾼다면 — 도입 전에 해 둘 세 가지</span></h3>
+
+      <ol class="steps">
+        <li><strong>공식 경로로만 설치.</strong> PyPI의 동명 패키지를 피하고, README가 안내하는 install.md나 GitHub 릴리스 zip을 쓰세요. 공식 도메인 <code>agent-reach.ai</code> 외에는 비슷한 주소가 있어도 들어가지 않습니다.</li>
+        <li><strong>부계정부터.</strong> 로그인이 필요한 채널(Reddit·샤오홍슈·쉐추·LinkedIn 등)은 먼저 부계정으로 연결하고, 전용 로그인 창에서 직접 로그인하세요. 에이전트가 비밀번호를 묻지 않습니다.</li>
+        <li><strong>기본 채널부터.</strong> GitHub·웹·YouTube·V2EX·Bilibili 기본 채널만 켜고, 실제로 필요한 선택 채널을 하나씩 추가하세요. 채널을 빼면 그 사이트 로그인 세션과 전용 도구도 함께 지워진다고 합니다.</li>
+      </ol>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> Agent-Reach는 "어떤 모델을 쓰나"가 아니라 <strong>"에이전트가 어디까지 읽었나"</strong>의 차이를 만들어 줍니다. 대신 그 편함은 부계정·전용 브라우저·읽기 전용이라는 전제 위에서만 안전합니다.
+      </div>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">GitHub — Panniantong/Agent-Reach (README, MIT, Python 3.10+)</span> — <a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">github.com/Panniantong/Agent-Reach</a></li>
+        <li><span class="src-name">GitHub — 한국어 README (채널 표, 보안·개인정보, 설치, 사칭 주의)</span> — <a href="https://github.com/Panniantong/Agent-Reach/blob/main/docs/README_ko.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub — 영어 README</span> — <a href="https://github.com/Panniantong/Agent-Reach/blob/main/docs/README_en.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub — Release v1.6.3 (2026-12-22, 테스트 25/40·15개 면제 포함)</span> — <a href="https://github.com/Panniantong/Agent-Reach/releases/tag/v1.6.3" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub — releases 목록 (11건)</span> — <a href="https://github.com/Panniantong/Agent-Reach/releases" target="_blank" rel="noopener">github.com/Panniantong/Agent-Reach/releases</a></li>
+        <li><span class="src-name">GitHub — install.md</span> — <a href="https://github.com/Panniantong/Agent-Reach/blob/main/docs/install.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub — troubleshooting.md</span> — <a href="https://github.com/Panniantong/Agent-Reach/blob/main/docs/troubleshooting.md" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">Agent Reach 공식 사이트·클라우드</span> — <a href="https://agent-reach.ai" target="_blank" rel="noopener">agent-reach.ai</a></li>
+        <li><span class="src-name">GitHub — 저장소 API 메타 (스타 129,495·포크 11,646·열린 이슈 307·생성 2026-02-24·최신 푸시 2026-12-28 09:25 UTC)</span> — <a href="https://api.github.com/repos/Panniantong/Agent-Reach" target="_blank" rel="noopener">api.github.com/repos/Panniantong/Agent-Reach</a></li>
+      </ul>
+
+      <p class="article-end">내일 저녁에도 직접 확인한 오픈소스·툴로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-29-afternoon/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">폐쇄망에서의 AI 활용 — 막힌 환경에서 개발자는 어떻게 써야 할까</span>
+        <span class="post-nav-date">2026.12.29 (화)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 에이전트가 Reddit 댓글·자막까지 직접 읽는다, Agent Reach" },
+    { src: "assets/02_channels.png", alt: "채널마다 다른 도구 대신, 한 줄 CLI로 14개 채널 — 기본 5(설치 직후: GitHub·YouTube·웹·V2EX·Bilibili), 선택 6(요청하면: Reddit·LinkedIn·샤오홍슈·쉐추·BOSS·샤오위저우), 실험 3(예고 없이 멈출 수 있는 X·Facebook·Instagram). v1.6.3도 40개 동작 중 25개만 실측, 15개는 면제" },
+    { src: "assets/03_benefit.png", alt: "말 한 줄로, 댓글까지 읽는 리서치 — Reddit 댓글까지 직접 읽기(Notion vs Obsidian 후기), YouTube 자막·팟캐스트 전사(음성은 Groq·OpenAI 키), 에이전트가 install.md로 설치. 시장 조사·경쟁사 분석·해외 반응 확인 같은 비개발 리서치에도" },
+    { src: "assets/04_limits.png", alt: "쓰기 전에 먼저 볼 것 — 실험 채널·계정 제한·이름 사칭. 40개 중 25개만 실측(15개 면제: X 4·Instagram 3·샤오홍슈 3·쉐추 2·Reddit 2·Facebook 1), 부계정 권장(세션은 ~/.agent-reach/), PyPI 동명 패키지 주의(공식은 GitHub 릴리스·agent-reach.ai)" },
+    { src: "assets/05_before.png", alt: "안 써도 될 때와, 도입 전 세 가지 — 검색만으로 충분·회사 계정 연결 불가·한국 사이트 위주 업무라면 먼저 걸러내고, 공식 경로로만 설치하고, 부계정으로 기본 채널부터 하나씩 추가한다" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

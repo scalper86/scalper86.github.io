@@ -1,7 +1,32 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 67,
+  "count": 68,
   "posts": [
+    {
+      "slug": "2026-12-29-evening",
+      "date": "2026-12-29",
+      "time": "20:00",
+      "category": "oss",
+      "title": "[2026.12.29] 저녁 오픈소스·툴 — 에이전트가 Reddit 댓글·유튜브 자막까지 직접 읽는다 — 한 줄 CLI Agent-Reach",
+      "tags": [
+        "#오픈소스",
+        "#AI에이전트",
+        "#CLI",
+        "#리서치"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-29-evening/",
+      "source_urls": [
+        "https://github.com/Panniantong/Agent-Reach",
+        "https://github.com/Panniantong/Agent-Reach/blob/main/docs/README_ko.md",
+        "https://github.com/Panniantong/Agent-Reach/blob/main/docs/README_en.md",
+        "https://github.com/Panniantong/Agent-Reach/releases/tag/v1.6.3",
+        "https://github.com/Panniantong/Agent-Reach/releases",
+        "https://github.com/Panniantong/Agent-Reach/blob/main/docs/install.md",
+        "https://github.com/Panniantong/Agent-Reach/blob/main/docs/troubleshooting.md",
+        "https://agent-reach.ai",
+        "https://api.github.com/repos/Panniantong/Agent-Reach"
+      ]
+    },
     {
       "slug": "2026-12-29-afternoon",
       "date": "2026-12-29",

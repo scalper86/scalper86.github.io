@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 29 Dec 2026 16:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+    <item>
+      <title>에이전트가 Reddit 댓글·유튜브 자막까지 직접 읽는다 — 한 줄 CLI Agent-Reach</title>
+      <link>https://scalper86.github.io/posts/2026-12-29-evening/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-29-evening/</guid>
+      <pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+      <category>오픈소스·툴</category>
+      <description>에이전트에게 인터넷 눈을 달아 주는 무료 오픈소스 CLI Agent-Reach(Panniantong/Agent-Reach, MIT, v1.6.3, 129,495 stars). 14개 채널(기본 5·선택 6·실험 3), 로컬 vs 클라우드, 한계와 도입 전 세 가지.</description>
+    </item>
     <item>
       <title>폐쇄망에서의 AI 활용 — 막힌 환경에서 개발자는 어떻게 써야 할까</title>
       <link>https://scalper86.github.io/posts/2026-12-29-afternoon/</link>
