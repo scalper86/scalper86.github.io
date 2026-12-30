@@ -1,7 +1,32 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 71,
+  "count": 72,
   "posts": [
+    {
+      "slug": "2026-12-30-afternoon",
+      "date": "2026-12-30",
+      "time": "16:30",
+      "category": "insight",
+      "title": "[2026.12.30] 오후 AI 가이드·포스팅 — 로컬 LLM, 직접 재 보니 — 개인은 클라우드, 로컬이 제값 하는 3곳",
+      "tags": [
+        "#AI가이드",
+        "#로컬LLM",
+        "#로컬AI",
+        "#Magnitude"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-30-afternoon/",
+      "source_urls": [
+        "https://magnitude.dev/",
+        "https://docs.magnitude.dev/models",
+        "https://docs.magnitude.dev/hardware",
+        "https://docs.magnitude.dev/faq",
+        "https://github.com/magnitudedev/magnitude",
+        "https://huggingface.co/LiquidAI/LFM3-1.7B",
+        "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
+        "https://huggingface.co/Qwen/Qwen3.5-4B",
+        "https://huggingface.co/unsloth/Qwen3.5-4B-MTP-GGUF"
+      ]
+    },
     {
       "slug": "2026-12-30-lunch",
       "date": "2026-12-30",

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.30] 오후 AI 가이드·포스팅 — 로컬 LLM, 직접 재 보니 | 정리함</title>
+<meta name="description" content="로컬 LLM 실측 현실 — 11세대 i7·32GB 노트북에서 Magnitude 추천 10개(실사용권 LFM3 1.7B·Qwen3.5 4B), NPU TOPS 대신 용량·대역폭·실측 tok/s, 맥 vs NVIDIA, 로컬이 제값 하는 3곳, 5개 범주 선택 기준.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-30-afternoon/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.30] 오후 AI 가이드·포스팅 — 로컬 LLM, 직접 재 보니">
+<meta property="og:description" content="로컬 LLM, 직접 재 보니 — 개인은 클라우드, 로컬이 제값 하는 3곳">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-30-afternoon/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-30-afternoon/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-30T16:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.30] 오후 AI 가이드·포스팅 — 로컬 LLM, 직접 재 보니">
+<meta name="twitter:description" content="로컬 LLM, 직접 재 보니 — 개인은 클라우드, 로컬이 제값 하는 3곳">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-30-afternoon/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.30] 오후 AI 가이드·포스팅 — 로컬 LLM, 직접 재 보니 — 개인은 클라우드, 로컬이 제값 하는 3곳</h1>
+
+    <div class="post-meta">
+      <span>2026.12.30 (수) 오후 AI 가이드·포스팅</span>
+      <span class="sep">·</span>
+      <span>로컬 LLM 실측 현실과 제값 하는 3곳</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 7분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI가이드</span>
+        <span class="tag">#로컬LLM</span>
+        <span class="tag">#로컬AI</span>
+        <span class="tag">#Magnitude</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="로컬 LLM, 직접 재 보니 — 32GB 노트북 ~1 tok/s vs 클라우드 50~100 tok/s, 개인은 클라우드·로컬이 제값 하는 3곳" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>32GB 램에 11세대 i7, 외장 그래픽카드가 없는 노트북으로 로컬 LLM 추천 목록을 뽑아 봤습니다. 1번 자리에는 350억 파라미터(35B) 모델이, 7번 자리에는 950억 파라미터(95B)짜리도 올라왔습니다. 숫자만 보면 "이 정도면 쓸 만한데" 싶으실 겁니다. 그런데 모델 옆에 붙은 속도가 <strong><code>~1 tok/s</code></strong>입니다. 1초에 토큰 하나, 짧은 답장 한 번에 1분이 넘게 걸리는 속도예요.</p>
+
+      <p>이 목록은 오픈소스 로컬 AI 실행기 <strong>Magnitude</strong>(<code>magnitudedev/magnitude</code>, Apache 2.0)가 뽑아 줬습니다. 앱을 깔거나 터미널에 <code>magnitude models recommend</code> 한 줄을 치면 내 PC 사양을 재고, 맞는 모델과 양자화 조합을 속도 추정치까지 붙여 보여 줍니다(12월 30일 기준 GitHub 별 <strong>26,112개</strong>, 최신 릴리스 12월 29일). GPU가 없어도 CPU만으로 돌아가고, 큰 모델은 GPU 메모리·램·SSD에 전문가(expert) 조각을 나눠 담아 읽어 옵니다.</p>
+
+      <p>한 가지 먼저 짚어 둘 게 있습니다. 표에 찍힌 속도는 벤치마크 실측값이 아니라 <strong>긴 에이전트 대화 기준 추정치</strong>입니다(Magnitude 문서 기준). 짧은 질문은 조금 더 빠를 수 있어요. 그래도 자릿수가 바뀔 정도로 달라지진 않습니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 직접 돌려 본 현실 — 32GB 램이면 95B도 목록에 오른다, 그런데 속도가 문제다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_reality.png" alt="본문 카드 — ① 직접 돌려 본 현실 — 32GB 램이면 95B도 목록에 오른다, 그런데 속도가 문제다" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>추천 모델 (1~10위)</th><th>크기</th><th>추정 속도</th><th>Intelligence</th><th>컨텍스트</th></tr></thead>
+          <tbody>
+            <tr><td>Liquid LFM3 1.7B · QAD-Q4_0</td><td>1.05GB</td><td>~8 tok/s</td><td>18%</td><td>256K</td></tr>
+            <tr><td>Qwen3.5 4B · UD-Q4_K_XL</td><td>4.35GB</td><td>~3 tok/s</td><td>20%</td><td>256K</td></tr>
+            <tr><td>Nemotron 3.5 Bolt E4B · Q4_K_M</td><td>7.91GB</td><td>~3 tok/s</td><td>15%</td><td>64K</td></tr>
+            <tr><td>Qwen3.6 35B-A3B · UD-Q4_K_XL</td><td>24.2GB</td><td>~3 tok/s</td><td>29%</td><td>256K</td></tr>
+            <tr><td>Qwen4 35B-A3B · EQ2</td><td>23.8GB</td><td>~1 tok/s</td><td>43%</td><td>1M</td></tr>
+            <tr><td>Gemma 4 12B · UD-Q4_K_XL</td><td>7.15GB</td><td>~1 tok/s</td><td>21%</td><td>256K</td></tr>
+            <tr><td>Qwen3.8 27B · IQ2_S</td><td>12.2GB</td><td>~0 tok/s</td><td>44%</td><td>256K</td></tr>
+            <tr><td>Mistral 5 Nano 95B · IQ2_XXS</td><td>33.1GB</td><td>~1 tok/s</td><td>62%</td><td>1M 중 256K</td></tr>
+            <tr><td>Muse Glimmer 1.5 30B · EQ2</td><td>10.6GB</td><td>~0 tok/s</td><td>60%</td><td>1M</td></tr>
+            <tr><td>Inkling 2 Mini · Q2_K_XL</td><td>11.4GB</td><td>~1 tok/s</td><td>44%</td><td>1M 중 512K</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Intelligence는 Magnitude가 함께 표시하는 자체 지표입니다. 표를 훑어보면 이상한 점이 하나 보입니다. 램이 32GB라 <strong>2비트로 줄인 95B 모델(33.1GB)까지 "램에 들어감(Fits in RAM)"으로 목록에 오릅니다.</strong> 지능 점수도 62%로 가장 높고요. 그런데 속도가 <code>~1 tok/s</code>예요. 외장 GPU 없이 CPU로만 돌리면 연산이 병목이라, 모델 크기가 램에 들어가느냐보다 <strong>얼마나 빨리 뱉느냐</strong>가 먼저 걸립니다.</p>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 기다려서라도 품질을 보려면 <code>Qwen3.6 35B-A3B</code>(24.2GB·~3 tok/s)가 이 노트북에서 뽑을 수 있는 최대치이고, 속도 감각부터 보려면 <code>LFM3 1.7B</code>(8비트 1.85GB·~7 tok/s), 한국어 요약은 <code>Qwen3.5 4B</code>(8비트 7.43GB·~3 tok/s)가 현실적인 픽입니다. 다만 24GB짜리 모델은 다른 프로그램과 같이 띄우기엔 램이 빡빡합니다.</p>
+
+      <p>속도가 어느 정도여야 쓸 만한지 감을 잡으려면 한국어 기준 체감선을 알아 두면 편합니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>체감 속도 (한국어)</th><th>느낌</th></tr></thead>
+          <tbody>
+            <tr><td>1~5 tok/s</td><td>답답해서 딴짓하게 되는 구간</td></tr>
+            <tr><td>10~15 tok/s</td><td>읽기 최소 마지노선 — 사람 읽는 속도와 비슷</td></tr>
+            <tr><td>20~30 tok/s</td><td>일상적으로 쓸 만한 시작선</td></tr>
+            <tr><td>50~80+ tok/s</td><td>클라우드급 쾌적함</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>평소 쓰는 클라우드 상위 모델은 보통 <strong>50~100 tok/s</strong>, 경량·고속 모델은 <strong>100~250+ tok/s</strong>입니다. 이 노트북의 3~8 tok/s는 클라우드(50~100)보다 <strong>6~30배 느린</strong> 셈이에요. 한국어는 같은 뜻을 표현해도 토큰을 영어보다 조금 더 써서, 같은 tok/s라도 체감이 한 10~20% 더 느립니다.</p>
+
+      <p>그래서 이 노트북에서 "기다릴 만하다"고 할 수 있는 건 사실상 둘입니다. <code>LFM3 1.7B</code>는 4비트 1.05GB에 컨텍스트 256K, 한국어를 포함한 16개 언어를 지원해요. 다만 제작사(Liquid AI) 공식 모델 카드가 <strong>에이전틱 코딩이나 복잡한 다단계 추론에는 권하지 않는다</strong>고 못 박았습니다. <code>Qwen3.5 4B</code>는 4B 크기로 201개 언어를 지원하고 256K 컨텍스트를 씁니다. 둘 다 "똑똑한 비서"라기보다 <strong>틀이 정해진 일을 싸게 반복하는 도구</strong>로 봐야 합니다.</p>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 광고 말고 봐야 할 숫자 두 개 — <code>NPU TOPS</code>보다 용량·대역폭·실측 <code>tok/s</code></span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_numbers.png" alt="본문 카드 — ② 광고 말고 봐야 할 숫자 두 개 — NPU TOPS보다 용량·대역폭·실측 tok/s" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>AI 작업용 데스크톱·노트북·미니PC 제품 페이지를 보면 <code>NPU 45 TOPS</code>처럼 화려한 숫자가 맨 앞에 나옵니다. 그런데 정작 궁금한 <strong><code>tok/s</code>는 스펙표에 거의 안 적혀 있습니다.</strong> NPU TOPS는 실제 로컬 LLM 체감 속도와 거의 무관하고요. 스펙표 대신 봐야 할 건 세 가지입니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>볼 숫자</th><th>무엇을 알려 주나</th><th>어디서 보나</th></tr></thead>
+          <tbody>
+            <tr><td>VRAM·통합 메모리 용량(GB)</td><td>얼마나 큰 모델이 들어가나</td><td>제품 스펙표</td></tr>
+            <tr><td>메모리 대역폭(GB/s)</td><td>실제 <code>tok/s</code>를 가른다</td><td>제품 스펙표</td></tr>
+            <tr><td>실제 유저 벤치(<code>tok/s</code>)</td><td>체감 속도의 정답</td><td><code>"RTX 5070 Qwen3.5 tok/s"</code>처럼 검색, Magnitude 모델 목록</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>대역폭이 속도를 가르는 이유는 단순합니다. 토큰을 하나 뱉을 때마다 모델 데이터를 메모리에서 훑어야 해서, 읽는 속도가 곧 말하는 속도가 됩니다. 그리고 <strong>대역폭은 모델이 실제로 올라가 있는 곳</strong>의 것을 봐야 합니다.</p>
+
+      <ul class="plain">
+        <li><strong>외장 GPU 메모리에 모델이 다 들어가면</strong> → VRAM 대역폭(수백~1,000+ GB/s)</li>
+        <li><strong>CPU로 돌리거나 램으로 넘치면</strong> → 시스템 램 대역폭(일반 노트북은 40~90 GB/s)</li>
+        <li><strong>맥 M시리즈처럼 통합 메모리면</strong> → VRAM과 램이 한 덩어리라 통합 메모리 대역폭 하나만 보면 됩니다(Pro·Max·Ultra로 갈수록 200~800+ GB/s)</li>
+      </ul>
+
+      <p>"영상 편집·이미지 작업은 맥"이라는 통념은 맞습니다. 다만 <strong>편집</strong>과 <strong>AI 생성</strong>은 다른 일이라, 기준을 나눠서 봐야 합니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>하는 일</th><th>잘 맞는 하드웨어</th><th>왜</th></tr></thead>
+          <tbody>
+            <tr><td>포토샵·영상 편집</td><td>맥</td><td>색 정확도, 영상 인코딩·디코딩 전용 엔진</td></tr>
+            <tr><td>텍스트 LLM (큰 모델)</td><td>맥 통합 메모리(64~128GB+) 또는 NVIDIA VRAM</td><td>정확히는 대역폭 싸움</td></tr>
+            <tr><td>AI 그림·영상 생성</td><td>NVIDIA(<code>CUDA</code> + VRAM)</td><td>연산력과 확장 생태계</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Magnitude 홈페이지에 공개한 벤치를 보면 감이 잡힙니다(2비트, 프롬프트 4k, 추측 디코딩 켠 조건). 맥 미니 M5 Pro 48GB는 <strong>56 tok/s</strong>, RTX 3090 24GB에 램 64GB를 붙인 구성은 <strong>79 tok/s</strong>(둘 다 Qwen 3.8 Flash Next)이고, RTX 5090 32GB와 램 64GB는 <strong>31 tok/s</strong>, DGX Spark 128GB는 <strong>46 tok/s</strong>(둘 다 DeepSeek V4.1 Flash)입니다. 같은 예산이면 맥은 큰 텍스트 모델의 가성비가 좋고, 그림·영상 생성은 NVIDIA가 빠릅니다.</p>
+
+      <p>그림 쪽 용어가 낯설면 이렇게만 기억하면 됩니다. <code>SDXL</code> 계열은 가볍고 자료가 많은 국민 그림 모델, <code>Flux</code> 계열은 최신·고화질이지만 무거운 모델입니다. <code>ComfyUI</code>는 그 모델들을 불러와 노드를 연결해 돌리는 작업 프로그램이고요. <code>LoRA</code>는 특정 그림체나 캐릭터만 살짝 얹는 확장팩, <code>ControlNet</code>은 "이 포즈·윤곽선 그대로 그려 줘"라고 밑그림을 잡아 주는 가이드입니다.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 장비를 고를 때 스펙표의 TOPS 숫자보다 "이 용량에 이 모델이 들어가고, 실제로 몇 tok/s가 나온다는 유저 기록이 있는가"를 먼저 확인하세요. 맥과 NVIDIA 중 무엇을 살지는 "큰 글을 돌릴 건지, 그림·영상을 새로 뽑을 건지"로 갈립니다.
+      </div>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 개인에게 로컬 LLM이 퇴색된 이유 — 자율 에이전트와 <code>Opus/Sonnet</code>급 클라우드 앞에서</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_why.png" alt="본문 카드 — ③ 개인에게 로컬 LLM이 퇴색된 이유 — 자율 에이전트와 Opus/Sonnet급 클라우드 앞에서" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>예전에는 자동화를 하려면 로컬 LLM에 스크립트를 직접 엮어야 했습니다. 요즘은 클라우드 쪽 자율 에이전트가 브라우저를 다루고, API를 부르고, 정해진 시각에 반복 실행까지 처리합니다. 로컬 LLM을 굳이 내 PC에 세팅해서 자동화를 꾸릴 이유가 확 줄었습니다.</p>
+
+      <p>코딩 기준으로는 더 분명합니다. <code>Opus·Sonnet</code>급 클라우드 상위 모델 수준을 개인 PC로 대체하기는 아직 어렵습니다. 수백만에서 천만 원대 장비에 초대형 오픈 모델을 올려도, 복합 설계·멀티파일 디버깅·속도를 같이 놓고 보면 클라우드 상위 모델이 앞섭니다. 검색은 퍼플렉시티 같은 클라우드 도구가 낫고요.</p>
+
+      <p>그래서 개인에게 남는 자리는 좁습니다. <strong>클라우드 구독료가 감당되는 한</strong>은 이런 경우 정도예요.</p>
+
+      <ul class="plain">
+        <li><strong>취미·호기심</strong> — 내 사양에서 어디까지 도는지 구경하는 재미</li>
+        <li><strong>약관·규제의 제약을 피하고 싶을 때</strong> — 플랫폼 검열이나 정책 변경에 영향받지 않고 내 모델 그대로 쓰기</li>
+        <li><strong>개인 프라이버시</strong> — 일기·건강 기록처럼 내 기기 밖으로 보내고 싶지 않은 자료</li>
+      </ul>
+
+      <p>다만 로컬이 집안에 자리 잡는 자리는 여전히 있습니다. 기준을 한 줄로 줄이면 <strong>"추론이 필요한 일은 클라우드, 영역이 정해진 특화 작업은 로컬 — 그중에서도 반복량이 많거나 외부로 못 나가는 자료일 때만"</strong>입니다.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> 회사에서 "로컬 LLM으로 하면 싸지 않냐"는 말이 나오면, 장비값·전기·세팅 시간에 더해 세 가지를 같이 계산에 넣으세요. 이 노트북 추천 목록처럼 느린 모델은 사람 시간을 더 먹습니다. 그리고 로컬로 돌려도 결과 품질이 클라우드 상위 모델보다 낮으면 다시 검수·수정에 사람이 붙습니다.
+      </div>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 그래도 로컬이 제값 하는 세 곳 — 1차 정규화 · 폐쇄망/대량 반복 · 창작자 제어</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_three_places.png" alt="본문 카드 — ④ 그래도 로컬이 제값 하는 세 곳 — 1차 정규화 · 폐쇄망/대량 반복 · 창작자 제어" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p><strong>첫째, SM·사내 로그의 1차 정규화 → 클라우드 추론입니다.</strong> 장애 로그, 문의 내역, 개발 문서처럼 원본을 그대로 클라우드에 올리기 어려운 자료가 있습니다. 이걸 내 PC에서 <code>LFM3 1.7B</code>로 1차 정리해요. JSON 구조화, 오류 유형·긴급도 태깅, 중복 제거처럼 틀이 정해진 변환은 1.05GB 모델의 7~8 tok/s로도 기다릴 만합니다. 그리고 추려 낸 구조화 데이터만 클라우드 AI에 던져 원인 분석과 재발 방지안을 뽑습니다. 토큰도 아끼고, 원본은 밖으로 나가지 않습니다.</p>
+
+      <p>여기서 딱 두 가지를 챙기세요. <strong>민감정보 마스킹은 1.7B에게 맡기지 말고 정규식·스크립트로 먼저 걸러 낸 뒤</strong>에 넣습니다. 실명·IP·계정·키 값을 작은 모델이 놓칠 수 있어요. 그리고 <strong>정규화한 요약본이라도 외부 클라우드로 보내도 되는지</strong> 고객사·사내 보안 규정을 먼저 확인해야 합니다. 긴 문서는 섹션 단위로 쪼개 돌리고, 마지막 정합성 검수는 사람이 한 번 훑는 편이 안전합니다.</p>
+
+      <p><strong>둘째, 기업·공공 폐쇄망과 대량 반복 처리입니다.</strong> 공공기관·금융·병원·고객사 내부 상담 AI처럼 답변 범위가 매뉴얼·FAQ·DB로 정해진 곳은 로컬 LLM이 제일 많이 쓰이는 자리입니다. 정해진 범위는 로컬(+RAG)로 싸고 안전하게 처리하고, 예외 케이스나 복잡한 클레임만 사람이나 상위 모델로 넘기는 식이죠. 수만 건 로그를 분류·태깅하는 전처리도 여기에 해당합니다. 반복이 많을수록 토큰 비용이 0원인 로컬이 유리합니다. 어제 정리한 <a href="https://scalper86.github.io/posts/2026-12-29-afternoon/" target="_blank" rel="noopener">폐쇄망에서의 AI 활용</a>에서 말한 통신·권한·통제·모델 네 관문이 여기서 먼저 걸립니다.</p>
+
+      <p><strong>셋째, 창작자의 그림·영상 세밀 제어입니다.</strong> LLM과 이유도 병목도 다릅니다. 웹툰·일러스트·버튜버·인디게임 작업은 <code>LoRA</code>로 같은 캐릭터·화풍 일관성을 유지하고, <code>ControlNet</code>과 인페인팅으로 포즈와 구도를 잡습니다. 수백 장을 다시 뽑아도 추가 과금이 0원이고, 플랫폼 약관이나 검열 걱정 없이 내 모델 그대로 씁니다. 대신 그림·영상은 LLM처럼 대역폭 싸움이 아니라 <strong>GPU 연산력과 VRAM 싸움</strong>이라 NVIDIA 외장 GPU가 있어야 합니다. 입문이 VRAM 12GB, <code>Flux</code>와 <code>LoRA</code>·<code>ControlNet</code>을 겹쳐 쓰는 실사용이 16~24GB, 영상까지 가면 24GB 이상에 램 64GB를 권합니다. "편집은 맥, 새로 그려 내는 건 NVIDIA"라고 기억하면 됩니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>어디서</th><th>로컬이 맡는 일</th><th>클라우드로 넘기는 일</th><th>먼저 확인할 것</th></tr></thead>
+          <tbody>
+            <tr><td>SM·사내 운영</td><td>로그·문의·문서 1차 정규화(JSON)</td><td>원인 분석·재발 방지안</td><td>마스킹 스크립트, 반출 규정</td></tr>
+            <tr><td>기업·공공 폐쇄망·대량 반복</td><td>고정 범위 챗봇(+RAG), 수만 건 분류·태깅</td><td>예외·복잡한 판단</td><td>네 관문(통신·권한·통제·모델)</td></tr>
+            <tr><td>창작(그림·영상)</td><td>화풍·캐릭터 일관성, 대량 시도</td><td>최종 보정·기획</td><td>NVIDIA VRAM 16~24GB</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 외부로 못 나가는 반복 자료가 있다면 1번, 사내에 통제된 환경을 만들어야 한다면 2번, 매일 그림을 대량으로 뽑는다면 3번입니다. 셋 다 아니면 지금 쓰는 클라우드 도구가 더 빠르고 똑똑합니다.</p>
+
+      <h2 class="section" id="section-5">
+        <span class="t">⑤ 한 장 요약 — 생성형 AI 5개 범주, 어디서 로컬이고 어디서 클라우드인가</span>
+      </h2>
+
+      <figure class="card" data-gallery="5">
+        <img src="assets/06_five_categories.png" alt="본문 카드 — ⑤ 한 장 요약 — 생성형 AI 5개 범주, 어디서 로컬이고 어디서 클라우드인가" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>범주</th><th>병목</th><th>로컬 vs 클라우드 선택 기준</th></tr></thead>
+          <tbody>
+            <tr><td>텍스트·문서 (LLM)</td><td>메모리 대역폭</td><td>반복 전처리·민감 자료만 로컬, 요약·판단은 클라우드</td></tr>
+            <tr><td>코딩·에이전트</td><td>추론 깊이 + 속도</td><td>지금은 거의 클라우드 상위 모델</td></tr>
+            <tr><td>시각 이해·실시간 화면 인식 (VLM·OCR)</td><td>GPU 연산 + 저지연</td><td>한 장씩 읽는 소형 모델은 로컬 가능, 실시간 스트리밍은 클라우드</td></tr>
+            <tr><td>이미지·영상 생성</td><td>NVIDIA <code>CUDA</code> + VRAM</td><td>로컬 비중이 가장 큰 영역</td></tr>
+            <tr><td>음성·오디오 (STT·TTS)</td><td>비교적 가벼움</td><td>소형 모델은 노트북에서도 잘 돌아감</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>결국 다섯 범주가 <strong>"뭘 만드느냐에 따라 필요한 칩이 다르다"</strong> 하나로 묶입니다. 텍스트·코드는 메모리 대역폭과 추론 깊이, 그림·영상은 NVIDIA 연산력과 VRAM, 음성은 상대적으로 가벼운 CPU·GPU로 갑니다. 오늘의 기준으로 내 일을 고르면 이렇게 됩니다. <strong>판단이 필요한 일은 클라우드, 정해진 틀로 대량 반복하거나 밖으로 못 내보내는 자료는 로컬.</strong></p>
+
+      <h2 class="section" id="section-6">
+        <span class="t">정리 — 오늘 하나만 해 볼 세 줄</span>
+      </h2>
+
+      <p>로컬 LLM은 개인에게 "클라우드 대체"라기보다, 나중에 자동화 파이프라인을 내 손에 쥐기 위한 밑작업에 가깝습니다. 32GB 램 노트북에서도 95B 모델이 목록에 올라오지만, 속도를 같이 보면 실사용권은 1~4B급뿐이에요. 이제 로컬은 기업·기관·창작자처럼 이유가 분명한 곳에서 제값을 합니다.</p>
+
+      <ul class="plain">
+        <li>[ ] 내 PC에서 <code>magnitude models recommend</code> 한 번 돌려 추천 모델과 속도 표를 확인해 보기</li>
+        <li>[ ] 장비를 살 일이 있으면 스펙표의 TOPS보다 통합 메모리·VRAM 용량, 대역폭(GB/s), 유저 벤치 <code>tok/s</code>를 먼저 보기</li>
+        <li>[ ] 외부로 못 나가는 반복 자료가 있다면 "로컬 1.7B로 1차 정규화 → 클라우드로 판단" 구조를 종이에 한 번 그려 보기 (마스킹 먼저, 반출 규정 확인)</li>
+      </ul>
+
+      <p>다음 가이드에서도 직접 재 보고 걸러 낸 기준으로 정리해서 올리겠습니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Magnitude 공식 사이트 (하드웨어 요구·벤치마크·에이전트 연동)</span> — <a href="https://magnitude.dev/" target="_blank" rel="noopener">magnitude.dev/</a></li>
+        <li><span class="src-name">Magnitude 문서 — <em>Models</em> (추천·속도 추정치·양자화 비교, 2026-12-30 확인)</span> — <a href="https://docs.magnitude.dev/models" target="_blank" rel="noopener">docs.magnitude.dev/models</a></li>
+        <li><span class="src-name">Magnitude 문서 — <em>Hardware</em> (지원 GPU·CPU 전용·메모리에 올라가는 방식)</span> — <a href="https://docs.magnitude.dev/hardware" target="_blank" rel="noopener">docs.magnitude.dev/hardware</a></li>
+        <li><span class="src-name">Magnitude 문서 — <em>FAQ</em> (MoE 전문가 스트리밍·SSD 읽기 전용·개인정보)</span> — <a href="https://docs.magnitude.dev/faq" target="_blank" rel="noopener">docs.magnitude.dev/faq</a></li>
+        <li><span class="src-name">GitHub — <em>magnitudedev/magnitude</em> (Apache-2.0, 별 26,112, 최신 릴리스 0.3.59, 2026-12-30 확인)</span> — <a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">github.com/magnitudedev/magnitude</a></li>
+        <li><span class="src-name">Liquid AI — <em>LFM3-1.7B</em> 모델 카드 (1.73B·256K·16개 언어·에이전틱 코딩 비권장)</span> — <a href="https://huggingface.co/LiquidAI/LFM3-1.7B" target="_blank" rel="noopener">huggingface.co/LiquidAI/LFM3-1.7B</a></li>
+        <li><span class="src-name">Liquid AI — <em>LFM3-1.7B-GGUF</em> (QAD-Q4_0 1.05GB·Q8_0 1.85GB)</span> — <a href="https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF" target="_blank" rel="noopener">huggingface.co/LiquidAI/LFM3-1.7B-GGUF</a></li>
+        <li><span class="src-name">Qwen — <em>Qwen3.5-4B</em> 모델 카드 (4B·201개 언어·하이브리드 구조)</span> — <a href="https://huggingface.co/Qwen/Qwen3.5-4B" target="_blank" rel="noopener">huggingface.co/Qwen/Qwen3.5-4B</a></li>
+        <li><span class="src-name">unsloth — <em>Qwen3.5-4B-MTP-GGUF</em> (UD-Q4_K_XL 4.35GB·UD-Q8_K_XL 7.43GB, 256K)</span> — <a href="https://huggingface.co/unsloth/Qwen3.5-4B-MTP-GGUF" target="_blank" rel="noopener">huggingface.co/unsloth/Qwen3.5-4B-MTP-GGUF</a></li>
+        <li><span class="src-name">선행 가이드 — 폐쇄망에서의 AI 활용 (2026-12-29)</span> — <a href="https://scalper86.github.io/posts/2026-12-29-afternoon/" target="_blank" rel="noopener">scalper86.github.io</a></li>
+      </ul>
+
+      <p class="article-end">필요할 때 다시 꺼내 볼 수 있게, 다음 가이드도 정리해서 올리겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-30-lunch/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">쿼리·테스트 대신 써 주는 AI에서 한 걸음 더 — 업무 불편·병목을 찾아 흐름을 바꾸는 AI 활용법</span>
+        <span class="post-nav-date">2026.12.30 (수)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 6</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 로컬 LLM, 직접 재 보니" },
+    { src: "assets/02_reality.png", alt: "본문 카드 — ① 직접 돌려 본 현실 — 32GB 램이면 95B도 목록에 오른다, 그런데 속도가 문제다" },
+    { src: "assets/03_numbers.png", alt: "본문 카드 — ② 광고 말고 봐야 할 숫자 두 개 — NPU TOPS보다 용량·대역폭·실측 tok/s" },
+    { src: "assets/04_why.png", alt: "본문 카드 — ③ 개인에게 로컬 LLM이 퇴색된 이유 — 자율 에이전트와 Opus/Sonnet급 클라우드 앞에서" },
+    { src: "assets/05_three_places.png", alt: "본문 카드 — ④ 그래도 로컬이 제값 하는 세 곳 — 1차 정규화 · 폐쇄망/대량 반복 · 창작자 제어" },
+    { src: "assets/06_five_categories.png", alt: "본문 카드 — ⑤ 한 장 요약 — 생성형 AI 5개 범주, 어디서 로컬이고 어디서 클라우드인가" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
