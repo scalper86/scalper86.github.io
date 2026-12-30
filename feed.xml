@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 30 Dec 2026 20:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 07:30:00 +0900</lastBuildDate>
+    <item>
+      <title>SpaceX가 1년 넘게 Claude로 Grok을 훈련 — 공공 콜센터는 AI 전화를 세 번째에 끊는다 · Opus 5.6에 30일 보관 기본</title>
+      <link>https://scalper86.github.io/posts/2026-12-31-morning/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-31-morning/</guid>
+      <pubDate>Thu, 31 Dec 2026 07:30:00 +0900</pubDate>
+      <category>AI 이슈</category>
+      <description>SpaceX가 1년 넘게 Claude 응답을 Grok 학습에 쓴 NYT 보도(증류 금지 약관, Grok 학습 관여 인원 영구 차단), 행안부 공공분야 AI 에이전트 전화상담 긴급 가이드라인(세 번째 반복 전화 예고 후 종료, 본인확인 문의 미응대), Claude Opus 5.6 30일 보관 기본(ZDR 기업도 예외 아님), 프론티어AI 4조 6,450억 출자·FBI Gemini 코드 유출 수사·바이두 에이전트 플랫폼 종료·Qwen-Audio-4·미국 AI 칩 수출통제법 — 12/31 아침 AI 이슈.</description>
+    </item>
     <item>
       <title>AI가 만든 티, 에이전트가 먼저 잡는다 — 디자인 어휘 스킬 Impeccable</title>
       <link>https://scalper86.github.io/posts/2026-12-30-evening/</link>
