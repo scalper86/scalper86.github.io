@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 30 Dec 2026 07:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <item>
+      <title>Gemini 4 코드는 어떻게 빠져나갔나 — AI를 살 때 '코드'와 '가중치' 사이에서 무엇을 확인하나</title>
+      <link>https://scalper86.github.io/posts/2026-12-30-insight/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-30-insight/</guid>
+      <pubDate>Wed, 30 Dec 2026 10:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>Gemini 4 Hydrogen·Carbon 코드 사본 유출 — SEC 8-K Item 1.05 중대 사이버 보안 사고. 공시에 적힌 것과 비어 있는 것, '코드'와 '가중치'의 차이, 미스트랄 Vibe 샌드박스 침해, AI 공급자 검토표 다섯 줄과 오늘 할 다섯 가지.</description>
+    </item>
     <item>
       <title>SEC에 '중대 사이버 사고' 공시 · 4주 가까이 열려 있던 Ansible Galaxy · CVSS 10.0 MCP 서버 공격 중</title>
       <link>https://scalper86.github.io/posts/2026-12-30-morning/</link>

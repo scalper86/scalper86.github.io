@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.30] 오전 AI 인사이트 — Gemini 4 코드는 어떻게 빠져나갔나 · 코드와 가중치 | 정리함</title>
+<meta name="description" content="Gemini 4 Hydrogen·Carbon 코드 사본 유출 — SEC 8-K Item 1.05 중대 사이버 보안 사고. 공시에 적힌 것과 비어 있는 것, &#x27;코드&#x27;와 &#x27;가중치&#x27;의 차이, 미스트랄 Vibe 샌드박스 침해, AI 공급자 검토표 다섯 줄과 오늘 할 다섯 가지.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-30-insight/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.30] 오전 AI 인사이트 — Gemini 4 코드는 어떻게 빠져나갔나 · 코드와 가중치">
+<meta property="og:description" content="Gemini 4 코드는 어떻게 빠져나갔나 — AI를 살 때 &#x27;코드&#x27;와 &#x27;가중치&#x27; 사이에서 무엇을 확인하나">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-30-insight/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-30-insight/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-30T10:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.30] 오전 AI 인사이트 — Gemini 4 코드는 어떻게 빠져나갔나 · 코드와 가중치">
+<meta name="twitter:description" content="크리스마스에 구글 테스트 환경이 뚫려 Gemini 4 코드 사본이 빠져나갔습니다. 8-K 공시에는 &#x27;가중치&#x27;가 없습니다. 코드와 가중치의 차이, 미스트랄 사례, AI 공급자 검토표 다섯 줄을 정리했습니다.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-30-insight/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.30] 오전 AI 인사이트 — Gemini 4 코드는 어떻게 빠져나갔나 — AI를 살 때 &#x27;코드&#x27;와 &#x27;가중치&#x27; 사이에서 무엇을 확인하나</h1>
+
+    <div class="post-meta">
+      <span>2026.12.30 (수) 오전 AI 인사이트</span>
+      <span class="sep">·</span>
+      <span>코드와 가중치</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI인사이트</span>
+        <span class="tag">#Gemini4</span>
+        <span class="tag">#보안</span>
+        <span class="tag">#AI공급망</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="Gemini 4 코드는 어떻게 빠져나갔나, 코드와 가중치 사이 — 침입 12/24~25에서 SEC 공시 12/29까지 5일, 공시에 &#x27;가중치&#x27; 언급 0회(코드 사본만 명시)" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>12월 24일과 25일, 크리스마스 연휴에 구글의 클라우드 테스트 환경 하나가 뚫렸습니다. 공격자는 <strong>직원 인증 정보와 관련된 취약점</strong>을 이용해 Gemini 4 Hydrogen과 Gemini 4 Carbon의 <strong>'코드 사본(copies of code)'</strong>을 가져갔습니다. 29일 알파벳은 이 사건을 미국 증권거래위원회(SEC) 8-K의 <strong>'항목 1.05 중대한 사이버 보안 사고'</strong>로 공시했습니다.</p>
+
+      <p>그런데 공시와 구글 보안 블로그에는 <strong>'가중치(weights)'라는 단어가 한 번도 나오지 않습니다.</strong> '코드 사본'이라고만 적었습니다. 뉴욕타임스는 주요 AI 개발사가 외부인에게 자사 독점 코드를 도난당했다고 확인한 첫 사례로, 로이터는 주요 실리콘밸리 기업에서 AI 기술 도난이 공개된 사례로 전했습니다. 같은 '코드'가 추론 스택을 뜻하는지 가중치를 돌려 말하는 것인지에 따라 파장이 전혀 달라집니다.</p>
+
+      <p>AI를 사서 쓰는 회사 입장에서 이 사건이 남기는 질문은 "구글이 뚫렸다"가 아닙니다. <strong>우리가 계약하는 AI 공급자에게 무엇을 물어야 하는가</strong>입니다. 오늘은 ① 공시에 적힌 것과 비어 있는 것, ② '코드'와 '가중치'의 차이, ③ 왜 테스트 환경과 직원 인증 정보가 열쇠였는지(미스트랄 샌드박스와 비교), ④ 공급자 검토표에 넣을 다섯 줄, ⑤ 오늘 할 다섯 가지 순서로 봅니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 12월 24~25일 테스트 환경에서 빠져나간 '코드 사본' — 공시에 적힌 것과 비어 있는 것</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_incident.png" alt="12월 24~25일 테스트 환경 침입, 코드 사본이 빠져나갔다 — 사건 발생 2일(12월 24~25일), SEC 8-K 공시 12/29(항목 1.05 중대 사이버 보안 사고), 영향 모델 2종(Gemini 4 Hydrogen·Carbon). 독립 클라우드 테스트 환경에 직원 인증 정보 취약점으로 침입, 모델 변조·내부자·고객/사용자/학습 데이터 접근 징후 없음, 취약점 내용·유출 규모·가중치 포함 여부는 미공개" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>알파벳이 SEC에 낸 8-K는 짧습니다. 한 문단짜리 사건 설명에 서명은 12월 29일, 법인비서 켄트 워커의 이름으로 들어갔습니다. 구글 보안팀이 같은 날 올린 공식 블로그도 같은 내용입니다. 두 문서에 공통으로 적힌 사실은 이렇습니다.</p>
+
+      <ul class="plain">
+        <li>12월 24일과 25일, 구글은 Gemini 모델을 호스팅하는 <strong>독립된(standalone) 클라우드 테스트 환경</strong>에 대한 사이버 침입을 당했습니다.</li>
+        <li>공격자는 <strong>직원 인증 정보(employee credential)와 관련된 취약점</strong>을 악용해, 이미 널리 제공 중인 두 모델 <strong>Gemini 4 Hydrogen과 Gemini 4 Carbon의 '코드 사본'</strong>을 얻었습니다.</li>
+        <li>구글 보안팀이 접근을 차단했습니다. <strong>모델 변조, 내부자 개입, 고객·사용자·학습 데이터 무단 접근 징후는 없습니다.</strong></li>
+        <li>미공개 차세대 모델을 포함한 다른 모델에 접근한 징후도 없고, 제품과 운영은 정상입니다. 구글은 수사기관과 협력해 공격자를 확인하고 있습니다.</li>
+      </ul>
+
+      <p>구글은 같은 블로그에서 이 사건을 단독 사건으로만 보지 않았습니다. "구글과 다른 AI 기업의 모델 코드에 접근하거나 증류(distill)하거나 유출하려는 시도가 여러 차례 있었다"고 적었고, 자동 탐지·증류 방지 샘플링·빠른 계정 제재와 자체 보안 프레임워크(SAIF)를 함께 쓴다고 밝혔습니다.</p>
+
+      <p>두 모델은 어떤 모델인지도 짚어 둡니다. Gemini 4 Carbon은 10월 28일 공개해 11월 10일 정식 출시한 모델로, <strong>사이버 보안과 장기 추론</strong>에 특화된 쪽입니다. Gemini 4 Hydrogen은 11월 12일 나온 <strong>일상 코딩과 에이전트 작업</strong>용 모델입니다. 둘 다 이미 출시된 상용 모델이지만, 사고가 난 곳은 서비스 환경이 아니라 <strong>테스트 환경</strong>이었습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>공시에 적힌 것</th><th>공시에 적히지 않은 것</th></tr></thead>
+          <tbody>
+            <tr><td>12월 24~25일, Gemini 모델을 호스팅하는 독립 클라우드 테스트 환경 침입</td><td>어떤 취약점이었는지</td></tr>
+            <tr><td>직원 인증 정보와 관련된 취약점을 악용</td><td>얼마나 많은 코드가 나갔는지</td></tr>
+            <tr><td>Gemini 4 Hydrogen·Carbon의 '코드 사본' 획득</td><td><strong>모델 가중치가 포함됐는지</strong></td></tr>
+            <tr><td>모델 변조·내부자 개입·고객/사용자/학습 데이터 접근 징후 없음</td><td>공격자 신원, AI 도구 사용 여부</td></tr>
+            <tr><td>미공개 차세대 모델 접근 징후 없음, 제품·운영 정상</td><td>공격자가 얼마나 오래 안에 있었는지(날짜만 명시)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>구글은 로이터의 추가 질문에 즉시 답하지 않았고, 가디언에는 수사기관 협력 중이라 공식 입장 외에는 말할 수 없다고 답했습니다. 블루핑컴퓨터는 구글이 취약점 내용과 유출 규모를 밝히지 않았다고 적었습니다. 언론 보도를 종합하면 구글이 밝히지 않은 칸이 밝힌 칸보다 큽니다.</p>
+
+      <p>사건을 '첫 사례'로 부르는 것에도 단서가 붙습니다. 로이터는 "주요 실리콘밸리 기업에서 AI 기술 도난이 공개된 사례"로, 뉴욕타임스는 "주요 AI 개발사가 외부인에게 자사 독점 코드를 도난당했다고 확인한 첫 사례"로 전했습니다. 보안업체 셈그렙(Semgrep)의 아이작 에번스는 "다른 곳도 당했지만 구글이 보안을 잘해서 먼저 찾아냈을 수 있다"고 말했고, 톨모의 맷 수이슈는 "첫 발표일 뿐 마지막은 아닐 것"이라고 했습니다.</p>
+
+      <ul class="plain">
+        <li>원문·보도:</li>
+        <li>Google 보안 블로그, "Unauthorized exfiltration from a testing environment" (2026-12-29): https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/</li>
+        <li>Alphabet Form 8-K, Item 1.05 (2026-12-29 제출, 사건일 2026-12-24): https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm</li>
+        <li>Reuters/NBC News, "Google says hacker stole code of two Gemini AI models in data breach" (2026-12-29): https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960</li>
+        <li>The New York Times, "Google Says Attacker Stole Code From Two of Its AI Models" (2026-12-29): https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html</li>
+        <li>BleepingComputer, "Google confirms hackers stole Gemini 4 AI model code in breach" (2026-12-29): https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/</li>
+        <li>The Record, "Testing environment for two AI models penetrated by attacker, Google says" (2026-12-29): https://therecord.media/google-gemini-cyberattack-ai</li>
+        <li>CyberScoop, "Hackers made off with Google's AI code, company says in SEC disclosure" (2026-12-29): https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/</li>
+        <li>CNBC (2026-12-29): https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html</li>
+        <li>The Guardian (2026-12-29): https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas</li>
+        <li>The Decoder (2026-12-29): https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/</li>
+        <li>Google, "Gemini 4 Carbon is now available" (2026-11-10): https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/</li>
+        <li>Google, "Introducing Gemini 4 Hydrogen" (2026-11-12): https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/</li>
+      </ul>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② '코드'와 '가중치' 사이 — AI 공급자의 자산 네 가지를 나눠 본다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_assets.png" alt="&#x27;코드&#x27;와 &#x27;가중치&#x27;는 다르다, 자산 네 가지를 나눠 본다 — 공시에 적힌 말 &#x27;코드 사본(copies of code)&#x27;은 가중치를 불러 실행하고 제품에 잇는 프로그램, 서빙 구조·안전 필터·최적화가 드러나고 공격자에게 프롬프트 인젝션·탈옥 연습장. 공시에 없는 말 &#x27;가중치(weights)&#x27;는 학습으로 얻은 숫자 덩어리, 가중치와 컴퓨팅 자원이면 사본을 돌릴 수 있고 딥마인드는 대부분의 안전장치를 걷어낼 수 있다고 적었다" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>'코드'와 '가중치'는 자주 섞어 쓰지만, 새는 순간 무엇이 달라지는지는 전혀 다릅니다.</p>
+
+      <p><strong>가중치(weights)</strong>는 모델이 학습을 거치며 얻은 숫자 덩어리입니다. 모델의 '실력' 자체라고 보면 됩니다. <strong>모델 코드</strong>는 그 가중치를 불러와 추론을 돌리고, 제품과 검색·API에 연결하는 프로그램입니다. 더 넥스트 웹(TNW)은 "가중치는 모델이 학습하며 얻는 숫자이고, 모델 코드는 모델이 어떻게 만들어졌는지 설명한다. 가중치와 충분한 컴퓨팅 자원이 있으면 누군가 모델 사본을 돌릴 수 있다"고 구분했습니다.</p>
+
+      <p>보안업체 센티널원의 후안 안드레스 게레로-사데는 로이터에 이렇게 말했습니다. "모델 코드가 추론 스택이나 주변 시스템을 뜻한다면 그렇게 걱정할 일은 아니다. 그런데 '모델 가중치'를 돌려 말하는 불투명한 표현이라면 이야기가 완전히 달라진다. 모델 가중치는 AI 거래의 왕관 보석이다. 값비싼 데이터·컴퓨팅 파이프라인이 응축된 결과라서 공격자가 구글 제품의 일부를 복제하는 데 쓸 수 있을 것이다."</p>
+
+      <p>가중치가 새는 것의 위험은 구글 딥마인드도 앞서 적어 두었습니다. 2025년 안전 규정 글에서 "모델 가중치에 대한 접근은 대부분의 안전장치를 걷어낼 수 있게 한다"고 썼습니다(TNW 인용). 반대로 코드가 샜다면 무엇이 위험할까요. 보안업체 민드가드의 퍼걸 글린은 사이버스쿱에 "사본은 공격자에게 남들 눈에 띄지 않고 연습할 곳을 준다. 오늘 빼낸 모델은 내일 실제 배포를 상대로 프롬프트 인젝션·탈옥·우회를 시험하는 연습장이 된다"고 말했습니다.</p>
+
+      <p>그래서 AI 공급자의 자산을 네 칸으로 나눠 놓으면 이번 사건이 어디쯤인지 보입니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>자산</th><th>무엇인가</th><th>새면 무엇이 위험한가</th><th>이번에 구글이 밝힌 것</th></tr></thead>
+          <tbody>
+            <tr><td>모델 가중치</td><td>학습으로 얻은 숫자 덩어리, 모델의 실력 자체</td><td>가중치와 컴퓨팅 자원이 있으면 사본을 돌릴 수 있고, 안전장치 대부분을 걷어낼 수 있음</td><td><strong>언급 없음</strong> (포함 여부 미공개)</td></tr>
+            <tr><td>모델 코드·추론 스택</td><td>가중치를 불러 실행하고 제품에 잇는 프로그램</td><td>서빙 구조·안전 필터·최적화가 드러나고, 공격자에게 프롬프트 인젝션·탈옥 연습장을 줌</td><td><strong>'코드 사본'을 가져갔다</strong></td></tr>
+            <tr><td>학습 데이터</td><td>모델을 학습시킨 자료와 처리 과정</td><td>데이터 출처·구성·품질이 드러나 경쟁·소송·규제로 번짐</td><td>무단 접근 징후 없음</td></tr>
+            <tr><td>고객·사용자 데이터</td><td>고객이 넣은 프롬프트·파일·계정 정보</td><td>고객 피해·보상·계약 위반으로 번짐</td><td>무단 접근 징후 없음</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>'이미 출시된 모델'이라서 안심할 일도 아닙니다. 공시는 "버전의 코드 사본"이라고 적었을 뿐 어떤 버전인지는 밝히지 않았고, 코드에는 추론 스택과 안전장치 구성을 설계한 흔적이 남습니다. 두 모델을 '최근 몇 주 안에 나온' 모델로 전한 로이터는 "경쟁사가 구글의 개발을 따라잡거나 앞지르는 데 도움이 될 수 있는 도난은 우려스럽다"고 짚었습니다.</p>
+
+      <ul class="plain">
+        <li>원문·보도:</li>
+        <li>Reuters/NBC News (2026-12-29, 게레로-사데 인터뷰): https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960</li>
+        <li>The Next Web, "Google says an attacker stole code from two Gemini AI models" (2026-12-29): https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach</li>
+        <li>CyberScoop (2026-12-29, 글린 코멘트): https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/</li>
+        <li>itdaily, "Stolen Gemini code: Google silent on model weights" (2026-12-29): https://itdaily.com/blogs/security/google-stolen-gemini-code-model-weights/</li>
+      </ul>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 왜 '테스트 환경'과 '직원 인증 정보'가 열쇠였나 — 미스트랄 샌드박스와 나란히 보면</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_test_env.png" alt="열쇠는 테스트 환경과 직원 인증 정보였다 — 구글은 테스트 환경 침입 후 5일 만에 8-K 공시, 미스트랄은 11월 3~4일 Vibe 샌드박스 침해를 12월 24일 이메일로 알려 약 7주 차이. CSA는 샌드박스에 선택 저장소 쓰기 권한 GitHub 토큰이 있어 공급망 노출로 봐야 한다고 분석" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>이번 사고에서 눈에 밟히는 표현은 <strong>'독립된 클라우드 테스트 환경'</strong>과 <strong>'직원 인증 정보와 관련된 취약점'</strong>입니다. 운영 서비스가 아니라 테스트 환경에서 시작됐는데, 뚫린 것은 직원 인증 정보였습니다. 테스트·개발 환경은 모델과 코드와 자격 증명이 한자리에서 조립되는 곳입니다. 여기에 운영과 같은 계정·저장소 권한이 걸려 있으면 경계 하나가 뚫리는 순간 둘 다 열립니다.</p>
+
+      <p>비슷한 시기 프랑스 미스트랄의 사례를 나란히 놓으면 '테스트 환경'의 의미가 더 선명해집니다. 미스트랄은 12월 24일 일부 Vibe 사용자에게 이메일을 보내, <strong>11월 3~4일에 생성된 Vibe 샌드박스 일부에 외부 제3자가 무단 접근</strong>했다고 알렸습니다. 사고 당시 활성 상태였던 샌드박스만 닿을 수 있었고, <strong>어떤 데이터가 있었고 무엇이 복사됐는지는 "정확히 확인할 수 없다"</strong>고 했습니다. 사용 방식에 따라 연결된 GitHub 저장소의 소스 코드, Vibe에 올린 파일, Vibe 세션 내용과 기록—그 안의 정보—이 포함됐을 수 있다고 했습니다. 미스트랄 대변인은 블루핑컴퓨터에 "몇 시간 안에 봉쇄했고 탈취된 자격 증명을 폐기하고 영향받은 샌드박스를 폐기했다"고 말했지만, 피해 고객 수·데이터 규모·위치는 밝히지 않았습니다.</p>
+
+      <p>여기서 실무적으로 중요한 지점이 하나 있습니다. 클라우드 보안연합(CSA)이 12월 29일 낸 분석에 따르면, Vibe Code Web 샌드박스에는 <strong>선택한 저장소에 clone·branch·commit·push·PR 생성 권한을 가진 미스트랄 GitHub 앱 사용자 토큰</strong>이 들어 있습니다. 그 토큰으로 한 커밋은 사용자 본인 계정의 작성자로 기록됩니다. CSA는 "그 토큰이 탈취됐다는 공개 보도는 아직 없지만, 미스트랄 자신이 샌드박스에 있던 자격 증명을 모두 회전하라고 안내한 만큼 플랫폼이 넣어 준 토큰에도 같은 안내가 적용된다고 읽어야 한다"고 적었습니다. 그래서 CSA는 이 사건을 단순한 기밀 유출이 아니라 <strong>'소프트웨어 공급망 노출' 가능성</strong>으로 보고, 11월 3일 이후 저장소 활동 확인과 자격 증명 회전을 권했습니다.</p>
+
+      <p>알림의 속도 차이도 눈여겨볼 만합니다. 미스트랄은 11월 3~4일 사고를 12월 24일에야 이메일로 알렸습니다(약 7주). 구글은 12월 24~25일 침입을 29일 8-K 공시로 알렸습니다. 구글은 상장사라 중대한 사이버 사고에 공시 의무가 걸려 있고, 미스트랄은 비상장사입니다. 로이터는 두 사건의 연관성은 확인하지 못했다고 적었습니다. "이틀 전 미스트랄이 테스트 환경 침해를 알린 것"은 인과가 아니라 시점이 가깝다는 사실입니다.</p>
+
+      <ul class="plain">
+        <li>원문·보도:</li>
+        <li>BleepingComputer, "Mistral AI discloses breach, asks users to rotate credentials" (2026-12-28): https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/</li>
+        <li>Cloud Security Alliance, "Mistral Vibe Sandbox Intrusion: When the Coding Agent Holds Your Push Token" (2026-12-29): https://labs.cloudsecurityalliance.org/research/csa-research-note-mistral-vibe-sandbox-intrusion-20261229-cs/</li>
+        <li>heise online, "Mistral confirms cyberattack on isolated cloud environments for Vibe" (2026-12-28): https://www.heise.de/en/news/Mistral-confirms-cyberattack-on-isolated-cloud-environments-for-Vibe-11572649.html</li>
+        <li>Reuters/NBC News (2026-12-29, 미스트랄 관련 단서): https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960</li>
+      </ul>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ AI를 살 때 무엇을 확인하나 — 공급자 검토표에 넣을 다섯 줄</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_checklist.png" alt="AI를 살 때 검토표에 다섯 줄을 추가한다 — 자산 구분·격리, 사고 통지(기한·내용·창구), 직원·계약자 권한, 사고 후 처리·공급망 인벤토리. 오늘 하나만: 계약 중인 AI 공급자 계약서에서 사고 통지 조항을 찾아본다" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>AI 도입 검토표는 대개 "우리 데이터를 학습에 쓰나요", "보관 기간은 얼마인가요"에서 끝납니다. 이번 사건은 질문을 한 칸 옆으로 옮겨 놓습니다. <strong>"공급자의 자산이 새면 우리 계약에는 어떤 영향이 오나"</strong>입니다. 감사·보안 검토표에 넣을 질문을 다섯 줄로 줄여 봤습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>검토 질문</th><th>확인 방법</th><th>통과 기준 예시</th></tr></thead>
+          <tbody>
+            <tr><td>1. 자산 구분과 격리 — 가중치·코드·학습 데이터·고객 데이터가 각각 어디에 있나</td><td>자산 목록·아키텍처 문서·계약 부속서 요청</td><td>네 자산이 구분돼 있고, 테스트 환경이 운영 자격 증명·저장소를 공유하지 않음</td></tr>
+            <tr><td>2. 사고 통지 — 언제, 무엇을, 어느 창구로 알려 주나</td><td>계약서 통지 조항·보안 부속서 확인</td><td>통지 기한(시간·일)과 통지 내용, 연락 창구가 문서에 있음</td></tr>
+            <tr><td>3. 직원·계약자 권한 — 인증 정보가 어디까지 닿나</td><td>권한 정책·접근 로그·회수 절차 확인</td><td>최소 권한, 다중 인증, 퇴사·계약 종료 시 회수 절차와 기한</td></tr>
+            <tr><td>4. 사고 후 처리 — 회수·삭제·포렌식은 누가 하나</td><td>계약서·사고 대응 문서 확인</td><td>삭제 확인서와 포렌식 보고서 요청권, 재발 방지 조치 보고</td></tr>
+            <tr><td>5. 공급망 인벤토리 — 모델·SDK·에이전트 하네스의 버전과 출처</td><td>사내 도구 목록·담당자 확인</td><td>모델·도구별 버전·출처·담당자가 있고, 변경 시 보고</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>1번은 개발·보안 담당의 몫입니다. "테스트 환경이 운영과 같은 자격 증명, 같은 저장소를 쓰나요?"라는 질문 하나로 시작합니다. 이번 사고도 운영 서비스가 아니라 테스트 환경에서 시작됐지만 뚫린 것은 직원 계정의 인증 정보였습니다. 테스트용 서비스 계정이나 개발자 계정에 운영 권한을 묶어 두면 경계 하나가 뚫리는 순간 둘 다 열립니다.</p>
+
+      <p>2번과 4번은 계약서에 미리 박아 두는 편이 좋습니다. 상장사인 구글은 8-K로 공시했지만, 비상장 공급자라면 그런 공시 의무가 없습니다. 로이터와 블루핑컴퓨터가 문의했는데 구글이 답하지 않았듯, 사고가 난 뒤에는 공급자가 말해 주기를 기다리게 됩니다. 그래서 <strong>통지 기한과 내용, 삭제 확인서와 포렌식 보고서 요청권</strong>을 계약에 적어 두어야 합니다.</p>
+
+      <p>3번은 "직원 한 명의 인증 정보가 어디까지 닿는가"입니다. 이번 사건의 칸에도 '직원 인증 정보'가 들어 있지만, 구글은 "내부자 개입 징후는 없다"고 했습니다. 직원 계정이 탈취된 것과 내부자가 협조한 것은 다른 문제이고, 어느 쪽이든 계정 하나의 권한이 어디까지 닿는지가 피해 범위를 가릅니다. 외주·계약자 계정도 같은 표에 넣습니다. 테스트 환경과 개발자 계정에 운영 권한을 묶어 두지 않았는지, 퇴사·계약 종료 시 계정을 언제 끊는지도 이 줄에서 확인합니다.</p>
+
+      <p>5번은 개발자·비개발자 모두의 몫입니다. 사내에서 쓰는 모델·SDK·에이전트 하네스의 버전과 출처를 인벤토리로 잡아 두지 않으면, 사고가 났을 때 "우리가 쓰는 게 어느 모델·어느 버전인지"부터 확인해야 합니다. 이번에도 구글은 "버전의 코드 사본"이라고만 했고, 어느 버전인지 밝히지 않았습니다.</p>
+
+      <p>비개발 실무자에게는 이렇게 옮기면 됩니다. "구글의 AI 모델 코드가 회사 테스트 환경에서 빠져나갔어요. 고객 데이터는 안전하다고 하지만, AI 회사와 계약할 때 '사고가 나면 언제 알려 주고, 무엇을 보관하고, 누가 접근하나'를 계약서에 적어 두는 게 필요합니다." 도입 검토서에 '사고 통지·데이터 보관·권한 회수' 세 줄을 추가하는 것만으로도 이번 사건의 교훈은 절반쯤 반영됩니다.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> ① 사내 AI 도구 인벤토리(모델·SDK·에이전트 하네스의 버전·출처·담당자) ② 테스트·스테이징 환경의 자격 증명이 운영과 분리돼 있는지 확인 ③ 공급자 검토표에 다섯 줄 추가 ④ 계약서에서 사고 통지 기한·삭제 확인·포렌식 보고서 조항 찾기.
+      </div>
+
+      <h2 class="section" id="section-5">
+        <span class="t">⑤ 오늘 할 다섯 가지 — 하나만 바꾼다면</span>
+      </h2>
+
+      <ol class="steps">
+        <li><strong>AI 도구 인벤토리를 한 장 만듭니다.</strong> 지금 쓰는 모델·SDK·에이전트 하네스를 버전·출처·담당자와 함께 적습니다. 구글이 '버전의 코드'라고만 적은 것처럼, 우리도 '어느 버전인지'를 모르면 나중에 확인할 수 없습니다.</li>
+        <li><strong>테스트·스테이징 환경의 자격 증명을 확인합니다.</strong> 운영 계정·저장소 권한을 그대로 물려받았는지, 테스트 전용 계정으로 분리돼 있는지 봅니다.</li>
+        <li><strong>공급자 검토표에 다섯 줄을 추가합니다.</strong> 자산 구분과 격리, 사고 통지, 직원·계약자 권한, 사고 후 처리, 공급망 인벤토리.</li>
+        <li><strong>계약서에서 사고 통지 조항을 찾아봅니다.</strong> 통지 기한과 내용, 삭제 확인서·포렌식 보고서 요청권, 고객 통지 의무 분담이 적혀 있는지 확인합니다.</li>
+        <li><strong>'확인 안 한 것' 목록을 남깁니다.</strong> 이번 사건도 가중치 포함 여부, 유출 규모, 취약점 내용, 공격자 신원, 미스트랄 사건과의 연관성은 아직 확인되지 않았습니다. 모르는 항목을 적어 두면 다음 질문이 보입니다.</li>
+      </ol>
+
+      <p><strong>오늘 하나만 바꾼다면.</strong> 지금 계약 중인 AI 공급자 하나를 골라, 계약서에서 "사고가 나면 언제 알려 주는가"를 찾아보세요. 못 찾았다면 그 빈칸이 오늘의 시작입니다.</p>
+
+      <p>여러분 회사는 AI 공급자 계약서에 사고 통지 조항을 넣었나요?</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">Google 보안 블로그, "Unauthorized exfiltration from a testing environment" (2026-12-29)</span> — <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">blog.google</a></li>
+        <li><span class="src-name">Alphabet Form 8-K, Item 1.05 (사건일 2026-12-24, 제출 2026-12-29)</span> — <a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm" target="_blank" rel="noopener">www.sec.gov</a></li>
+        <li><span class="src-name">Reuters/NBC News, "Google says hacker stole code of two Gemini AI models in data breach" (2026-12-29)</span> — <a href="https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960" target="_blank" rel="noopener">www.nbcnews.com</a></li>
+        <li><span class="src-name">Reuters/The Globe and Mail, "Google says code from two AI models stolen in data breach" (2026-12-29)</span> — <a href="https://www.theglobeandmail.com/business/article-google-data-breach-two-gemini-ai-models/" target="_blank" rel="noopener">www.theglobeandmail.com</a></li>
+        <li><span class="src-name">The New York Times, "Google Says Attacker Stole Code From Two of Its AI Models" (2026-12-29)</span> — <a href="https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html" target="_blank" rel="noopener">www.nytimes.com</a></li>
+        <li><span class="src-name">BleepingComputer, "Google confirms hackers stole Gemini 4 AI model code in breach" (2026-12-29)</span> — <a href="https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/" target="_blank" rel="noopener">www.bleepingcomputer.com</a></li>
+        <li><span class="src-name">The Record, "Testing environment for two AI models penetrated by attacker, Google says" (2026-12-29)</span> — <a href="https://therecord.media/google-gemini-cyberattack-ai" target="_blank" rel="noopener">therecord.media/google-gemini-cyberattack-ai</a></li>
+        <li><span class="src-name">CyberScoop, "Hackers made off with Google's AI code, company says in SEC disclosure" (2026-12-29)</span> — <a href="https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/" target="_blank" rel="noopener">cyberscoop.com</a></li>
+        <li><span class="src-name">CNBC, "Google says attacker stole code of Gemini AI models in cyber breach" (2026-12-29)</span> — <a href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html" target="_blank" rel="noopener">www.cnbc.com</a></li>
+        <li><span class="src-name">The Guardian, "Cyber-attackers steal code linked to Google's Gemini AI models" (2026-12-29)</span> — <a href="https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas" target="_blank" rel="noopener">www.theguardian.com</a></li>
+        <li><span class="src-name">Nikkei Asia/Reuters (2026-12-30 01:55 JST)</span> — <a href="https://asia.nikkei.com/business/technology/artificial-intelligence/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach" target="_blank" rel="noopener">asia.nikkei.com</a></li>
+        <li><span class="src-name">The Decoder, "Hacker steals code from two of Google's Gemini AI models" (2026-12-29)</span> — <a href="https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/" target="_blank" rel="noopener">the-decoder.com</a></li>
+        <li><span class="src-name">The Next Web, "Google says an attacker stole code from two Gemini AI models" (2026-12-29)</span> — <a href="https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach" target="_blank" rel="noopener">thenextweb.com</a></li>
+        <li><span class="src-name">itdaily, "Stolen Gemini code: Google silent on model weights" (2026-12-29)</span> — <a href="https://itdaily.com/blogs/security/google-stolen-gemini-code-model-weights/" target="_blank" rel="noopener">itdaily.com</a></li>
+        <li><span class="src-name">SecurityWeek, "Google Working to Identify Hacker Who Stole Gemini AI Code" (2026-12-29)</span> — <a href="https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/" target="_blank" rel="noopener">www.securityweek.com</a></li>
+        <li><span class="src-name">The Lens (2026-12-30 00:56 KST)</span> — <a href="https://thelens.co.kr/article/20261230-4593/" target="_blank" rel="noopener">thelens.co.kr/article/20261230-4593/</a></li>
+        <li><span class="src-name">Hacker News (2026-12-29)</span> — <a href="https://news.ycombinator.com/item?id=51104011" target="_blank" rel="noopener">news.ycombinator.com/item?id=51104011</a></li>
+        <li><span class="src-name">Google, "Gemini 4 Carbon is now available" (2026-11-10)</span> — <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/" target="_blank" rel="noopener">blog.google</a></li>
+        <li><span class="src-name">Google, "Introducing Gemini 4 Hydrogen" (2026-11-12)</span> — <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/" target="_blank" rel="noopener">blog.google</a></li>
+        <li><span class="src-name">BleepingComputer, "Mistral AI discloses breach, asks users to rotate credentials" (2026-12-28)</span> — <a href="https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/" target="_blank" rel="noopener">www.bleepingcomputer.com</a></li>
+        <li><span class="src-name">Cloud Security Alliance, "Mistral Vibe Sandbox Intrusion: When the Coding Agent Holds Your Push Token" (2026-12-29)</span> — <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-mistral-vibe-sandbox-intrusion-20261229-cs/" target="_blank" rel="noopener">labs.cloudsecurityalliance.org</a></li>
+        <li><span class="src-name">heise online, "Mistral confirms cyberattack on isolated cloud environments for Vibe" (2026-12-28)</span> — <a href="https://www.heise.de/en/news/Mistral-confirms-cyberattack-on-isolated-cloud-environments-for-Vibe-11572649.html" target="_blank" rel="noopener">www.heise.de</a></li>
+      </ul>
+
+      <p class="article-end">내일 오전에도 개발자·빌더에게 바로 쓸 수 있는 실전 인사이트로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-30-morning/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">SEC에 '중대 사이버 사고' 공시 · 4주 가까이 열려 있던 Ansible Galaxy · CVSS 10.0 MCP 서버 공격 중</span>
+        <span class="post-nav-date">2026.12.30 (수)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — Gemini 4 코드는 어떻게 빠져나갔나, 코드와 가중치 사이" },
+    { src: "assets/02_incident.png", alt: "12월 24~25일 테스트 환경 침입, 코드 사본이 빠져나갔다 — 사건 발생 2일(12월 24~25일), SEC 8-K 공시 12/29(항목 1.05 중대 사이버 보안 사고), 영향 모델 2종(Gemini 4 Hydrogen·Carbon). 독립 클라우드 테스트 환경에 직원 인증 정보 취약점으로 침입, 모델 변조·내부자·고객/사용자/학습 데이터 접근 징후 없음, 취약점 내용·유출 규모·가중치 포함 여부는 미공개" },
+    { src: "assets/03_assets.png", alt: "'코드'와 '가중치'는 다르다, 자산 네 가지를 나눠 본다 — 공시에 적힌 말 '코드 사본(copies of code)'은 가중치를 불러 실행하고 제품에 잇는 프로그램, 서빙 구조·안전 필터·최적화가 드러나고 공격자에게 프롬프트 인젝션·탈옥 연습장. 공시에 없는 말 '가중치(weights)'는 학습으로 얻은 숫자 덩어리, 가중치와 컴퓨팅 자원이면 사본을 돌릴 수 있고 딥마인드는 대부분의 안전장치를 걷어낼 수 있다고 적었다" },
+    { src: "assets/04_test_env.png", alt: "열쇠는 테스트 환경과 직원 인증 정보였다 — 구글은 테스트 환경 침입 후 5일 만에 8-K 공시, 미스트랄은 11월 3~4일 Vibe 샌드박스 침해를 12월 24일 이메일로 알려 약 7주 차이. CSA는 샌드박스에 선택 저장소 쓰기 권한 GitHub 토큰이 있어 공급망 노출로 봐야 한다고 분석" },
+    { src: "assets/05_checklist.png", alt: "AI를 살 때 검토표에 다섯 줄을 추가한다 — 자산 구분·격리, 사고 통지(기한·내용·창구), 직원·계약자 권한, 사고 후 처리·공급망 인벤토리. 오늘 하나만: 계약 중인 AI 공급자 계약서에서 사고 통지 조항을 찾아본다" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,45 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 69,
+  "count": 70,
   "posts": [
+    {
+      "slug": "2026-12-30-insight",
+      "date": "2026-12-30",
+      "time": "10:30",
+      "category": "insight",
+      "title": "[2026.12.30] 오전 AI 인사이트 — Gemini 4 코드는 어떻게 빠져나갔나 — AI를 살 때 '코드'와 '가중치' 사이에서 무엇을 확인하나",
+      "tags": [
+        "#AI인사이트",
+        "#Gemini4",
+        "#보안",
+        "#AI공급망"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-30-insight/",
+      "source_urls": [
+        "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+        "https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960",
+        "https://www.theglobeandmail.com/business/article-google-data-breach-two-gemini-ai-models/",
+        "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html",
+        "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+        "https://therecord.media/google-gemini-cyberattack-ai",
+        "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/",
+        "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+        "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
+        "https://asia.nikkei.com/business/technology/artificial-intelligence/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach",
+        "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/",
+        "https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach",
+        "https://itdaily.com/blogs/security/google-stolen-gemini-code-model-weights/",
+        "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
+        "https://thelens.co.kr/article/20261230-4593/",
+        "https://news.ycombinator.com/item?id=51104011",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+        "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+        "https://labs.cloudsecurityalliance.org/research/csa-research-note-mistral-vibe-sandbox-intrusion-20261229-cs/",
+        "https://www.heise.de/en/news/Mistral-confirms-cyberattack-on-isolated-cloud-environments-for-Vibe-11572649.html"
+      ]
+    },
     {
       "slug": "2026-12-30-morning",
       "date": "2026-12-30",
