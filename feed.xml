@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 30 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 13:30:00 +0900</lastBuildDate>
+    <item>
+      <title>쿼리·테스트 대신 써 주는 AI에서 한 걸음 더 — 업무 불편·병목을 찾아 흐름을 바꾸는 AI 활용법</title>
+      <link>https://scalper86.github.io/posts/2026-12-30-lunch/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-30-lunch/</guid>
+      <pubDate>Wed, 30 Dec 2026 13:30:00 +0900</pubDate>
+      <category>대화형</category>
+      <description>쿼리 대신 짜 주고 테스트 대신 써 주는 AI로는 야근이 그대로입니다. 기업 10곳 중 8곳이 AI를 쓰지만 60%는 성과를 못 봤습니다. 업무 불편을 찾는 다섯 질문, 업무 대행과 흐름 재설계의 차이, 업무·맥락·권한·책임 네 칸, 30일 순서까지 기획군·선배군 대화로 정리했습니다.</description>
+    </item>
     <item>
       <title>Gemini 4 코드는 어떻게 빠져나갔나 — AI를 살 때 '코드'와 '가중치' 사이에서 무엇을 확인하나</title>
       <link>https://scalper86.github.io/posts/2026-12-30-insight/</link>

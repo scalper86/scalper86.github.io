@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.30] 점심 실무 대화형 — 쿼리·테스트 대신 써 주는 AI에서 한 걸음 더 | 정리함</title>
+<meta name="description" content="쿼리 대신 짜 주고 테스트 대신 써 주는 AI로는 야근이 그대로입니다. 기업 10곳 중 8곳이 AI를 쓰지만 60%는 성과를 못 봤습니다. 업무 불편을 찾는 다섯 질문, 업무 대행과 흐름 재설계의 차이, 업무·맥락·권한·책임 네 칸, 30일 순서까지 기획군·선배군 대화로 정리했습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-30-lunch/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.30] 점심 실무 대화형 — 쿼리·테스트 대신 써 주는 AI에서 한 걸음 더">
+<meta property="og:description" content="쿼리·테스트 대신 써 주는 AI에서 한 걸음 더 — 업무 불편·병목을 찾아 흐름을 바꾸는 AI 활용법">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-30-lunch/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-30-lunch/assets/01_cover.png">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-30T13:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.30] 점심 실무 대화형 — 쿼리·테스트 대신 써 주는 AI에서 한 걸음 더">
+<meta name="twitter:description" content="쿼리·테스트 대신 써 주는 AI에서 한 걸음 더 — 업무 불편·병목을 찾아 흐름을 바꾸는 AI 활용법">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-30-lunch/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+  /* ---------- 지문 ---------- */
+  .body .narration {
+    margin: 0 0 28px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ---------- 대화 말풍선 ---------- */
+  .dialog { margin: 0 0 8px; }
+  .said {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 14px;
+  }
+  .said:last-child { margin-bottom: 0; }
+  .said .av {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 32%;
+    border: 2px solid var(--line-soft);
+    background: var(--surface);
+  }
+  .said .bubble {
+    max-width: 78%;
+    padding: 12px 16px 13px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+  }
+  .said .who {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .said .bubble p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: #E3EBF6;
+  }
+  .said .bubble p + p { margin-top: 8px; }
+  .said .bubble code { font-size: 0.88em; }
+
+  /* 후배군 — 민트, 왼쪽 */
+  .said.sinip .av { border-color: rgba(52, 211, 153, 0.55); }
+  .said.sinip .who { color: #34D399; }
+  .said.sinip .bubble {
+    background: rgba(52, 211, 153, 0.07);
+    border-color: rgba(52, 211, 153, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 기획군 — 앰버, 왼쪽 */
+  .said.gihoek .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.gihoek .who { color: #FBBF24; }
+  .said.gihoek .bubble {
+    background: rgba(251, 191, 36, 0.06);
+    border-color: rgba(251, 191, 36, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 선배군 — 앰버, 오른쪽 */
+  .said.seonbae { flex-direction: row-reverse; }
+  .said.seonbae .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.seonbae .who { color: #FBBF24; }
+  .said.seonbae .bubble {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.22);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* 개발팀 — 그레이, 오른쪽 */
+  .said.devteam { flex-direction: row-reverse; }
+  .said.devteam .av { border-color: rgba(148, 163, 184, 0.55); }
+  .said.devteam .who { color: #A7B6C9; }
+  .said.devteam .bubble {
+    background: rgba(148, 163, 184, 0.1);
+    border-color: rgba(148, 163, 184, 0.24);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* ---------- 소제목 ---------- */
+  h3.step {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 38px 0 14px;
+    font-size: 17.5px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+    color: #F1F6FC;
+  }
+  h3.step .step-no {
+    flex: none;
+    font-size: 16px;
+    font-weight: 800;
+    color: #FBBF24;
+  }
+  h2.section + .dialog,
+  h3.step + .dialog { margin-top: 0; }
+
+  /* ---------- 장표(슬라이드 요약 카드) ---------- */
+  .slide {
+    margin: 30px 0 36px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background:
+      linear-gradient(180deg, rgba(24, 38, 62, 0.92), rgba(13, 21, 36, 0.94));
+    box-shadow: 0 24px 54px -34px rgba(56, 189, 248, 0.7);
+    overflow: hidden;
+  }
+  .slide-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0));
+    border-bottom: 1px solid var(--line);
+  }
+  .slide-head .tag-no {
+    flex: none;
+    padding: 3px 10px 4px;
+    border-radius: 999px;
+    background: var(--cyan);
+    color: #04121F;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .slide-head .tag-t {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .slide-body { padding: 18px 20px 20px; }
+  .slide-body .tbl { margin: 0; }
+  .slide-body .tbl thead th { background: rgba(56, 189, 248, 0.14); }
+  .slide-group {
+    display: block;
+    margin: 0 0 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+  }
+  .slide-group:not(:first-child) { margin-top: 16px; }
+  .slide-list {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .slide-list:last-child { margin-bottom: 0; }
+  .slide-list li {
+    position: relative;
+    padding-left: 22px;
+    margin: 0 0 7px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #DCE7F5;
+  }
+  .slide-list li:last-child { margin-bottom: 0; }
+  .slide-list li .mk {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 800;
+  }
+  .slide-list li.num .mk { color: #FBBF24; }
+  .slide-list li.arw .mk { color: #38BDF8; }
+  .slide-list li.chk { padding-left: 24px; }
+  .slide-list li.chk .mk { color: #34D399; }
+  .slide-list li code { white-space: normal; }
+  .slide-note {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-soft);
+    font-size: 14px;
+    line-height: 1.6;
+    color: #A9BAD0;
+  }
+
+  /* ---------- 예시 박스 ---------- */
+  .example {
+    margin: 22px 0 26px;
+    border: 1px dashed rgba(251, 191, 36, 0.4);
+    border-radius: 14px;
+    background: rgba(251, 191, 36, 0.05);
+    overflow: hidden;
+  }
+  .example-head {
+    padding: 10px 16px;
+    background: rgba(251, 191, 36, 0.1);
+    border-bottom: 1px dashed rgba(251, 191, 36, 0.28);
+    font-size: 13px;
+    font-weight: 800;
+    color: #FCD34D;
+    letter-spacing: -0.005em;
+  }
+  .example-note { font-weight: 600; color: #C9B37A; }
+  .example-body { padding: 14px 16px 15px; }
+  .example-body p {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-body p:last-child { margin-bottom: 0; }
+  .example-steps {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-steps li { margin: 0 0 5px; }
+  .example-steps li:last-child { margin-bottom: 0; }
+  .example-body .tbl { margin: 0; border-color: rgba(251, 191, 36, 0.2); background: rgba(15, 23, 42, 0.5); }
+  .example-body .tbl thead th { background: rgba(251, 191, 36, 0.1); }
+  .example-body .tbl + p { margin-top: 10px; }
+
+  /* ---------- 다음 편 예고 ---------- */
+  .series-next {
+    margin: 34px 0 0;
+    padding: 15px 18px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .series-next b { color: var(--cyan); font-weight: 800; }
+
+  /* ---------- 출처 ---------- */
+  .sources-head {
+    margin: 46px 0 10px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .body ul.sources { margin-top: 8px; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 720px) {
+    .said { gap: 9px; margin-bottom: 12px; }
+    .said .av { width: 36px; height: 36px; }
+    .said .bubble { max-width: 83%; padding: 11px 13px 12px; }
+    .said .bubble p { font-size: 15px; line-height: 1.7; }
+    .said .who { font-size: 11.5px; }
+    h3.step { margin-top: 32px; font-size: 16.5px; }
+    .slide { margin: 26px 0 30px; }
+    .slide-body { padding: 16px 15px 17px; }
+    .slide-head { padding: 11px 15px; }
+    .slide-list li { font-size: 14.5px; }
+    .example-body { padding: 12px 13px 13px; }
+    .example-body p, .example-steps { font-size: 14px; }
+    .example-body .tbl table { font-size: 12.5px; }
+    .example-body .tbl th, .example-body .tbl td { padding: 7px 8px; }
+    .narration { font-size: 13.5px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.30] 점심 실무 대화형 — 쿼리·테스트 대신 써 주는 AI에서 한 걸음 더 — 업무 불편·병목을 찾아 흐름을 바꾸는 AI 활용법</h1>
+
+    <div class="post-meta">
+      <span>2026.12.30 (수) 점심 실무 대화형</span>
+      <span class="sep">·</span>
+      <span>업무 대행을 넘어 흐름 재설계</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 13분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#대화형</span>
+        <span class="tag">#AI활용</span>
+        <span class="tag">#업무흐름</span>
+        <span class="tag">#비개발자</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="쿼리·테스트 대행에서 한 걸음 더 — 업무 불편을 찾아 흐름을 바꾸는 법 (기획군 × 선배군 · 업무 대행을 넘어 흐름 재설계)" width="1344" height="756">
+    </figure>
+
+    <div class="body">
+
+      <p class="narration">수요일 점심, 기획군이 메신저로 캡처 한 장을 보냈습니다. 팀 동료가 AI에게 "이 지표 뽑는 쿼리 좀 짜 줘", "이 화면 테스트 케이스 좀 써 줘"라고 시키는 대화였습니다. 짬을 내서 답장한 선배군이 한숨을 쉬었습니다.</p>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>야, 우리 팀 요즘 다들 AI 써. 마케팅은 쿼리 대신 짜 달라고 하고, QA는 테스트 케이스 대신 써 달라고 하고. 그런데 맨날 "AI를 더 잘 써야 한다"고 하면서 정작 우리 일은 하나도 안 바뀐 느낌이야. 왜 그럴까?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그건 <strong>일 대신 시키기</strong>에서 멈춘 거야. 사람이 하던 순서 그대로, 한 단계만 AI에게 넘기는 식. 쿼리를 짜 주면 네가 돌려 보고, 테스트를 써 주면 네가 맞는지 보고. <strong>시키고 확인하는 병목은 사람 자리에 그대로 남아.</strong></p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그럼 한 걸음 더 가려면 뭘 해야 돼?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p><strong>불편이 어디서 생기는지부터 찾는 거야.</strong> 업무를 아는 사람이 "이거 왜 이렇게 번거롭지?"를 캐치하고, 어디까지 맡길지 경계를 긋는 일. 그게 도메인 지식이고, 자동화보다 먼저야.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>도메인 지식이라니 갑자기 거창한데. 오늘 점심에 설명해 줄 수 있어?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>밥 먹으면서 다섯 조각으로 쪼개 보자.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 1</span>
+          <span class="tag-t">오늘 볼 것</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li><strong>1부 · "쿼리 대신, 테스트 대신"에서 멈춘 AI</strong> — 대행만으로는 병목이 안 사라진다</li>
+            <li><strong>2부 · 도메인 지식이 왜 열쇠인가</strong> — 업무를 아는 사람만 불편을 본다</li>
+            <li><strong>3부 · 불편을 찾는 다섯 질문</strong> — 병목은 업무 해부표에서 보인다</li>
+            <li><strong>4부 · 흐름을 바꾸는 네 칸</strong> — 업무·맥락·권한·책임, 그리고 '되돌릴 수 있나'</li>
+            <li><strong>5부 · 월요일 아침에 뭘 바꾸나</strong> — 30일 순서와 오늘 하나만</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section first" id="part-1">
+        <span class="num">1부</span>
+        <span class="t">"쿼리 대신, 테스트 대신"에서 멈춘 AI — 왜 대행만으로는 병목이 안 사라지나</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>우리 회사도 AI에 돈을 꽤 쓴다던데, 정작 뭐가 나아졌는지는 잘 모르겠어.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>너희만 그런 거 아니야. 숫자가 딱 그렇게 말해. 하버드비즈니스리뷰 코리아가 10월에 소개한 자료를 보면, 보스턴컨설팅그룹이 16개 시장 CEO 640명을 조사한 2026년 1월 'AI 레이더'에서 기업들은 올해 AI 지출을 매출 대비 <strong>0.8%에서 1.7%로 거의 두 배</strong> 늘릴 계획이었어.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>지출은 두 배로 늘린다? 그럼 성과도 늘었어?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>반대로 가. PwC의 2026년 글로벌 CEO 서베이에서 <strong>매출 증대와 비용 절감 효과를 둘 다 얻었다고 답한 CEO는 12%</strong>뿐이야. 맥킨지 퀀텀블랙의 2026년 4월 분석도 비슷해. 생성형 AI를 한 개 이상 업무 기능에 쓰는 조직이 <strong>10곳 중 8곳 가까이</strong> 되는데, <strong>60%는 전사 차원의 이익(EBIT) 개선 효과를 아직 확인하지 못했어.</strong></p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>쓰는 건 많은데 성과가 안 나온다는 거네. 우리 팀도 회의록 정리, 공고 초안, 메일 초안 다 AI로 하는데 야근은 그대로야.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>초안은 빨라졌지. 그런데 네가 확인하고, 고치고, 다시 시키고, 또 확인하는 왕복이 그대로야. 그게 1부에서 말한 병목이야.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그럼 어떻게 해야 돼? AI를 더 잘 시키는 프롬프트라도 배워야 하나?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>아니. HBR 글의 처방은 프롬프트가 아니야. IT를 기존 업무에 그대로 얹기만 하면 안 된다는 건 <strong>1990년 마이클 해머가 이미 경고했던 함정</strong>이야. 글쓴이들은 개별 업무가 아니라 <strong>워크플로 전체를 다시 설계</strong>하라고 해. 그리고 관리자가 내려야 할 결정을 세 가지로 꼽아. <strong>무엇을 바꿀지, 사람이 어디까지 최종 권한을 쥘지, 모델이 틀렸을 때 프로세스가 어떻게 움직일지.</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 2</span>
+          <span class="tag-t">AI 지출은 두 배, 성과는 아직</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="chk"><span class="mk">□</span>BCG 2026년 1월 AI 레이더 — CEO 640명, AI 지출 매출 대비 <strong>0.8% → 1.7%</strong> (거의 두 배 계획)</li>
+            <li class="chk"><span class="mk">□</span>PwC 2026 글로벌 CEO 서베이 — 매출 증대와 비용 절감을 <strong>둘 다</strong> 얻었다는 CEO <strong>12%</strong></li>
+            <li class="chk"><span class="mk">□</span>McKinsey QuantumBlack (2026-04) — 생성형 AI를 쓰는 조직 10곳 중 8곳, 그러나 <strong>60%</strong>는 전사 EBIT 개선 효과를 아직 확인 못함</li>
+            <li class="chk"><span class="mk">□</span>1990년 마이클 해머의 경고 — "IT를 지금 프로세스에 얹기만 하면 안 된다"</li>
+            <li class="chk"><span class="mk">□</span>HBR 제안 — 워크플로 전체를 재설계, 관리자 결정 세 가지: 무엇을 바꿀지 · 사람이 어디까지 최종 권한을 쥘지 · 틀렸을 때 어떻게 움직일지</li>
+          </ul>
+          <div class="slide-note">BCG·PwC·맥킨지 수치는 HBR 코리아(2026-10-20)가 인용한 1차 자료 기준입니다</div>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> AI 도입 효과가 안 보인다면 "프롬프트를 더 잘 쓰자"보다 <strong>"AI에게 맡긴 단계 앞뒤에서 사람이 몇 번 왕복하는가"</strong>부터 세어 보세요. 왕복이 그대로면 도구만 늘린 것입니다.</p>
+
+      <h2 class="section" id="part-2">
+        <span class="num">2부</span>
+        <span class="t">도메인 지식이 왜 병목 찾기의 열쇠인가 — 업무를 아는 사람만 '불편'을 본다</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>워크플로를 다시 설계하라니, 우리 팀에 그런 걸 할 사람이 있어? 나도 개발은 모르고, 신입은 업무를 잘 모르고.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>하버드비즈니스리뷰가 인용한 가트너 자료를 보면, 조직의 <strong>74%가 AI 도입과 함께 구조와 일자리 재설계를 우선순위로 둔다</strong>고 답했어. 그런데 많은 조직이 여전히 기존 워크플로 안에서 AI를 늘리기만 해서 <strong>활동량만 늘고 결과는 그대로</strong>라고 해. 가트너가 한 말이 핵심이야. "AI 가치는 기술이 아니라 운영 모델의 문제다."</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>운영 모델이라니, 우리 같은 마케팅·기획 팀에도 해당돼?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>당연하지. 그래서 <strong>도메인 지식</strong>이야. 여기서 말하는 도메인 지식은 AI를 잘 다루는 능력이 아니라, <strong>"이 일이 왜 이 순서로 이렇게 굴러가는지"를 아는 것</strong>이야.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>우리 신입은 업무를 잘 모르는데, 그럼 신입은 못 하는 거야?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>아니야. 도메인 지식은 책상에서 생기는 게 아니라 <strong>"이거 왜 이렇게 해요?"를 물어보면서</strong> 쌓여. 오히려 신입이 그 질문을 많이 하면 오래된 불편이 더 잘 보여. 숙련자는 "원래 그래"라고 넘기거든.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>아, 맞아. 신입이 지난주에 "견적 비교표를 왜 세 개 파일에 따로 만들어요?"라고 묻던데, 우리는 그게 당연한 줄 알았어.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>딱 그게 도메인 지식이 불편을 찾는 순간이야. AI는 우리가 적어 준 것만 알아. 숙련 직원은 고객 이름만 봐도 중요한 고객인지 알고, 담당 부서에 전화해 최신 상황을 확인하고, 규정에 없는 예외는 팀장에게 물어. 그런 판단은 매뉴얼에 안 적혀 있어.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그럼 AI에게 업무를 맡기려면 그걸 다 적어 줘야 하는 거네.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>맞아. AX Corp의 신정우 대표가 9월에 쓴 글 제목이 <strong>"Agent는 출발점이 아니다"</strong>야. 기업이 실제 업무를 맡기려면 순서가 <strong>업무(Work) → 맥락(Context) → 권한(Authority) → 책임(Responsibility) → Agent</strong>라는 거지. Agent를 만들려고 하면 처음으로 회사가 자기 업무를 자세히 설명해야 한다고 해.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>업무를 설명하려면 뭘 적어야 하는데?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>여섯 칸이면 돼. <strong>무슨 일이 생기면 시작하나(Trigger), 무엇을 보고(Input), 정상 흐름은 어떻게 되나, 어떤 판단 기준이 있나, 예외는 무엇인가, 언제 끝난 건가(완료 조건).</strong> 첫 산출물은 Agent가 아니라 이 업무 정의서일 수 있다는 말도 맞는 말이야.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 3</span>
+          <span class="tag-t">AI에게 맡기기 전에 적어야 할 여섯 칸</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="chk"><span class="mk">□</span><strong>Trigger</strong> — 무슨 일(요청·주기·알림)이 생기면 시작하나</li>
+            <li class="chk"><span class="mk">□</span><strong>Input</strong> — 어떤 문서·데이터·이력을 봐야 하나</li>
+            <li class="chk"><span class="mk">□</span><strong>정상 흐름</strong> — 보통 어떤 순서로 처리하나</li>
+            <li class="chk"><span class="mk">□</span><strong>판단 기준</strong> — 어떤 기준으로 예외와 우선순위를 가르나</li>
+            <li class="chk"><span class="mk">□</span><strong>예외</strong> — 규정에 없거나 자주 터지는 경우는 무엇인가</li>
+            <li class="chk"><span class="mk">□</span><strong>완료 조건</strong> — 무엇까지 되면 '끝'인가</li>
+          </ul>
+          <div class="slide-note">AX Knowledge(신정우), 「Agent는 출발점이 아니다」 (2026-09-12) · 가트너(2026-10-06): 조직 74%가 구조·일자리 재설계를 우선하지만 기존 흐름에 AI를 얹는 곳은 활동량만 늘어남</div>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> AI 도구를 고르기 전에 <strong>내 반복 업무 하나를 여섯 칸으로 적어 보세요.</strong> 적다가 막히는 칸이 곧 지금 아무도 정리하지 않은 병목입니다.</p>
+
+      <h2 class="section" id="part-3">
+        <span class="num">3부</span>
+        <span class="t">불편을 찾는 다섯 질문 — 병목은 업무 해부표에서 보인다</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그런데 여섯 칸을 적어도, 어디가 문제인지는 어떻게 알아?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>질문 다섯 개를 순서대로 대 보면 돼. ① <strong>같은 정보를 몇 번 다시 입력하나</strong> ② <strong>누가 누구를 기다리나</strong> ③ <strong>확인·승인 단계가 몇 개인가</strong> ④ <strong>예외가 생기면 누가 '당번'인가</strong> ⑤ <strong>리포트·정산 때문에 사람이 데이터를 또 옮기나.</strong></p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>우리 팀 협찬 견적 업무에 대 봐도 돼? 매달 협찬사·대행사에서 견적을 받아서 비교표를 만들고 발주 승인을 올리는 일이야.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>좋아, 한번 그려 보자. 견적이 들어오면 어디로 들어와?</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>메일, 메신저, PDF, 엑셀… 제각각이야. 그걸 내가 엑셀에 옮겨 적고, 비교표에 또 적고, 결재 문서에 또 옮겨. 그러고 나서 팀장님 확인받고, 재무 확인받고, 대표님 승인받아.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>벌써 보이지. ① 같은 숫자를 <strong>네 번</strong> 옮겨 적어. ② 견적 회신, 팀장 확인, 재무 확인을 차례로 기다려. ③ 팀장과 재무가 <strong>같은 표를 두 번</strong> 봐. ④ 단가 예외는 팀장님한테 물어봐야 해. ⑤ 승인이 끝나면 정산 시트에 또 옮겨 적지?</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>으악, 맞아. 그런데 AI한테 "이 견적서 엑셀로 정리해 줘"라고 시키면 ①이 좀 빨라지지 않아?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그건 ①을 빠르게 한 거야. 전체는 그대로야. 그런데 <strong>표준 견적 양식(폼)</strong>으로 받고, 항목·단가를 자동으로 뽑아서, 팀장·재무가 <strong>한 화면에서 같이</strong> 보고, 승인하면 그대로 기록되게 바꾸면? ①이 <strong>없어지고</strong>, ③이 한 번으로 줄고, ⑤는 승인 기록에서 자동으로 나와.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>아… AI한테 시키는 게 아니라, 받는 창구부터 바꾸는 거구나.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래. 그게 <strong>흐름 재설계</strong>야. 업무 대행은 사람 순서를 그대로 둔 채 한 단계만 빠르게 하고, 흐름 재설계는 순서와 입력과 승인을 다시 그려. 둘은 목적부터 달라.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>업무 대행</th><th>흐름 재설계</th></tr></thead>
+          <tbody>
+            <tr><td>출발점</td><td>사람이 하던 순서 그대로</td><td>입력·순서·승인부터 다시 그리기</td></tr>
+            <tr><td>AI가 하는 일</td><td>한 단계 초안·변환·요약</td><td>병목 단계를 없애거나 합침</td></tr>
+            <tr><td>병목</td><td>사람이 확인·재입력하는 자리 그대로</td><td>확인 횟수·왕복·대기 줄임</td></tr>
+            <tr><td>측정</td><td>"빨라진 것 같다" 체감</td><td>전→후 처리 시간·재입력 횟수·오류 건수</td></tr>
+            <tr><td>잘 맞는 일</td><td>문서 초안, 쿼리·테스트 작성</td><td>반복 업무 1개를 끝에서 끝까지</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 4</span>
+          <span class="tag-t">불편을 찾는 다섯 질문 — 협찬 견적 업무에 대 보면</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li class="num"><span class="mk">①</span><strong>같은 정보를 몇 번 다시 입력하나</strong> — 메일·PDF → 엑셀 → 비교표 → 결재문서 → 정산 시트 (같은 숫자 4번)</li>
+            <li class="num"><span class="mk">②</span><strong>누가 누구를 기다리나</strong> — 견적 회신 · 팀장 확인 · 재무 확인 차례 대기</li>
+            <li class="num"><span class="mk">③</span><strong>확인·승인은 몇 단계인가</strong> — 팀장과 재무가 같은 표를 두 번 확인</li>
+            <li class="num"><span class="mk">④</span><strong>예외 당번은 누구인가</strong> — 단가 예외는 팀장에게 물어봄</li>
+            <li class="num"><span class="mk">⑤</span><strong>리포트·정산 때문에 또 옮기나</strong> — 승인 후 정산 시트에 또 입력</li>
+          </ul>
+          <div class="slide-note">→ 병목: <strong>재입력 4번 · 두 번 확인</strong> → 표준 폼 · 자동 추출 · 공동 확인 · 승인 후 자동 기록</div>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> AI에게 넘길 업무를 고를 때 <strong>"AI가 대신 써 줄 문서"가 아니라 "같은 정보를 두 번 이상 옮겨 적는 일"</strong>을 먼저 고르세요. 다섯 질문에서 가장 자주 걸리는 칸이 첫 번째 병목입니다.</p>
+
+      <h2 class="section" id="part-4">
+        <span class="num">4부</span>
+        <span class="t">흐름을 바꾸는 네 칸 — 업무·맥락·권한·책임, 그리고 '되돌릴 수 있나'</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그런데 그렇게 바꾸려면 개발이 필요하지 않아? 우리 팀엔 개발자가 없는데.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>큰 것부터 하지 마. 견적 받는 창구를 폼 하나로 바꾸는 것부터, 확인 화면을 공유 문서 하나로 바꾸는 것까지는 너희도 할 수 있어. 그전에 <strong>네 칸을 A4 한 장으로 적어</strong> 둬야 해.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>또 네 칸이야? 오늘 칸이 많네.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>이번이 마지막이야. 신정우 대표가 말한 <strong>업무(Work)·맥락(Context)·권한(Authority)·책임(Responsibility)</strong>. 이 네 칸을 적으면 AI에게 어디까지 맡길지가 정해져.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>우리 견적 업무로 적어 보면?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p><strong>업무</strong>는 "견적 요청이 들어오면 표준 양식으로 받고 → 비교표를 만들고 → 승인받고 → 발주 기록까지"처럼 시작과 끝을 적어. <strong>맥락</strong>은 단가표, 거래처 이력, 예산 한도, 지난달 비교표 같은 것. <strong>권한</strong>은 읽기·초안·수정·실행을 나눠. 읽기와 초안은 자동으로 맡겨도 돼. 그런데 <strong>되돌릴 수 없는 실행</strong>은 사람이 눌러야 해. <strong>책임</strong>은 누가 검수·승인·예외·사고를 맡는지 적어.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>되돌릴 수 없는 실행이라니?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>고객에게 나간 메일, 송금, 계약서 발송, 데이터 삭제처럼 한 번 실행하면 되돌리기 어려운 일. AX 글에 인용된 Anthropic 분석에서 <strong>되돌릴 수 없는 행동은 전체 Agent 행동의 0.8%</strong>밖에 안 됐어. 비율은 작지만, <strong>승인 게이트가 꼭 필요한 곳이 바로 그 구간</strong>이야.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그럼 우리 견적 업무에서 발주 확정이나 거래처에 메일 보내는 건 사람이 누르고, 표 정리나 기록은 AI가 해도 된다는 거네.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>맞아. 원칙은 한 줄이야. <strong>확실한 것은 정해진 절차(Workflow)로, 불확실한 것은 AI(Agent)로, 위험한 것은 사람에게.</strong> 정해진 규칙으로 충분한 일에 굳이 Agent를 쓰면 비용과 불확실성만 늘어.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 5</span>
+          <span class="tag-t">흐름을 바꾸는 네 칸 (업무·맥락·권한·책임)</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li>- <strong>업무(Work)</strong> — 시작 조건 · 완료 조건 · 예외 세 개 (예: 견적 요청 → 표준 양식 → 비교표 → 승인 → 발주 기록)</li>
+            <li>- <strong>맥락(Context)</strong> — 필요한 문서·데이터·판단 기준 (단가표 · 거래처 이력 · 예산 한도 · 지난달 비교표)</li>
+            <li>- <strong>권한(Authority)</strong> — 읽기·검색 자동 · 초안 자동 · 수정은 로그와 되돌리기 · <strong>되돌릴 수 없는 실행(발송·송금·계약·삭제)은 사람 승인</strong></li>
+            <li>- <strong>책임(Responsibility)</strong> — 누가 검수·승인·예외·사고를 맡는지 한 줄로</li>
+            <li>- 원칙: <strong>확실한 것은 Workflow로, 불확실한 것은 Agent로, 위험한 것은 사람에게</strong> (AX Knowledge, 2026-09-12)</li>
+          </ul>
+          <div class="slide-note">- Anthropic 분석에서 되돌릴 수 없는 행동은 전체 Agent 행동의 <strong>0.8%</strong> — 비율은 작지만 승인 게이트가 필요한 곳</div>
+        </div>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 네 칸을 적을 때 <strong>권한 칸에서 "사람이 누르는 버튼"을 먼저 정하세요.</strong> 나머지는 자동으로 맡겨도, 되돌릴 수 없는 실행 앞에 사람이 서 있으면 사고의 크기가 달라집니다.</p>
+
+      <h2 class="section" id="part-5">
+        <span class="num">5부</span>
+        <span class="t">월요일 아침에 뭘 바꾸나 — 30일 순서와 오늘 하나만</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>좋다, 그럼 우리 팀은 이번 주에 뭐부터 하지? 점심 시간이 10분 남았어.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>30일 순서로 정리해 줄게. 이번 주는 반복 업무 하나 고르고 다섯 질문으로 병목 표시, 다음 주는 병목 하나 골라 업무 정의서 한 장, 그다음 주는 권한·승인 표시하고 작은 자동화 하나, 마지막 주는 전→후 숫자 재기.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>전→후 숫자는 뭘 재?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>어렵게 재지 마. <strong>재입력 횟수, 왕복 승인 수, 처리 시간, 오류로 다시 고친 건수.</strong> 예를 들면 "같은 숫자 네 번 옮겨 적던 것이 한 번으로, 팀장·재무 확인이 두 번에서 한 번으로"처럼 말이야. 숫자가 있으면 "좋아진 것 같다"가 아니라 계속할지 멈출지 판단할 수 있어.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>우리 신입한테도 시켜 볼 수 있겠다. "이 업무의 시작·끝·예외 세 개를 적어 보고, 같은 정보를 몇 번 다시 입력하는지 세어 와"라고.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그 숙제 좋다. 신입이 물어본 "왜 세 파일에 따로 만들어요?"가 이번 주 미팅 안건이야.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 6</span>
+          <span class="tag-t">30일 순서와 오늘 하나만</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li>- <strong>1주 차</strong> — 반복 업무 하나 고르기 → 입력·확인·전달·기록으로 그리기 → 다섯 질문으로 병목 표시</li>
+            <li>- <strong>2주 차</strong> — 병목 하나 고르기 → "없앨 것·줄일 것·AI에 맡길 것" 나누기 → A4 한 장 업무 정의(시작·완료·예외·판단 기준)</li>
+            <li>- <strong>3주 차</strong> — 권한·책임 표시(되돌릴 수 없는 실행엔 사람 승인) → 작은 자동화 하나(표준 폼·자동 추출·공동 확인표)</li>
+            <li>- <strong>4주 차</strong> — 전→후 숫자 재기(재입력 횟수·왕복 승인 수·처리 시간·오류 건수) → 다음 병목 하나 고르기</li>
+          </ul>
+          <div class="slide-note">- 마지막 한 줄: <strong>"AI에게 시키는 일을 늘리기 전에, 불편한 순서부터 바꾼다."</strong></div>
+        </div>
+      </div>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>"AI한테 더 잘 시키는 법"을 물어보려고 했는데, 오히려 우리 업무 순서를 먼저 보게 됐네.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그래. 도메인 지식이 넓을수록 AI에게 맡길 수 있는 일도 커져. 시키는 일을 늘리기 전에, 불편한 순서부터 바꾸는 거야.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>오늘 점심 끝나고 바로 신입 불러서 견적 업무부터 그려 봐야겠다.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sources-head" id="sources">참고한 현장 기록</h2>
+
+      <ul class="sources">
+        <li><span class="src-name">HBR Korea, 「기존 프로세스를 자동화하지 말고 재설계하라」 (2026-10-20, 세르게이 네테신·마샤 슌코)</span> — <a href="https://www.hbrkorea.com/article/view/atype/di/category_id/7_1/article_no/1718/page/1" target="_blank" rel="noopener">www.hbrkorea.com</a></li>
+        <li><span class="src-name">Gartner, "Operating Model Alignment Is the Key to Driving AI Value" (2026-10-06)</span> — <a href="https://www.gartner.com/en/articles/operating-model-alignment-driving-ai-value" target="_blank" rel="noopener">www.gartner.com</a></li>
+        <li><span class="src-name">AX Knowledge(신정우), 「Agent는 출발점이 아니다」 (2026-09-12)</span> — <a href="https://knowledge.ax.co.kr/whitepapers/ai-gap/agent-is-not-the-start/" target="_blank" rel="noopener">knowledge.ax.co.kr</a></li>
+        <li><span class="src-name">삼성SDS, 「엔터프라이즈 AI 운영 모델의 재설계: 하네스 엔지니어링과 루프 엔지니어링」 (2026-08-25)</span> — <a href="https://www.samsungsds.com/kr/insights/redesign-enterprise-ai-operating-models.html" target="_blank" rel="noopener">www.samsungsds.com</a></li>
+        <li><span class="src-name">(HBR 코리아가 인용한 1차 자료 — 본문에서는 HBR 인용으로 사용) BCG, "As AI Investments Surge, CEOs Take the Lead" (2026-01 AI Radar)</span> — <a href="https://www.bcg.com/publications/2026/as-ai-investments-surge-ceos-take-the-lead" target="_blank" rel="noopener">www.bcg.com</a></li>
+        <li><span class="src-name">(HBR 코리아가 인용한 1차 자료) PwC, 2026 Global CEO Survey (2026)</span> — <a href="https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-global-ceo-survey.html" target="_blank" rel="noopener">www.pwc.com</a></li>
+        <li><span class="src-name">(HBR 코리아가 인용한 1차 자료) McKinsey QuantumBlack, "From promise to impact" (2026-04)</span> — <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/from-promise-to-impact-how-companies-can-measure-and-realize-the-full-value-of-ai" target="_blank" rel="noopener">www.mckinsey.com</a></li>
+        <li><span class="src-name">(HBR가 인용한 원문) Michael Hammer, "Reengineering Work: Don't Automate, Obliterate" (HBR, 1990-07)</span> — <a href="https://hbr.org/1990/07/reengineering-work-dont-automate-obliterate" target="_blank" rel="noopener">hbr.org</a></li>
+        <li><span class="src-name">(AX Knowledge가 인용한 1차 자료) Anthropic, "Measuring agent autonomy"</span> — <a href="https://www.anthropic.com/research/measuring-agent-autonomy" target="_blank" rel="noopener">www.anthropic.com</a></li>
+      </ul>
+
+      <p class="article-end">다음 점심에는 또 다른 현장 고민으로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-30-insight/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">Gemini 4 코드는 어떻게 빠져나갔나 — AI를 살 때 '코드'와 '가중치' 사이에서 무엇을 확인하나</span>
+        <span class="post-nav-date">2026.12.30 (수)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <img id="lb-img" src="" alt="">
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 1</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var coverSrc = "assets/01_cover.png";
+  var coverAlt = "표지 — 쿼리·테스트 대행에서 한 걸음 더, 업무 불편을 찾아 흐름을 바꾸는 법 (기획군 × 선배군 · 업무 대행을 넘어 흐름 재설계)";
+
+  function open() {
+    lbImg.src = coverSrc;
+    lbImg.alt = coverAlt;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open();
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
+</body>
+</html>

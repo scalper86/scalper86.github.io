@@ -1,7 +1,32 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 70,
+  "count": 71,
   "posts": [
+    {
+      "slug": "2026-12-30-lunch",
+      "date": "2026-12-30",
+      "time": "13:30",
+      "category": "dialogue",
+      "title": "[2026.12.30] 점심 실무 대화형 — 쿼리·테스트 대신 써 주는 AI에서 한 걸음 더 — 업무 불편·병목을 찾아 흐름을 바꾸는 AI 활용법",
+      "tags": [
+        "#대화형",
+        "#AI활용",
+        "#업무흐름",
+        "#비개발자"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-30-lunch/",
+      "source_urls": [
+        "https://www.hbrkorea.com/article/view/atype/di/category_id/7_1/article_no/1718/page/1",
+        "https://www.gartner.com/en/articles/operating-model-alignment-driving-ai-value",
+        "https://knowledge.ax.co.kr/whitepapers/ai-gap/agent-is-not-the-start/",
+        "https://www.samsungsds.com/kr/insights/redesign-enterprise-ai-operating-models.html",
+        "https://www.bcg.com/publications/2026/as-ai-investments-surge-ceos-take-the-lead",
+        "https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-global-ceo-survey.html",
+        "https://www.mckinsey.com/capabilities/quantumblack/our-insights/from-promise-to-impact-how-companies-can-measure-and-realize-the-full-value-of-ai",
+        "https://hbr.org/1990/07/reengineering-work-dont-automate-obliterate",
+        "https://www.anthropic.com/research/measuring-agent-autonomy"
+      ]
+    },
     {
       "slug": "2026-12-30-insight",
       "date": "2026-12-30",
