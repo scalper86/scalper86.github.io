@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 30 Dec 2026 16:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 20:00:00 +0900</lastBuildDate>
+    <item>
+      <title>AI가 만든 티, 에이전트가 먼저 잡는다 — 디자인 어휘 스킬 Impeccable</title>
+      <link>https://scalper86.github.io/posts/2026-12-30-evening/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-30-evening/</guid>
+      <pubDate>Wed, 30 Dec 2026 20:00:00 +0900</pubDate>
+      <category>오픈소스·툴</category>
+      <description>AI가 만든 티를 에이전트가 먼저 잡는다 — 디자인 어휘 스킬 Impeccable(pbakaus/impeccable, Apache-2.0, 133,470 stars, engine-v0.1.58). 24개 명령·63개 결정론적 규칙·디자인 훅·라이브·SARIF CI, 한계와 도입 전 세 가지.</description>
+    </item>
     <item>
       <title>로컬 LLM, 직접 재 보니 — 개인은 클라우드, 로컬이 제값 하는 3곳</title>
       <link>https://scalper86.github.io/posts/2026-12-30-afternoon/</link>

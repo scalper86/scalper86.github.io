@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.30] 저녁 오픈소스·툴 — AI가 만든 티, 에이전트가 먼저 잡는다 | 정리함</title>
+<meta name="description" content="AI가 만든 티를 에이전트가 먼저 잡는다 — 디자인 어휘 스킬 Impeccable(pbakaus/impeccable, Apache-2.0, 133,470 stars, engine-v0.1.58). 24개 명령·63개 결정론적 규칙·디자인 훅·라이브·SARIF CI, 한계와 도입 전 세 가지.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-30-evening/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:title" content="[2026.12.30] 저녁 오픈소스·툴 — AI가 만든 티, 에이전트가 먼저 잡는다">
+<meta property="og:description" content="AI가 만든 티, 에이전트가 먼저 잡는다 — 디자인 어휘 스킬 Impeccable">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-30-evening/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-30-evening/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-30T20:00:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.30] 저녁 오픈소스·툴 — AI가 만든 티, 에이전트가 먼저 잡는다">
+<meta name="twitter:description" content="AI가 만든 티, 에이전트가 먼저 잡는다 — 디자인 어휘 스킬 Impeccable">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-30-evening/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.30] 저녁 오픈소스·툴 — AI가 만든 티, 에이전트가 먼저 잡는다 — 디자인 어휘 스킬 Impeccable</h1>
+
+    <div class="post-meta">
+      <span>2026.12.30 (수) 저녁 오픈소스·툴</span>
+      <span class="sep">·</span>
+      <span>디자인 어휘 스킬 Impeccable</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 8분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#오픈소스</span>
+        <span class="tag">#AI에이전트</span>
+        <span class="tag">#디자인</span>
+        <span class="tag">#AI슬롭</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="AI가 만든 티, 에이전트가 먼저 잡는다 — 디자인 어휘 스킬 Impeccable. Apache-2.0, 133,470 stars, engine-v0.1.58, 63개 규칙, 24개 명령" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <blockquote class="quote">
+        <p>2026.12.30 (수) · 저녁 오픈소스·툴 · pbakaus/impeccable (디자인 어휘 스킬 · Apache-2.0)</p>
+      </blockquote>
+
+      <p>AI에게 "멋진 랜딩 페이지 만들어 줘"라고 하면 결과가 비슷비슷합니다. 크림색 배경에 가는 세리프 제목, 보라에서 파랑으로 가는 그라데이션, 카드 속 카드, 색 배경 위 회색 글씨. README는 이런 흔한 'AI 티'를 <strong>슬롭(slop)</strong>이라고 부릅니다. 모델도 프로젝트도 바뀌는데 같은 티가 다시 나오는 이유는, 에이전트에게 "어떻게 하면 좋은 화면인지" 말할 어휘가 없어서입니다.</p>
+
+      <p><strong>Impeccable</strong>은 그 어휘를 코딩 에이전트 안에 붙여 주는 무료 오픈소스 스킬 묶음입니다. "더 과감하게(bolder)", "더 조용하게(quieter)", "정리해(polish)"처럼 말로 방향을 주면 그 말에 맞는 플레이북을 꺼내 한 곳에 적용합니다. 리뷰어(<code>critique</code>·<code>audit</code>)와 63개 결정론적 규칙의 '슬롭 탐지기'도 함께 들어 있어, LLM이나 API 키 없이 AI가 만든 티를 잡아냅니다. 저장소는 <code>pbakaus/impeccable</code>, 라이선스는 <strong>Apache-2.0</strong>입니다.</p>
+
+      <p>12월 30일 20시(한국시간) 기준 GitHub 스타 <strong>133,470</strong>·포크 8,174·열린 이슈 81·지켜보는 사람 223입니다. 2025년 11월 16일 만들어졌고, 마지막 푸시는 12월 30일 00:40(한국시간), 마지막 커밋은 <code>98b3a9d</code>(12월 30일 00:03)입니다. 최신 릴리스는 12월 29일 23:05(한국시간)에 나온 <strong>engine-v0.1.58</strong>이고, 전날 28일에는 skill·cli v4.13.22와 ext-v1.5.8이 나왔습니다. Rust로 만든 실행 엔진을 쓰며, 홈은 <code>impeccable.style</code>입니다. 창시자는 Paul Bakaus이고, README에 따르면 Anthropic의 frontend-design 스킬에서 출발했습니다.</p>
+
+      <blockquote class="quote">
+        <p><strong>💡 쉽게 말하면?</strong> 코딩 에이전트에게 디자인의 '어휘'와 '검사기'를 달아 주는 겁니다. 평소에는 "예쁘게 해 줘"라고 말했다면, 이제는 "가격 카드를 더 세게", "여백을 정리해", "배포 전에 점검해"처럼 장면에 맞는 말을 씁니다. 에이전트는 그 말에 맞는 지시문을 읽고, 63개 규칙 탐지기는 화면을 고칠 때마다 흔한 티를 먼저 지적합니다. 터미널 명령을 외울 필요 없이, 에이전트 안에서 <code>/impeccable</code> 한 마디로 부릅니다.</p>
+      </blockquote>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 무엇을 풀어 주나 — 24개 명령과 63개 규칙으로 UI를 다듬는다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_commands.png" alt="말 한 줄로 부르는 24개 명령과 63개 규칙 — 방향 잡기 9개(bolder·quieter·distill), 리뷰·마무리 8개(critique·audit·polish), 63개 규칙 탐지기(LLM·API 키 불필요, 훅·CLI·CI·크롬 확장). 이미 있는 웹 UI를 한 컴포넌트씩 다듬기, PR에서 접근성·반응형 회귀 검사. 24번째 craft는 폐기 예정 별칭, 설치는 npx impeccable install, Codex는 $impeccable" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>Impeccable의 중심은 <strong>명령 24개</strong>입니다. '강하게·조용하게' 같은 방향 명령, 점수를 매기는 리뷰, 배포 전 마무리, 브라우저에서 바로 변형을 돌려 보는 라이브 모드, 설계 단계 명령으로 나뉩니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>갈래</th><th>명령</th><th>하는 일</th></tr></thead>
+          <tbody>
+            <tr><td>방향 잡기 (Steer)</td><td><code>bolder</code> · <code>quieter</code> · <code>distill</code> · <code>colorize</code> · <code>typeset</code> · <code>layout</code> · <code>animate</code> · <code>delight</code> · <code>overdrive</code></td><td>안전한 디자인을 과감하게 / 시끄러운 화면을 조용하게 / 군더더기 빼기 / 색·글꼴·여백·모션 보강</td></tr>
+            <tr><td>리뷰 (Review)</td><td><code>critique</code> · <code>audit</code></td><td><code>critique</code>는 사용성 기준으로 점수를 매기고 우선순위를 정리, <code>audit</code>은 접근성·성능·테마·반응형을 P0(막힘)~P3(다듬기)로 보고</td></tr>
+            <tr><td>마무리 (Finish)</td><td><code>polish</code> · <code>harden</code> · <code>clarify</code> · <code>adapt</code> · <code>optimize</code> · <code>onboard</code></td><td>출시 전 마무리, 에러·다국어·넘침, 문구, 화면 크기, 로딩·렌더링 성능, 첫 실행·빈 화면</td></tr>
+            <tr><td>실시간 변형 (Iterate live)</td><td><code>live</code> · <code>generate</code></td><td>브라우저에서 요소를 고르고 변형을 돌려 보기 / 이름 붙인 요소의 변형 여러 개 만들기</td></tr>
+            <tr><td>설계·준비 (Plan·setup)</td><td><code>shape</code> · <code>init</code> · <code>document</code> · <code>extract</code></td><td>쓰기 전 UX 설계, <code>PRODUCT.md</code>·<code>DESIGN.md</code> 작성, 반복 패턴을 디자인 시스템으로 뽑기</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>README는 24번째 <code>craft</code>가 일반 빌드 요청의 <strong>폐기 예정 별칭(deprecated alias)</strong>이라고 안내합니다. 설치 뒤 <code>/impeccable init</code>으로 <code>PRODUCT.md</code>(무엇을 위한 제품인지)를 만들고, <code>/impeccable document</code>로 기존 화면의 <code>DESIGN.md</code>(시각 시스템)를 적어 두면 이후 모든 명령이 그 내용을 읽고 움직입니다. Codex에서는 슬래시 대신 <code>$impeccable</code>을 씁니다.</p>
+
+      <p><strong>63개 규칙 탐지기</strong>는 세 가지 방법으로 돌릴 수 있습니다. ① 에이전트 안의 <strong>디자인 훅</strong>이 UI 파일을 고칠 때마다 검사해 결과를 돌려줍니다(Claude Code, Grok Build, Codex, GitHub Copilot, Hermes Agent, Pi, DeepSeek Harness). ② 에이전트 없이 터미널·CI에서 <code>npx impeccable detect src/</code> 또는 <code>npx impeccable detect https://example.com</code>으로 돌립니다(<code>--json</code>, <code>--github</code>, <code>--sarif</code>, <code>--gitlab</code>, <code>--list-rules</code>). ③ 크롬 확장으로 아무 페이지에나 같은 결과를 덧입혀 봅니다. 규칙은 <strong>LLM도 API 키도 쓰지 않는 결정론적 검사</strong>입니다.</p>
+
+      <p>지원하는 코딩 도구도 넓습니다. Claude Code, Grok Build, Codex CLI, GitHub Copilot, Devin, Replit Agent, Gemini CLI, OpenCode, Google Antigravity, Kiro, Trae, Rovo Dev, Qoder, Mistral Vibe, Pi, Hermes Agent, DeepSeek Harness, Veto, Muse를 README가 나열합니다.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> Impeccable이 바꾸는 건 모델이 아니라 <strong>에이전트가 화면을 검사하는 기준</strong>입니다. "AI가 만든 티"를 취향 논쟁 대신 63개 규칙의 이름과 줄 번호로 지적할 수 있게 해 줍니다.
+      </div>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 내 일이 어떻게 편해지나 — "이 가격 카드 더 세게"가 말 한 줄로 끝난다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_benefit.png" alt="이 가격 카드 더 세게가 말 한 줄로 끝난다 — critique·audit 점수와 우선순위(P0~P3), bolder·quieter·live로 방향 주기, CI에서 detect --sarif로 GitHub 코드 스캐닝·GitLab 코드 품질 리포트. npx impeccable install 뒤 /impeccable init → PRODUCT.md, document → DESIGN.md" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>가장 바로 체감되는 장면은 <strong>이미 있는 화면을 다듬는 일</strong>입니다. README가 드는 예시대로, "가격 카드가 밋밋한데 어디부터 고쳐야 할지 모르겠다"면 <code>/impeccable critique the pricing cards</code>로 시작합니다. 사용성 기준 점수와 고칠 순서를 받고, <code>/impeccable bolder the pricing cards</code>로 방향을 정해 한 번에 적용합니다. <code>/impeccable audit</code>은 접근성·성능·테마·반응형을 P0~P3로 매기고, <code>/impeccable polish settings</code>로 배포 전 마무리를 합니다.</p>
+
+      <p>두 번째는 <strong>브라우저에서 직접 고르는 라이브 모드</strong>입니다. <code>/impeccable live</code>는 돌아가는 개발 서버에 오버레이를 띄웁니다. 요소를 클릭하고 방향을 고르면 변형이 그 자리에서 바뀌고, 하나를 고르면 소스에 기록됩니다. Vite, Next, SvelteKit, Astro, Nuxt, 일반 HTML에서 됩니다.</p>
+
+      <p>세 번째는 <strong>에이전트가 고칠 때 함께 도는 검사</strong>입니다. 디자인 훅을 켜면 에이전트가 UI 파일을 편집할 때마다 탐지기가 돌고, 결과를 에이전트가 다 보고하기 전에 돌려줍니다. README는 "대부분의 슬롭은 여기서 잡힌다"고 말합니다. 사람이 <code>detect</code>를 기억해서 돌리지 않으면 검사가 안 도는 문제를 이 훅이 메웁니다.</p>
+
+      <p>네 번째는 <strong>CI·PR 검사</strong>입니다. <code>npx impeccable detect --sarif src/ &gt; impeccable.sarif</code>로 결과를 만들어 GitHub 코드 스캐닝에 올리면, 알림이 PR에 남고 리뷰어가 무시 처리할 수 있으며, <strong>그 PR에서 새로 생긴 결과에만</strong> 실패합니다. GitLab 코드 품질 리포트(<code>--gitlab</code>)도 지원합니다. 종료 코드는 <code>2</code>가 결과 있음, <code>1</code>은 스캔 실패입니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>이런 장면에 맞습니다</th><th>이런 장면엔 안 맞습니다</th></tr></thead>
+          <tbody>
+            <tr><td>화면</td><td>이미 있는 웹 UI를 다듬기, 한 컴포넌트씩 개선</td><td>백엔드·API·데이터 모델 설계</td></tr>
+            <tr><td>팀</td><td>AI가 만든 페이지의 흔한 티를 배포 전에 걸러 내기</td><td>디자인 상향이 필요 없는 내부 백오피스</td></tr>
+            <tr><td>자동화</td><td>PR·CI에서 접근성·반응형 회귀 검사</td><td>사내 정책상 에이전트 훅을 허용할 수 없을 때</td></tr>
+            <tr><td>사람</td><td>비개발 기획자도 "더 조용히·더 세게" 말로 방향 주기</td><td>디자인 시스템이 이미 굳어져 템플릿만 쓰는 팀</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>그래서 내 상황엔 뭘 고르나.</strong> 웹 화면을 만들거나 고치는 일이 있고, AI가 만든 결과가 비슷비슷해 보인다면 먼저 한 컴포넌트에 <code>critique</code>와 <code>audit</code>을 돌려 보세요. README도 "전체 페이지를 한 번에 보는 것보다 한 섹션을 가깝게 보는 게 낫다"고 말합니다. 반대로 백엔드·API가 중심이면 굳이 붙일 이유가 없습니다.</p>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 한계와 안 쓸 이유 — 화면 중심·JSX는 패턴 규칙만·훅은 승인 밖에서 돈다</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_limits.png" alt="쓰기 전에 먼저 볼 것, 화면 중심·훅 승인 밖·텔레메트리 — 웹 UI 중심(새 페이지는 더 어려운 모드, 백엔드·API엔 도움 안 됨, 네이티브 탐지·훅 웹 전용), JSX·TSX는 패턴 규칙만(렌더 규칙은 URL 스캔), 훅은 모델 승인 밖(disableAllHooks 가능, 첫 편집에 엔진 다운로드). telemetry off, IMPECCABLE_OFFLINE=1, 수동 복사는 훅·서브에이전트 누락, 라이브는 로컬 체크아웃만" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>README와 문서가 스스로 밝히는 한계부터 봅니다.</p>
+
+      <p><strong>첫째, 화면(UI) 중심입니다.</strong> README는 "Impeccable은 이미 있는 인터페이스에서 가장 강하다. 새 페이지를 만드는 것도 되지만 더 어려운 모드(Build something new)"라고 적습니다. 백엔드 로직·API 설계·데이터 모델에는 도움이 되지 않습니다. 네이티브 앱은 <code>PRODUCT.md</code>에 플랫폼(<code>ios</code>·<code>android</code>·<code>adaptive</code>)을 적으면 <code>audit</code>·<code>adapt</code>가 Apple HIG나 Material 3 기준으로 바뀌지만, <strong>탐지기·라이브 모드·편집 훅은 웹 전용</strong>입니다.</p>
+
+      <p><strong>둘째, JSX·TSX 파일은 패턴 규칙만 돕니다.</strong> 저대비·작은 글씨처럼 <strong>렌더된 화면이 있어야 판별하는 규칙은 URL을 스캔할 때만</strong> 돌기 때문에, 개발 서버 주소(<code>npx impeccable detect http://localhost:5173</code>)도 함께 겨눠야 합니다. HTML 파일 스캔은 글자 뒤의 로컬 배경 이미지를 픽셀로 읽고, 원격 이미지는 아예 가져오지 않습니다.</p>
+
+      <p><strong>셋째, 훅은 모델의 승인 밖에서 돕니다.</strong> README가 직접 경고합니다. Claude Code에서는 설치된 명령 훅이 <strong>모델의 명령을 거부해도 실행</strong>되기 때문에, 첫 편집 때 엔진을 내려받을 수 있습니다. 무인 실행 전에는 설치된 훅을 검토하거나 <code>--settings '{"disableAllHooks": true}'</code>로 끄라고 합니다. Codex는 <code>/hooks</code>에서 프로젝트 훅을 승인해야 하고(훅을 바꾸는 업데이트 뒤 다시), Hermes Agent는 플러그인을 한 번 켜야 하며, DeepSeek Harness는 플러그인 경로를 한 번 추가해야 합니다.</p>
+
+      <p><strong>넷째, 텔레메트리와 네트워크 접촉이 있습니다.</strong> 새 디자인을 시작하면 <code>impeccable.style</code> 카탈로그에서 시각 방향을 받아옵니다. 텔레메트리를 켜 두면 어떤 방향을 보여 줬고 무엇을 골랐는지 익명으로 기록합니다. 프로젝트 이름·파일·코드·<code>PRODUCT.md</code>는 보내지 않는다고 README는 밝힙니다. <code>npx impeccable telemetry off</code>, <code>DO_NOT_TRACK=1</code>, 설정의 <code>"telemetry": false</code>로 끌 수 있고, 업데이트 확인은 <code>IMPECCABLE_NO_UPDATE_CHECK=1</code>, 모든 네트워크 요청은 <code>IMPECCABLE_OFFLINE=1</code>로 끕니다.</p>
+
+      <p><strong>다섯째, 설치 방식에 따라 빠지는 기능이 있습니다.</strong> Node는 <code>npx</code>에만 필요하고, 스킬 자체는 자체 실행 엔진 바이너리를 쓰며 처음 한 번 <code>~/.impeccable/bin/</code>에 내려받습니다. ZIP이나 수동 복사로 설치하면 <strong>디자인 훅과 서브에이전트가 빠집니다.</strong> 라이브 모드는 로컬 체크아웃만 고치도록 되어 있으니, 배포된 사이트에 주입하거나 운영 CSP를 약화하지 말라고 README가 못 박습니다. 라이브 모드의 Apply는 <code>package.json</code>에 선택 스크립트(<code>impeccable:manual-edit-validate</code>)가 있으면 사용자 권한으로 실행하니, 낯선 저장소에서는 먼저 확인하라고 안내합니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>항목</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>라이선스</td><td>Apache-2.0 (Anthropic의 frontend-design 스킬에서 출발)</td></tr>
+            <tr><td>저장소 규모</td><td>스타 133,470 · 포크 8,174 · 열린 이슈 81 · 기여자 30명 (2026-12-30 20시 KST)</td></tr>
+            <tr><td>최신 릴리스</td><td>engine-v0.1.58 (2026-12-29 23:05 KST) · 같은 주 skill·cli v4.13.22 · ext-v1.5.8</td></tr>
+            <tr><td>명령·규칙</td><td>명령 24개(<code>craft</code>는 폐기 예정 별칭) · 결정론적 규칙 63개(LLM·API 키 불필요)</td></tr>
+            <tr><td>실행</td><td>Rust 엔진 · Node는 <code>npx</code>에만 필요 · 엔진은 <code>~/.impeccable/bin/</code>에 1회 다운로드</td></tr>
+            <tr><td>지원 도구</td><td>Claude Code·Codex CLI·GitHub Copilot·Gemini CLI·OpenCode·Antigravity·Mistral Vibe 등 19종 안팎</td></tr>
+            <tr><td>주의</td><td>훅이 모델 승인 밖에서 실행 · 텔레메트리·업데이트 확인 별도 끄기 · JSX·TSX는 패턴 규칙만 · 네이티브는 탐지기·라이브·훅 웹 전용</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 언제 안 써도 될까요, 오늘 하나만 바꾼다면</span>
+      </h2>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_before.png" alt="안 써도 될 때와 도입 전 세 가지 — 백엔드·API 중심·내부 백오피스·훅 허용 불가·네이티브 자동 검사 핵심은 먼저 걸러낸다. 컴포넌트 하나부터 critique→audit, 훅·네트워크 먼저 확인(telemetry off·오프라인, Codex /hooks 승인). 웹 UI가 이미 있고 AI가 만든 티가 신경 쓰이는 팀 — 개발·비개발 공용" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <h3 class="sub"><span class="t">언제 굳이 안 써도 될까요</span></h3>
+
+      <ul class="plain">
+        <li><strong>백엔드·API가 주된 일이다</strong>: UI가 아니면 검사할 화면이 없습니다. 화면 작업이 없는 스프린트에는 붙일 이유가 없습니다.</li>
+        <li><strong>디자인 상향이 필요 없는 내부 백오피스</strong>: 흔한 AI 티를 잡을 대상이 아니라면 정성 검사(<code>critique</code>)만 과한 비용입니다.</li>
+        <li><strong>사내 에이전트에서 훅을 허용할 수 없다</strong>: 훅 없이 <code>/impeccable</code> 명령만 수동으로 부를 수는 있지만, 자동 검사의 이점이 크게 줄어듭니다.</li>
+        <li><strong>네이티브 앱의 자동 검사가 핵심이다</strong>: 탐지기·라이브·편집 훅은 웹 전용이므로 iOS·Android·Flutter·React Native에서는 <code>audit</code>·<code>adapt</code>의 네이티브 버전에만 기대야 합니다.</li>
+        <li><strong>새 페이지를 처음부터 만들며 이미지 생성은 없다</strong>: README는 콘셉트 이미지를 먼저 만들어 그대로 구현하는 경로가 <strong>에이전트가 이미지 생성을 지원할 때만</strong> 나온다고 밝힙니다.</li>
+      </ul>
+
+      <h3 class="sub"><span class="t">오늘 하나만 바꾼다면 — 도입 전에 해 둘 세 가지</span></h3>
+
+      <ol class="steps">
+        <li><strong>컴포넌트 하나부터.</strong> <code>/impeccable critique the pricing cards</code>로 점수와 우선순위를 보고, <code>/impeccable audit</code>으로 P0~P3를 확인하세요. 페이지 전체보다 한 섹션을 가깝게 보는 편이 정확합니다.</li>
+        <li><strong>훅의 작동 범위부터 확인.</strong> 사내 에이전트라면 훅이 모델 승인 밖에서 돈다는 점을 먼저 알고, 무인 실행 전에는 설치된 훅을 검토하거나 <code>disableAllHooks</code>로 끈 채 쓰세요. Codex는 <code>/hooks</code> 승인이 따로 필요합니다.</li>
+        <li><strong>네트워크·텔레메트리 설정.</strong> 깐깐한 환경이면 <code>npx impeccable telemetry off</code>와 <code>IMPECCABLE_OFFLINE=1</code>로 오프라인부터 켜 보세요.</li>
+      </ol>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> Impeccable은 "예쁘게 만들어 줘"를 "무엇을 어떻게 바꿀지"로 번역해 주는 도구입니다. 화면이 이미 있다면 오늘 컴포넌트 하나에 <code>critique</code>·<code>audit</code>을 돌려 보는 게 가장 빠른 시작입니다.
+      </div>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">GitHub — pbakaus/impeccable (README, Apache-2.0, Rust)</span> — <a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">github.com/pbakaus/impeccable</a></li>
+        <li><span class="src-name">Impeccable 공식 문서</span> — <a href="https://impeccable.style/docs" target="_blank" rel="noopener">impeccable.style/docs</a></li>
+        <li><span class="src-name">Impeccable — Detector(규칙·CLI·CI)</span> — <a href="https://impeccable.style/docs/detector" target="_blank" rel="noopener">impeccable.style/docs/detector</a></li>
+        <li><span class="src-name">Impeccable — Hooks(디자인 훅)</span> — <a href="https://impeccable.style/docs/hooks" target="_blank" rel="noopener">impeccable.style/docs/hooks</a></li>
+        <li><span class="src-name">Impeccable — Configuration and ignores</span> — <a href="https://impeccable.style/docs/config" target="_blank" rel="noopener">impeccable.style/docs/config</a></li>
+        <li><span class="src-name">Impeccable — Live 모드 튜토리얼</span> — <a href="https://impeccable.style/tutorials/iterate-live" target="_blank" rel="noopener">impeccable.style/tutorials/iterate-live</a></li>
+        <li><span class="src-name">Impeccable — New work(새 페이지 모드)</span> — <a href="https://impeccable.style/docs/new-work" target="_blank" rel="noopener">impeccable.style/docs/new-work</a></li>
+        <li><span class="src-name">Impeccable — Privacy(텔레메트리)</span> — <a href="https://impeccable.style/privacy" target="_blank" rel="noopener">impeccable.style/privacy</a></li>
+        <li><span class="src-name">GitHub — Release engine-v0.1.58 (2026-12-29)</span> — <a href="https://github.com/pbakaus/impeccable/releases/tag/engine-v0.1.58" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">GitHub — Releases 목록</span> — <a href="https://github.com/pbakaus/impeccable/releases" target="_blank" rel="noopener">github.com/pbakaus/impeccable/releases</a></li>
+        <li><span class="src-name">GitHub — 저장소 API 메타 (스타 133,470·포크 8,174·열린 이슈 81·생성 2025-11-16·최신 푸시 2026-12-29 15:40 UTC)</span> — <a href="https://api.github.com/repos/pbakaus/impeccable" target="_blank" rel="noopener">api.github.com/repos/pbakaus/impeccable</a></li>
+        <li><span class="src-name">GitHub — 기여자 목록</span> — <a href="https://github.com/pbakaus/impeccable/graphs/contributors" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">Chrome 웹 스토어 — Impeccable 확장</span> — <a href="https://chromewebstore.google.com/detail/impeccable/bdkgmiklpdmaojlpflclinlofgjfpabf" target="_blank" rel="noopener">chromewebstore.google.com</a></li>
+        <li><span class="src-name">Visual Studio Marketplace — Impeccable (Copilot 확장)</span> — <a href="https://marketplace.visualstudio.com/items?itemName=renaissance-geek.impeccable" target="_blank" rel="noopener">marketplace.visualstudio.com</a></li>
+      </ul>
+
+      <p class="article-end">내일 저녁에도 직접 확인한 오픈소스·툴로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-30-afternoon/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">로컬 LLM, 직접 재 보니 — 개인은 클라우드, 로컬이 제값 하는 3곳</span>
+        <span class="post-nav-date">2026.12.30 (수)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — AI가 만든 티, 에이전트가 먼저 잡는다, 디자인 어휘 스킬 Impeccable" },
+    { src: "assets/02_commands.png", alt: "말 한 줄로 부르는 24개 명령과 63개 규칙 — 방향 잡기 9개(bolder·quieter·distill), 리뷰·마무리 8개(critique·audit·polish), 63개 규칙 탐지기(LLM·API 키 불필요, 훅·CLI·CI·크롬 확장). 이미 있는 웹 UI를 한 컴포넌트씩 다듬기, PR에서 접근성·반응형 회귀 검사. 24번째 craft는 폐기 예정 별칭, 설치는 npx impeccable install, Codex는 $impeccable" },
+    { src: "assets/03_benefit.png", alt: "이 가격 카드 더 세게가 말 한 줄로 끝난다 — critique·audit 점수와 우선순위(P0~P3), bolder·quieter·live로 방향 주기, CI에서 detect --sarif로 GitHub 코드 스캐닝·GitLab 코드 품질 리포트. npx impeccable install 뒤 /impeccable init → PRODUCT.md, document → DESIGN.md" },
+    { src: "assets/04_limits.png", alt: "쓰기 전에 먼저 볼 것, 화면 중심·훅 승인 밖·텔레메트리 — 웹 UI 중심(새 페이지는 더 어려운 모드, 백엔드·API엔 도움 안 됨, 네이티브 탐지·훅 웹 전용), JSX·TSX는 패턴 규칙만(렌더 규칙은 URL 스캔), 훅은 모델 승인 밖(disableAllHooks 가능, 첫 편집에 엔진 다운로드). telemetry off, IMPECCABLE_OFFLINE=1, 수동 복사는 훅·서브에이전트 누락, 라이브는 로컬 체크아웃만" },
+    { src: "assets/05_before.png", alt: "안 써도 될 때와 도입 전 세 가지 — 백엔드·API 중심·내부 백오피스·훅 허용 불가·네이티브 자동 검사 핵심은 먼저 걸러낸다. 컴포넌트 하나부터 critique→audit, 훅·네트워크 먼저 확인(telemetry off·오프라인, Codex /hooks 승인). 웹 UI가 이미 있고 AI가 만든 티가 신경 쓰이는 팀 — 개발·비개발 공용" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
