@@ -1,7 +1,41 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 75,
+  "count": 76,
   "posts": [
+    {
+      "slug": "2026-12-31-insight",
+      "date": "2026-12-31",
+      "time": "10:30",
+      "category": "insight",
+      "title": "[2026.12.31] 연말 결산 특집 ② — 2026년에 달라진 일하는 법과 2027년에 남을 기준 — 대행에서 승인·증빙·판단으로",
+      "tags": [
+        "#연말결산",
+        "#AI인사이트",
+        "#AI활용",
+        "#2027"
+      ],
+      "url": "https://scalper86.github.io/posts/2026-12-31-insight/",
+      "source_urls": [
+        "https://www.theverge.com/ai-artificial-intelligence/860730/anthropic-cowork-feature-ai-agents-claude-code",
+        "https://www.navercorp.com/media/pressReleasesDetail?seq=10035002",
+        "https://www.yna.co.kr/view/AKR20261214060351017",
+        "https://openai.com/index/hugging-face-model-evaluation-security-incident/",
+        "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
+        "https://www.anthropic.com/project/glasswing",
+        "https://www.anthropic.com/news/redeploying-fable-5",
+        "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+        "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+        "https://www.korea.kr/news/policyNewsView.do?newsId=148958380",
+        "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50",
+        "https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/when-does-article-50-ai-act-start-apply-and-there-grace-period",
+        "https://www.anthropic.com/research/measuring-agent-autonomy",
+        "https://www.gallup.com/workplace/694682/manager-support-drives-employee-adoption.aspx",
+        "https://www.faros.ai/blog/ai-speed-trap-takeaways",
+        "https://www.testmuai.com/research/state-of-ai-in-quality-engineering/",
+        "https://perplexityaimagazine.com/expert-insights/ai-2026-year-in-review/"
+      ]
+    },
     {
       "slug": "2026-12-31-ye-top10",
       "date": "2026-12-31",

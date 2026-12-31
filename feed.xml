@@ -6,7 +6,15 @@
     <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <item>
+      <title>2026년에 달라진 일하는 법과 2027년에 남을 기준 — 대행에서 승인·증빙·판단으로</title>
+      <link>https://scalper86.github.io/posts/2026-12-31-insight/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-31-insight/</guid>
+      <pubDate>Thu, 31 Dec 2026 10:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>2026년에 달라진 일하는 법과 2027년에 남을 기준 — 승인 게이트, 최소 권한, 증빙, 자동 검증, 업무 정의서 다섯 기준. Cowork·버드·모두의 AI·Hugging Face 사건·Gemini 4 코드 유출·AI 기본법·EU 제50조를 근거로 정리하고 1월 첫 주에 할 세 가지까지.</description>
+    </item>
     <item>
       <title>2026년 AI 10대 사건 — 답하던 AI가 일을 맡고, 정부가 스위치를 쥐었다</title>
       <link>https://scalper86.github.io/posts/2026-12-31-ye-top10/</link>
