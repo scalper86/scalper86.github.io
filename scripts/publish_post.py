@@ -141,6 +141,8 @@ def render_inline(text: str) -> str:
 
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", link_repl, s)
     s = _apply_emphasis(s)
+    # 본문 텍스트 노드에 그대로 적힌 평문 URL 자동 링크 (코드 스팬·마크다운 링크는 이미 stash/HTML 로 보호됨)
+    s = autolink_plain_urls(s)
     for _ in range(6):
         if "\x00" not in s:
             break
@@ -191,6 +193,62 @@ def derive_label(url: str) -> str:
     if m:
         return re.sub(r"^https?://", "", m.group(1)).rstrip("/")
     return s[:44]
+
+
+# 본문 평문 URL 자동 링크용 패턴 — HTML 이스케이프된 텍스트에서 ASCII URL 문자만 잡는다.
+BARE_URL_RE = re.compile(r"https?://[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+")
+_URL_TRAILING_PUNCT = ".,;:!?'\"”’…»"
+_URL_ENTITY_STOPS = ("&lt;", "&gt;", "&quot;")
+
+
+def _trim_url_tail(raw: str) -> tuple[str, str]:
+    """URL 뒤에 붙어 버린 구두점·닫는 괄호·HTML 엔티티 조각을 떼어 낸다(괄호는 짝이 맞으면 유지)."""
+    cut = len(raw)
+    for stop in _URL_ENTITY_STOPS:
+        idx = raw.find(stop)
+        if idx != -1:
+            cut = min(cut, idx)
+    url, tail = raw[:cut], raw[cut:]
+    while url:
+        ch = url[-1]
+        if ch in _URL_TRAILING_PUNCT:
+            url = url[:-1]
+        elif ch == ")" and url.count("(") < url.count(")"):
+            url = url[:-1]
+        elif ch == "]" and url.count("[") < url.count("]"):
+            url = url[:-1]
+        elif ch == "(" and url.count("(") > url.count(")"):
+            url = url[:-1]
+        elif ch == "[" and url.count("[") > url.count("]"):
+            url = url[:-1]
+        elif ch == "}" and url.count("{") < url.count("}"):
+            url = url[:-1]
+        else:
+            break
+    return url, tail
+
+
+def autolink_plain_urls(s: str) -> str:
+    """이미 HTML 이스케이프된 텍스트 노드 안의 평문 `https?://...` 를 클릭 가능한 <a> 로 바꾼다.
+
+    - href 는 원문 URL 그대로(이스케이프 상태 유지, `&amp;` 는 속성에서도 올바른 표기).
+    - 표시 텍스트는 `ul.sources` 와 같은 `derive_label()` 규칙(짧으면 경로까지, 길면 도메인만).
+    - 이미 태그 속성(`href="..."`, `src="..."`) 안이면 건드리지 않는다.
+    """
+    if not s or "http" not in s:
+        return s
+
+    def repl(m: re.Match) -> str:
+        before = s[max(0, m.start() - 6) : m.start()].lower()
+        if before.endswith(("href=", "src=\'", "href=\'", "src=", "=\"", "='")):
+            return m.group(0)
+        url, tail = _trim_url_tail(m.group(0))
+        if not url or url in ("http://", "https://"):
+            return m.group(0)
+        label = derive_label(url)
+        return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>{tail}'
+
+    return BARE_URL_RE.sub(repl, s)
 
 
 def strip_title_prefix(title: str) -> str:
