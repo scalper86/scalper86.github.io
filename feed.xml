@@ -3,10 +3,18 @@
   <channel>
     <title>정리함 · Dev AI Brief</title>
     <link>https://scalper86.github.io/</link>
-    <description>아침 AI 이슈부터 사내 대화형 시리즈, 실무 인사이트, 기획 포스팅, 저녁 오픈소스·툴까지 — 개발자·빌더를 위한 AI를 하루 다섯 번 정리합니다. 코딩 에이전트, 모델 비용, MCP·표준, 보안 — 실무 판단 기준까지.</description>
+    <description>개발·구축 현업과 IT·사무직 실무자를 위한 AI 이슈·인사이트·가이드. 흩어진 정보를 모아 내 일과 커리어에 닿는 맥락까지 정리합니다.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 31 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0900</lastBuildDate>
+    <item>
+      <title>2026년 미국 채용시장 결산 — 가운데는 비고, 채용은 3+1 축으로 벌어졌다</title>
+      <link>https://scalper86.github.io/posts/2026-12-31-ye-us-hiring/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-31-ye-us-hiring/</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>2026년 미국 채용시장 결산 — 감원 속 회복(Layoffs.fyi 16.5만·공고 +23.8%), 좁아진 신입 문(4.5% vs 시니어 69.3%), 3+1 축(FDE·AI 보안·evals·모델·SI/SM), 에이전틱 AI(5%→12.5%), 보상 양극화(AI 랩 $380k·$855k), AI 허용 면접(46%), 한국·SI/SM 실무자와 2027 기준선 6개.</description>
+    </item>
     <item>
       <title>2026년에 달라진 일하는 법과 2027년에 남을 기준 — 대행에서 승인·증빙·판단으로</title>
       <link>https://scalper86.github.io/posts/2026-12-31-insight/</link>
