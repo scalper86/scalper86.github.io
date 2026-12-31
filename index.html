@@ -71,6 +71,7 @@
         <button class="chip" type="button" data-filter="dialogue" aria-pressed="false">대화형</button>
         <button class="chip" type="button" data-filter="insight" aria-pressed="false">인사이트</button>
         <button class="chip" type="button" data-filter="oss" aria-pressed="false">오픈소스</button>
+        <button class="chip" type="button" data-filter="nondev" aria-pressed="false">비개발자·실무</button>
       </div>
       <div class="search-box">
         <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -851,8 +852,8 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
-    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a> · <a href="feed.xml" title="RSS 피드">RSS</a></span>
+    <span>정리함 · Dev AI Brief — 개발·구축 현업과 IT·사무직 실무자를 위한 AI 정리 노트</span>
+    <span><a href="https://www.youtube.com/@ai-doodle-note" target="_blank" rel="noopener">YouTube @ai-doodle-note</a> · <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a> · <a href="feed.xml" title="RSS 피드">RSS</a></span>
   </div>
 </footer>
 
@@ -869,13 +870,23 @@
   var texts = cards.map(function (card) {
     return card.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
   });
+  // 비개발자·실무 묶음 — 대화형 글이거나, 실무자용 태그가 붙은 글(개별 글 HTML 수정 없이 여기서만 판정)
+  var NONDEV_TAGS = ['#비개발자', '#비개발자AI', '#AI활용', '#입문', '#AI가이드', '#업무흐름', '#로컬LLM', '#AI커리어', '#연말결산'];
+  var nondevHits = cards.map(function (card) {
+    if (card.getAttribute('data-category') === 'dialogue') return true;
+    var tags = card.querySelectorAll('.tags .tag');
+    for (var k = 0; k < tags.length; k++) {
+      if (NONDEV_TAGS.indexOf(tags[k].textContent.trim()) !== -1) return true;
+    }
+    return false;
+  });
 
   function apply() {
     var rawQuery = search ? search.value.trim() : '';
     var tokens = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
     var shown = 0;
     cards.forEach(function (card, i) {
-      var catHit = activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
+      var catHit = activeFilter === 'all' || (activeFilter === 'nondev' ? nondevHits[i] : card.getAttribute('data-category') === activeFilter);
       var textHit = tokens.every(function (t) { return texts[i].indexOf(t) !== -1; });
       var hit = catHit && textHit;
       card.style.display = hit ? '' : 'none';

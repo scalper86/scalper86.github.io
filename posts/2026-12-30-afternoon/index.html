@@ -50,6 +50,124 @@
     .tbl table { font-size: 13px; }
     .tbl th, .tbl td { padding: 9px 10px; }
   }
+  /* ---------- 머리말 안내 박스: 이 글이 필요한 분 · 핵심 결론 · 손그림 쇼츠 배너 ---------- */
+  .who-box {
+    margin: 0 0 14px;
+    padding: 11px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 12px;
+    background: rgba(17, 28, 46, 0.55);
+    border: 1px solid var(--line-soft);
+    border-left: 3px solid var(--cyan);
+    border-radius: 10px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #CBD5E1;
+  }
+  .who-box .who-label {
+    flex: none;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--cyan);
+  }
+  .who-box p { margin: 0; }
+  .tldr-box {
+    margin: 0 0 22px;
+    padding: 16px 20px 15px;
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.13), rgba(17, 28, 46, 0.72));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .tldr-box .tldr-head {
+    margin: 0 0 9px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--cyan);
+  }
+  .tldr-box ol.tldr-list { margin: 0; padding: 0; list-style: none; counter-reset: tldr; }
+  .tldr-box ol.tldr-list li {
+    position: relative;
+    margin: 0 0 8px;
+    padding-left: 28px;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #E6EDF7;
+  }
+  .tldr-box ol.tldr-list li:last-child { margin-bottom: 0; }
+  .tldr-box ol.tldr-list li::before {
+    counter-increment: tldr;
+    content: counter(tldr);
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 19px;
+    height: 19px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.2);
+    color: var(--cyan);
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .shorts-banner { margin: 0 0 26px; }
+  .shorts-banner.bottom { margin: 30px 0 0; }
+  .shorts-card {
+    display: block;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(245, 158, 11, 0.42);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(16, 185, 129, 0.12));
+    color: var(--text);
+  }
+  a.shorts-card { transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s; }
+  a.shorts-card:hover {
+    text-decoration: none;
+    border-color: #F59E0B;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px -22px rgba(245, 158, 11, 0.55);
+  }
+  .shorts-banner .shorts-ch {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    background: rgba(16, 185, 129, 0.14);
+    color: #6EE7B7;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    line-height: 1.7;
+  }
+  .shorts-banner .shorts-cta { display: block; font-size: 15.5px; font-weight: 800; line-height: 1.5; color: #FDE68A; }
+  .shorts-banner .shorts-sub { display: block; margin-top: 3px; font-size: 13px; line-height: 1.5; color: #CBD5E1; }
+  .shorts-banner .shorts-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .shorts-banner .shorts-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    background: rgba(11, 17, 32, 0.55);
+    color: #FDE68A;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    transition: border-color 0.18s, background 0.18s;
+  }
+  .shorts-banner .shorts-pill:hover { text-decoration: none; border-color: #F59E0B; background: rgba(245, 158, 11, 0.16); }
+  @media (max-width: 640px) {
+    .who-box { font-size: 14px; padding: 10px 13px; }
+    .tldr-box { padding: 14px 16px 12px; }
+    .shorts-card { padding: 13px 15px; }
+    .shorts-banner .shorts-cta { font-size: 15px; }
+  }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
@@ -98,6 +216,18 @@
     </figure>
 
     <div class="body">
+
+      <aside class="shorts-banner top" aria-label="손그림 쇼츠로 보기">
+        <div class="shorts-card">
+          <span class="shorts-ch">AI 낙서장 | Doodle AI</span>
+          <span class="shorts-cta">✏️ 이 글의 핵심 용어, 45초 손그림 쇼츠로 보기</span>
+          <span class="shorts-links">
+            <a class="shorts-pill" href="https://www.youtube.com/shorts/5apam4iePIE" target="_blank" rel="noopener">#01 토큰·tok/s →</a>
+            <a class="shorts-pill" href="https://www.youtube.com/shorts/1hNA0SOI06c" target="_blank" rel="noopener">#02 NPU TOPS →</a>
+            <a class="shorts-pill" href="https://www.youtube.com/shorts/FKQe8yOaXkk" target="_blank" rel="noopener">#03 VRAM vs RAM →</a>
+          </span>
+        </div>
+      </aside>
 
       <p>32GB 램에 11세대 i7, 외장 그래픽카드가 없는 노트북으로 로컬 LLM 추천 목록을 뽑아 봤습니다. 1번 자리에는 350억 파라미터(35B) 모델이, 7번 자리에는 950억 파라미터(95B)짜리도 올라왔습니다. 숫자만 보면 "이 정도면 쓸 만한데" 싶으실 겁니다. 그런데 모델 옆에 붙은 속도가 <strong><code>~1 tok/s</code></strong>입니다. 1초에 토큰 하나, 짧은 답장 한 번에 1분이 넘게 걸리는 속도예요.</p>
 

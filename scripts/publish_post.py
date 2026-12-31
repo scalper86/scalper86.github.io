@@ -185,6 +185,28 @@ def parse_tags(value) -> list[str]:
     return out
 
 
+AUDIENCE_LABEL = "이 글이 필요한 분"
+SHORTS_CHANNEL = "AI 낙서장 | Doodle AI"
+SHORTS_CTA = "✏️ 이 내용을 45초 손그림 쇼츠로 복습하기 →"
+
+
+def parse_tldr(value) -> list[str]:
+    """`--tldr "줄1|줄2|줄3"`(또는 리스트·줄바꿈) → 핵심 결론 줄 목록."""
+    if value is None:
+        return []
+    if isinstance(value, (list, tuple)):
+        items = [str(v) for v in value]
+    else:
+        raw = str(value)
+        items = raw.split("|") if "|" in raw else raw.splitlines()
+    out: list[str] = []
+    for item in items:
+        s = item.strip()
+        if s:
+            out.append(s)
+    return out
+
+
 def derive_label(url: str) -> str:
     s = re.sub(r"^https?://", "", url)
     if len(s) <= 44:
@@ -401,6 +423,11 @@ class PostMeta:
         self.card_caption = "탭하면 크게 볼 수 있어요"
         self.article_end = "읽어 주셔서 고맙습니다."
         self.sources_heading = ""
+        # 머리말 박스(선택) — 비어 있으면 렌더링하지 않는다(기존 글과 1바이트 동일)
+        self.audience = ""
+        self.tldr: list[str] = []
+        self.shorts_url = ""
+        self.shorts_title = ""
         self.extra_css = ""
         self.base_url = DEFAULT_BASE_URL
         self.home_meta = ""
@@ -1454,6 +1481,125 @@ CARD_CSS = """  h3.sub {
     .tbl th, .tbl td { padding: 9px 10px; }
   }"""
 
+EXTRA_BOX_CSS = """  /* ---------- 머리말 안내 박스: 이 글이 필요한 분 · 핵심 결론 · 손그림 쇼츠 배너 ---------- */
+  .who-box {
+    margin: 0 0 14px;
+    padding: 11px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 12px;
+    background: rgba(17, 28, 46, 0.55);
+    border: 1px solid var(--line-soft);
+    border-left: 3px solid var(--cyan);
+    border-radius: 10px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #CBD5E1;
+  }
+  .who-box .who-label {
+    flex: none;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--cyan);
+  }
+  .who-box p { margin: 0; }
+  .tldr-box {
+    margin: 0 0 22px;
+    padding: 16px 20px 15px;
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.13), rgba(17, 28, 46, 0.72));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .tldr-box .tldr-head {
+    margin: 0 0 9px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--cyan);
+  }
+  .tldr-box ol.tldr-list { margin: 0; padding: 0; list-style: none; counter-reset: tldr; }
+  .tldr-box ol.tldr-list li {
+    position: relative;
+    margin: 0 0 8px;
+    padding-left: 28px;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #E6EDF7;
+  }
+  .tldr-box ol.tldr-list li:last-child { margin-bottom: 0; }
+  .tldr-box ol.tldr-list li::before {
+    counter-increment: tldr;
+    content: counter(tldr);
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 19px;
+    height: 19px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.2);
+    color: var(--cyan);
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .shorts-banner { margin: 0 0 26px; }
+  .shorts-banner.bottom { margin: 30px 0 0; }
+  .shorts-card {
+    display: block;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(245, 158, 11, 0.42);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(16, 185, 129, 0.12));
+    color: var(--text);
+  }
+  a.shorts-card { transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s; }
+  a.shorts-card:hover {
+    text-decoration: none;
+    border-color: #F59E0B;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px -22px rgba(245, 158, 11, 0.55);
+  }
+  .shorts-banner .shorts-ch {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    background: rgba(16, 185, 129, 0.14);
+    color: #6EE7B7;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    line-height: 1.7;
+  }
+  .shorts-banner .shorts-cta { display: block; font-size: 15.5px; font-weight: 800; line-height: 1.5; color: #FDE68A; }
+  .shorts-banner .shorts-sub { display: block; margin-top: 3px; font-size: 13px; line-height: 1.5; color: #CBD5E1; }
+  .shorts-banner .shorts-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .shorts-banner .shorts-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    background: rgba(11, 17, 32, 0.55);
+    color: #FDE68A;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    transition: border-color 0.18s, background 0.18s;
+  }
+  .shorts-banner .shorts-pill:hover { text-decoration: none; border-color: #F59E0B; background: rgba(245, 158, 11, 0.16); }
+  @media (max-width: 640px) {
+    .who-box { font-size: 14px; padding: 10px 13px; }
+    .tldr-box { padding: 14px 16px 12px; }
+    .shorts-card { padding: 13px 15px; }
+    .shorts-banner .shorts-cta { font-size: 15px; }
+  }"""
+
 DIALOGUE_CSS = """  /* ---------- 지문 ---------- */
   .body .narration {
     margin: 0 0 28px;
@@ -1741,13 +1887,89 @@ def build_gallery_js(gallery: list[dict]) -> str:
     return entries
 
 
+def describe_boxes(meta: PostMeta) -> str:
+    """머리말 박스 사용 여부 한 줄 요약(아무 옵션도 없으면 빈 문자열)."""
+    names = []
+    if meta.audience:
+        names.append("이 글이 필요한 분")
+    if meta.tldr:
+        names.append(f"핵심 결론 {len(meta.tldr)}줄")
+    if meta.shorts_url:
+        names.append("쇼츠 배너(상·하단)")
+    return " · ".join(names)
+
+
+def build_audience_box(meta: PostMeta) -> str:
+    """본문 최상단 '이 글이 필요한 분' 안내 박스(선택 — meta.audience 가 있을 때만)."""
+    if not meta.audience:
+        return ""
+    return (
+        '      <aside class="who-box" aria-label="이 글이 필요한 분">\n'
+        f'        <span class="who-label">{esc(AUDIENCE_LABEL)}</span>\n'
+        f'        <p>{render_inline(meta.audience)}</p>\n'
+        '      </aside>'
+    )
+
+
+def build_tldr_box(meta: PostMeta) -> str:
+    """본문 최상단 '핵심 결론 3줄' 요약 박스(선택 — meta.tldr 이 있을 때만)."""
+    if not meta.tldr:
+        return ""
+    n = len(meta.tldr)
+    head = "핵심 결론 3줄" if n == 3 else f"핵심 결론 {n}줄"
+    items = "\n".join(f"        <li>{render_inline(line)}</li>" for line in meta.tldr)
+    return (
+        f'      <aside class="tldr-box" aria-label="{esc(head)}">\n'
+        f'        <p class="tldr-head">{esc(head)}</p>\n'
+        '        <ol class="tldr-list">\n'
+        f"{items}\n"
+        '        </ol>\n'
+        '      </aside>'
+    )
+
+
+def build_shorts_banner(meta: PostMeta, position: str = "top") -> str:
+    """손그림 쇼츠 배너 카드(선택 — meta.shorts_url 이 있을 때만). position: top | bottom."""
+    if not meta.shorts_url:
+        return ""
+    cls = "shorts-banner bottom" if position == "bottom" else "shorts-banner top"
+    sub = ""
+    if meta.shorts_title:
+        sub = f'\n          <span class="shorts-sub">{esc(meta.shorts_title)}</span>'
+    return (
+        f'      <aside class="{cls}" aria-label="손그림 쇼츠로 보기">\n'
+        f'        <a class="shorts-card" href="{esc(meta.shorts_url)}" target="_blank" rel="noopener">\n'
+        f'          <span class="shorts-ch">{esc(SHORTS_CHANNEL)}</span>\n'
+        f'          <span class="shorts-cta">{esc(SHORTS_CTA)}</span>{sub}\n'
+        '        </a>\n'
+        '      </aside>'
+    )
+
+
 def build_post_html(meta: PostMeta, body_html: str, gallery: list[dict], features: set[str]) -> str:
     css_parts = [CARD_CSS]
     if meta.mode == "dialogue" or ({ "dialogue", "slide", "example", "step", "narration" } & features):
         css_parts.append(DIALOGUE_CSS)
+    if meta.audience or meta.tldr or meta.shorts_url:
+        css_parts.append(EXTRA_BOX_CSS)
     if meta.extra_css:
         css_parts.append(meta.extra_css)
     style_block = "\n".join(css_parts)
+
+    # 머리말 박스(대상 독자 → 핵심 결론 3줄 → 쇼츠 배너). 하나도 없으면 body_html 그대로 = 기존 출력과 1바이트 동일.
+    top_boxes = "\n\n".join(
+        b for b in (
+            build_audience_box(meta),
+            build_tldr_box(meta),
+            build_shorts_banner(meta, "top"),
+        ) if b
+    )
+    bottom_box = build_shorts_banner(meta, "bottom")
+    body_block = body_html
+    if top_boxes:
+        body_block = top_boxes + "\n\n" + body_block
+    if bottom_box:
+        body_block = body_block + "\n\n" + bottom_box
 
     wd = korean_weekday(meta.date)
     date_text = f"{display_date(meta.date)} ({wd})"
@@ -1972,7 +2194,7 @@ __IMGS__
 
     <div class="body">
 
-{body_html}
+{body_block}
 
       <p class="article-end">{esc(meta.article_end)}</p>
 
@@ -2413,6 +2635,11 @@ def build_meta_from_spec(spec: dict, args, cards_meta: dict, cards_dir: Path | N
     meta.card_caption = pick(args.card_caption, spec.get("card_caption"), meta.card_caption)
     meta.article_end = pick(args.article_end, spec.get("article_end"), meta.article_end)
     meta.sources_heading = pick(args.sources_heading, spec.get("sources_heading"), "") or ""
+    # 머리말 박스(선택) — 모두 기본값 없음/빈 값
+    meta.audience = str(pick(args.audience, spec.get("audience"), "") or "").strip()
+    meta.tldr = parse_tldr(pick(args.tldr, spec.get("tldr"), None))
+    meta.shorts_url = str(pick(args.shorts_url, spec.get("shorts_url"), "") or "").strip()
+    meta.shorts_title = str(pick(args.shorts_title, spec.get("shorts_title"), "") or "").strip()
     meta.thumb_pos = pick(args.home_thumb_pos, spec.get("thumb_pos"), None) or meta.thumb_pos
     meta.home_meta = pick(args.home_meta, spec.get("home_meta"), "") or ""
     meta.home_title = pick(args.home_title, spec.get("home_title"), "") or ""
@@ -2481,6 +2708,10 @@ def build_meta_from_spec(spec: dict, args, cards_meta: dict, cards_dir: Path | N
         raise ValueError(f"slug 날짜({meta.slug[:10]})와 --date({meta.date})가 다릅니다")
     if not meta.title:
         raise ValueError("--title 또는 spec.title 이 필요합니다")
+    if meta.shorts_url and not re.match(r"^https?://\S+$", meta.shorts_url):
+        raise ValueError(f"--shorts-url 은 http(s) URL 이어야 합니다: {meta.shorts_url!r}")
+    if meta.shorts_title and not meta.shorts_url:
+        meta.shorts_title = ""
     if not meta.summary:
         raise ValueError("--summary 또는 spec.summary 가 필요합니다")
     if not meta.description:
@@ -2655,6 +2886,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
     g.add_argument("--mode", choices=("auto", "cards", "dialogue"), default=None, help="렌더 모드(기본 auto)")
     g.add_argument("--article-end", help="본문 마지막 한 줄")
     g.add_argument("--sources-heading", help="출처 제목(대화형 기본: 참고한 현장 기록)")
+    g5 = p.add_argument_group("머리말 박스 (선택 — 안 주면 기존 레이아웃 그대로)")
+    g5.add_argument("--audience", help='본문 최상단 "이 글이 필요한 분" 안내 한 줄')
+    g5.add_argument("--tldr", help='본문 최상단 "핵심 결론 3줄" 요약 — | 로 구분: "줄1|줄2|줄3"')
+    g5.add_argument("--shorts-url", help="본문 상·하단 손그림 쇼츠 배너 링크 (YouTube Shorts URL)")
+    g5.add_argument("--shorts-title", help="쇼츠 배너에 곁들일 쇼츠 제목(선택)")
 
     g2 = p.add_argument_group("이미지/표지")
     g2.add_argument("--cards-dir", help="표지·카드 이미지 폴더 (posts/<slug>/assets/로 복사)")
@@ -3039,6 +3275,9 @@ def main(argv: list[str] | None = None) -> int:
         print("발행 준비 완료 ✓")
         print(f"  포스트   : {summary['post']}")
         print(f"  이미지   : {summary['assets_copied']}장 복사 / 라이트박스 {summary['gallery_images']}장")
+        box_line = describe_boxes(meta)
+        if box_line:
+            print(f"  머리말 박스: {box_line}")
         print(f"  홈 카드  : {summary['home_card']} (data-category={meta.category})")
         print(f"  사이트맵 : {summary['sitemap']}")
         print("  내비·피드:")
@@ -3066,6 +3305,9 @@ def main(argv: list[str] | None = None) -> int:
     }
     print("DRY-RUN 검증 통과 ✓ (실제 저장소는 변경하지 않음)")
     print(f"  모드      : {meta.mode}")
+    box_line = describe_boxes(meta)
+    if box_line:
+        print(f"  머리말 박스: {box_line}")
     print(f"  미리보기  : {preview_dir}")
     print(f"  포스트    : {preview_dir / 'index.html'}")
     print(f"  홈 프리뷰 : {preview_dir / 'home-index.html'}")
