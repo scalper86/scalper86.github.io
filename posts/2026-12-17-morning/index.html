@@ -26,6 +26,9 @@
 <meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-17-morning/assets/01_cover.png">
 
 <link rel="stylesheet" href="../../assets/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t='light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
 <script>
@@ -42,6 +45,7 @@
     <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
     <nav class="head-links">
       <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="다크 모드 전환" title="다크 모드 전환" aria-pressed="false">🌙</button>
     </nav>
   </div>
 </header>
@@ -360,6 +364,29 @@
     if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
     sx = null;
   }, { passive: true });
+})();
+</script>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function sync() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.title = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
+    btn.setAttribute('aria-pressed', String(dark));
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0B1120' : '#FAF7F2');
+  }
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
 })();
 </script>
 </body>

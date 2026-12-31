@@ -189,6 +189,39 @@ AUDIENCE_LABEL = "이 글이 필요한 분"
 SHORTS_CHANNEL = "AI 낙서장 | Doodle AI"
 SHORTS_CTA = "✏️ 이 내용을 45초 손그림 쇼츠로 복습하기 →"
 
+# 테마(라이트 노트 기본 · 다크 토글) — 모든 글 HTML 에 들어가는 공통 조각.
+# 기존 posts/*/index.html 일괄 적용 스크립트도 같은 문자열을 쓴다.
+THEME_INIT_SCRIPT = (
+    "<script>\n"
+    "(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t='light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();\n"
+    "</script>"
+)
+THEME_TOGGLE_BUTTON = (
+    '<button class="theme-toggle" type="button" id="theme-toggle" aria-label="다크 모드 전환" title="다크 모드 전환" aria-pressed="false">🌙</button>'
+)
+THEME_TOGGLE_SCRIPT = """<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function sync() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.title = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
+    btn.setAttribute('aria-pressed', String(dark));
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0B1120' : '#FAF7F2');
+  }
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>"""
+
 
 def parse_tldr(value) -> list[str]:
     """`--tldr "줄1|줄2|줄3"`(또는 리스트·줄바꿈) → 핵심 결론 줄 목록."""
@@ -2133,7 +2166,7 @@ __IMGS__
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(meta.short_title)} | 정리함</title>
 <meta name="description" content="{esc(meta.description)}">
-<meta name="theme-color" content="#0B1120">
+<meta name="theme-color" content="#FAF7F2">
 <link rel="canonical" href="{esc(meta.url)}">
 
 <meta property="og:type" content="article">
@@ -2154,6 +2187,7 @@ __IMGS__
 <meta name="twitter:image" content="{esc(meta.og_image)}">
 
 <link rel="stylesheet" href="../../assets/style.css">
+{THEME_INIT_SCRIPT}
 <style>
 {style_block}
 </style>
@@ -2173,6 +2207,7 @@ __IMGS__
     <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
     <nav class="head-links">
       <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+      {THEME_TOGGLE_BUTTON}
     </nav>
   </div>
 </header>
@@ -2219,6 +2254,8 @@ __IMGS__
 {lightbox}
 
 {script}
+
+{THEME_TOGGLE_SCRIPT}
 </body>
 </html>
 """
