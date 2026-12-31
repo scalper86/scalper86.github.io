@@ -47,7 +47,7 @@ CATEGORY_LABELS = {
     "insight": "인사이트",
     "oss": "오픈소스·툴",
 }
-SITE_TITLE = "정리함 · Dev AI Brief"
+SITE_TITLE = "AI 낙서장 · Doodle AI"
 
 NAV_START = "<!-- post-nav:start -->"
 NAV_END = "<!-- post-nav:end -->"

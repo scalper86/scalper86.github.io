@@ -2164,13 +2164,13 @@ __IMGS__
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(meta.short_title)} | 정리함</title>
+<title>{esc(meta.short_title)} | AI 낙서장</title>
 <meta name="description" content="{esc(meta.description)}">
 <meta name="theme-color" content="#FAF7F2">
 <link rel="canonical" href="{esc(meta.url)}">
 
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="정리함 · Dev AI Brief">
+<meta property="og:site_name" content="AI 낙서장 · Doodle AI">
 <meta property="og:title" content="{esc(meta.short_title)}">
 <meta property="og:description" content="{esc(meta.og_description)}">
 <meta property="og:url" content="{esc(meta.url)}">
@@ -2204,7 +2204,7 @@ __IMGS__
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="../../">정리함<span class="dot">.</span> <small>Dev AI Brief</small></a>
+    <a class="brand" href="../../">AI 낙서장<span class="dot">.</span> <small>Doodle AI</small></a>
     <nav class="head-links">
       <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
       {THEME_TOGGLE_BUTTON}
@@ -2246,7 +2246,7 @@ __IMGS__
 
 <footer class="site-foot">
   <div class="wrap">
-    <span>정리함 · Dev AI Brief — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span>AI 낙서장 · Doodle AI — 개발자·빌더를 위한 AI 이슈 정리</span>
     <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
   </div>
 </footer>

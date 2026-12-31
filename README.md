@@ -1,4 +1,4 @@
-# 정리함 · Dev AI Brief
+# AI 낙서장 · Doodle AI
 
 개발자·빌더를 위한 매일 아침 AI 브리핑 아카이브.
 GitHub Pages: <https://scalper86.github.io/> · X: <https://x.com/DevScalper>
