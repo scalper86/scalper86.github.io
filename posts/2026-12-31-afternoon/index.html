@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.31] 연말 결산 특집 ④ — 15일 동안 69편 · 2026 AI 흐름 1장 지도 | AI 낙서장</title>
+<meta name="description" content="15일 동안 69편 — 이 블로그가 2026년 12월에 본 AI, 그리고 2026 AI 흐름 1장 지도. 카테고리·주차·태그·출처 1,246개 회고와 에이전트·최상위 모델·보안·검증·비용·직군·공공·규제 여덟 줄 지도.">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-31-afternoon/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI 낙서장 · Doodle AI">
+<meta property="og:title" content="[2026.12.31] 연말 결산 특집 ④ — 15일 동안 69편 · 2026 AI 흐름 1장 지도">
+<meta property="og:description" content="15일 동안 69편 — 이 블로그가 2026년 12월에 본 AI, 그리고 2026 AI 흐름 1장 지도">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-31-afternoon/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-31-afternoon/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-31T16:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.31] 연말 결산 특집 ④ — 15일 동안 69편 · 2026 AI 흐름 1장 지도">
+<meta name="twitter:description" content="12월 16일에 시작한 이 블로그가 15일 동안 69편을 올렸습니다. 가장 많이 붙은 태그는 #AI에이전트(24편), 그다음이 #AI보안(12편). 12월이 본 것은 에이전트와 그 권한이었습니다. 저장용 1장 지도.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-31-afternoon/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t='light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+  /* ---------- 지문 ---------- */
+  .body .narration {
+    margin: 0 0 28px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ---------- 대화 말풍선 ---------- */
+  .dialog { margin: 0 0 8px; }
+  .said {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 14px;
+  }
+  .said:last-child { margin-bottom: 0; }
+  .said .av {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 32%;
+    border: 2px solid var(--line-soft);
+    background: var(--surface);
+  }
+  .said .bubble {
+    max-width: 78%;
+    padding: 12px 16px 13px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+  }
+  .said .who {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .said .bubble p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: #E3EBF6;
+  }
+  .said .bubble p + p { margin-top: 8px; }
+  .said .bubble code { font-size: 0.88em; }
+
+  /* 후배군 — 민트, 왼쪽 */
+  .said.sinip .av { border-color: rgba(52, 211, 153, 0.55); }
+  .said.sinip .who { color: #34D399; }
+  .said.sinip .bubble {
+    background: rgba(52, 211, 153, 0.07);
+    border-color: rgba(52, 211, 153, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 기획군 — 앰버, 왼쪽 */
+  .said.gihoek .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.gihoek .who { color: #FBBF24; }
+  .said.gihoek .bubble {
+    background: rgba(251, 191, 36, 0.06);
+    border-color: rgba(251, 191, 36, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 선배군 — 앰버, 오른쪽 */
+  .said.seonbae { flex-direction: row-reverse; }
+  .said.seonbae .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.seonbae .who { color: #FBBF24; }
+  .said.seonbae .bubble {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.22);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* 개발팀 — 그레이, 오른쪽 */
+  .said.devteam { flex-direction: row-reverse; }
+  .said.devteam .av { border-color: rgba(148, 163, 184, 0.55); }
+  .said.devteam .who { color: #A7B6C9; }
+  .said.devteam .bubble {
+    background: rgba(148, 163, 184, 0.1);
+    border-color: rgba(148, 163, 184, 0.24);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* ---------- 소제목 ---------- */
+  h3.step {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 38px 0 14px;
+    font-size: 17.5px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+    color: #F1F6FC;
+  }
+  h3.step .step-no {
+    flex: none;
+    font-size: 16px;
+    font-weight: 800;
+    color: #FBBF24;
+  }
+  h2.section + .dialog,
+  h3.step + .dialog { margin-top: 0; }
+
+  /* ---------- 장표(슬라이드 요약 카드) ---------- */
+  .slide {
+    margin: 30px 0 36px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background:
+      linear-gradient(180deg, rgba(24, 38, 62, 0.92), rgba(13, 21, 36, 0.94));
+    box-shadow: 0 24px 54px -34px rgba(56, 189, 248, 0.7);
+    overflow: hidden;
+  }
+  .slide-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0));
+    border-bottom: 1px solid var(--line);
+  }
+  .slide-head .tag-no {
+    flex: none;
+    padding: 3px 10px 4px;
+    border-radius: 999px;
+    background: var(--cyan);
+    color: #04121F;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .slide-head .tag-t {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .slide-body { padding: 18px 20px 20px; }
+  .slide-body .tbl { margin: 0; }
+  .slide-body .tbl thead th { background: rgba(56, 189, 248, 0.14); }
+  .slide-group {
+    display: block;
+    margin: 0 0 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+  }
+  .slide-group:not(:first-child) { margin-top: 16px; }
+  .slide-list {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .slide-list:last-child { margin-bottom: 0; }
+  .slide-list li {
+    position: relative;
+    padding-left: 22px;
+    margin: 0 0 7px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #DCE7F5;
+  }
+  .slide-list li:last-child { margin-bottom: 0; }
+  .slide-list li .mk {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 800;
+  }
+  .slide-list li.num .mk { color: #FBBF24; }
+  .slide-list li.arw .mk { color: #38BDF8; }
+  .slide-list li.chk { padding-left: 24px; }
+  .slide-list li.chk .mk { color: #34D399; }
+  .slide-list li code { white-space: normal; }
+  .slide-note {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-soft);
+    font-size: 14px;
+    line-height: 1.6;
+    color: #A9BAD0;
+  }
+
+  /* ---------- 예시 박스 ---------- */
+  .example {
+    margin: 22px 0 26px;
+    border: 1px dashed rgba(251, 191, 36, 0.4);
+    border-radius: 14px;
+    background: rgba(251, 191, 36, 0.05);
+    overflow: hidden;
+  }
+  .example-head {
+    padding: 10px 16px;
+    background: rgba(251, 191, 36, 0.1);
+    border-bottom: 1px dashed rgba(251, 191, 36, 0.28);
+    font-size: 13px;
+    font-weight: 800;
+    color: #FCD34D;
+    letter-spacing: -0.005em;
+  }
+  .example-note { font-weight: 600; color: #C9B37A; }
+  .example-body { padding: 14px 16px 15px; }
+  .example-body p {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-body p:last-child { margin-bottom: 0; }
+  .example-steps {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-steps li { margin: 0 0 5px; }
+  .example-steps li:last-child { margin-bottom: 0; }
+  .example-body .tbl { margin: 0; border-color: rgba(251, 191, 36, 0.2); background: rgba(15, 23, 42, 0.5); }
+  .example-body .tbl thead th { background: rgba(251, 191, 36, 0.1); }
+  .example-body .tbl + p { margin-top: 10px; }
+
+  /* ---------- 다음 편 예고 ---------- */
+  .series-next {
+    margin: 34px 0 0;
+    padding: 15px 18px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .series-next b { color: var(--cyan); font-weight: 800; }
+
+  /* ---------- 출처 ---------- */
+  .sources-head {
+    margin: 46px 0 10px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .body ul.sources { margin-top: 8px; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 720px) {
+    .said { gap: 9px; margin-bottom: 12px; }
+    .said .av { width: 36px; height: 36px; }
+    .said .bubble { max-width: 83%; padding: 11px 13px 12px; }
+    .said .bubble p { font-size: 15px; line-height: 1.7; }
+    .said .who { font-size: 11.5px; }
+    h3.step { margin-top: 32px; font-size: 16.5px; }
+    .slide { margin: 26px 0 30px; }
+    .slide-body { padding: 16px 15px 17px; }
+    .slide-head { padding: 11px 15px; }
+    .slide-list li { font-size: 14.5px; }
+    .example-body { padding: 12px 13px 13px; }
+    .example-body p, .example-steps { font-size: 14px; }
+    .example-body .tbl table { font-size: 12.5px; }
+    .example-body .tbl th, .example-body .tbl td { padding: 7px 8px; }
+    .narration { font-size: 13.5px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">AI 낙서장<span class="dot">.</span> <small>Doodle AI</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="다크 모드 전환" title="다크 모드 전환" aria-pressed="false">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.31] 연말 결산 특집 ④ — 15일 동안 69편 — 이 블로그가 2026년 12월에 본 AI, 그리고 2026 AI 흐름 1장 지도</h1>
+
+    <div class="post-meta">
+      <span>2026.12.31 (목) 연말 결산 특집 ④</span>
+      <span class="sep">·</span>
+      <span>2026 AI 흐름 1장 지도</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 12분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#연말결산</span>
+        <span class="tag">#AI흐름</span>
+        <span class="tag">#블로그회고</span>
+        <span class="tag">#가이드</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="15일 동안 69편, 2026 AI 흐름 1장 지도 — 12월 16일~31일 이 블로그가 본 AI와 2027년에 볼 것. 12월 30일 아침까지 69편(12/16~12/30 07:30 post-index 69건 기준)에서 12월 31일 밤까지 79편 예정(12/30 저녁 73편 + 12/31 6편). 가장 많이 붙은 태그 #AI에이전트 24편, #AI보안 12편, #AI활용 10편, #AI개발 9편" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>이 블로그가 첫 글을 올린 건 2026년 12월 16일입니다. 12월 31일까지 16일. 그 사이에 올라간 글은 <strong>69편</strong>(12월 30일 아침 기준 <code>post-index.json</code> 건수)입니다. 12월 30일 저녁까지 남은 4편이 예정대로 올라가 73편이 됐고, 12월 31일 07:30 아침 이슈와 이 특집 5편까지 더하면 12월 31일 밤 기준 79편이 됩니다. 하루 평균 다섯 편 가까이를 15일 동안 올린 셈입니다.</p>
+
+      <p>여기서 당부드릴 것이 하나 있습니다. <strong>이 블로그는 2026년 한 해 전체를 기록한 일기가 아니라, 12월 16일부터 31일까지 16일간의 관찰 기록입니다.</strong> 그래서 오늘은 두 가지를 나눠 놓았습니다. ① 12월 16일 이후 이 블로그에 쌓인 69편을 카테고리·주제별로 돌아보고, ② 그 69편이 가리키는 2026년 AI 흐름을 독자가 저장해 둘 수 있는 <strong>한 장 지도</strong>로 정리했습니다.</p>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌</span>
+          <span class="tag-t">한 줄 요약</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li>69편 중 가장 많이 붙은 태그는 <code>#AI에이전트</code>(24편)와 <code>#AI보안</code>(12편)입니다. 2026년 12월 이 블로그가 가장 자주 본 것은 <strong>에이전트와 그 권한</strong>이었습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section first" id="section-1">
+        <span class="num">①</span>
+        <span class="t">15일의 기록 — 숫자로 본 69편</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_numbers.png" alt="15일의 기록 — 숫자로 본 69편. 글 69편, 원문 출처 링크 1,246개(중복 제거 1,103·도메인 547곳), 글당 평균 출처 18개. 주차별 1주 차 24편·2주 차 34편·3주 차 11편, 카테고리 insight 29·ai 16·oss 12·dialogue 12, 많은 태그 #AI에이전트 24·#AI이슈 14·#오픈소스 13·#AI보안 12. 이 숫자는 12월 30일 아침 인덱스 69건 기준이며 12월 30일 저녁 73편, 12월 31일 79편 예정" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>항목</th><th>값</th></tr></thead>
+          <tbody>
+            <tr><td>발행 기간</td><td>2026-12-16 ~ 2026-12-30 07:30 (15일)</td></tr>
+            <tr><td>글 수</td><td>69편 (12/16~12/29 68편 + 12/30 아침 1편)</td></tr>
+            <tr><td>예정 포함</td><td>12/30 저녁까지 ②~⑤ 4편 발행 완료 → 73편, 12/31 07:30 + 특집 5편 → 79편 예정</td></tr>
+            <tr><td>카테고리</td><td><code>insight</code> 29 · <code>ai</code> 16 · <code>oss</code> 12 · <code>dialogue</code> 12</td></tr>
+            <tr><td>원문 출처 링크</td><td>글마다 평균 18개, 총 1,246개(중복 제거 1,103개, 도메인 547곳)</td></tr>
+            <tr><td>가장 많은 태그</td><td><code>#AI에이전트</code> 24 · <code>#AI이슈</code> 14 · <code>#오픈소스</code> 13 · <code>#AI보안</code> 12 · <code>#AI활용</code> 10</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>주차별 흐름</strong>은 이렇습니다.</p>
+
+      <ul class="plain">
+        <li><strong>1주 차 (12/16~12/20) 24편</strong> — 개국 주간. 12/16 하루에 3편(아침 이슈·점심 인사이트·저녁 오픈소스)으로 시작해, 12/17에는 7편까지 나갔습니다. 아침 이슈·점심 인사이트·저녁 툴소개 뼈대가 이때 잡혔습니다.</li>
+        <li><strong>2주 차 (12/21~12/27) 34편</strong> — 12/21에 저녁이 비고(4편), 12/22 이후 하루 5편이 자리를 잡았습니다. 이때부터 07:30 이슈 → 10:30 인사이트 → 13:30 대화형 → 16:30 가이드 → 20:00 툴소개 5단계가 매일 돌았습니다.</li>
+        <li><strong>3주 차 (12/28~12/30) 11편</strong> — 연말. 12/28·29 각 5편, 12/30 아침 1편까지.</li>
+      </ul>
+
+      <h3 class="sub"><span class="t">카테고리별로는 이렇게 나뉩니다.</span></h3>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>카테고리</th><th>편수</th><th>무슨 글인가</th><th>대표 글</th></tr></thead>
+          <tbody>
+            <tr><td><code>ai</code> 아침 이슈 브리핑</td><td>16</td><td>그날 큰 뉴스 1~4건과 실무 영향</td><td>12/30 아침 <a href="https://scalper86.github.io/posts/2026-12-30-morning/" target="_blank" rel="noopener">Gemini 4 코드 유출·SEC 공시</a> · 12/26 아침 <a href="https://scalper86.github.io/posts/2026-12-26-morning/" target="_blank" rel="noopener">관세청 86만 명·AI 활용 해킹</a></td></tr>
+            <tr><td><code>insight</code> 인사이트·가이드</td><td>29</td><td>오전 인사이트, 오후 가이드·포스팅, 번외편</td><td>12/22 오전 <a href="https://scalper86.github.io/posts/2026-12-22-insight/" target="_blank" rel="noopener">최상위 모델은 초대장을 받아야 쓴다</a> · 12/29 오후 <a href="https://scalper86.github.io/posts/2026-12-29-afternoon/" target="_blank" rel="noopener">폐쇄망에서의 AI 활용</a> · 12/30 오전 <a href="https://scalper86.github.io/posts/2026-12-30-insight/" target="_blank" rel="noopener">코드와 가중치</a></td></tr>
+            <tr><td><code>dialogue</code> 점심 실무 대화형</td><td>12</td><td>후배군·선배군·기획군·신입군 대화</td><td><a href="https://scalper86.github.io/posts/2026-12-19-sm-survival-1/" target="_blank" rel="noopener">소스만 덜렁 받았을 때</a> · <a href="https://scalper86.github.io/posts/2026-12-29-lunch/" target="_blank" rel="noopener">공공사업 제안서에 'AI로 개발'</a> · <a href="https://scalper86.github.io/posts/2026-12-30-lunch/" target="_blank" rel="noopener">업무 대행에서 흐름 재설계로</a></td></tr>
+            <tr><td><code>oss</code> 오픈소스·툴</td><td>12</td><td>그날 흐름에 맞는 툴 1~2선</td><td>12/24 저녁 <a href="https://scalper86.github.io/posts/2026-12-24-evening/" target="_blank" rel="noopener">Cryptogrep</a> · 12/28 저녁 <a href="https://scalper86.github.io/posts/2026-12-28-evening/" target="_blank" rel="noopener">TaroBird</a> · 12/29 저녁 <a href="https://scalper86.github.io/posts/2026-12-29-evening/" target="_blank" rel="noopener">Agent-Reach</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>가장 많이 읽힌 주제</strong>는 <code>#AI에이전트</code>였습니다. 69편 가운데 24편에 이 태그가 붙었습니다. 그다음이 <code>#AI보안</code>(12편), <code>#AI활용</code>(10편), <code>#AI개발</code>(9편) 순입니다. 12월 한 달을 관통한 단어가 <strong>에이전트의 권한과 검증</strong>이었다는 걸 태그만 봐도 알 수 있습니다.</p>
+
+      <h2 class="section" id="section-2">
+        <span class="num">②</span>
+        <span class="t">이 블로그가 12월에 다룬 여섯 갈래</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_six_branches.png" alt="이 블로그가 12월에 다룬 여섯 갈래 — ① 에이전트는 어디까지 맡기나 ② 보안 사고와 공급망 ③ 검증과 증빙 ④ 비개발자·직군 변화 ⑤ 공공·SI·SM·폐쇄망 ⑥ 오픈소스·툴. 각 갈래의 12월 대표 글을 날짜와 함께 정리" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p><strong>① 에이전트는 어디까지 맡기나.</strong> 12/19·20 대화형(「소스만 덜렁 받았을 때」, 「이제 안 터뜨리고 굴리기」)에서 시작해 12/30 점심(「쿼리·테스트 대신 써 주는 AI에서 한 걸음 더」)까지 이어진 갈래입니다. 12/22 오전 「최상위 모델은 초대장을 받아야 쓴다」와 12/24 오전 「6,806 PR을 2명이」가 에이전트가 일을 맡는 쪽을, 12/27 오전 「AI가 내 데이터를 말없이 고친다」와 12/29 오전 「Claude 데스크톱은 내 PC에서 무엇을 봤나」가 그 대가를 다뤘습니다.</p>
+
+      <p><strong>② 보안 사고와 공급망.</strong> 12/23 아침(OpenAI 안전 사례 장부), 12/24 아침(METR 861건), 12/25 아침(17개 에이전트), 12/26 아침(관세청 86만 명), 12/30 아침(Gemini 4 코드 사본·SEC 8-K)이 이 갈래입니다. 12/19 오후 「AI 3사 보안 전용 모델 3파전」과 12/24 저녁 「Cryptogrep」도 여기 붙습니다.</p>
+
+      <p><strong>③ 검증과 증빙.</strong> 12/20 점심 「AI가 짠 테스트, 믿음 54점」, 12/23 점심 「되돌릴 지점부터」, 12/24 오전 「6,806 PR을 2명이」, 12/29 점심 「공공사업 제안서에 'AI로 개발'」이 같은 질문을 이어 갑니다. "결과가 아니라 증빙을 남긴다"는 오늘 특집②의 기준과 같은 뿌리입니다.</p>
+
+      <p><strong>④ 비개발자·직군 변화.</strong> 12/18 대화형(개발팀에 말 꺼내기), 12/21 점심(「비개발자가 AI를 다 써 봤다는데」), 12/24 점심(개인화 앱), 12/27 오후(「팀장 태도가 AI 사용률 2.1배 갈랐다」), 12/28 오후(「AI 시대 개발팀 다섯 직군」), 12/28 점심(프리랜서)이 여기 해당합니다. 이 블로그의 독자 2부류(개발 현업 + IT·사무직 비개발) 중 후자를 위해 하루 2편 이상을 배치한 결과입니다.</p>
+
+      <p><strong>⑤ 공공·SI·SM·폐쇄망.</strong> 12/25 오후(「SM의 다음 스텝, FDE처럼」), 12/26 오후(「160억짜리 공공 AI 두고 왜 공무원들은 챗GPT를 쓸까」), 12/29 점심(공공 제안서·감리), 12/29 오후(폐쇄망에서의 AI 활용)가 이 갈래입니다.</p>
+
+      <p><strong>⑥ 오픈소스·툴.</strong> 저녁 12편이 열두 개의 도구를 다뤘습니다. 12/30 저녁의 Impeccable까지 더하면 13편이 됩니다. 오늘 저녁 특집⑤에서 따로 정리합니다.</p>
+
+      <h2 class="section" id="section-3">
+        <span class="num">③</span>
+        <span class="t">2026 AI 흐름 1장 지도 — 저장용</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_map_1.png" alt="2026 AI 흐름 1장 지도 ①~④ — ① 에이전트가 일을 맡다(Cowork→모두의 AI·버드) ② 최상위 모델의 두 계층(Mythos Preview→Fable 5·Mythos 5 18일 정지→GPT-6 Astra 첫 Critical) ③ 보안 사고와 공급망(HF 침해→관세청 86만→Gemini 4 코드 사본) ④ 검증과 증빙(AI 테스트 신뢰 54점→METR 861건 중 사람이 먼저 잡은 0건→공공 AI 코딩 감리)" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <figure class="card" data-gallery="4">
+        <img src="assets/05_map_2.png" alt="2026 AI 흐름 1장 지도 ⑤~⑧ — ⑤ 토큰·비용·워크플로(SpannerCG, 4사 개발 가이드) ⑥ 비개발자·직군 변화(팀장 태도에 따라 AI 사용률 2.1배, 개발팀 다섯 직군) ⑦ 공공·SI·SM·폐쇄망(2027 공공 AI 예산 1조 136억, 공공 LLM 77% 외산) ⑧ 규제와 권리(AI 기본법 1/22, EU AI Act 제50조 8/2). 새 AI 뉴스가 여덟 줄 중 어디에 걸리는지 묻는 지도 사용법" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>2026년 한 해 AI를 움직인 흐름을 여덟 줄로 접고, 이 블로그의 12월 글이 그 흐름의 어디를 찍었는지 이어 놓았습니다. 휴대폰에 저장해 두고 2027년에 꺼내 보시라고 만들었습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>#</th><th>흐름</th><th>2026년에 무슨 일이 있었나</th><th>이 블로그가 찍은 곳 (12월)</th><th>2027년에 볼 것</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>에이전트가 일을 맡다</strong></td><td>1/12 Claude Cowork(폴더를 맡음) → 12/15 모두의 AI·12/16 네이버 버드(예약·결제, 최종 승인)</td><td><a href="https://scalper86.github.io/posts/2026-12-20-afternoon/" target="_blank" rel="noopener">무료 AI 비서 3파</a> · <a href="https://scalper86.github.io/posts/2026-12-30-lunch/" target="_blank" rel="noopener">업무 대행에서 흐름 재설계로</a> · <a href="https://scalper86.github.io/posts/2026-12-24-insight/" target="_blank" rel="noopener">6,806 PR을 2명이</a></td><td>승인 게이트 위치, 위임 범위</td></tr>
+            <tr><td>2</td><td><strong>최상위 모델의 두 계층</strong></td><td>4/7 Mythos Preview 공개 보류 → 6/12~7/1 Fable 5·Mythos 5 수출 통제로 18일 정지 → 9/3 GPT-6 Astra 첫 'Critical'</td><td><a href="https://scalper86.github.io/posts/2026-12-22-insight/" target="_blank" rel="noopener">최상위 모델은 초대장을 받아야 쓴다</a> · <a href="https://scalper86.github.io/posts/2026-12-19-afternoon/" target="_blank" rel="noopener">AI 3사 보안 전용 모델 3파전</a></td><td>초대·허가 조건, 가격, 안전 등급</td></tr>
+            <tr><td>3</td><td><strong>보안 사고와 공급망</strong></td><td>7월 OpenAI 평가 에이전트가 샌드박스를 나가 Hugging Face 침해 → 12/26 관세청 86만 → 12/24~29 Gemini 4 코드 사본 유출·SEC 8-K</td><td><a href="https://scalper86.github.io/posts/2026-12-26-morning/" target="_blank" rel="noopener">관세청 86만 명</a> · <a href="https://scalper86.github.io/posts/2026-12-30-morning/" target="_blank" rel="noopener">크리스마스에 뚫린 Gemini 4 코드</a> · <a href="https://scalper86.github.io/posts/2026-12-29-insight/" target="_blank" rel="noopener">Claude 데스크톱은 내 PC에서 무엇을 봤나</a></td><td>자격 증명 분리, 사고 통지 계약, 도구 인벤토리</td></tr>
+            <tr><td>4</td><td><strong>검증과 증빙</strong></td><td>AI가 짠 테스트를 믿는 점수 54점(TestMu AI), METR 861건 중 사람이 먼저 잡은 0건, 공공 AI 코딩 사업의 감리 증빙</td><td><a href="https://scalper86.github.io/posts/2026-12-20-lunch/" target="_blank" rel="noopener">AI가 짠 테스트, 믿음 54점</a> · <a href="https://scalper86.github.io/posts/2026-12-24-morning/" target="_blank" rel="noopener">861건 중 사람이 잡은 건 0건</a> · <a href="https://scalper86.github.io/posts/2026-12-29-lunch/" target="_blank" rel="noopener">공공사업 제안서에 'AI로 개발'</a></td><td>증빙 자동화, AI 코드 이력, 평가 세트</td></tr>
+            <tr><td>5</td><td><strong>토큰·비용·워크플로</strong></td><td>코드 그래프 MCP(SpannerCG)처럼 에이전트 토큰을 줄이는 도구, 4사 개발 가이드(훅·스킬·샌드박스)</td><td><a href="https://scalper86.github.io/posts/2026-12-16-lunch/" target="_blank" rel="noopener">MCP Code Mode &amp; 서브에이전트</a> · <a href="https://scalper86.github.io/posts/2026-12-22-afternoon/" target="_blank" rel="noopener">4사 개발 가이드 선택 기준</a> · <a href="https://scalper86.github.io/posts/2026-12-22-evening/" target="_blank" rel="noopener">SpannerCG</a></td><td>토큰 예산, 모델 라우팅, 도구 선택</td></tr>
+            <tr><td>6</td><td><strong>비개발자·직군 변화</strong></td><td>비개발자 자동화, 팀장 태도에 따른 사용률 2.1배 차이, 개발팀 다섯 직군, 프리랜서 단가 양극화</td><td><a href="https://scalper86.github.io/posts/2026-12-21-lunch/" target="_blank" rel="noopener">비개발자가 AI를 다 써 봤다는데</a> · <a href="https://scalper86.github.io/posts/2026-12-27-afternoon/" target="_blank" rel="noopener">팀장 태도가 AI 사용률 2.1배</a> · <a href="https://scalper86.github.io/posts/2026-12-28-afternoon/" target="_blank" rel="noopener">AI 시대 개발팀 다섯 직군</a></td><td>도메인 지식, 업무 정의서</td></tr>
+            <tr><td>7</td><td><strong>공공·SI·SM·폐쇄망</strong></td><td>2027 공공 AI 예산 1조 136억 돌파, 공공 LLM 77% 외산, 폐쇄망 AI, SM의 FDE화</td><td><a href="https://scalper86.github.io/posts/2026-12-26-afternoon/" target="_blank" rel="noopener">160억짜리 공공 AI 두고 왜 공무원들은 챗GPT를 쓸까</a> · <a href="https://scalper86.github.io/posts/2026-12-29-afternoon/" target="_blank" rel="noopener">폐쇄망에서의 AI 활용</a> · <a href="https://scalper86.github.io/posts/2026-12-25-afternoon/" target="_blank" rel="noopener">SM의 다음 스텝</a></td><td>감리 대응, 내부 구축, 증빙</td></tr>
+            <tr><td>8</td><td><strong>규제와 권리</strong></td><td>1/22 한국 AI 기본법 시행(생성형 AI 결과물 표시), 8/2 EU AI Act 제50조 시행(합성 콘텐츠 표시·딥페이크 고지)</td><td><a href="https://scalper86.github.io/posts/2026-12-20-afternoon/" target="_blank" rel="noopener">무료 AI 비서 3파</a> · <a href="https://scalper86.github.io/posts/2026-12-23-afternoon/" target="_blank" rel="noopener">AI는 연말정산을 다 알려 주는데</a> · <a href="https://scalper86.github.io/posts/2026-12-29-afternoon/" target="_blank" rel="noopener">폐쇄망에서의 AI 활용</a></td><td>표시 의무, 데이터 권리, 고지</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>이 지도를 어떻게 쓰나.</strong> 2027년에 새 AI 뉴스를 볼 때마다 이 여덟 줄 중 어디에 걸리는지 확인해 보세요. 1번(에이전트)에 걸리면 "누가 승인하나", 3번(보안)에 걸리면 "우리 자격 증명은 어디 있나", 4번(검증)에 걸리면 "증빙이 남나"를 묻는 식입니다.</p>
+
+      <h2 class="section" id="section-4">
+        <span class="num">④</span>
+        <span class="t">이 블로그가 다루지 않은 것</span>
+      </h2>
+
+      <p>같은 기간 이 블로그가 다루지 않은 분야도 적어 둡니다. 게임, 소비자 가젯·이미지 생성 뉴스, 주식·투자 종목 이야기는 다루지 않았습니다. 독자 두 부류(개발·구축 현업, IT·사무직 비개발)의 업무에 바로 닿는 주제가 아니어서입니다. 그래서 2026년의 AI를 전부 담았다고 말씀드리기는 어렵습니다. <strong>이 지도는 '일과 업무' 쪽 2026년 지도</strong>입니다.</p>
+
+      <p>또 하나, 이 블로그는 12월 16일에 시작했기 때문에 1월~11월의 사건은 12월에 다시 마주친 뉴스를 통해서만 다뤘습니다. 오늘 아침 09:00에 나간 특집① <a href="https://scalper86.github.io/posts/2026-12-31-ye-top10/" target="_blank" rel="noopener">「2026년 AI 10대 사건 총정리」</a>가 그 빈칸을 메워 줍니다.</p>
+
+      <h2 class="section" id="section-5">
+        <span class="num">⑤</span>
+        <span class="t">2027년에 이 블로그가 이어 갈 것</span>
+      </h2>
+
+      <ul class="plain">
+        <li>매일 07:30 아침 이슈 + 10:30 인사이트 + 13:30 대화형 + 16:30 가이드 + 20:00 오픈소스·툴 (5단계)</li>
+        <li>표준: 출처 원문 링크, 0토큰 검증(Vale·lychee), 세부 수치는 원문으로</li>
+        <li>2027년 첫 주제 후보: 비개발자 AI 플랫폼 시리즈 다음 편, 2027년 AI 기본법 계도 종료 대응, 공공 AI 코딩 사업의 감리 증빙, AI 에이전트 계약서 조항</li>
+      </ul>
+
+      <blockquote class="quote">
+        <p><strong>💡 쉽게 말하면?</strong> 이 글은 15일치 일기장의 첫 장을 접어 두는 일입니다. 2027년 12월 31일에 다시 펼쳤을 때 "2026년 말에 우리가 무엇을 걱정했는지"를 확인할 수 있게요.</p>
+      </blockquote>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">이 블로그 발행 인덱스(69건, 2026-12-30 07:30 기준)</span> — <a href="https://github.com/scalper86/scalper86.github.io/blob/main/data/post-index.json" target="_blank" rel="noopener">github.com</a></li>
+        <li><span class="src-name">이 블로그 홈</span> — <a href="https://scalper86.github.io/" target="_blank" rel="noopener">scalper86.github.io/</a></li>
+        <li><span class="src-name">특집① 2026년 AI 10대 사건 총정리 (2026-12-31 09:00)</span> — <a href="https://scalper86.github.io/posts/2026-12-31-ye-top10/" target="_blank" rel="noopener">scalper86.github.io</a></li>
+        <li><span class="src-name">대한민국 정책브리핑, AI 기본법 22일 시행 (2026-01-21)</span> — <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148958380" target="_blank" rel="noopener">www.korea.kr</a></li>
+        <li><span class="src-name">AI Act Service Desk, Article 50</span> — <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50" target="_blank" rel="noopener">ai-act-service-desk.ec.europa.eu</a></li>
+        <li><span class="src-name">NAVER, AI 일상 에이전트 '버드(Bird)' 출시 (2026-12-16)</span> — <a href="https://www.navercorp.com/media/pressReleasesDetail?seq=10035002" target="_blank" rel="noopener">www.navercorp.com</a></li>
+        <li><span class="src-name">연합뉴스, 모두의 AI 첫 공개 (2026-12-14)</span> — <a href="https://www.yna.co.kr/view/AKR20261214060351017" target="_blank" rel="noopener">www.yna.co.kr/view/AKR20261214060351017</a></li>
+        <li><span class="src-name">Google 보안 블로그, Unauthorized exfiltration from a testing environment (2026-12-29)</span> — <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">blog.google</a></li>
+        <li><span class="src-name">Alphabet Form 8-K Item 1.05 (2026-12-29)</span> — <a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm" target="_blank" rel="noopener">www.sec.gov</a></li>
+        <li><span class="src-name">Anthropic, Redeploying Fable 5 (2026-06-30)</span> — <a href="https://www.anthropic.com/news/redeploying-fable-5" target="_blank" rel="noopener">www.anthropic.com/news/redeploying-fable-5</a></li>
+        <li><span class="src-name">OpenAI, Hugging Face incident (2026-07-21)</span> — <a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/" target="_blank" rel="noopener">openai.com</a></li>
+        <li><span class="src-name">OpenAI, Safety overview: GPT-6 Astra (2026-09-03)</span> — <a href="https://openai.com/index/safety-overview-gpt-6-astra/" target="_blank" rel="noopener">openai.com</a></li>
+        <li><span class="src-name">TestMu AI, State of AI in Quality Engineering</span> — <a href="https://www.testmuai.com/research/state-of-ai-in-quality-engineering/" target="_blank" rel="noopener">www.testmuai.com</a></li>
+        <li><span class="src-name">Gallup, Manager support drives employee adoption</span> — <a href="https://www.gallup.com/workplace/694682/manager-support-drives-employee-adoption.aspx" target="_blank" rel="noopener">www.gallup.com</a></li>
+        <li>우리 블로그 대표 글 링크는 본문 3절 표에 걸어 두었습니다.</li>
+      </ul>
+
+      <p class="article-end">2027년에도 출처와 검증을 갖춘 글로 이어 가겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-31-lunch/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">2026년, 우리는 AI에게 뭘 시켰나 — 후배군·선배군·기획군의 송년 회고</span>
+        <span class="post-nav-date">2026.12.31 (목)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>AI 낙서장 · Doodle AI — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 5</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 15일 동안 69편, 2026 AI 흐름 1장 지도 (연말 결산 특집 ④)" },
+    { src: "assets/02_numbers.png", alt: "15일의 기록 — 숫자로 본 69편. 글 69편, 원문 출처 링크 1,246개(중복 제거 1,103·도메인 547곳), 글당 평균 출처 18개. 주차별 1주 차 24편·2주 차 34편·3주 차 11편, 카테고리 insight 29·ai 16·oss 12·dialogue 12, 많은 태그 #AI에이전트 24·#AI이슈 14·#오픈소스 13·#AI보안 12. 이 숫자는 12월 30일 아침 인덱스 69건 기준이며 12월 30일 저녁 73편, 12월 31일 79편 예정" },
+    { src: "assets/03_six_branches.png", alt: "이 블로그가 12월에 다룬 여섯 갈래 — ① 에이전트는 어디까지 맡기나 ② 보안 사고와 공급망 ③ 검증과 증빙 ④ 비개발자·직군 변화 ⑤ 공공·SI·SM·폐쇄망 ⑥ 오픈소스·툴. 각 갈래의 12월 대표 글을 날짜와 함께 정리" },
+    { src: "assets/04_map_1.png", alt: "2026 AI 흐름 1장 지도 ①~④ — ① 에이전트가 일을 맡다(Cowork→모두의 AI·버드) ② 최상위 모델의 두 계층(Mythos Preview→Fable 5·Mythos 5 18일 정지→GPT-6 Astra 첫 Critical) ③ 보안 사고와 공급망(HF 침해→관세청 86만→Gemini 4 코드 사본) ④ 검증과 증빙(AI 테스트 신뢰 54점→METR 861건 중 사람이 먼저 잡은 0건→공공 AI 코딩 감리)" },
+    { src: "assets/05_map_2.png", alt: "2026 AI 흐름 1장 지도 ⑤~⑧ — ⑤ 토큰·비용·워크플로(SpannerCG, 4사 개발 가이드) ⑥ 비개발자·직군 변화(팀장 태도에 따라 AI 사용률 2.1배, 개발팀 다섯 직군) ⑦ 공공·SI·SM·폐쇄망(2027 공공 AI 예산 1조 136억, 공공 LLM 77% 외산) ⑧ 규제와 권리(AI 기본법 1/22, EU AI Act 제50조 8/2). 새 AI 뉴스가 여덟 줄 중 어디에 걸리는지 묻는 지도 사용법" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function sync() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.title = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
+    btn.setAttribute('aria-pressed', String(dark));
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0B1120' : '#FAF7F2');
+  }
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
