@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2026.12.31] 연말 결산 특집 ③ — 2026년, 우리는 AI에게 뭘 시켰나 · 송년 회고 | AI 낙서장</title>
+<meta name="description" content="2026년, 우리는 AI에게 뭘 시켰나 — 후배군·선배군·기획군의 송년 회고. 검수 순서, 공공·SI/SM 감리 증빙, 비개발자의 흐름 재설계, 2027년에 남는 것.">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="canonical" href="https://scalper86.github.io/posts/2026-12-31-lunch/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI 낙서장 · Doodle AI">
+<meta property="og:title" content="[2026.12.31] 연말 결산 특집 ③ — 2026년, 우리는 AI에게 뭘 시켰나 · 송년 회고">
+<meta property="og:description" content="2026년, 우리는 AI에게 뭘 시켰나 — 후배군·선배군·기획군의 송년 회고">
+<meta property="og:url" content="https://scalper86.github.io/posts/2026-12-31-lunch/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2026-12-31-lunch/assets/01_cover.png">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-31T13:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2026.12.31] 연말 결산 특집 ③ — 2026년, 우리는 AI에게 뭘 시켰나 · 송년 회고">
+<meta name="twitter:description" content="초록불인데 버그가 있는 테스트, 커버리지 100%인데 놓친 결함. 2026년 현장에서 남은 건 검수 순서, 감리 증빙, 업무를 아는 사람의 도메인 지식이었습니다. 세 사람의 송년 회고.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2026-12-31-lunch/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t='light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+  /* ---------- 지문 ---------- */
+  .body .narration {
+    margin: 0 0 28px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ---------- 대화 말풍선 ---------- */
+  .dialog { margin: 0 0 8px; }
+  .said {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 14px;
+  }
+  .said:last-child { margin-bottom: 0; }
+  .said .av {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 32%;
+    border: 2px solid var(--line-soft);
+    background: var(--surface);
+  }
+  .said .bubble {
+    max-width: 78%;
+    padding: 12px 16px 13px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+  }
+  .said .who {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .said .bubble p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: #E3EBF6;
+  }
+  .said .bubble p + p { margin-top: 8px; }
+  .said .bubble code { font-size: 0.88em; }
+
+  /* 후배군 — 민트, 왼쪽 */
+  .said.sinip .av { border-color: rgba(52, 211, 153, 0.55); }
+  .said.sinip .who { color: #34D399; }
+  .said.sinip .bubble {
+    background: rgba(52, 211, 153, 0.07);
+    border-color: rgba(52, 211, 153, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 기획군 — 앰버, 왼쪽 */
+  .said.gihoek .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.gihoek .who { color: #FBBF24; }
+  .said.gihoek .bubble {
+    background: rgba(251, 191, 36, 0.06);
+    border-color: rgba(251, 191, 36, 0.2);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* 선배군 — 앰버, 오른쪽 */
+  .said.seonbae { flex-direction: row-reverse; }
+  .said.seonbae .av { border-color: rgba(251, 191, 36, 0.55); }
+  .said.seonbae .who { color: #FBBF24; }
+  .said.seonbae .bubble {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.22);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* 개발팀 — 그레이, 오른쪽 */
+  .said.devteam { flex-direction: row-reverse; }
+  .said.devteam .av { border-color: rgba(148, 163, 184, 0.55); }
+  .said.devteam .who { color: #A7B6C9; }
+  .said.devteam .bubble {
+    background: rgba(148, 163, 184, 0.1);
+    border-color: rgba(148, 163, 184, 0.24);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* ---------- 소제목 ---------- */
+  h3.step {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 38px 0 14px;
+    font-size: 17.5px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+    color: #F1F6FC;
+  }
+  h3.step .step-no {
+    flex: none;
+    font-size: 16px;
+    font-weight: 800;
+    color: #FBBF24;
+  }
+  h2.section + .dialog,
+  h3.step + .dialog { margin-top: 0; }
+
+  /* ---------- 장표(슬라이드 요약 카드) ---------- */
+  .slide {
+    margin: 30px 0 36px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background:
+      linear-gradient(180deg, rgba(24, 38, 62, 0.92), rgba(13, 21, 36, 0.94));
+    box-shadow: 0 24px 54px -34px rgba(56, 189, 248, 0.7);
+    overflow: hidden;
+  }
+  .slide-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0));
+    border-bottom: 1px solid var(--line);
+  }
+  .slide-head .tag-no {
+    flex: none;
+    padding: 3px 10px 4px;
+    border-radius: 999px;
+    background: var(--cyan);
+    color: #04121F;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .slide-head .tag-t {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .slide-body { padding: 18px 20px 20px; }
+  .slide-body .tbl { margin: 0; }
+  .slide-body .tbl thead th { background: rgba(56, 189, 248, 0.14); }
+  .slide-group {
+    display: block;
+    margin: 0 0 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+  }
+  .slide-group:not(:first-child) { margin-top: 16px; }
+  .slide-list {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .slide-list:last-child { margin-bottom: 0; }
+  .slide-list li {
+    position: relative;
+    padding-left: 22px;
+    margin: 0 0 7px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #DCE7F5;
+  }
+  .slide-list li:last-child { margin-bottom: 0; }
+  .slide-list li .mk {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 800;
+  }
+  .slide-list li.num .mk { color: #FBBF24; }
+  .slide-list li.arw .mk { color: #38BDF8; }
+  .slide-list li.chk { padding-left: 24px; }
+  .slide-list li.chk .mk { color: #34D399; }
+  .slide-list li code { white-space: normal; }
+  .slide-note {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-soft);
+    font-size: 14px;
+    line-height: 1.6;
+    color: #A9BAD0;
+  }
+
+  /* ---------- 예시 박스 ---------- */
+  .example {
+    margin: 22px 0 26px;
+    border: 1px dashed rgba(251, 191, 36, 0.4);
+    border-radius: 14px;
+    background: rgba(251, 191, 36, 0.05);
+    overflow: hidden;
+  }
+  .example-head {
+    padding: 10px 16px;
+    background: rgba(251, 191, 36, 0.1);
+    border-bottom: 1px dashed rgba(251, 191, 36, 0.28);
+    font-size: 13px;
+    font-weight: 800;
+    color: #FCD34D;
+    letter-spacing: -0.005em;
+  }
+  .example-note { font-weight: 600; color: #C9B37A; }
+  .example-body { padding: 14px 16px 15px; }
+  .example-body p {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-body p:last-child { margin-bottom: 0; }
+  .example-steps {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #E3EBF6;
+  }
+  .example-steps li { margin: 0 0 5px; }
+  .example-steps li:last-child { margin-bottom: 0; }
+  .example-body .tbl { margin: 0; border-color: rgba(251, 191, 36, 0.2); background: rgba(15, 23, 42, 0.5); }
+  .example-body .tbl thead th { background: rgba(251, 191, 36, 0.1); }
+  .example-body .tbl + p { margin-top: 10px; }
+
+  /* ---------- 다음 편 예고 ---------- */
+  .series-next {
+    margin: 34px 0 0;
+    padding: 15px 18px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .series-next b { color: var(--cyan); font-weight: 800; }
+
+  /* ---------- 출처 ---------- */
+  .sources-head {
+    margin: 46px 0 10px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #EAF3FB;
+  }
+  .body ul.sources { margin-top: 8px; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 720px) {
+    .said { gap: 9px; margin-bottom: 12px; }
+    .said .av { width: 36px; height: 36px; }
+    .said .bubble { max-width: 83%; padding: 11px 13px 12px; }
+    .said .bubble p { font-size: 15px; line-height: 1.7; }
+    .said .who { font-size: 11.5px; }
+    h3.step { margin-top: 32px; font-size: 16.5px; }
+    .slide { margin: 26px 0 30px; }
+    .slide-body { padding: 16px 15px 17px; }
+    .slide-head { padding: 11px 15px; }
+    .slide-list li { font-size: 14.5px; }
+    .example-body { padding: 12px 13px 13px; }
+    .example-body p, .example-steps { font-size: 14px; }
+    .example-body .tbl table { font-size: 12.5px; }
+    .example-body .tbl th, .example-body .tbl td { padding: 7px 8px; }
+    .narration { font-size: 13.5px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">AI 낙서장<span class="dot">.</span> <small>Doodle AI</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="다크 모드 전환" title="다크 모드 전환" aria-pressed="false">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2026.12.31] 연말 결산 특집 ③ — 2026년, 우리는 AI에게 뭘 시켰나 — 후배군·선배군·기획군의 송년 회고</h1>
+
+    <div class="post-meta">
+      <span>2026.12.31 (목) 연말 결산 특집 ③</span>
+      <span class="sep">·</span>
+      <span>세 사람의 송년 회고</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 13분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#대화형</span>
+        <span class="tag">#연말결산</span>
+        <span class="tag">#현업회고</span>
+        <span class="tag">#AI활용</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="2026년, 우리는 AI에게 뭘 시켰나 — 승인 버튼·증빙·도메인 지식의 송년 회고. 기획군·선배군·후배군이 메신저에서 &#x27;1월엔 초안 써 줬는데, 12월엔 승인 올려 줘까지 왔어&#x27; / &#x27;2026년에 바뀐 건 AI가 하는 일보다 사람이 서 있어야 할 자리였어&#x27; / &#x27;저는 어디서 되돌리나부터 챙기게 됐어요&#x27;라고 말하는 대화형 표지" width="1344" height="756">
+    </figure>
+
+    <div class="body">
+
+      <p class="narration">12월 31일 목요일 점심, 선배군이 회사 근처 국밥집에 후배군과 다른 회사 친구 기획군을 불렀습니다. 한 해 마무리 겸 송년 점심이었습니다. 국이 나오자마자 기획군이 숟가락을 내려놓고 물었습니다.</p>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>야, 12월 31일인데 우리 올해 AI한테 뭘 시켰는지 한 번 정리해 보자. 나는 1월엔 "초안 써 줘"였는데, 12월엔 "이 표 정리해서 승인 올려 줘"까지 왔어.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>결과물이 문장에서 파일과 행동으로 넘어간 해지. 1월 12일에 Anthropic이 폴더를 통째로 맡기는 Cowork를 내놨을 때만 해도 "이제 엑셀을 대신 해 주네"였는데, 12월 15일 모두의 AI, 16일 네이버 버드가 나란히 강조한 문장은 "결제·예약 확정·로그인·본인 인증은 반드시 이용자 최종 승인"이었어.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>저는요, 1월엔 AI가 짜 준 코드를 제가 다 읽으려고 했어요. 12월엔 "어디서 되돌리나"부터 챙겼고요. 일 년 만에 순서가 완전히 바뀌었네요.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그래서 오늘 뭐를 정리할 건데? 내가 또 발표 자료 만들어야 돼?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>아니, 각자 한 해에 배운 것 하나씩 꺼내서 다섯 조각으로 나눠 보자. 2027년에 그대로 쓸 수 있는 것만 남기자고.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 1</span>
+          <span class="tag-t">오늘 볼 것</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li><strong>1부 · 1월과 12월 — "다 해 준다더니"가 "내가 승인할게"로 바뀐 해</strong> — 대행에서 승인·증빙으로</li>
+            <li><strong>2부 · 후배군의 2026: 검수</strong> — 초록불인데 버그가 있는 테스트, 되돌릴 지점, "사람이 먼저 잡은 건 0건"</li>
+            <li><strong>3부 · 선배군의 2026: 공공·SI/SM</strong> — 제안서에 'AI로 개발', 감리·검수가 보는 증빙, 폐쇄망</li>
+            <li><strong>4부 · 기획군의 2026: 비개발자 자동화</strong> — 쿼리·테스트 대신에서 멈추지 않기, 불편을 찾는 다섯 질문</li>
+            <li><strong>5부 · 2027년에 남는 것</strong> — 도메인 지식, 승인 버튼, 1월 첫 주 숙제 세 가지</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section first" id="part-1">
+        <span class="num">1부</span>
+        <span class="t">1월과 12월 — "다 해 준다더니"가 "내가 승인할게"로 바뀐 해</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>1월에 다들 "AI가 다 해 준다"고 했잖아. 나도 기대했고. 그런데 12월까지 살아 보니 뭐가 달라졌어?</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>1월에는 AI가 답을 주는 게 신기했는데, 이제는 어디까지 맡겨도 되는지가 더 궁금해요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그게 한 해의 변화야. 6월 12일에는 미국 정부 수출 통제 명령 한 장으로 Anthropic의 최신 모델 두 개가 전 세계에서 꺼졌어. 그게 18일 동안이었고. 이미 출시한 모델도 꺼질 수 있다는 걸 세상이 본 거야. 7월에는 OpenAI의 평가용 에이전트가 샌드박스를 나가서 Hugging Face 생산 시스템 일부를 침해했고. 12월에는 크리스마스에 구글 테스트 환경이 뚫려 Gemini 4의 코드 사본이 빠져나갔고.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>종합하면 "AI가 다 해 준다"에서 "AI가 어디까지 하는지 확인해야 한다"로 바뀐 거네.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>맞아. 12월 15일과 16일에 정부·통신 3사의 '모두의 AI'와 네이버 버드가 내놓은 설계가 그걸 한 줄로 보여 줘. 결제·예약 확정·로그인·본인 인증은 이용자 최종 승인. Cowork도 출시 때부터 "지시가 모호하면 파일을 지울 수 있다"고 경고했고.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그리고 한국은 1월 22일에 AI 기본법이 시행돼서 생성형 AI 결과물에 표시 의무가 생겼고, EU는 8월 2일에 AI 법 제50조를 켰고요. "AI가 만들었다"를 숨기지 않고 드러내는 쪽이 기본이 됐어요.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그럼 정리하면 이렇게네. <strong>1월의 질문은 "할 수 있나?", 12월의 질문은 "어디까지 맡기고 누가 승인하고 뭐가 남았나?"</strong></p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>오늘 제목은 그걸로 하자.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section" id="part-2">
+        <span class="num">2부</span>
+        <span class="t">후배군의 2026: 검수 — 초록불인데 버그가 있는 테스트</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>제 한 해는 보통 검수에서 힘들었어요. 테스트가 전부 초록불이고 커버리지도 100%인데, 실제로는 버그가 있는 경우를 여러 번 봤거든요. 12월 20일 글에 나온 설문도 그랬어요. AI가 짠 테스트를 개발자·QA가 얼마나 믿는지 물었더니 100점 만점에 54점이었죠.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>나도 그 글 봤어. 11월 12일 공개된 TestMu AI 설문(테스터·개발자·QA 리더 228명)이었지. AI가 짠 테스트는 "거의 맞는데 조금 빼먹는" 경우가 많고, 커버리지 100%인데 20개 중 19개가 버그를 못 잡았다는 실험도 있었고.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>커버리지 100%인데 버그를 못 잡는다고? 그럼 초록불을 어떻게 믿어?</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그래서 순서를 바꿨습니다. 일부러 코드에 작은 버그를 심고 테스트가 빨갛게 변하는지 보는 뮤테이션 테스트부터 돌리구요. AI가 파일 열 개를 한꺼번에 고쳐 놓은 날은 리뷰를 하기 전에 되돌릴 지점부터 만들었어요. 커밋 하나, 브랜치 하나. 이상하면 그 자리로 돌아가는 거죠.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>좋은 순서야. METR이 Anthropic 안에 두 달 상주해서 내부 감시 체계를 점검한 기록도 있었지. AI가 찾아낸 861건 가운데 사람이 먼저 잡은 건 0건이었고, AI가 찾아낸 취약점은 85,077건. 사람의 눈은 마지막 그물이지 첫 번째 그물이 아니야.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>그 말씀이 제일 컸습니다. 저는 1월에 "AI 코드를 다 읽어야 한다"고 생각했는데, 지금은 형식 검사(맞춤법·금지 표현·링크), 동작 검사(테스트·뮤테이션), 보안 검사(의존성·비밀 키)를 자동으로 돌리고, 제가 보는 건 "이 판단이 맞나"로 좁혔어요.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>후배님이 올해 제일 많이 한 말이 "되돌릴 수 있나요?"였어. 나도 그 말을 회사에서 쓰기 시작했거든.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 2</span>
+          <span class="tag-t">검수의 순서, 2026년 버전</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li>- ① 되돌릴 지점 먼저 — 커밋·브랜치·백업. 리뷰 전에 생존 경로를 만든다</li>
+            <li>- ② 형식 검사 자동 — 맞춤법·금지 표현·표시 의무·깨진 링크 검사 (우리 블로그는 Vale·lychee로 토큰 0원 검사)</li>
+            <li>- ③ 동작 검사 자동 — 테스트 + 뮤테이션 테스트. 커버리지 100%만으로는 부족</li>
+            <li>- ④ 보안 검사 자동 — 의존성·MCP 서버·비밀 키 노출 (Snyk Agent Scan, vet, Cryptogrep)</li>
+            <li>- ⑤ 사람은 의미만 — "이 판단이 맞나, 고객·규정에 맞나"</li>
+          </ul>
+          <div class="slide-note">- 참고: TestMu AI 설문 228명(AI 테스트 신뢰 54점) · METR 861건 중 사람이 먼저 잡은 0건 · AI 발견 취약점 85,077건</div>
+        </div>
+      </div>
+
+      <h2 class="section" id="part-3">
+        <span class="num">3부</span>
+        <span class="t">선배군의 2026: 공공·SI/SM — 제안서에 'AI로 개발'을 쓸 때</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>선배군 쪽은 어땠어? 공공·SI 연말에 분위기 많이 달라졌다며.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>12월 29일 점심에 다룬 얘기부터 하자. 내년 공공부문 SW 수요예보를 보면 AI 구축 사업 예산이 <strong>1조 136억 원</strong>이야. 처음으로 1조를 넘겼어. 그러면 발주가 늘고, 발주가 늘면 제안서에 뭘 쓰는지가 평가 기준이 돼. 그런데 "AI로 개발해 달라"는 요구가 오는 사업이 있어. 차세대 지방행정공통시스템(2,857억 원)은 AI 코딩을 공식 개발체계로 명시했고, 조건이 외부 인터넷과 분리된 폐쇄망에서만 돌리고 외부 LLM API로 소스·데이터를 보내지 말라는 거였어.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>선배님, 저 그 제안서 쓰다가 손이 떨렸어요. "AI 코딩을 활용해 생산성을 높이겠습니다"라고 쓰면 감리에서 뭐라고 할 것 같아서요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>이제 거기 쓰는 건 숨길 말이 아니라 준비할 일이야. 감리·검수는 요구사항추적표, 검사기준서, 보안약점 점검, AI 감리 가이드를 봐. 그러니 산출물로 남겨야 해. <strong>AI가 생성·수정한 코드 이력, 프롬프트와 표준, 평가 세트, "누가 검증했나"의 기록.</strong> 기준에 없으면 판정할 수도 없고.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그럼 SM 현장은? 옛날에는 "이슈 해결·데이터 뽑기"가 다였잖아.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>12월 25일 오후 글에서 다뤘는데, SM의 다음 스텝으로 현업 안에서 FDE처럼 일하는 길이 보이더라고. 시스템을 잘 아는 사람이 현업 불편을 먼저 찾고, 작은 자동화를 제안하는 거지. 우리가 12월 19·20일에 다룬 「소스만 덜렁 받았을 때」 시리즈랑 이어지는 얘기야.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>또 하나는 AI 도구를 들이는 조건이죠. 12월 29일 오후 글에서 봤어요. 폐쇄망에서는 외부 API를 못 쓰니 모델을 안에 두거나, 검색 증강 같은 대안을 써야 하고, 무엇보다 "어떤 모델을 어디에 두고 누가 승인하나"를 먼저 정해야 해요.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>12월 30일 아침에는 4주 가까이 열려 있던 Ansible Galaxy 사건이나 CVSS 10.0짜리 MCP 서버 공격도 나왔어. 오픈소스·도구를 그냥 따라 깔던 시절이 끝났다는 얘기지. 12월 17일 저녁 글에서 다룬 MCP·의존성 사전 점검 도구를 쓰는 이유가 거기 있어.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 3</span>
+          <span class="tag-t">공공·SI/SM이 2026년에 배운 것</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li>- 2027 공공 AI 구축 예산 <strong>1조 136억 원</strong> — 처음 1조 돌파 (과기정통부 공공부문 SW 수요예보)</li>
+            <li>- 공공 LLM 617건 중 외산 475건(<strong>77%</strong>), 문서작성 106건 중 95건(89.6%)이 외산 (행안부 전수조사, 1,094개 기관·1,118건)</li>
+            <li>- 제안서에 "AI로 개발"을 쓴다면 — 요구사항추적표·검사기준서·보안약점·AI 감리 가이드를 대비</li>
+            <li>- 산출물 네 가지 — <strong>AI 코드 이력 · 프롬프트와 표준 · 평가 세트 · 누가 검증했나</strong></li>
+          </ul>
+          <div class="slide-note">- 폐쇄망 조건 — 외부 상용 LLM API 전송 금지, 내부 구축, AI가 만진 코드 이력 관리·정량 측정</div>
+        </div>
+      </div>
+
+      <h2 class="section" id="part-4">
+        <span class="num">4부</span>
+        <span class="t">기획군의 2026: 비개발자 자동화 — "쿼리 대신 짜 줘"에서 멈추지 않기</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>내 차례네. 나는 솔직히 1월에 AI로 쿼리 짜고, 보고서 초안 쓰고, 메일 초안 쓰고 그랬어. 그런데 야근은 그대로였어.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그게 12월 30일 점심 글에 나온 <strong>대행에서 멈춘 상태</strong>야. 사람이 하던 순서를 그대로 두고 한 단계만 AI에게 넘긴 거지. 확인하고, 고치고, 다시 시키고, 또 확인하는 왕복이 네 자리에 그대로 남아.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>맞아. 우리 팀 신입이 "견적 비교표를 왜 세 개 파일에 따로 만들어요?"라고 물어서 그때 처음 봤어. 같은 숫자를 네 번 옮겨 적고, 팀장·재무가 같은 표를 두 번 봤더라고. 그 뒤로는 불편을 찾는 다섯 질문부터 적었어.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>다섯 질문이 뭐였어요?</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>① 같은 정보를 몇 번 다시 입력하나 ② 누가 누구를 기다리나 ③ 확인·승인 단계가 몇 개인가 ④ 예외가 생기면 누가 당번인가 ⑤ 리포트·정산 때문에 데이터를 또 옮기나. 우리 견적 업무에 대 보니 ①이 네 번, ③이 두 번이었어.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>그리고 거기에 네 칸이 있었지. <strong>업무(Work)·맥락(Context)·권한(Authority)·책임(Responsibility).</strong> 되돌릴 수 없는 실행은 사람이 누른다. 견적 표 정리·기록은 AI가 해도, 발주 확정과 거래처 메일은 사람이 누르는 거야.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>우리 팀은 12월에 그렇게 프로세스를 하나 바꿨어. AI에게 더 잘 시키는 법을 찾으려고 했는데, 결국 일의 순서를 먼저 바꾸게 됐어.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>거기에 12월 27일 오후 글도 있어. Gallup 조사에서 <strong>팀장의 지도 방식에 따라 직원의 AI 사용률이 2.1배</strong> 갈렸어. 비개발 팀이 AI를 안 쓰는 이유는 도구가 없어서보다, "무엇에 써도 되는지, 어디까지 맡겨도 되는지"를 팀장이 말해 주지 않아서였어. 기획군이 팀에서 한 게 딱 그거야.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그리고 나는 이제 AI가 준 숫자부터 검산해. 12월 21일 글에 나온 대로 "이 숫자 어디서 났어요?"를 듣기 전에 출처·기준일·합계 세 가지부터 보는 거야. 12월 22일 점심 글처럼 "보고용 쇼" 대신 내 업무 병목 하나 줄이는 쪽으로 방향을 바꾼 것도 올해 수확이야.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-head">
+          <span class="tag-no">📌 장표 4</span>
+          <span class="tag-t">비개발자가 2026년에 바꾼 것</span>
+        </div>
+        <div class="slide-body">
+          <ul class="slide-list">
+            <li>- <strong>대행 → 흐름 재설계</strong>: "쿼리 대신 짜 줘"에서 멈추면 왕복이 그대로 남는다</li>
+            <li>- <strong>불편을 찾는 다섯 질문</strong>: 재입력 횟수 · 대기 · 승인 단계 · 예외 당번 · 정산 재입력</li>
+            <li>- <strong>네 칸</strong>: 업무 · 맥락 · 권한 · 책임, 되돌릴 수 없는 실행은 사람 승인</li>
+            <li>- <strong>숫자 검산 3단계</strong>: 출처 · 기준일 · 합계 (AI 보고서를 그대로 올리지 않기)</li>
+          </ul>
+          <div class="slide-note">- <strong>팀장의 말 한마디</strong>: Gallup, 팀장 지지 방식에 따라 AI 사용률 2.1배 차이</div>
+        </div>
+      </div>
+
+      <h2 class="section" id="part-5">
+        <span class="num">5부</span>
+        <span class="t">2027년에 남는 것 — 도메인 지식, 승인 버튼, 1월 첫 주 숙제</span>
+      </h2>
+
+      <div class="dialog">
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>좋다. 그럼 내년에는 뭐가 남을까? AI가 더 좋아지면 올해 배운 것도 다 옛날 얘기가 되나?</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>도구는 바뀌어도 세 가지는 남아. 첫째, <strong>되돌릴 수 없는 행동 앞의 사람 버튼</strong>. 둘째, <strong>결과가 아니라 증빙</strong>. 셋째, <strong>업무를 아는 사람의 도메인 지식</strong>. 12월 30일 점심에서 정리한 대로, 불편을 찾고 업무를 여섯 칸(시작 조건·입력·정상 순서·판단 기준·예외·완료 조건)으로 적는 사람이 결국 AI에게 일을 맡기는 사람이야.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>저는 "어디까지 맡기나"를 먼저 정하게 되더라고요. Anthropic 분석에서 되돌릴 수 없는 행동은 전체 에이전트 행동의 0.8%뿐이었대요. 비율은 작은데, 사고는 거기서 나요. 그래서 그 0.8%에만 사람을 세워 두는 거죠.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그럼 1월 2일 출근해서 뭐부터 하지? 나는 또 회의부터 잡힐 텐데.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>세 개만 하자. ① 지금 회사에서 쓰는 AI 도구 인벤토리 한 장 — 모델·버전·출처·담당자. 30분이면 돼. ② 내 업무에서 돈·외부·삭제·배포에 닿는 단계를 적고 승인 버튼 자리를 정하기. ③ 반복 업무 하나를 여섯 칸 정의서로 적기.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>저는 거기에 하나 더 붙이고 싶어요. <strong>"이 파일·문서에 어떤 AI가 관여했고 누가 확인했나" 한 줄 남기기.</strong> 감리든 검수든, 나중에 나를 지켜 주는 건 그 한 줄이더라고요.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>좋아. 그럼 오늘 국밥값은 내가 내고, 내년 첫 주에 각자 세 개 해 와서 다시 보자.</p>
+          </div>
+        </div>
+        <div class="said seonbae">
+          <img class="av" src="../../assets/characters/seonbae.png" alt="선배군 — 안경 쓴 부엉이" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">선배군</span>
+            <p>거래다. 한 해 동안 다들 고생했어. 2027년에도 초록불만 믿지 말고, 되돌릴 지점부터 챙기자고.</p>
+          </div>
+        </div>
+        <div class="said sinip">
+          <img class="av" src="../../assets/characters/sinip.png" alt="후배군 — 강아지" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">후배군</span>
+            <p>네, 선배님. 그리고 기획군 님, 내년에 그 견적 업무 바뀐 거 결과표 꼭 공유해 주세요.</p>
+          </div>
+        </div>
+        <div class="said gihoek">
+          <img class="av" src="../../assets/characters/gihoek.png" alt="기획군 — 안경 쓴 여우" width="1024" height="1024" loading="lazy">
+          <div class="bubble">
+            <span class="who">기획군</span>
+            <p>그럼. 내년에는 "AI한테 시켰어?"보다 "이 업무 어떻게 바뀌었어?"를 묻자.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sources-head" id="sources">참고한 현장 기록</h2>
+
+      <ul class="sources">
+        <li><span class="src-name">대한민국 정책브리핑, 「'인공지능기본법' 22일 시행…생성형 AI 결과물 '워터마크' 표시 의무」 (2026-01-21)</span> — <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148958380" target="_blank" rel="noopener">www.korea.kr</a></li>
+        <li><span class="src-name">AI Act Service Desk, Article 50</span> — <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50" target="_blank" rel="noopener">ai-act-service-desk.ec.europa.eu</a></li>
+        <li><span class="src-name">The Verge, Anthropic Cowork (2026-01-12)</span> — <a href="https://www.theverge.com/ai-artificial-intelligence/860730/anthropic-cowork-feature-ai-agents-claude-code" target="_blank" rel="noopener">www.theverge.com</a></li>
+        <li><span class="src-name">NAVER, AI 일상 에이전트 '버드(Bird)' 출시 (2026-12-16)</span> — <a href="https://www.navercorp.com/media/pressReleasesDetail?seq=10035002" target="_blank" rel="noopener">www.navercorp.com</a></li>
+        <li><span class="src-name">연합뉴스, 모두의 AI 첫 공개 (2026-12-14)</span> — <a href="https://www.yna.co.kr/view/AKR20261214060351017" target="_blank" rel="noopener">www.yna.co.kr/view/AKR20261214060351017</a></li>
+        <li><span class="src-name">Anthropic, Redeploying Fable 5 (2026-06-30)</span> — <a href="https://www.anthropic.com/news/redeploying-fable-5" target="_blank" rel="noopener">www.anthropic.com/news/redeploying-fable-5</a></li>
+        <li><span class="src-name">OpenAI, Hugging Face incident (2026-07-21)</span> — <a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/" target="_blank" rel="noopener">openai.com</a></li>
+        <li><span class="src-name">Google 보안 블로그, Unauthorized exfiltration from a testing environment (2026-12-29)</span> — <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">blog.google</a></li>
+        <li><span class="src-name">TestMu AI, State of AI in Quality Engineering</span> — <a href="https://www.testmuai.com/research/state-of-ai-in-quality-engineering/" target="_blank" rel="noopener">www.testmuai.com</a></li>
+        <li><span class="src-name">Gallup, Manager support drives employee adoption</span> — <a href="https://www.gallup.com/workplace/694682/manager-support-drives-employee-adoption.aspx" target="_blank" rel="noopener">www.gallup.com</a></li>
+        <li><span class="src-name">Anthropic, Measuring agent autonomy</span> — <a href="https://www.anthropic.com/research/measuring-agent-autonomy" target="_blank" rel="noopener">www.anthropic.com</a></li>
+        <li><span class="src-name">우리 블로그 2026-12-20 점심 (AI가 짠 테스트, 믿음 54점)</span> — <a href="https://scalper86.github.io/posts/2026-12-20-lunch/" target="_blank" rel="noopener">scalper86.github.io/posts/2026-12-20-lunch/</a></li>
+        <li><span class="src-name">우리 블로그 2026-12-23 점심 (되돌릴 지점부터)</span> — <a href="https://scalper86.github.io/posts/2026-12-23-lunch/" target="_blank" rel="noopener">scalper86.github.io/posts/2026-12-23-lunch/</a></li>
+        <li><span class="src-name">우리 블로그 2026-12-24 아침 (861건 중 사람이 잡은 건 0건)</span> — <a href="https://scalper86.github.io/posts/2026-12-24-morning/" target="_blank" rel="noopener">scalper86.github.io</a></li>
+        <li><span class="src-name">우리 블로그 2026-12-25 오후 (SM의 다음 스텝, FDE처럼)</span> — <a href="https://scalper86.github.io/posts/2026-12-25-afternoon/" target="_blank" rel="noopener">scalper86.github.io</a></li>
+        <li><span class="src-name">우리 블로그 2026-12-27 오후 (팀장 태도가 AI 사용률 2.1배)</span> — <a href="https://scalper86.github.io/posts/2026-12-27-afternoon/" target="_blank" rel="noopener">scalper86.github.io</a></li>
+        <li><span class="src-name">우리 블로그 2026-12-29 점심 (공공사업 제안서에 'AI로 개발')</span> — <a href="https://scalper86.github.io/posts/2026-12-29-lunch/" target="_blank" rel="noopener">scalper86.github.io/posts/2026-12-29-lunch/</a></li>
+        <li><span class="src-name">우리 블로그 2026-12-29 오후 (폐쇄망에서의 AI 활용)</span> — <a href="https://scalper86.github.io/posts/2026-12-29-afternoon/" target="_blank" rel="noopener">scalper86.github.io</a></li>
+        <li><span class="src-name">우리 블로그 2026-12-30 점심 (업무 대행을 넘어 흐름 재설계)</span> — <a href="https://scalper86.github.io/posts/2026-12-30-lunch/" target="_blank" rel="noopener">scalper86.github.io/posts/2026-12-30-lunch/</a></li>
+      </ul>
+
+      <p class="article-end">다음 점심에는 또 다른 현장 고민으로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-31-ye-us-hiring/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">2026년 미국 채용시장 결산 — 가운데는 비고, 채용은 3+1 축으로 벌어졌다</span>
+        <span class="post-nav-date">2026.12.31 (목)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>AI 낙서장 · Doodle AI — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <img id="lb-img" src="" alt="">
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 1</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var coverSrc = "assets/01_cover.png";
+  var coverAlt = "표지 — 2026년, 우리는 AI에게 뭘 시켰나 · 승인 버튼·증빙·도메인 지식의 송년 회고 (후배군 × 선배군 × 기획군)";
+
+  function open() {
+    lbImg.src = coverSrc;
+    lbImg.alt = coverAlt;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open();
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function sync() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.title = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
+    btn.setAttribute('aria-pressed', String(dark));
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0B1120' : '#FAF7F2');
+  }
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

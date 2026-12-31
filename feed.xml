@@ -6,7 +6,15 @@
     <description>개발·구축 현업과 IT·사무직 실무자를 위한 AI 이슈·인사이트·가이드. 흩어진 정보를 모아 내 일과 커리어에 닿는 맥락까지 정리합니다.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 13:30:00 +0900</lastBuildDate>
+    <item>
+      <title>2026년, 우리는 AI에게 뭘 시켰나 — 후배군·선배군·기획군의 송년 회고</title>
+      <link>https://scalper86.github.io/posts/2026-12-31-lunch/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2026-12-31-lunch/</guid>
+      <pubDate>Thu, 31 Dec 2026 13:30:00 +0900</pubDate>
+      <category>대화형</category>
+      <description>2026년, 우리는 AI에게 뭘 시켰나 — 후배군·선배군·기획군의 송년 회고. 검수 순서, 공공·SI/SM 감리 증빙, 비개발자의 흐름 재설계, 2027년에 남는 것.</description>
+    </item>
     <item>
       <title>2026년 미국 채용시장 결산 — 가운데는 비고, 채용은 3+1 축으로 벌어졌다</title>
       <link>https://scalper86.github.io/posts/2026-12-31-ye-us-hiring/</link>
