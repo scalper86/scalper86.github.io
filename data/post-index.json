@@ -1,7 +1,30 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 80,
+  "count": 81,
   "posts": [
+    {
+      "slug": "2027-01-01-insight",
+      "date": "2027-01-01",
+      "time": "10:30",
+      "category": "insight",
+      "title": "[2027.01.01] 오전 AI 인사이트 — 수천 개 만들어도 안 쓰는 사내 AI 에이전트 — 왜 실무자 주도 AX는 멈출까",
+      "tags": [
+        "#AI인사이트",
+        "#AX",
+        "#AI에이전트",
+        "#조직"
+      ],
+      "url": "https://scalper86.github.io/posts/2027-01-01-insight/",
+      "source_urls": [
+        "https://zdnet.co.kr/view/?no=20261210182524",
+        "https://zdnet.co.kr/view/?no=20261210143009",
+        "https://zdnet.co.kr/view/?no=20261210153407",
+        "https://zdnet.co.kr/view/?no=20261209145812",
+        "https://zdnet.co.kr/view/?no=20261211133308",
+        "https://zdnet.co.kr/view/?no=20260529155936",
+        "https://zdnet.co.kr/view/?no=20260909112008"
+      ]
+    },
     {
       "slug": "2027-01-01-morning",
       "date": "2027-01-01",

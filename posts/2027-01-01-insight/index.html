@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2027.01.01] 오전 AI 인사이트 — 수천 개 만들어도 안 쓰는 사내 AI 에이전트 · 실무자 주도 AX는 왜 멈추나 | AI 낙서장</title>
+<meta name="description" content="수천 개 만들어도 안 쓰는 사내 AI 에이전트 — 왜 실무자 주도 AX는 멈출까. 데이원컴퍼니 AX FAILURE CON(12-10)·데이터이쿠·노션 ACC 2026(12-10)·가트너·더존비즈온·EY한영·KT 사례와 ZDNet Korea 보도로 본 실패 원인, 데이원컴퍼니의 5개월 시행착오(개발 13명→4명), 리더가 바꿀 다섯 칸, 오늘 할 다섯 가지.">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="canonical" href="https://scalper86.github.io/posts/2027-01-01-insight/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI 낙서장 · Doodle AI">
+<meta property="og:title" content="[2027.01.01] 오전 AI 인사이트 — 수천 개 만들어도 안 쓰는 사내 AI 에이전트 · 실무자 주도 AX는 왜 멈추나">
+<meta property="og:description" content="수천 개 만들어도 안 쓰는 사내 AI 에이전트 — 왜 실무자 주도 AX는 멈출까">
+<meta property="og:url" content="https://scalper86.github.io/posts/2027-01-01-insight/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2027-01-01-insight/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2027-01-01T10:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2027.01.01] 오전 AI 인사이트 — 수천 개 만들어도 안 쓰는 사내 AI 에이전트 · 실무자 주도 AX는 왜 멈추나">
+<meta name="twitter:description" content="3개월 만난 30곳에서 가장 많이 팔린 컨설팅은 &#x27;사내 AI 에이전트 정리&#x27;였습니다. 수백~수천 개가 방치 상태, 국내 CIO 87%는 관리보다 생성이 빠르다고 답했습니다. 실무자 주도 AX는 왜 멈출까요?">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2027-01-01-insight/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t='light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">AI 낙서장<span class="dot">.</span> <small>Doodle AI</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="다크 모드 전환" title="다크 모드 전환" aria-pressed="false">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2027.01.01] 오전 AI 인사이트 — 수천 개 만들어도 안 쓰는 사내 AI 에이전트 — 왜 실무자 주도 AX는 멈출까</h1>
+
+    <div class="post-meta">
+      <span>2027.01.01 (금) 오전 AI 인사이트</span>
+      <span class="sep">·</span>
+      <span>실무자 주도 AX의 한계</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI인사이트</span>
+        <span class="tag">#AX</span>
+        <span class="tag">#AI에이전트</span>
+        <span class="tag">#조직</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="수천 개 만들어도 안 쓰는 사내 AI 에이전트 — 왜 실무자 주도 AX는 멈출까. 3개월 만난 기업 30곳, 국내 CIO 87% &#x27;관리보다 생성이 빠르다&#x27; — 2027년 1월 1일 오전 AI 인사이트 표지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>부서마다 AI를 잘 쓰는 직원 한두 명을 '에이전트 담당'으로 뽑아 두고, 그 사람에게 사내 자동화를 맡겼습니다. 반년 뒤 열어 보면 에이전트가 서너 개가 아니라 백 개, 때로는 천 개 단위로 쌓여 있습니다. 그런데 다른 팀 사람이 그중 하나를 찾아 쓰는 경우는 드뭅니다. 만들어서 공지에 올리고, 아무도 열지 않습니다.</p>
+
+      <p>데이원컴퍼니가 12월 10일 서울 강남에서 연 'AX FAILURE CON'에서 나온 이야기입니다. 이날 발표한 이강민 최고AI책임자(CAIO)는 최근 3개월 동안 대기업과 중견·중소기업 약 30곳을 만났습니다. 그가 꼽은 이 회사 AX(인공지능 전환) 컨설팅 상품 가운데 요즘 문의가 가장 많은 것은 새 에이전트를 만드는 일이 아니라 <strong>이미 만들어진 사내 AI 에이전트를 정리하는 서비스</strong>였습니다. 기업 안에 수백에서 수천 개의 에이전트가 생겼는데 기능은 겹치고, 아무도 유지보수를 하지 않아 방치되고 있었습니다.</p>
+
+      <p>같은 날 서울 장충동에서 열린 지디넷코리아 'AI &amp; 클라우드 컨퍼런스 2026(ACC 2026)'에서는 데이터이쿠가 국내 최고정보책임자(CIO) 100명을 포함한 8개국 CIO 685명 조사 결과를 내놨습니다. 국내 응답자 87%가 "IT 부서가 관리하는 속도보다 에이전트가 만들어지는 속도가 빠르다"고 답했습니다.</p>
+
+      <p>오늘은 ① 30곳을 만져 본 컨설팅 회사가 본 실패 원인, ② 실무자 한 사람이 만든 에이전트가 왜 다른 사람에게 가지 않는지, ③ 데이원컴퍼니가 스스로 겪은 5개월, ④ 리더가 바꿔야 할 칸과 잘 굴러간 사례, ⑤ 오늘 할 다섯 가지 순서로 봅니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 3개월에 30곳을 만나 보니 — 가장 많이 팔린 컨설팅이 '에이전트 정리'였다</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_owner.png" alt="3개월 30곳 진단, 가장 많이 팔린 컨설팅은 에이전트 정리 — 만난 기업 30곳(데이원컴퍼니 CAIO), 사내 AI 에이전트 수백~수천 개(기능 중복·유지보수 없음), 국내 CIO 87%가 관리보다 생성이 빠르다고 답했다. 실무자에게 맡긴 AX는 한계, 리더가 했으면 워크플로에 맞춰 만들었을 것, 온톨로지도 구축 후 4월 이후 업데이트 없이 멈추고 외주 재계약이 필요하다는 진단" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>데이원컴퍼니는 기업의 AI 전환 과정에서 나온 실패 사례와 교훈을 나누는 'AX FAILURE CON'을 12월 10일 서울 강남 패스트파이브 선릉센트럴점에서 열었습니다. 연사는 황현태 DAY1 AX 총괄과 이강민 데이원컴퍼니 CAIO였고, 회사는 앞으로 매달 이런 자리를 열겠다고 밝혔습니다.</p>
+
+      <p>이강민 CAIO가 3개월 동안 만난 약 30개 기업에서 되풀이된 장면은 크게 두 가지였습니다.</p>
+
+      <ul class="plain">
+        <li><strong>AI 전환을 일부 실무자에게 맡기는 조직 운영.</strong> 기업들은 부서별로 AI 활용 역량이 뛰어난 직원을 '전문가'로 육성합니다. 그런데 그 한 사람이 조직 전체의 업무 방식을 바꾸는 데는 한계가 있다는 설명입니다. 실제로 데이원컴퍼니 기업 AX 컨설팅 상품 가운데 가장 높은 관심을 끄는 것은 사내 AI 에이전트를 정리하는 서비스입니다. 기업 내부에서 수백~수천 개의 AI 에이전트가 만들어졌지만 기능이 중복되거나 유지보수가 이뤄지지 않아 방치되는 경우가 많았습니다.</li>
+        <li><strong>만드는 사람도 실무자, 안 쓰는 사람도 실무자.</strong> 이 CAIO는 "리더가 했으면 워크플로에 맞춰 필요한 에이전트를 만들었을 것"이라며, 실무자 주도로 개발된 에이전트는 다른 구성원의 활용으로 이어지지 못하고 버려지는 경우가 많다고 짚었습니다.</li>
+      </ul>
+
+      <p>같은 자리에서 황현태 총괄은 '온톨로지(Ontology)' 이야기를 꺼냈습니다. 온톨로지는 기업 안의 데이터·지식·업무 규칙이 어떻게 이어지는지 정의해, AI가 회사만의 업무 맥락을 이해하게 돕는 지식 구조입니다. 미국 데이터 분석 기업 팔란티어의 핵심 기술로 알려지면서 국내 기업들의 관심도 커졌습니다.</p>
+
+      <p>황 총괄이 지난 9월 방문한 한 기업은 이미 온톨로지를 구축해 뒀지만 4월 이후 업데이트가 멈춰 있었습니다. 고치려면 기존 구축 업체와 다시 계약해야 하는 상황이었습니다. "온톨로지는 구축 완료가 됐을 때가 폼이 제일 좋고 그다음부터는 폼이 점점 떨어진다"는 게 그의 말이었습니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>발표에서 나온 장면</th><th>왜 그렇게 됐나</th><th>발표자가 남긴 말</th></tr></thead>
+          <tbody>
+            <tr><td>사내 에이전트 수백~수천 개, 기능 중복·방치</td><td>실무자 개인이 자기 부서 편의대로 만들고 주인이 없음</td><td>"리더가 했으면 워크플로에 맞춰 만들었을 것"</td></tr>
+            <tr><td>온톨로지가 4월 이후 멈춤, 갱신하려면 외주 재계약</td><td>외부 구축 업체에 묶여 실무자가 손을 못 댐</td><td>"일을 하는 실무자가 이 지식을 건드릴 수 있어야 한다"</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>두 장면은 같은 곳을 가리킵니다. 만드는 데까지는 사람이 있는데, 만든 뒤에 그 일을 계속 맡아 줄 주인과 손이 없다는 것입니다.</p>
+
+      <ul class="plain">
+        <li>원문·보도:</li>
+        <li>ZDNet Korea 「수십억 들여 AI 도입해도 성과가 제자리인 이유와 해법」 (2026-12-10 18:33): <a href="https://zdnet.co.kr/view/?no=20261210182524" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20261210182524</a></li>
+      </ul>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 실무자 한 사람이 만든 에이전트는 왜 다른 사람에게 안 가는가</span>
+      </h2>
+
+      <p>이강민 CAIO는 조직의 리더가 나서야 하는 이유를 이렇게 말했습니다.</p>
+
+      <blockquote class="quote">
+        <p>"AX를 내가 한다고 하면 내 영역을 보게 되는데 내 자리를 없앨 생각을 하는 사람은 사실 잘 없다."</p>
+      </blockquote>
+
+      <p>구성원 개인에게 AI 전환을 맡기면, 변화는 그 사람의 기존 업무 영역 안에서만 일어납니다. 자기가 매일 쓰는 서너 개의 일을 편하게 만드는 데서 멈춥니다. 남의 일에는 손대지 않고, 자기가 만든 것이 남에게 넘어가면 좋을 이유도 잘 느끼지 못합니다. 이 CAIO는 "조직의 리더가 반드시 얘기해 줘야 되는 지점"이라고 했습니다.</p>
+
+      <p>노션 코리아의 김남중 커머셜 솔루션 컨설팅 총괄은 같은 날 ACC 2026에서 "지난 2~3년간 기업이 AI 에이전트를 도입하는 것만으로 긍정적인 평가를 받았다면, 이제는 경영진이 AI 도입으로 실제 비즈니스에 어떤 변화가 있었는지 묻기 시작했다"고 말했습니다. 그가 꺼낸 말은 "AX 허니문은 끝났다"였습니다.</p>
+
+      <p>노션은 기업의 AI 도입 단계를 <strong>파트너 → 비서 → 팀원 → 시스템</strong> 네 칸으로 나눕니다. 앞의 두 칸은 개인 생산성을 높이는 단계이고, 뒤의 두 칸은 반복 업무 자동화와 핵심 업무 프로세스 혁신으로 조직 생산성을 올리는 단계입니다. 김 총괄은 "단순히 새로운 AI 솔루션이나 라이선스를 도입하는 것만으로는 다음 단계로 발전하기 어렵다"고 했습니다.</p>
+
+      <p>에이전트가 늘어나는 것 자체가 문제가 되기도 합니다. 에이전트와 애플리케이션마다 데이터를 따로 쌓으면서, 같은 질문에도 서로 다른 답을 내놓는 일이 생깁니다. 노션은 이를 풀기 위해 특정 AI 모델에 묶이지 않는 '중립적 맥락 시스템'을 제안했습니다. 회사가 가진 데이터를 한곳에 잇고, 검증된 최신 정보를 에이전트에 넘기는 구조입니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>노션이 본 것</th><th>숫자</th></tr></thead>
+          <tbody>
+            <tr><td>AI 에이전트와 맥락 시스템을 함께 쓴 업무의 과제 성공률</td><td>93% (함께 쓰지 않으면 약 59%)</td></tr>
+            <tr><td>노션 코리아 영업 프로세스 재설계 전 → 후</td><td>24단계 → 6단계 (75% 감소), 100분 → 17분 (83% 단축)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>첫 줄은 노션이 올해 5월 한국을 포함한 6개 시장에서 218명을 대상으로 한 연구 결과입니다. 둘째 줄은 노션이 직접 한 영업 업무 개선 프로젝트입니다. 잠재 고객 신호를 잡은 뒤 담당 영업 직원에게 배정하기까지 24단계를 거치던 일을, 에이전트로 반복 작업을 대신하고 흐름 자체를 다시 짜 6단계로 줄였습니다.</p>
+
+      <p>숫자가 말하는 건 도구의 성능이 아니라 <strong>일을 어떤 단위로 다시 짜는지</strong>입니다.</p>
+
+      <p>한국 기업의 관리 역량은 조사에서 더 낮게 나옵니다. 데이터이쿠가 한국 CIO 100명을 포함한 8개국 CIO 685명을 조사했더니, 국내 응답자 87%가 "IT 부서 관리 속도보다 에이전트 생성 속도가 빠르다"고 답했습니다. 일관된 성과 측정 체계를 갖추지 못했다는 국내 응답자는 79%로 글로벌 평균(72%)보다 높았고, 성숙한 투자수익률(ROI) 측정 역량을 갖춘 비율은 15%로 글로벌 평균(24%)을 밑돌았습니다.</p>
+
+      <ul class="plain">
+        <li>원문·보도:</li>
+        <li>ZDNet Korea 「데이터이쿠 "AI 에이전트 무한 증식 시대…경쟁력은 관리 역량"」 (2026-12-10 14:40): <a href="https://zdnet.co.kr/view/?no=20261210143009" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20261210143009</a></li>
+        <li>ZDNet Korea 「노션 "AX 허니문은 끝났다…개인 넘어 조직 생산성 높여야"」 (2026-12-10 15:46): <a href="https://zdnet.co.kr/view/?no=20261210153407" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20261210153407</a></li>
+      </ul>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 데이원컴퍼니가 스스로 겪은 5개월 — 매출 5억·적자 1.5억 서비스, 개발 13명에서 4명으로</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_five_months.png" alt="데이원컴퍼니가 스스로 겪은 5개월, 개발 13명에서 4명으로 — 월 적자 1.5억(월 매출 약 5억 원 외국어 교육 서비스), 변화 없던 기간 5개월, 개발 인력 13명에서 4명(배포 주기는 오히려 빨라짐). CAIO가 직접 기획·개발 명세서 작성을 AI로 자동화한 것이 전환점, 구성원 이탈도 있었다, 더존비즈온 1만 5,000곳 중 48% 해지·가트너 35% 파일럿·EY한영 AI 활용 56.3% 대비 시간 단축 17%" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>데이원컴퍼니도 같은 시행착오를 겪었습니다. 지난해 월 매출 약 5억 원, 월 적자 1억 5,000만 원을 기록하던 온라인 일대일 외국어 교육 서비스의 경영을 개선하려고 AI 전환 프로젝트를 시작했습니다. 매일 진행 상황을 점검하고 구성원에게 피드백을 전달했습니다. 그런데 약 5개월이 지나도 뚜렷한 변화가 나타나지 않았습니다.</p>
+
+      <p>전환점은 이강민 CAIO가 직접 들어간 것이었습니다. 그가 서비스 기획과 개발 명세서 작성 업무를 AI로 자동화하면서, 기존 기획자와 디자이너를 거쳐야 했던 단계가 줄었습니다. 당시 약 13명이던 개발 인력은 현재 4명으로 줄었는데, 서비스 배포 주기는 오히려 빨라졌습니다. AI 활용에 적극적이었던 7년 차 개발자를 팀장으로 발탁하고, 서비스 배포와 품질검증(QA) 방식을 다시 설계한 결과였습니다.</p>
+
+      <p>이 과정에서 기존 구성원의 이탈도 있었습니다. 이 CAIO는 개인에게 AI 전환을 맡기면 변화가 자기 영역 안에서만 이뤄지니, 경영진이 조직 전체의 역할과 업무 구조를 다시 설계해야 한다고 강조했습니다.</p>
+
+      <p>그는 단기 재무 성과에 치중하는 접근도 실패 요인으로 꼽았습니다. 비용 절감과 ROI만 보고 접근하기보다, 기업의 장기 생존과 경쟁력 확보를 위한 투자로 봐야 한다는 것입니다.</p>
+
+      <p>이 진단은 다른 조사에서도 그대로 나옵니다.</p>
+
+      <ul class="plain">
+        <li><strong>가트너.</strong> 6월부터 8월까지 인프라·운영(I&amp;O)과 AI 전략을 맡은 기술 부문 고위 리더 298명을 설문했습니다. 조사 대상 기업의 35%는 AI를 일부 업무에만 쓰는 파일럿 단계에 머물렀고, I&amp;O 리더의 31%는 명확한 비즈니스 가치나 ROI를 입증하기 어렵다고 답했습니다. 가트너의 마크 마제비셔스 애널리스트는 "많은 기업이 AI 자체에 문제가 있다고 생각하지만 실제 문제는 운영 모델에 있다"고 했습니다. 사람 중심으로 설계된 일하는 방식을 그대로 두고 자율 에이전트를 늘리려는 탓입니다.</li>
+        <li><strong>더존비즈온.</strong> 지용구 사장은 지난 2년간 1만 5,000개 기업에 AI를 공급했지만 약 48%가 서비스를 해지했다고 밝혔습니다. 원인은 AI 기술이 아니라 "데이터가 정제·정렬·연결되지 못했고, 거버넌스와 내부 통제가 기존 시스템과 맞물리지 못한 것"이었습니다. 그는 이걸 실패로 볼 게 아니라 시간이 더 필요한 문제라고 했습니다.</li>
+        <li><strong>EY한영.</strong> 김수연 AI 리더는 기업 일상 업무의 AI 활용 비중은 56.3%인데 실제 단축된 업무 시간은 17%에 그친다고 전했습니다. 실무진의 불편을 하나씩 해결하는 바텀업 방식이 정보 검색·문서 작성 같은 국소 자동화에 머무르고, 부서 간 인계 병목과 중복 기능을 놓친다는 지적입니다.</li>
+        <li>원문·보도:</li>
+        <li>ZDNet Korea 「AI에 돈 쏟아붓는 기업들…35%는 여전히 '파일럿 단계'」 (2026-12-09 14:58): <a href="https://zdnet.co.kr/view/?no=20261209145812" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20261209145812</a></li>
+        <li>ZDNet Korea 「"AI 에이전트 성패, 기술보다 기업의 준비에 달렸다"」 (2026-12-11 13:36): <a href="https://zdnet.co.kr/view/?no=20261211133308" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20261211133308</a></li>
+        <li>ZDNet Korea 「[현장] 생산성 정체된 AI…"톱다운 프로세스로 혁신해야"」 (2026-05-29 16:35): <a href="https://zdnet.co.kr/view/?no=20260529155936" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20260529155936</a></li>
+      </ul>
+
+      <h2 class="section" id="section-4">
+        <span class="t">④ 리더가 바꿔야 할 다섯 칸 — 잘 굴러간 사례와 나란히 보면</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_checklist.png" alt="리더가 바꿀 다섯 칸, 오늘 할 다섯 가지 — 에이전트 목록 한 장(IBM 조사 자산 목록 보유 기업 약 18%), 30일 안 쓴 에이전트 정리, 워크플로 하나를 리더가 다시 그리기(노션 영업 프로세스 24단계에서 6단계·100분에서 17분), 실무자가 지식을 직접 고칠 수 있는지 확인, 성과를 숫자 하나로 붙이기. 오늘 하나만: 에이전트 목록의 담당자 칸이 빈 줄" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>여기까지 읽으면 "그래서 뭘 바꾸라는 건가"가 남습니다. 오늘 나온 이야기를 '증상 → 원인 → 바꿀 것'으로 옮겨 보면 이렇게 됩니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>증상</th><th>뒤에 있는 원인</th><th>리더가 바꿀 것</th></tr></thead>
+          <tbody>
+            <tr><td>에이전트 수백~수천 개가 방치</td><td>실무자 개인이 자기 편의대로 만들고 주인이 없음</td><td>워크플로 단위로 필요한 것만 남기고 담당·목적·데이터 접근 범위를 적는다</td></tr>
+            <tr><td>온톨로지·문서가 몇 달째 그대로</td><td>외주 계약에 묶여 실무자가 못 고침</td><td>실무자가 직접 고치는 유지보수 체계와 승인 절차</td></tr>
+            <tr><td>점검·피드백을 5개월 해도 변화 없음</td><td>점검만 하고 업무 순서는 그대로</td><td>리더가 역할과 업무 구조를 다시 짠다</td></tr>
+            <tr><td>1만 5,000곳 중 48%가 해지</td><td>데이터 정제·거버넌스·내부 통제 미비</td><td>AI 전에 데이터와 권한부터 정리</td></tr>
+            <tr><td>35%가 파일럿에 머묾</td><td>사람 중심 운영 모델을 그대로 씀</td><td>자율 시스템용 거버넌스, 책임 소재를 명확히</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>이 다섯 줄은 전부 "누가 그 일의 주인인가"라는 질문 하나로 모입니다. 에이전트의 주인, 지식의 주인, 업무 순서의 주인을 정하지 않으면 도구만 늘어납니다.</p>
+
+      <p>반대로 잘 굴러간 사례도 있습니다. KT는 임직원이 현장에서 발굴한 업무 혁신 아이디어를 사내 AX 전문가와 함께 설계하는 'AX 디자인 클리닉'을 운영합니다. 15개 조직에서 122건의 아이디어가 올라왔는데, 데이터 수집·가공 자동화가 71건으로 가장 많았고 승인·검토 프로세스 개선 33건, 보고서·대시보드 생성 12건 순이었습니다. KT는 이 과정에서 "AI 에이전트의 무분별한 확대를 지양하고, 검증된 우수 사례와 표준 업무 과정을 자산으로 축적해 중복 구축을 방지"하는 데 초점을 맞췄다고 합니다.</p>
+
+      <p>실무자의 아이디어를 실무자에게만 맡기지도, 리더가 위에서 전부 정하지도 않았습니다. 현업이 불편을 올리고, 사내 전문가가 함께 설계하고, 검증된 것만 표준으로 남기는 순서였습니다. EY한영이 소개한 월마트도 부서마다 흩어진 비슷한 에이전트를 4개 축으로 묶어 '슈퍼 에이전트' 체계로 표준화해 중복 개발과 관리 부담을 줄였습니다.</p>
+
+      <div class="callout">
+        <strong>실무 체크포인트</strong> ① 사내 에이전트 목록(담당자·목적·데이터 접근 범위)을 한 장으로 만든다 ② 지난 30일 안 쓴 에이전트는 지우거나 담당자를 붙인다 ③ 워크플로 하나를 골라 리더가 다시 그린다 ④ 지식·문서를 실무자가 직접 고칠 수 있는지 확인한다 ⑤ 성과를 사용 횟수·절감 시간·처리 단계 중 하나의 숫자로 붙인다.
+      </div>
+
+      <h2 class="section" id="section-5">
+        <span class="t">⑤ 오늘 할 다섯 가지 — 하나만 바꾼다면</span>
+      </h2>
+
+      <ol class="steps">
+        <li><strong>에이전트 목록을 한 장으로 뽑습니다.</strong> 이름, 담당자, 하는 일, 접근하는 데이터를 적습니다. IDC는 내년까지 글로벌 2000대 기업이 운영하는 에이전트 수가 10배로 늘 것으로 봤고, IBM 조사에서는 최신 상태의 완전한 AI 자산 목록을 가진 기업이 약 18%에 그쳤습니다(데이터이쿠 인용).</li>
+        <li><strong>30일 동안 아무도 안 쓴 에이전트는 정리합니다.</strong> 지우거나, 다시 쓸 담당자를 붙입니다. 기능이 겹치는 두 개는 하나로 합칩니다.</li>
+        <li><strong>워크플로 하나를 리더가 다시 그립니다.</strong> 에이전트가 아니라 "누가 무엇을 받아 누구에게 넘기는지"를 그립니다. 노션의 영업 사례처럼 24단계가 6단계로 줄어드는 자리가 여기서 나옵니다.</li>
+        <li><strong>실무자가 지식을 직접 고칠 수 있는지 봅니다.</strong> 온톨로지, 팀 위키, 프롬프트, 업무 매뉴얼을 바꾸는 데 외주 계약이 필요한지 확인합니다. 필요하다면 그 자리가 오늘의 병목입니다.</li>
+        <li><strong>성과를 숫자 하나로 붙입니다.</strong> 사용 횟수, 줄어든 처리 단계, 아낀 시간 중 하나만 재도 "쓰이고 있는지"가 보입니다.</li>
+      </ol>
+
+      <p><strong>오늘 하나만 바꾼다면.</strong> 사내에서 돌아가는 AI 에이전트 목록을 한 장 뽑아 보세요. 담당자 칸이 비어 있는 줄이 오늘 손볼 곳입니다.</p>
+
+      <p>여러분 회사에는 지금 사내 AI 에이전트가 몇 개 돌아가고 있나요? 이름과 담당자를 바로 댈 수 있나요?</p>
+
+      <h2 class="section" id="section-6">
+        <span class="t">한계</span>
+      </h2>
+
+      <p>오늘 인용한 사례는 대부분 컨퍼런스 발표와 벤더·컨설팅 회사의 조사입니다. 데이원컴퍼니는 AX 컨설팅 상품을 팔고, 데이터이쿠와 노션은 관련 솔루션을 팝니다. 각 사가 자기 고객과 시장을 보고 낸 수치라 이해관계가 전혀 없는 조사는 아닙니다. '30개 기업', '218명', 'CIO 685명', '298명' 같은 표본도 크지 않습니다. 숫자를 우리 회사에 그대로 대입하기보다 방향을 보는 데 쓰는 편이 안전합니다.</p>
+
+      <p>'실무자 주도 AX는 실패한다'는 뜻도 아닙니다. KT처럼 현업이 올린 아이디어를 사내 전문가와 함께 설계한 사례가 있고, 노션의 영업 프로세스 개선처럼 실무의 흐름을 다시 짠 사례도 있습니다. 갈리는 것은 '누가 만들었느냐'보다 '그 일의 주인이 누구냐'입니다. 발표 내용은 각 사가 자기 경험을 일반화한 것이라, 우리 조직의 규모와 업무 방식에 맞게 걸러 들어야 합니다.</p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">ZDNet Korea, 「수십억 들여 AI 도입해도 성과가 제자리인 이유와 해법」 (2026-12-10)</span> — <a href="https://zdnet.co.kr/view/?no=20261210182524" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20261210182524</a></li>
+        <li><span class="src-name">ZDNet Korea, 「데이터이쿠 "AI 에이전트 무한 증식 시대…경쟁력은 관리 역량"」 (2026-12-10)</span> — <a href="https://zdnet.co.kr/view/?no=20261210143009" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20261210143009</a></li>
+        <li><span class="src-name">ZDNet Korea, 「노션 "AX 허니문은 끝났다…개인 넘어 조직 생산성 높여야"」 (2026-12-10)</span> — <a href="https://zdnet.co.kr/view/?no=20261210153407" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20261210153407</a></li>
+        <li><span class="src-name">ZDNet Korea, 「AI에 돈 쏟아붓는 기업들…35%는 여전히 '파일럿 단계'」 (2026-12-09)</span> — <a href="https://zdnet.co.kr/view/?no=20261209145812" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20261209145812</a></li>
+        <li><span class="src-name">ZDNet Korea, 「"AI 에이전트 성패, 기술보다 기업의 준비에 달렸다"」 (2026-12-11)</span> — <a href="https://zdnet.co.kr/view/?no=20261211133308" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20261211133308</a></li>
+        <li><span class="src-name">ZDNet Korea, 「KT, 122개 현업 아이디어로 사내 AX 추진」 (2026-09-09)</span> — <a href="https://zdnet.co.kr/view/?no=20260909112008" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20260909112008</a></li>
+        <li><span class="src-name">ZDNet Korea, 「[현장] 생산성 정체된 AI…"톱다운 프로세스로 혁신해야"」 (2026-05-29)</span> — <a href="https://zdnet.co.kr/view/?no=20260529155936" target="_blank" rel="noopener">zdnet.co.kr/view/?no=20260529155936</a></li>
+      </ul>
+
+      <p class="article-end">내일 오전에도 개발자·빌더에게 바로 쓸 수 있는 실전 인사이트로 찾아오겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2027-01-01-morning/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">'학습·분석 끔'인데 ChatGPT 데스크톱이 로컬 코드를 올렸다 — Gemini Flash API 오늘부터 두 배 · 미국 13개 주 AI법 44개 동시 시행</span>
+        <span class="post-nav-date">2027.01.01 (금)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>AI 낙서장 · Doodle AI — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 4</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 수천 개 만들어도 안 쓰는 사내 AI 에이전트, 왜 실무자 주도 AX는 멈출까" },
+    { src: "assets/02_owner.png", alt: "3개월 30곳 진단, 가장 많이 팔린 컨설팅은 에이전트 정리 — 만난 기업 30곳(데이원컴퍼니 CAIO), 사내 AI 에이전트 수백~수천 개(기능 중복·유지보수 없음), 국내 CIO 87%가 관리보다 생성이 빠르다고 답했다. 실무자에게 맡긴 AX는 한계, 리더가 했으면 워크플로에 맞춰 만들었을 것, 온톨로지도 구축 후 4월 이후 업데이트 없이 멈추고 외주 재계약이 필요하다는 진단" },
+    { src: "assets/03_five_months.png", alt: "데이원컴퍼니가 스스로 겪은 5개월, 개발 13명에서 4명으로 — 월 적자 1.5억(월 매출 약 5억 원 외국어 교육 서비스), 변화 없던 기간 5개월, 개발 인력 13명에서 4명(배포 주기는 오히려 빨라짐). CAIO가 직접 기획·개발 명세서 작성을 AI로 자동화한 것이 전환점, 구성원 이탈도 있었다, 더존비즈온 1만 5,000곳 중 48% 해지·가트너 35% 파일럿·EY한영 AI 활용 56.3% 대비 시간 단축 17%" },
+    { src: "assets/04_checklist.png", alt: "리더가 바꿀 다섯 칸, 오늘 할 다섯 가지 — 에이전트 목록 한 장(IBM 조사 자산 목록 보유 기업 약 18%), 30일 안 쓴 에이전트 정리, 워크플로 하나를 리더가 다시 그리기(노션 영업 프로세스 24단계에서 6단계·100분에서 17분), 실무자가 지식을 직접 고칠 수 있는지 확인, 성과를 숫자 하나로 붙이기. 오늘 하나만: 에이전트 목록의 담당자 칸이 빈 줄" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function sync() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.title = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
+    btn.setAttribute('aria-pressed', String(dark));
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0B1120' : '#FAF7F2');
+  }
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
