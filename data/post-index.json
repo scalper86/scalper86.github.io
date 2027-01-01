@@ -1,7 +1,45 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 81,
+  "count": 82,
   "posts": [
+    {
+      "slug": "2027-01-01-afternoon",
+      "date": "2027-01-01",
+      "time": "16:30",
+      "category": "insight",
+      "title": "[2027.01.01] 오후 AI 가이드·포스팅 — 비개발자 AI 플랫폼 ① 챗GPT — 주된 기능·잘하는 것·아쉬운 것·추천 집단·작업 진행방식",
+      "tags": [
+        "#AI가이드",
+        "#비개발자AI",
+        "#챗GPT",
+        "#ChatGPT"
+      ],
+      "url": "https://scalper86.github.io/posts/2027-01-01-afternoon/",
+      "source_urls": [
+        "https://openai.com/index/meet-skydive/",
+        "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows",
+        "https://chatgpt.com/pricing/",
+        "https://openai.com/business/pricing/",
+        "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "https://help.openai.com/en/articles/20001246-working-with-writing-blocks-and-code-blocks-in-chatgpt",
+        "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
+        "https://help.openai.com/en/articles/10500283-deep-research",
+        "https://help.openai.com/en/articles/8983136-memory",
+        "https://help.openai.com/en/articles/20001274-chatgpt-voice",
+        "https://openai.com/index/introducing-gpt-live-1-2/",
+        "https://openai.com/index/introducing-dots/",
+        "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+        "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt",
+        "https://help.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets",
+        "https://help.openai.com/en/articles/20001526-chatgpt-for-word",
+        "https://help.openai.com/en/articles/20001242-chatgpt-for-powerpoint",
+        "https://help.openai.com/en/articles/20001605-creating-and-collaborating-on-slides-in-chatgpt",
+        "https://help.openai.com/en/articles/20001047-ads-and-privacy-controls-in-chatgpt",
+        "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+        "https://help.openai.com/en/articles/11989085-what-is-chatgpt-go"
+      ]
+    },
     {
       "slug": "2027-01-01-insight",
       "date": "2027-01-01",

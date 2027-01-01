@@ -6,7 +6,15 @@
     <description>개발·구축 현업과 IT·사무직 실무자를 위한 AI 이슈·인사이트·가이드. 흩어진 정보를 모아 내 일과 커리어에 닿는 맥락까지 정리합니다.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 01 Jan 2027 10:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 16:30:00 +0900</lastBuildDate>
+    <item>
+      <title>비개발자 AI 플랫폼 ① 챗GPT — 주된 기능·잘하는 것·아쉬운 것·추천 집단·작업 진행방식</title>
+      <link>https://scalper86.github.io/posts/2027-01-01-afternoon/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2027-01-01-afternoon/</guid>
+      <pubDate>Fri, 01 Jan 2027 16:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>비개발자 AI 플랫폼 ① 챗GPT — 주된 기능(챗GPT·코덱스·도츠·스카이다이브), 잘하는 것과 아쉬운 것, 추천·안 맞는 집단, 월요일 주간회의록에서 팀 주간 보고 마감까지 5단계, 2026-12-29 기준 요금제와 시작 조합.</description>
+    </item>
     <item>
       <title>수천 개 만들어도 안 쓰는 사내 AI 에이전트 — 왜 실무자 주도 AX는 멈출까</title>
       <link>https://scalper86.github.io/posts/2027-01-01-insight/</link>
