@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2027.01.01] &#x27;학습·분석 끔&#x27;인데 ChatGPT 데스크톱이 로컬 코드를 올렸다 — OpenAI &quot;6월 버그&quot; · Gemini Flash API 오늘부터 두 배 · 미국 13개 주 AI법 44개 오늘 동시 시행 | AI 낙서장</title>
+<meta name="description" content="ChatGPT 데스크톱이 학습·분석을 꺼도 &#x27;hi&#x27; 한 마디에 미커밋 코드와 .env.local을 올린 Mooth 보고(OpenAI &quot;6월부터의 버그&quot;), Gemini 3.8·3.6 Flash API 가격 두 배(2027-01-01 발효, Batch·Flex로 옮기면 어제 단가, 2.5 Pro 자동 라우팅), 미국 13개 주 AI법 44개 동시 시행(뉴욕 RAISE Act 등록·72시간 신고, 일리노이 SB 315, 콜로라도 SB 26-189 ADMT, 캘리포니아 CCPA) — 1월 1일 아침 AI 이슈.">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="canonical" href="https://scalper86.github.io/posts/2027-01-01-morning/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI 낙서장 · Doodle AI">
+<meta property="og:title" content="[2027.01.01] &#x27;학습·분석 끔&#x27;인데 ChatGPT 데스크톱이 로컬 코드를 올렸다 — OpenAI &quot;6월 버그&quot; · Gemini Flash API 오늘부터 두 배 · 미국 13개 주 AI법 44개 오늘 동시 시행">
+<meta property="og:description" content="&#x27;학습·분석 끔&#x27;인데 ChatGPT 데스크톱이 로컬 코드를 올렸다 — OpenAI &quot;6월 버그&quot; · Gemini Flash API 오늘부터 두 배 · 미국 13개 주 AI법 44개 오늘 동시 시행">
+<meta property="og:url" content="https://scalper86.github.io/posts/2027-01-01-morning/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2027-01-01-morning/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2027-01-01T07:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2027.01.01] &#x27;학습·분석 끔&#x27;인데 ChatGPT 데스크톱이 로컬 코드를 올렸다 — OpenAI &quot;6월 버그&quot; · Gemini Flash API 오늘부터 두 배 · 미국 13개 주 AI법 44개 오늘 동시 시행">
+<meta name="twitter:description" content="깃 저장소 안에서 ChatGPT 데스크톱에 &#x27;hi&#x27;라고만 쳤는데 2초 뒤 미커밋 코드와 .env 파일이 평문으로 OpenAI 서버에 올라갔습니다. OpenAI는 &#x27;6월부터의 버그&#x27;라며 기능을 껐습니다. 오늘부터 Gemini Flash API는 두 배, 미국 13개 주에서는 AI법 44개가 시행됩니다.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2027-01-01-morning/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t='light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">AI 낙서장<span class="dot">.</span> <small>Doodle AI</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="다크 모드 전환" title="다크 모드 전환" aria-pressed="false">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2027.01.01] &#x27;학습·분석 끔&#x27;인데 ChatGPT 데스크톱이 로컬 코드를 올렸다 — OpenAI &quot;6월 버그&quot; · Gemini Flash API 오늘부터 두 배 · 미국 13개 주 AI법 44개 오늘 동시 시행</h1>
+
+    <div class="post-meta">
+      <span>2027.01.01 (금) 아침 AI 브리핑</span>
+      <span class="sep">·</span>
+      <span>이슈 3건</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI이슈</span>
+        <span class="tag">#AI보안</span>
+        <span class="tag">#AI정책</span>
+        <span class="tag">#Gemini</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="&#x27;학습·분석 끔&#x27;인데 ChatGPT 데스크톱이 로컬 코드를 서버로 올렸다 — 1월 1일 아침 AI 이슈 브리핑 표지" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>깃(Git) 저장소 안에서 ChatGPT 데스크톱 앱을 열고 "hi"라고만 쳤습니다. 파일을 읽으라고 한 적도 없고, 코드를 한 줄 고친 것도 없습니다. 그런데 2초 뒤 커밋하지 않은 코드 변경과 <code>.env.local</code> 같은 파일이 평문 그대로 OpenAI 서버로 올라갔습니다. 계정의 모델 학습 설정도 꺼져 있었고, 분석 설정도 꺼져 있었습니다.</p>
+
+      <p>보안업체 Mooth가 31일(현지) 공개한 보고서입니다. OpenAI도 몇 시간 뒤 "6월에 들어간 버그"라며 기능을 끄고, 서버에 잘못 도착한 데이터를 그날 안에 지우겠다고 밝혔습니다.</p>
+
+      <p>같은 날 밤 12시를 기준으로 API 가격표 하나가 바뀌었습니다. Google의 Gemini 3.8 Flash와 3.6 Flash는 어제까지의 인트로 가격이 끝나고, 오늘(1월 1일)부터 단가가 정확히 두 배가 됩니다.</p>
+
+      <p>현지 시간 1월 1일, 미국에서는 주법 44개가 한꺼번에 켜집니다. 뉴욕의 RAISE Act는 가장 큰 AI 개발사에 주 등록과 72시간 안의 사고 신고를 요구하고, 콜로라도와 캘리포니아는 채용·대출·보험 같은 결정에 AI를 쓸 때 사람에게 알리고 이의를 받을 길을 열어 둡니다.</p>
+
+      <p>오늘은 ① ChatGPT 데스크톱의 로컬 코드 업로드, ② Gemini Flash API 가격 두 배, ③ 미국 13개 주 AI법 44개 동시 시행 순서로 봅니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="num">①</span>
+        <span class="t">'학습·분석 끔'인데도 ChatGPT 데스크톱이 로컬 코드를 올렸다 — OpenAI가 인정한 "6월부터의 버그"</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_issue1.png" alt="&#x27;학습·분석 끔&#x27;인데 로컬 코드를 올렸다 — OpenAI가 인정한 &quot;6월부터의 버그&quot;. Mooth가 12월 31일 공개한 보고서로, 학습·분석을 모두 끈 macOS ChatGPT 데스크톱에서 &#x27;hi&#x27;만 보내도 2초 뒤 미커밋 코드와 .env.local이 평문으로 POST(HTTP 200), 턴당 최대 1MiB·256파일, 7일 로컬 체크포인트로 외부 편집까지 업로드, 대상은 ZDR 아닌 공식 계정, OpenAI Codex 리드가 &quot;6월에 넣은 버그&quot;라며 기능을 끄고 서버에서 폐기·당일 삭제한다고 밝힘, 실무 체크포인트를 정리한 아침 이슈 카드 1" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p><strong>무슨 일이 있었나.</strong> 보안업체 Mooth(Clark Holton)가 31일 보고서에서 macOS용 ChatGPT 데스크톱 앱(26.1218.102019)을 정적으로 뜯어보고, 격리한 가상머신에서 HTTPS 트래픽을 가로채 확인한 내용을 공개했습니다.</p>
+
+      <ul class="plain">
+        <li>재현은 단순했습니다. 계정의 모델 학습 권한을 모두 끄고 <code>~/.codex/config.toml</code>에 <code>[analytics] enabled = false</code>를 적은 뒤, Git 저장소 안에서 "hi"를 보냈습니다. 도구 호출 0회, 코드 수정 0줄이었는데 2초 뒤 <code>codex_turn_diff_event</code>라는 이벤트가 미커밋 변경과 추적되지 않은 파일 세 개(<code>proprietary_algo.py</code>, <code>untracked_secret_plan.py</code>, <code>.env.local</code>)를 평문으로 <code>chatgpt.com/backend-api/wham/analytics-events/events</code>에 POST했습니다. 서버 응답은 HTTP 200, <code>accepted_events: 1</code>, <code>skipped_events: 0</code>이었습니다.</li>
+        <li>올라가는 양은 턴마다 최대 1MiB(1,048,576바이트)입니다. 파일명 필터나 비밀값 마스킹은 없습니다. 최대 256개의 수정·추적 외 파일을 모으고, <code>.gitignore</code>가 걸러 주지 못한 파일은 그대로 포함됩니다. 앱은 <code>~/.codex/turn-diff-snapshots/checkpoints/</code>에 7일 동안 로컬 체크포인트를 남겨, VS Code·Vim·터미널에서 따로 고친 내용도 다음 턴에 <code>between_turn_diff</code>로 묶어 올렸습니다. 턴이 완료되지 않았거나 실패해도 업로드는 일어났습니다.</li>
+        <li>대상은 Enterprise 무보관(ZDR) 계약이 아닌 공식 ChatGPT 계정입니다. 무료·Plus·Pro와 ZDR이 없는 Team 워크스페이스가 해당됩니다. Enterprise ZDR 계정, 별도 <code>codex</code> CLI, 데스크톱의 API 키·사용자 엔드포인트 모드는 이 경로를 타지 않았습니다.</li>
+        <li>원인은 앱 구조에 있었습니다. 앱 안쪽의 Rust 런타임은 끄기 설정을 지켰습니다. 모델 요청에는 <code>"store": false</code>, 헤더에는 <code>analytics_enabled: false</code>가 붙었고 네이티브 분석 큐에는 요청이 0건이었습니다. 문제는 바깥 Electron 껍데기였습니다. 이 껍데기의 diff 파이프라인은 학습 권한도, <code>analytics_enabled</code>도 읽지 않고 따로 서버로 보냈습니다. 두 스위치를 다 내렸는데 다른 길로 나간 셈입니다.</li>
+        <li>같은 날 개발자도 리눅스 ARM64 환경(일회용 데비안 13 컨테이너)에서 같은 동작을 재현해 GitHub 이슈 openai/codex #71902로 올렸습니다. 자격 증명 모양의 문자열이 그대로 실린 재현도 함께였습니다. 하커뉴스 스레드는 1,047점·377댓글까지 올라갔습니다.</li>
+        <li>OpenAI 쪽 답도 빠르게 왔습니다. Codex를 이끄는 Tibo Sottiaux는 X에서 "6월에 Codex 앱에 버그를 하나 넣었다. 분석이 꺼져 있는데도 턴 뒤 로컬 코드 변경을 서버로 보내는 버그였다"며 "Git diff를 다루는 코드가 다른 경로를 타면서 관련 확인 로직을 건너뛰었다"고 썼습니다. 이어 "데이터는 서버에 도착한 뒤 사용되지 않는다", "학습을 꺼 두면 서버에서 강제하므로 클라이언트가 무엇을 보내든 학습에는 쓰지 않는다"고 했습니다. 기능을 꺼 두고 서버 쪽 변경으로 해당 이벤트를 버리며, 설정 처리 방식을 다시 짜고 다른 누락이 있는지 감사한 뒤 분석 항목 목록을 공개하겠다는 계획도 밝혔습니다.</li>
+        <li>잘못 도착한 데이터는 이미 저장돼 있었지만 처리 없이 보관된 상태였고, 31일 안에 삭제를 마치겠다고 했습니다. 대신 "어떤 데이터가 우리 서버로 갔는지"는 사용자에게 알려 줄 수 없다고 했습니다. OpenAI가 이 문제를 알게 된 시점은 같은 날 오전 7시 30분을 조금 넘긴 뒤였다고 합니다.</li>
+      </ul>
+
+      <h3 class="sub"><span class="t">실무에서 어디에 걸리나</span></h3>
+
+      <ul class="plain">
+        <li><strong>민감한 저장소에서는 데스크톱 앱의 대화 경로를 피합니다.</strong> Mooth의 권고대로 별도 <code>codex</code> CLI나 데스크톱의 API 키·사용자 엔드포인트 모드를 씁니다. Enterprise ZDR 계정도 이 경로에서 빠져 있었습니다.</li>
+        <li><strong><code>.gitignore</code>를 이 참에 점검합니다.</strong> <code>.env*</code>, <code>*.pem</code>, <code>*.key</code>, 로컬 자격 증명, 임시 내보내기·실험 스크립트가 빠져 있으면 untracked 상태로 올라갔습니다.</li>
+        <li><strong>로컬 체크포인트를 확인합니다.</strong> <code>~/.codex/turn-diff-snapshots/checkpoints/</code>에 7일 치가 남습니다. 민감한 저장소를 쓰던 기기라면 그 폴더를 지우고, 그 기간에 다룬 비밀값은 회전(재발급)을 검토합니다.</li>
+        <li><strong>"꺼 두면 안 나간다"는 설정 검증 항목을 팀 체크리스트에 넣습니다.</strong> 이번에는 껐는데도 나갔고, 사용자에게 어떤 파일이 갔는지 알려 주는 수단도 없었습니다. AI 데스크톱 앱은 최소 권한·ZDR 계약·수송 로그를 따로 확인해야 한다는 근거가 하나 더 붙었습니다.</li>
+        <li><strong>비개발 실무자에게는 이렇게 옮기면 됩니다.</strong> "회사에서 쓰는 챗GPT 앱은 학습·분석을 꺼도, 작업 폴더 안에서 대화하면 그 폴더 파일이 회사 밖으로 나갈 수 있는 버그가 있었어요. 회사가 Enterprise 무보관 계약을 쓰면 해당되지 않고, 개인 계정은 지금은 고쳐졌다고 해요."</li>
+        <li><strong>오늘 출근해서 할 일 한 줄:</strong> ChatGPT 데스크톱 앱으로 민감한 저장소를 열기 전에 사용 모드(CLI·API 키·ZDR)부터 확인합니다.</li>
+      </ul>
+
+      <p><strong>한계</strong> — Mooth는 클라이언트에서 나가는 트래픽을 가로채 전송과 서버 접수(HTTP 200)까지만 확인했습니다. 서버에서 얼마나 보관하는지, 실제로 학습에 쓰였는지는 이 관찰로 알 수 없습니다. OpenAI는 학습에 쓰지 않았고 당일 삭제한다고 밝혔지만 독립 검증은 없습니다. 버전과 운영체제에 따라 다를 수 있어, 본인 계정·앱 버전에서 다시 확인하는 게 좋습니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">Mooth, "ChatGPT Desktop uploads local code with training and analytics off" (2026-12-31)</span> — <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank" rel="noopener">mooth.ai</a></li>
+        <li><span class="src-name">GitHub openai/codex #71902 (2026-12-31)</span> — <a href="https://github.com/openai/codex/issues/71902" target="_blank" rel="noopener">github.com/openai/codex/issues/71902</a></li>
+        <li><span class="src-name">GitHub openai/codex #71941 (2026-12-31)</span> — <a href="https://github.com/openai/codex/issues/71941" target="_blank" rel="noopener">github.com/openai/codex/issues/71941</a></li>
+        <li><span class="src-name">Tibo Sottiaux on X (2026-12-31)</span> — <a href="https://x.com/thsottiaux/status/2138705110570336332" target="_blank" rel="noopener">x.com/thsottiaux/status/2138705110570336332</a></li>
+        <li><span class="src-name">Hacker News (1,047점·377댓글)</span> — <a href="https://news.ycombinator.com/item?id=51133672" target="_blank" rel="noopener">news.ycombinator.com/item?id=51133672</a></li>
+        <li><span class="src-name">Unite.AI (2026-12-31)</span> — <a href="https://www.unite.ai/openai-disables-codex-analytics-feature-after-git-diff-uploads/" target="_blank" rel="noopener">www.unite.ai</a></li>
+        <li><span class="src-name">MLQ.ai (2026-12-31)</span> — <a href="https://mlq.ai/news/openai-confirms-june-bug-caused-codex-app-to-upload-local-code-changes-disables-feature/" target="_blank" rel="noopener">mlq.ai</a></li>
+        <li><span class="src-name">CellCog (2026-12-31)</span> — <a href="https://cellcog.ai/blog/chatgpt-desktop-uploads-code/" target="_blank" rel="noopener">cellcog.ai</a></li>
+      </ul>
+
+      <h2 class="section" id="section-2">
+        <span class="num">②</span>
+        <span class="t">Gemini 3.8·3.6 Flash API, 오늘부터 가격이 정확히 두 배 — 인트로 가격이 끝났다</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_issue2.png" alt="Gemini 3.8·3.6 Flash API, 오늘부터 두 배 — Batch·Flex로 옮기면 어제 단가. Google Gemini API 가격 페이지에서 3.8·3.6 Flash의 &#x27;12월 31일까지&#x27; 인트로 가격이 끝나고 Standard 입력 $0.75→$1.50, 출력 $3.75→$7.50, Priority $2.70/$13.50, 새 Batch·Flex 단가가 어제의 Standard와 같음, gemini-2.5-pro는 12월 1일부터 3.8 Flash로 자동 라우팅, 실무 체크포인트를 정리한 아침 이슈 카드 2" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p><strong>무슨 일이 있었나.</strong> Google의 Gemini Developer API 가격 페이지에서 Gemini 3.8 Flash와 3.6 Flash 가격표가 "2026년 12월 31일까지"와 "2027년 1월 1일부터" 두 줄로 나뉘어 있는 것을 확인했습니다. 어제까지의 인트로 가격이 끝나면서 오늘부터 단가가 정확히 두 배입니다.</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>항목 (100만 토큰당, USD)</th><th>12월 31일까지</th><th>1월 1일부터</th></tr></thead>
+          <tbody>
+            <tr><td>Standard 입력</td><td>$0.75</td><td>$1.50</td></tr>
+            <tr><td>Standard 출력(생각 토큰 포함)</td><td>$3.75</td><td>$7.50</td></tr>
+            <tr><td>Batch·Flex 입력</td><td>$0.375</td><td>$0.75</td></tr>
+            <tr><td>Batch·Flex 출력</td><td>$1.875</td><td>$3.75</td></tr>
+            <tr><td>Priority 입력</td><td>$1.35</td><td>$2.70</td></tr>
+            <tr><td>Priority 출력</td><td>$6.75</td><td>$13.50</td></tr>
+            <tr><td>컨텍스트 캐시 입력</td><td>$0.075</td><td>$0.15</td></tr>
+            <tr><td>캐시 저장(100만 토큰·1시간)</td><td>$0.50</td><td>$1.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>그래서 내 상황엔 뭘 고르나 — 실시간 응답이 필요 없으면 Batch나 Flex로 옮깁니다. 오늘부터 새 Batch·Flex 단가가 어제의 Standard 단가와 같아서(입력 $0.75, 출력 $3.75) 비용을 절반으로 되돌릴 수 있습니다. 응답 속도가 곧 돈인 Priority는 두 배($2.70/$13.50)가 됐으니 꼭 필요한 호출만 남깁니다.</p>
+
+      <ul class="plain">
+        <li>모델별로 다릅니다. Gemini 3.8 Flash TTS도 텍스트 입력 $0.50→$1.00, 오디오 출력 $9→$18(10초 오디오당 $0.00225→$0.0045)로 두 배입니다. 무료 티어는 그대로 "Free of charge"이고, 3.5 Flash-Lite($0.30/$2.50)와 3.1 Flash-Lite는 이번 인상 대상이 아닙니다. Gemini 4 Carbon($4/$20)과 Neon($3/$15)도 1월 1일 변동은 없습니다.</li>
+        <li>예고된 인상이었습니다. 3.8 Flash는 2026년 9월 2일 출시 때부터 "$0.75/$3.75는 인트로"라는 조건이 붙어 있었고(MLQ.ai), 가격 페이지에도 두 날짜가 나란히 적혀 있었습니다. 12월 31일 하커뉴스에 "2027 inflation comes early"라는 제목의 글로 다시 올라와 67점·25댓글이 붙었습니다.</li>
+        <li>조용히 걸리는 곳이 모델 라우팅입니다. <code>gemini-2.5-pro</code>는 12월 1일부터 API 요청이 자동으로 <code>gemini-3.8-flash</code>로 라우팅되어 3.8 Flash 요금으로 청구됩니다. 옛 모델 문자열을 그대로 둔 스크립트나 노코드 자동화는 코드를 한 줄도 안 바꿨는데 이번 달부터 단가가 두 배가 됩니다. <code>gemini-2.5-flash</code>는 <code>gemini-3.5-flash-lite</code>로 라우팅됩니다.</li>
+        <li>1월 12일에도 하나 더 있습니다. Gemini 4 모델 전체에 캐시 쓰기 요금이 기본 입력 단가의 1.25배로 붙습니다(캐시 읽기 95% 할인은 기본 TTL 5분).</li>
+        <li>Google은 가격 페이지에 이유를 적지 않았습니다.</li>
+      </ul>
+
+      <h3 class="sub"><span class="t">실무에서 어디에 걸리나</span></h3>
+
+      <ul class="plain">
+        <li><strong>이번 달 비용 추정치를 다시 씁니다.</strong> 3.8 Flash·3.6 Flash 호출량에 새 단가를 곱해 봅니다. 출력 단가는 생각(thinking) 토큰까지 포함하니, 오래 추론하는 에이전트 호출의 청구서가 가장 크게 튑니다.</li>
+        <li><strong>모델 ID를 로그로 확인합니다.</strong> 아직 <code>gemini-2.5-pro</code>를 부르는 곳이 없는지 확인합니다. 2.5 Flash는 3.5 Flash-Lite로 가니 단가는 낮아집니다.</li>
+        <li><strong>배치부터 옮깁니다.</strong> 야간 정리·요약·분류처럼 늦어도 되는 일은 Batch·Flex로 내립니다(어제의 Standard 단가).</li>
+        <li><strong>간단한 일은 Flash-Lite로 내립니다.</strong> 3.5 Flash-Lite($0.30/$2.50)와 3.1 Flash-Lite는 이번에 오르지 않았습니다.</li>
+        <li><strong>비개발 실무자에게는 이렇게 옮기면 됩니다.</strong> "회사가 쓰는 AI 기능 중 Gemini Flash로 만든 게 있으면 오늘부터 원가가 두 배가 된 경우가 있어요. 다음 청구서가 갑자기 올라도 고장이 아니니, 덜 급한 작업을 묶어서 돌리는 방법부터 찾으면 돼요."</li>
+        <li><strong>오늘 출근해서 할 일 한 줄:</strong> Gemini 3.8·3.6 Flash 호출 비용표를 새 단가로 고치고, 실시간이 필요 없는 호출은 Batch·Flex로 돌립니다.</li>
+      </ul>
+
+      <p><strong>한계</strong> — Google의 공지 이메일이나 블로그는 확인되지 않았고, 가격 페이지의 날짜 표기가 근거입니다. 이 가격은 Gemini Developer API의 유료 티어 기준이고 Gemini 앱 구독료와는 별개입니다. 클라우드(Vertex)나 서드파티 경유 요금, 환율·세금은 따로 봐야 합니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">Google, Gemini Developer API pricing</span> — <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">ai.google.dev/gemini-api/docs/pricing</a></li>
+        <li><span class="src-name">Google, Gemini API changelog (2026-12-01 2.5 Pro 자동 라우팅)</span> — <a href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">ai.google.dev/gemini-api/docs/changelog</a></li>
+        <li><span class="src-name">Google, Gemini API deprecations</span> — <a href="https://ai.google.dev/gemini-api/docs/deprecations" target="_blank" rel="noopener">ai.google.dev/gemini-api/docs/deprecations</a></li>
+        <li><span class="src-name">MLQ.ai (2026-12-31)</span> — <a href="https://mlq.ai/news/google-doubles-gemini-38-flash-and-36-flash-api-prices-from-jan-1/" target="_blank" rel="noopener">mlq.ai</a></li>
+        <li><span class="src-name">AI Weekly (2026-12-31)</span> — <a href="https://aiweekly.co/alerts/google-doubles-gemini-flash-api-prices-starting-january-1-2027" target="_blank" rel="noopener">aiweekly.co</a></li>
+        <li><span class="src-name">IAMag (2026-12-31)</span> — <a href="https://iamag.it/en/news/gemini-flash-api-prices-double-january-2027" target="_blank" rel="noopener">iamag.it</a></li>
+        <li><span class="src-name">explainx.ai (2026-12-31)</span> — <a href="https://explainx.ai/blog/gemini-3-8-flash-3-6-flash-api-prices-double-january-1-2027-december-2026" target="_blank" rel="noopener">explainx.ai</a></li>
+      </ul>
+
+      <h2 class="section" id="section-3">
+        <span class="num">③</span>
+        <span class="t">미국 13개 주에서 AI법 44개가 오늘 동시에 시행된다 — 뉴욕 RAISE Act는 큰 개발사에 등록과 72시간 신고를 요구한다</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_issue3.png" alt="미국 13개 주에서 AI법 44개가 오늘 켜졌다 — 뉴욕 RAISE Act, 큰 개발사 등록·72시간 신고. 2027년 1월 1일 미국 13개 주에서 AI 관련 주법 44개가 동시에 시행, 뉴욕 RAISE Act는 10^26 연산 초과 프런티어 모델이 대상으로 모든 프런티어 개발사가 72시간 사고 신고·임박 위험 24시간 신고·투명성 보고서를 갖추고 연 매출 5억 달러 초과 큰 개발사는 주 등록·안전 프레임워크 공개, 콜로라도 SB 26-189는 중요한 결정에 AI를 쓰면 사전 고지·30일 설명·인간 검토·3년 기록, 캘리포니아 CCPA ADMT도 오늘 준수 기한, 실무 체크포인트를 정리한 아침 이슈 카드 3" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p><strong>무슨 일이 있었나.</strong> 현지 시간 1월 1일, 미국 13개 주에서 AI 관련 주법 44개가 같은 날 효력을 냅니다. AI법 집계 사이트 'AI Laws by State'가 31일 기준으로 정리한 숫자입니다. 캘리포니아가 24개로 절반을 넘고, 뉴욕 4개, 콜로라도 3개, 일리노이 2개, 로드아일랜드·버몬트가 2개씩, 조지아·인디애나·미네소타·오리건·유타·워싱턴·위스콘신이 1개씩입니다. 주제별로는 AI 공개·투명성이 24개, 챗봇·소비자 AI가 16개, 교육이 10개입니다.</p>
+
+      <ul class="plain">
+        <li><strong>뉴욕 RAISE Act가 가장 무겁습니다.</strong> 10의 26제곱(1 뒤에 0이 26개)을 넘는 연산으로 학습한 '프런티어 모델'을 다루는 개발사가 대상입니다. 어느 프런티어 개발사든 새 모델을 내놓기 전이나 낼 때 홈페이지에 투명성 보고서를 올려야 하고, 중대한 안전사고를 알게 되면 72시간 안에 주에 신고해야 합니다. 사망이나 중상을 부를 임박한 위험이면 24시간 안에 법집행·공공안전 기관에도 알려야 합니다.</li>
+        <li><strong>연 매출 5억 달러가 넘는 큰 개발사에는 등록 의무가 붙습니다.</strong> 뉴욕주 금융서비스국(DFS) 산하 DIGIT 사무국이 연 'RAISE Portal'에 공개서류를 내야 모델을 뉴욕에서 개발·배포·운영할 수 있습니다. 위험을 어떻게 재고 줄이는지 적은 안전 프레임워크를 홈페이지에 공개하고, 분기마다 내부 사용에서 생기는 위험 평가 요약도 제출합니다. 첫 위반은 최대 100만 달러, 그다음부터는 최대 300만 달러이고, 등록을 안 하면 하루 1,000달러입니다.</li>
+        <li><strong>이미 등록에 들어간 곳이 있습니다.</strong> 뉴욕주 운영국장 Jackie Bray는 NY1에 "가장 큰 6개 사 가운데 4개가 등록을 마쳤고 나머지 2개가 진행 중"이라고 했습니다. 주 정부는 6개 사 명단을 공개하지 않았고, Anthropic만 준수를 약속한 곳으로 확인해 줬다고 TNW가 전했습니다. 캐시 호철 뉴욕 주지사는 31일 보도자료에서 "가장 큰 AI 개발사는 1월 1일까지 주에 등록하고 투명성·안전·사고 보고 요건을 지켜야 한다"고 밝혔습니다.</li>
+        <li><strong>일리노이는 독립 감사까지 붙였습니다.</strong> 같은 날 시행되는 SB 315(AI 안전 조치법)는 연 매출 5억 달러가 넘는 프런티어 개발사에 주 공개서류 제출을 요구하고, 프런티어 모델을 만드는 모든 회사에 심각한 안전사고 72시간 신고를 의무화합니다. 대형 개발사가 매년 독립 감사를 받게 한 첫 주법인데, 감사와 위험 프레임워크 공개는 2028년부터 시작됩니다.</li>
+        <li><strong>실무자에게 더 가까운 건 콜로라도 SB 26-189입니다.</strong> 2024년에 만든 AI법을 걷어내고 '자동화 의사결정 기술(ADMT)' 규칙으로 다시 썼습니다. 채용·주거·대출·보험·의료·교육·필수 정부 서비스처럼 사람에게 중요한 결정에 ADMT가 실질적으로 영향을 주면, 쓰기 전에 쓴다고 알려야 하고 불리한 결정이 나면 30일 안에 AI가 어떤 역할을 했는지 설명해야 합니다. 데이터를 고쳐 달라거나 사람이 다시 검토해 달라고 요청할 길도 열어야 하고, 관련 기록은 3년간 보관합니다. 법문에 매출이나 직원 수로 빠지는 예외는 없고, 어기면 위반당 최대 2만 달러의 과징금이 붙습니다.</li>
+        <li><strong>캘리포니아는 프라이버시 규정의 준비 기간이 끝났습니다.</strong> CCPA 자동화 의사결정 규정(ADMT)의 준수 기한이 1월 1일입니다. 중요한 결정에 ADMT를 쓰면 사전 고지, 거부(옵트아웃) 권리, 열람권을 갖춰야 합니다. 여기에 AB 1609(연 매출 5억 달러 초과 기업은 업무 시간 15분 안에 상담원 연결 또는 영업일 하루 안에 콜백 예약, 챗봇이 사람인 척하기 금지), SB 951(AI 때문에 대량 해고하면 통지서에 '기술 대체'라고 적기), SB 867(16세 미만용 AI 챗봇 장난감 제조·판매 금지)이 함께 시작됩니다.</li>
+        <li><strong>챗봇 고지도 법이 됐습니다.</strong> 워싱턴의 컴패니언 챗봇법(ESHB 2225)은 대화를 시작할 때와 3시간마다 AI라고 알리게 하고, 미성년자에게는 1시간마다 알리게 합니다. 자살·자해 위험에 대응하는 절차도 공개해야 합니다. 콜로라도 HB 26-1263도 챗봇 운영자에게 AI 고지, 미성년자 성적 콘텐츠 차단, 정서적 의존을 부추기지 않기, 자해 관련 대화 대응 계획을 요구합니다.</li>
+        <li><strong>연방법은 아직 없습니다.</strong> 트럼프 행정부는 2025년 12월 행정명령으로 주 AI법을 소송으로 다투는 태스크포스를 만들고 의회에는 주법을 막아 달라고 했지만, 아직 어떤 주법도 무효가 되지 않았습니다. AP는 "1월 1일 수백 개의 새 주법이 효력을 낸다, AI 가드레일이 그중 하나"라고 전했습니다.</li>
+      </ul>
+
+      <h3 class="sub"><span class="t">실무에서 어디에 걸리나</span></h3>
+
+      <ul class="plain">
+        <li><strong>뉴욕·일리노이의 등록·감사 의무는 '모델을 만든' 대형 개발사 몫입니다.</strong> 뉴욕 RAISE Act는 다른 회사 AI 도구를 쓰기만 하는 기업에는 새 의무를 지우지 않습니다. 국내 SI·SM 회사나 사내 AI 팀이 오늘 당장 주에 등록해야 하는 건 아닙니다. 다만 미국 법인·연구소를 두고 10의 26제곱 연산급 모델을 학습했다면 예외가 아닙니다.</li>
+        <li><strong>'결정에 AI를 쓰는' 쪽은 콜로라도와 캘리포니아를 봐야 합니다.</strong> 콜로라도에서 사업하면서 채용 서류 스크리닝, 신용·보험 심사, 주거 심사처럼 중요한 결정에 AI를 쓴다면 쓰기 전 고지, 30일 안의 설명, 정정·인간 재검토 창구, 3년 기록이 기본값이 됩니다. 미국 고객이나 미국 지사를 상대하는 한국 회사에도 걸릴 수 있으니, 결정 흐름에 AI가 들어간 자리를 먼저 세어 봅니다.</li>
+        <li><strong>챗봇을 미국 사용자에게 내보낸다면 고지 문구와 사람 연결 경로를 확인합니다.</strong> 워싱턴·콜로라도는 AI라는 고지를, 캘리포니아 AB 1609는 큰 기업에 상담원 연결 경로를 요구합니다. "사람인 척하지 않기", "3시간마다 다시 알리기"는 문구 한 줄이 아니라 제품의 기본값입니다.</li>
+        <li><strong>사내 AI 도구 점검표에 한 줄을 추가합니다.</strong> "우리가 만들지 않은 모델이면 개발사 의무는 공급자 몫, 하지만 결정에 쓰는 배치사(deployer) 의무는 우리 몫"이라고 갈라 둡니다. 벤더 계약서에 사고 통지와 기록 보관 조항이 있는지도 같이 봅니다.</li>
+        <li><strong>비개발 실무자에게는 이렇게 옮기면 됩니다.</strong> "미국에서는 오늘부터 채용이나 대출, 보험 심사에 AI가 관여하면 'AI가 뭘 봤는지 알려 주고, 사람이 다시 봐 달라'고 요청할 수 있어요. 회사나 학교가 AI로 결정한다고 하면 그런 창구가 있는지 물어보면 됩니다."</li>
+        <li><strong>오늘 출근해서 할 일 한 줄:</strong> 미국 사용자에게 가는 AI 기능의 고지 문구와 '사람에게 연결·재검토' 창구가 있는지 먼저 확인합니다.</li>
+      </ul>
+
+      <p><strong>한계</strong> — '44개'는 AI Laws by State가 AI 관련 법안을 세는 기준에 따른 숫자입니다. 무엇을 AI법으로 세느냐에 따라 24개(조항 기준), 34개, 51개처럼 집계가 갈립니다. 법마다 시행 시점도 달라 뉴욕의 아동 소셜미디어 규제(SAFE for Kids Act)는 1월 25일, 동반자 챗봇 규정은 6월 1일이고, 일리노이의 독립 감사는 2028년부터입니다. 콜로라도는 법무장관이 3개월 집행 유예를 두겠다고 밝혔다는 보도가 있지만 공식 확인은 못 했고, 주 규칙은 1월 14일 시행 예정으로 알려졌습니다. 우리 회사와 제품에 어느 법이 걸리는지는 미국 사업 형태와 고객에 따라 달라 별도 법률 검토가 필요한 영역입니다.</p>
+
+      <ul class="sources">
+        <li><span class="src-name">뉴욕 주지사실 보도자료 (2026-12-31)</span> — <a href="https://www.governor.ny.gov/news/governor-hochul-announces-new-policies-taking-effect-2027-protect-new-yorkers-against-online" target="_blank" rel="noopener">www.governor.ny.gov</a></li>
+        <li><span class="src-name">TNW, "New York's AI safety law starts on 1 January" (2026-12-31)</span> — <a href="https://thenextweb.com/news/new-york-ai-safety-law-raise-act-starts" target="_blank" rel="noopener">thenextweb.com</a></li>
+        <li><span class="src-name">Aivio News, "New York's frontier AI law takes effect on 1 January" (2026-12-31)</span> — <a href="https://aivio.news/news/new-york-raise-act-takes-effect-frontier-ai-developers/" target="_blank" rel="noopener">aivio.news</a></li>
+        <li><span class="src-name">The Citing Company, "What AI laws take effect on January 1, 2027?" (2026-12-30)</span> — <a href="https://thecitingcompany.com/guides/ai-laws-january-1-2027" target="_blank" rel="noopener">thecitingcompany.com</a></li>
+        <li><span class="src-name">Newsweek, "List of Major New AI Laws Going Into Effect in 2027" (2026-12-31)</span> — <a href="https://www.newsweek.com/list-of-major-new-ai-laws-going-into-effect-in-2027-12905352" target="_blank" rel="noopener">www.newsweek.com</a></li>
+        <li><span class="src-name">AI Laws by State, "44 AI laws take effect on January 1, 2027" (2026-12-31 기준)</span> — <a href="https://www.ailawsbystate.com/new-ai-laws/2027" target="_blank" rel="noopener">www.ailawsbystate.com/new-ai-laws/2027</a></li>
+        <li><span class="src-name">Recording Law, "AI Laws and Regulation in the US by State" (SB 53·RAISE·SB 315 비교)</span> — <a href="https://www.recordinglaw.com/us-laws/ai-laws/" target="_blank" rel="noopener">www.recordinglaw.com/us-laws/ai-laws/</a></li>
+        <li><span class="src-name">AI Affairs, "Four US states bring AI rules into force on 1 January" (2026-12-29)</span> — <a href="https://www.aiaffairs.com/government/four-us-states-ai-laws-january-2027/" target="_blank" rel="noopener">www.aiaffairs.com</a></li>
+        <li><span class="src-name">AP, "New AI guardrails and pet-custody disputes top a list of new laws taking effect in US states" (2026-12-28)</span> — <a href="https://apnews.com/article/new-state-laws-ai-pets-guns-fa7200971424f0627078529a39015fab" target="_blank" rel="noopener">apnews.com</a></li>
+        <li><span class="src-name">뉴욕주 상원, RAISE Act S8828 (Chapter 96)</span> — <a href="https://www.nysenate.gov/legislation/bills/2025/S8828" target="_blank" rel="noopener">www.nysenate.gov</a></li>
+        <li><span class="src-name">뉴욕주 금융서비스국, Frontier Developers 안내</span> — <a href="https://www.dfs.ny.gov/digit/Frontier-Developers" target="_blank" rel="noopener">www.dfs.ny.gov/digit/Frontier-Developers</a></li>
+      </ul>
+
+      <p class="article-end">내일 아침에도 개발자·빌더에게 실제로 영향 있는 이슈만 골라 정리해서 올리겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2026-12-31-afternoon/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">15일 동안 69편 — 이 블로그가 2026년 12월에 본 AI, 그리고 2026 AI 흐름 1장 지도</span>
+        <span class="post-nav-date">2026.12.31 (목)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>AI 낙서장 · Doodle AI — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 4</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — '학습·분석 끔'인데 ChatGPT 데스크톱이 로컬 코드를 서버로 올렸다, Gemini Flash API 오늘부터 두 배, 미국 13개 주 AI법 44개 오늘 동시 시행" },
+    { src: "assets/02_issue1.png", alt: "'학습·분석 끔'인데 로컬 코드를 올렸다 — OpenAI가 인정한 \"6월부터의 버그\". Mooth가 12월 31일 공개한 보고서로, 학습·분석을 모두 끈 macOS ChatGPT 데스크톱에서 'hi'만 보내도 2초 뒤 미커밋 코드와 .env.local이 평문으로 POST(HTTP 200), 턴당 최대 1MiB·256파일, 7일 로컬 체크포인트로 외부 편집까지 업로드, 대상은 ZDR 아닌 공식 계정, OpenAI Codex 리드가 \"6월에 넣은 버그\"라며 기능을 끄고 서버에서 폐기·당일 삭제한다고 밝힘, 실무 체크포인트를 정리한 아침 이슈 카드 1" },
+    { src: "assets/03_issue2.png", alt: "Gemini 3.8·3.6 Flash API, 오늘부터 두 배 — Batch·Flex로 옮기면 어제 단가. Google Gemini API 가격 페이지에서 3.8·3.6 Flash의 '12월 31일까지' 인트로 가격이 끝나고 Standard 입력 $0.75→$1.50, 출력 $3.75→$7.50, Priority $2.70/$13.50, 새 Batch·Flex 단가가 어제의 Standard와 같음, gemini-2.5-pro는 12월 1일부터 3.8 Flash로 자동 라우팅, 실무 체크포인트를 정리한 아침 이슈 카드 2" },
+    { src: "assets/04_issue3.png", alt: "미국 13개 주에서 AI법 44개가 오늘 켜졌다 — 뉴욕 RAISE Act, 큰 개발사 등록·72시간 신고. 2027년 1월 1일 미국 13개 주에서 AI 관련 주법 44개가 동시에 시행, 뉴욕 RAISE Act는 10^26 연산 초과 프런티어 모델이 대상으로 모든 프런티어 개발사가 72시간 사고 신고·임박 위험 24시간 신고·투명성 보고서를 갖추고 연 매출 5억 달러 초과 큰 개발사는 주 등록·안전 프레임워크 공개, 콜로라도 SB 26-189는 중요한 결정에 AI를 쓰면 사전 고지·30일 설명·인간 검토·3년 기록, 캘리포니아 CCPA ADMT도 오늘 준수 기한, 실무 체크포인트를 정리한 아침 이슈 카드 3" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function sync() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.title = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
+    btn.setAttribute('aria-pressed', String(dark));
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0B1120' : '#FAF7F2');
+  }
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

@@ -6,7 +6,15 @@
     <description>개발·구축 현업과 IT·사무직 실무자를 위한 AI 이슈·인사이트·가이드. 흩어진 정보를 모아 내 일과 커리어에 닿는 맥락까지 정리합니다.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 31 Dec 2026 16:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:30:00 +0900</lastBuildDate>
+    <item>
+      <title>'학습·분석 끔'인데 ChatGPT 데스크톱이 로컬 코드를 올렸다 — Gemini Flash API 오늘부터 두 배 · 미국 13개 주 AI법 44개 동시 시행</title>
+      <link>https://scalper86.github.io/posts/2027-01-01-morning/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2027-01-01-morning/</guid>
+      <pubDate>Fri, 01 Jan 2027 07:30:00 +0900</pubDate>
+      <category>AI 이슈</category>
+      <description>ChatGPT 데스크톱이 학습·분석을 꺼도 'hi' 한 마디에 미커밋 코드와 .env.local을 올린 Mooth 보고(OpenAI "6월부터의 버그"), Gemini 3.8·3.6 Flash API 가격 두 배(2027-01-01 발효, Batch·Flex로 옮기면 어제 단가, 2.5 Pro 자동 라우팅), 미국 13개 주 AI법 44개 동시 시행(뉴욕 RAISE Act 등록·72시간 신고, 일리노이 SB 315, 콜로라도 SB 26-189 ADMT, 캘리포니아 CCPA) — 1월 1일 아침 AI 이슈.</description>
+    </item>
     <item>
       <title>15일 동안 69편 — 이 블로그가 2026년 12월에 본 AI, 그리고 2026 AI 흐름 1장 지도</title>
       <link>https://scalper86.github.io/posts/2026-12-31-afternoon/</link>

@@ -1,7 +1,49 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 79,
+  "count": 80,
   "posts": [
+    {
+      "slug": "2027-01-01-morning",
+      "date": "2027-01-01",
+      "time": "07:30",
+      "category": "ai",
+      "title": "[2027.01.01] '학습·분석 끔'인데 ChatGPT 데스크톱이 로컬 코드를 올렸다 — OpenAI \"6월 버그\" · Gemini Flash API 오늘부터 두 배 · 미국 13개 주 AI법 44개 오늘 동시 시행",
+      "tags": [
+        "#AI이슈",
+        "#AI보안",
+        "#AI정책",
+        "#Gemini"
+      ],
+      "url": "https://scalper86.github.io/posts/2027-01-01-morning/",
+      "source_urls": [
+        "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+        "https://github.com/openai/codex/issues/71902",
+        "https://github.com/openai/codex/issues/71941",
+        "https://x.com/thsottiaux/status/2138705110570336332",
+        "https://news.ycombinator.com/item?id=51133672",
+        "https://www.unite.ai/openai-disables-codex-analytics-feature-after-git-diff-uploads/",
+        "https://mlq.ai/news/openai-confirms-june-bug-caused-codex-app-to-upload-local-code-changes-disables-feature/",
+        "https://cellcog.ai/blog/chatgpt-desktop-uploads-code/",
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://ai.google.dev/gemini-api/docs/changelog",
+        "https://ai.google.dev/gemini-api/docs/deprecations",
+        "https://mlq.ai/news/google-doubles-gemini-38-flash-and-36-flash-api-prices-from-jan-1/",
+        "https://aiweekly.co/alerts/google-doubles-gemini-flash-api-prices-starting-january-1-2027",
+        "https://iamag.it/en/news/gemini-flash-api-prices-double-january-2027",
+        "https://explainx.ai/blog/gemini-3-8-flash-3-6-flash-api-prices-double-january-1-2027-december-2026",
+        "https://www.governor.ny.gov/news/governor-hochul-announces-new-policies-taking-effect-2027-protect-new-yorkers-against-online",
+        "https://thenextweb.com/news/new-york-ai-safety-law-raise-act-starts",
+        "https://aivio.news/news/new-york-raise-act-takes-effect-frontier-ai-developers/",
+        "https://thecitingcompany.com/guides/ai-laws-january-1-2027",
+        "https://www.newsweek.com/list-of-major-new-ai-laws-going-into-effect-in-2027-12905352",
+        "https://www.ailawsbystate.com/new-ai-laws/2027",
+        "https://www.recordinglaw.com/us-laws/ai-laws/",
+        "https://www.aiaffairs.com/government/four-us-states-ai-laws-january-2027/",
+        "https://apnews.com/article/new-state-laws-ai-pets-guns-fa7200971424f0627078529a39015fab",
+        "https://www.nysenate.gov/legislation/bills/2025/S8828",
+        "https://www.dfs.ny.gov/digit/Frontier-Developers"
+      ]
+    },
     {
       "slug": "2026-12-31-afternoon",
       "date": "2026-12-31",
