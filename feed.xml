@@ -6,7 +6,15 @@
     <description>개발·구축 현업과 IT·사무직 실무자를 위한 AI 이슈·인사이트·가이드. 흩어진 정보를 모아 내 일과 커리어에 닿는 맥락까지 정리합니다.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 02 Jan 2027 10:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 16:30:00 +0900</lastBuildDate>
+    <item>
+      <title>주간 1분 AI 용어 총정리 #01~#08 — 토큰·TOPS·VRAM·컨텍스트·환각·RAG·에이전트·MCP 한 장 정리</title>
+      <link>https://scalper86.github.io/posts/2027-01-02-afternoon/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2027-01-02-afternoon/</guid>
+      <pubDate>Sat, 02 Jan 2027 16:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>이번 주 1분 AI 용어 쇼츠 8편(#01~#08)을 세 갈래로 묶은 주간 총정리. 토큰·tok/s, NPU TOPS, VRAM·RAM·통합 메모리, 컨텍스트 윈도우, 할루시네이션, RAG, AI 에이전트, API vs MCP를 비유·과거 IT 연결·실무 한 줄·Shorts 링크·비교 요약표로 정리했습니다.</description>
+    </item>
     <item>
       <title>AI 에이전트 26개 실운영기 — 고장 난 건 모델이 아니라 파일·권한·로그였다</title>
       <link>https://scalper86.github.io/posts/2027-01-02-insight/</link>

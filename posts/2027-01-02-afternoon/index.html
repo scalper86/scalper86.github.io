@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[2027.01.02] 오후 AI 가이드·포스팅 — 주간 1분 AI 용어 총정리 #01~#08 — 이번 주 8개 용어, 세 갈래로 이어 보기 | AI 낙서장</title>
+<meta name="description" content="이번 주 1분 AI 용어 쇼츠 8편(#01~#08)을 세 갈래로 묶은 주간 총정리. 토큰·tok/s, NPU TOPS, VRAM·RAM·통합 메모리, 컨텍스트 윈도우, 할루시네이션, RAG, AI 에이전트, API vs MCP를 비유·과거 IT 연결·실무 한 줄·Shorts 링크·비교 요약표로 정리했습니다.">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="canonical" href="https://scalper86.github.io/posts/2027-01-02-afternoon/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI 낙서장 · Doodle AI">
+<meta property="og:title" content="[2027.01.02] 오후 AI 가이드·포스팅 — 주간 1분 AI 용어 총정리 #01~#08 — 이번 주 8개 용어, 세 갈래로 이어 보기">
+<meta property="og:description" content="주간 1분 AI 용어 총정리 #01~#08 — 토큰·TOPS·VRAM에서 컨텍스트·환각·RAG, 에이전트·MCP까지 8개 용어를 세 갈래로">
+<meta property="og:url" content="https://scalper86.github.io/posts/2027-01-02-afternoon/">
+<meta property="og:image" content="https://scalper86.github.io/posts/2027-01-02-afternoon/assets/01_cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2027-01-02T16:30:00+09:00">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="[2027.01.02] 오후 AI 가이드·포스팅 — 주간 1분 AI 용어 총정리 #01~#08 — 이번 주 8개 용어, 세 갈래로 이어 보기">
+<meta name="twitter:description" content="주간 1분 AI 용어 총정리 #01~#08 — 토큰·TOPS·VRAM에서 컨텍스트·환각·RAG, 에이전트·MCP까지 8개 용어를 세 갈래로">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2027-01-02-afternoon/assets/01_cover.png">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t='light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+  h3.sub {
+    margin: 32px 0 10px;
+    font-size: clamp(17px, 3vw, 19.5px);
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  h3.sub .num { flex: none; color: #38BDF8; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  p.src-line { font-size: 14.5px; color: var(--muted); }
+  .tbl { margin: 0 0 26px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.55); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+  .tbl thead th { background: rgba(56, 189, 248, 0.09); color: #fff; font-size: 13px; line-height: 1.4; font-weight: 700; }
+  .tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+  .callout.sel { margin: 0 0 26px; }
+  @media (max-width: 640px) {
+    h3.sub { margin-top: 26px; }
+    .tbl table { font-size: 13px; }
+    .tbl th, .tbl td { padding: 9px 10px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">AI 낙서장<span class="dot">.</span> <small>Doodle AI</small></a>
+    <nav class="head-links">
+      <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper ↗</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="다크 모드 전환" title="다크 모드 전환" aria-pressed="false">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap narrow">
+
+    <a class="back" href="../../">← 글 목록으로</a>
+
+    <h1>[2027.01.02] 오후 AI 가이드·포스팅 — 주간 1분 AI 용어 총정리 #01~#08 — 토큰·TOPS·VRAM·컨텍스트·환각·RAG·에이전트·MCP 한 장 정리</h1>
+
+    <div class="post-meta">
+      <span>2027.01.02 (토) 오후 AI 가이드·포스팅</span>
+      <span class="sep">·</span>
+      <span>주간 1분 AI 용어 총정리 #01~#08</span>
+      <span class="sep">·</span>
+      <span>읽는 데 약 5분</span>
+      <span class="sep">·</span>
+      <span class="tags">
+        <span class="tag">#AI가이드</span>
+        <span class="tag">#1분AI용어</span>
+        <span class="tag">#AI용어</span>
+        <span class="tag">#AI입문</span>
+      </span>
+    </div>
+
+    <figure class="cover" data-gallery="0">
+      <img src="assets/01_cover.png" alt="주간 1분 AI 용어 총정리 #01~#08 — 이번 주 1분 AI 용어 8개, 세 갈래로 이어 붙이기 — 속도·메모리(#01~#03), 한계·보강(#04~#06), 실행·연결(#07~#08)" width="1080" height="1350">
+    </figure>
+
+    <div class="body">
+
+      <p>"AI한테 물었더니 답은 그럴듯한데, 어디까지 믿어야 할지 모르겠어요."</p>
+
+      <p>이번 주 <code>1분 AI 용어</code> 쇼츠에 올라온 8편을 흩어 놓지 않고 세 갈래로 묶었습니다. 장비가 빠른지 보는 <strong>속도·메모리</strong>(#01~#03), AI가 까먹고 지어낼 때 무엇을 확인하는지 다룬 <strong>한계·보강</strong>(#04~#06), 답을 받는 것에서 일을 맡기고 시스템을 붙이는 쪽으로 넘어가는 <strong>실행·연결</strong>(#07~#08) 순서예요.</p>
+
+      <p>용어마다 쉬운 비유 한 줄, 예전 IT·개발 용어에 빗댄 한 줄, 실무에서 기억할 한 줄을 붙였습니다. 남에게 설명할 때 그대로 꺼내 써도 좋게 정리했어요.</p>
+
+      <p>▶ 이번 주 8편 모음 재생목록 — <code>1분 AI 용어</code>: <a href="https://www.youtube.com/playlist?list=PLJeW9GEM43to" target="_blank" rel="noopener">www.youtube.com/playlist?list=PLJeW9GEM43to</a> 다음 주에는 #09 <code>프롬프트 vs 파인튜닝</code>, #10 <code>파라미터(7B·70B)</code>가 이어집니다.</p>
+
+      <h2 class="section first" id="section-1">
+        <span class="t">① 속도·메모리 — AI가 빠른지 보려면 세 숫자를 봅니다 (#01~#03)</span>
+      </h2>
+
+      <figure class="card" data-gallery="1">
+        <img src="assets/02_card1.png" alt="본문 카드 — ① 속도·메모리 — AI가 빠른지 보려면 세 숫자를 봅니다 (#01~#03)" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>"이 노트북 AI 성능 좋아요?"라는 말을 들으면 스펙표부터 보게 됩니다. 그런데 스펙표에 크게 적힌 숫자와 막상 돌려 볼 때의 체감은 자주 어긋나요. 이 세 편이 그 간격을 이어 줍니다.</p>
+
+      <h3 class="sub"><span class="t">#01 토큰과 tok/s — 같은 말도 한국어가 1.5~2배 더 듭니다</span></h3>
+
+      <p>AI는 글자를 잘게 쪼갠 조각인 <strong>토큰</strong>으로 읽고 계산해요. 한국어는 조사와 음절로 더 쪼개져서 같은 문장도 영어보다 1.5~2배 더 들어갑니다. <strong>tok/s</strong>는 1초에 그 조각을 몇 개 뱉는지예요.</p>
+
+      <ul class="plain">
+        <li><strong>쉬운 비유</strong>: 글자를 쪼갠 영수증 조각으로 값을 매기는 셈. 조각이 많을수록 비싸고, 1초에 몇 조각을 뱉는지가 tok/s입니다.</li>
+        <li><strong>예전 IT로 보면</strong>: 문자 건수 요금과 인터넷 속도(Mbps)처럼, 토큰은 요금 단위이고 tok/s는 속도예요.</li>
+        <li><strong>실무에서 기억할 한 줄</strong>: 체감 기준은 <strong>5 이하 답답 · 10~15 마지노선 · 20~30 쓸 만함 · 클라우드 보통 50 이상</strong>. 한국어로 길게 묻는 일이 잦다면 같은 내용이 영어보다 1.5~2배 더 든다는 점부터 기억하세요.</li>
+        <li>▶ <a href="https://www.youtube.com/shorts/5apam4iePIE" target="_blank" rel="noopener">Shorts #01 · 토큰과 tok/s (0:46)</a></li>
+      </ul>
+
+      <h3 class="sub"><span class="t">#02 NPU TOPS — 광고의 마력, 체감은 도로 폭입니다</span></h3>
+
+      <p>노트북 광고마다 AI 성능 몇 TOPS라고 크게 적혀 있죠. 그런데 막상 돌려 보면 생각보다 느립니다.</p>
+
+      <ul class="plain">
+        <li><strong>쉬운 비유</strong>: 자동차 마력만 보고 산 셈이에요. 엔진이 아무리 세도 도로가 1차선이면 차가 꽉 막힙니다. AI에서 이 도로 폭이 <strong>메모리 대역폭</strong>이에요.</li>
+        <li><strong>예전 IT로 보면</strong>: 예전 CPU 스펙표의 클럭(GHz)처럼, 숫자 하나만으로 체감 속도를 다 알 수는 없어요.</li>
+        <li><strong>실무에서 기억할 한 줄</strong>: 장비 고를 땐 TOPS 말고 딱 세 가지 — <strong>용량, 대역폭, 실제 tok/s</strong>만 보세요.</li>
+        <li>▶ <a href="https://www.youtube.com/shorts/1hNA0SOI06c" target="_blank" rel="noopener">Shorts #02 · NPU TOPS (0:38)</a></li>
+      </ul>
+
+      <h3 class="sub"><span class="t">#03 VRAM vs RAM vs 맥 통합 메모리 — 책상과 창고의 차이</span></h3>
+
+      <p>램은 32GB나 있는데 왜 느릴까요? 비밀은 AI가 쓰는 메모리가 어디에 있느냐입니다.</p>
+
+      <ul class="plain">
+        <li><strong>쉬운 비유</strong>: <strong>VRAM</strong>은 AI 바로 앞 책상이라 엄청 빠릅니다. 일반 <strong>RAM</strong>은 복도 건너 창고라서, 모델을 여기로 옮기면 숨이 턱 막히게 느려져요. <strong>맥 통합 메모리</strong>는 책상과 창고 벽을 아예 튼 겁니다.</li>
+        <li><strong>예전 IT로 보면</strong>: "램은 작업 책상, 하드디스크는 창고"로 배웠던 그 그림을 GPU 메모리(VRAM) 자리로 옮겨 놓은 것과 같아요.</li>
+        <li><strong>실무에서 기억할 한 줄</strong>: 글이랑 큰 모델은 맥 통합 메모리가 가성비가 좋고, 그림이나 영상 새로 뽑는 일은 아직 VRAM 큰 엔비디아 GPU가 빠릅니다.</li>
+        <li>▶ <a href="https://www.youtube.com/shorts/FKQe8yOaXkk" target="_blank" rel="noopener">Shorts #03 · VRAM vs RAM vs 맥 통합 메모리 (0:44)</a></li>
+      </ul>
+
+      <h2 class="section" id="section-2">
+        <span class="t">② 한계·보강 — AI가 까먹고 지어낼 때 무엇을 확인하나 (#04~#06)</span>
+      </h2>
+
+      <figure class="card" data-gallery="2">
+        <img src="assets/03_card2.png" alt="본문 카드 — ② 한계·보강 — AI가 까먹고 지어낼 때 무엇을 확인하나 (#04~#06)" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>챗봇이 앞 대화를 잊거나 자신 있게 틀린 답을 내놓은 적이 있다면, 이 세 편이 한 묶음이에요. 원인에서 보강으로 #04 → #05 → #06 순서로 이어집니다.</p>
+
+      <h3 class="sub"><span class="t">#04 컨텍스트 윈도우 — AI가 한 번에 보는 책상 크기</span></h3>
+
+      <p>AI가 똑똑하다던데 왜 자꾸 까먹을까요? 일하는 책상 크기와 관련이 있습니다.</p>
+
+      <ul class="plain">
+        <li><strong>쉬운 비유</strong>: AI가 한 번에 볼 수 있는 양이 <strong>컨텍스트 윈도우</strong>예요. 책상이 좁으면 새 종이를 올릴 때마다 옛날 종이가 바닥으로 밀려 떨어집니다.</li>
+        <li><strong>예전 IT로 보면</strong>: 예전 프로그램이 정해 둔 크기만큼만 담아 두는 버퍼(buffer)와 같은 자리예요. 넘치면 먼저 들어온 것부터 밀려나요.</li>
+        <li><strong>실무에서 기억할 한 줄</strong>: 책상이 넓어도 종이가 쌓이면 중간 내용을 놓치고 비용도 늘어나요. 대화가 길어지면 <strong>핵심만 요약해서 새 창으로 옮기세요</strong>.</li>
+        <li>▶ <a href="https://www.youtube.com/shorts/OFpVb4tk0r4" target="_blank" rel="noopener">Shorts #04 · 컨텍스트 윈도우 (0:40)</a></li>
+      </ul>
+
+      <h3 class="sub"><span class="t">#05 할루시네이션(환각) — 그럴듯한 다음 말을 이어 쓰는 구조</span></h3>
+
+      <p>이순신 장군이 임진왜란 때 잠수함이나 미사일을 개발했다고요? AI가 왜 이런 헛소리를 뻔뻔하게 할까요?</p>
+
+      <ul class="plain">
+        <li><strong>쉬운 비유</strong>: AI는 사실을 찾아 확인하는 게 아니라, 제일 그럴듯한 다음 말을 이어 쓰는 구조예요. 그래서 모르는 질문에도 멈추지 않고 자연스럽게 빈칸을 지어냅니다.</li>
+        <li><strong>예전 IT로 보면</strong>: 휴대폰 자동완성이 문맥상 그럴듯한 다음 단어를 찍어 주던 것과 원리가 같아요. 규모만 키워서 문장을 통째로 이어 씁니다.</li>
+        <li><strong>실무에서 기억할 한 줄</strong>: <strong>숫자·날짜·출처 링크</strong>는 말투가 자신감 있을수록 조심하세요. 중요한 내용은 꼭 원문을 검색하거나 출처를 요구하세요.</li>
+        <li>▶ <a href="https://www.youtube.com/shorts/cCA0GYb9H7Q" target="_blank" rel="noopener">Shorts #05 · 할루시네이션(환각) (0:47)</a></li>
+      </ul>
+
+      <h3 class="sub"><span class="t">#06 RAG — 파일 통째로 말고, 목차를 뒤져 세 페이지만</span></h3>
+
+      <p>책상이 좁아 까먹고, 모르면 지어내는 AI. 그래서 파일을 통째로 넣는 대신 RAG를 씁니다.</p>
+
+      <ul class="plain">
+        <li><strong>쉬운 비유</strong>: 매번 책 백 권을 통째로 읽히면 시간과 비용이 폭탄이에요. 그래서 미리 도서관처럼 <strong>목차(색인)</strong> 를 만들어 두고, 질문이 오면 목차를 뒤져 딱 맞는 <strong>세 페이지만</strong> AI 책상에 올려 줍니다.</li>
+        <li><strong>예전 IT로 보면</strong>: 사내 위키에서 Ctrl+F로 찾아 링크를 걸던 그 일을 AI가 대신한다고 보면 돼요.</li>
+        <li><strong>실무에서 기억할 한 줄</strong>: <strong>낡은 문서면 답도 틀리니 출처 페이지를 꼭 확인하세요.</strong> 목차에 무엇이 들어 있는지가 답의 품질을 가릅니다.</li>
+        <li>▶ <a href="https://www.youtube.com/shorts/G66MGYqFHPY" target="_blank" rel="noopener">Shorts #06 · RAG (0:42)</a></li>
+      </ul>
+
+      <h2 class="section" id="section-3">
+        <span class="t">③ 실행·연결 — 답을 넘어 일을 맡기고 시스템을 붙이기 (#07~#08)</span>
+      </h2>
+
+      <figure class="card" data-gallery="3">
+        <img src="assets/04_card3.png" alt="본문 카드 — ③ 실행·연결 — 답을 넘어 일을 맡기고 시스템을 붙이기 (#07~#08)" loading="lazy">
+        <figcaption>탭하면 크게 볼 수 있어요</figcaption>
+      </figure>
+
+      <p>답을 받아서 내가 복붙하는 단계와, 목표를 맡겨 끝까지 시키는 단계 사이에는 두 가지 질문이 있어요. 무엇을 어디까지 맡길 것인가, 그리고 내 도구와 어떻게 연결할 것인가.</p>
+
+      <h3 class="sub"><span class="t">#07 웹 ChatGPT vs AI 에이전트 — 답만 주는 창과 목표를 맡기는 비서</span></h3>
+
+      <p>그냥 웹에서 쓰는 ChatGPT와 AI 에이전트, 뭐가 다른 걸까요?</p>
+
+      <ul class="plain">
+        <li><strong>쉬운 비유</strong>: 웹 AI는 물어보면 답만 써 주고, 복붙과 클릭은 다 내가 해야 해요. 비서 같은 <strong>에이전트</strong>는 목표만 주면 혼자 검색하고 파일을 열어 끝내 옵니다.</li>
+        <li><strong>예전 IT로 보면</strong>: 엑셀 매크로나 스크립트처럼 여러 단계를 대신 실행하던 것과 닮았는데, 순서를 사람이 짜 주지 않아도 목표만 주면 스스로 도구를 골라 움직입니다.</li>
+        <li><strong>실무에서 기억할 한 줄</strong>: 진짜 비서처럼 사고도 조심해야 해요. <strong>결제나 삭제 같은 큰일엔 꼭 내 결재를 받고 움직이게 잠가 둬야 합니다.</strong></li>
+        <li>▶ <a href="https://www.youtube.com/shorts/H-Cd0N8GOo4" target="_blank" rel="noopener">Shorts #07 · AI 에이전트 vs 웹 ChatGPT (0:43)</a></li>
+      </ul>
+
+      <h3 class="sub"><span class="t">#08 API vs MCP — 가게마다 다른 커스텀 주문과 표준 메뉴판</span></h3>
+
+      <p>AI한테 내 메일이랑 캘린더를 연결한다는데, API랑 MCP는 뭐가 다를까요? 카페 주문으로 한번 알아볼까요?</p>
+
+      <ul class="plain">
+        <li><strong>쉬운 비유</strong>: <strong>API</strong>는 "얼음 적게, 시럽 반 펌프"처럼 가게마다 규칙을 맞춰 불러야 하는 커스텀 주문이에요. <strong>MCP</strong>는 그림과 옵션이 정리돼 AI가 바로 고르는 표준 메뉴판(카탈로그)입니다.</li>
+        <li><strong>예전 IT로 보면</strong>: 시스템마다 API 문서를 사람이 읽고 맞춰야 했다면, MCP는 그 규격을 AI가 바로 읽고 고를 수 있는 표준 단자 모양으로 꽂아 둔 셈이에요.</li>
+        <li><strong>실무에서 기억할 한 줄</strong>: <strong>메뉴가 너무 많으면 AI가 헷갈리고 내 권한도 넓게 열려요.</strong> 꼭 쓸 기능만 메뉴판에 올려 두는 게 안전합니다.</li>
+        <li>▶ <a href="https://www.youtube.com/shorts/UXs7psD3LdA" target="_blank" rel="noopener">Shorts #08 · API vs MCP (0:47)</a></li>
+      </ul>
+
+      <h2 class="section" id="section-4">
+        <span class="t">한눈에 비교 요약표 — 8개 용어, 이어서 보기</span>
+      </h2>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>#</th><th>용어</th><th>한 줄 뜻</th><th>옛 IT·개발로 보면</th></tr></thead>
+          <tbody>
+            <tr><td>#01</td><td>토큰 · tok/s</td><td>AI가 읽는 글자 조각 수, 1초에 뱉는 조각 수</td><td>문자 건수 요금 · 인터넷 Mbps</td></tr>
+            <tr><td>#02</td><td>NPU TOPS</td><td>광고에 크게 적히는 AI 연산 성능 숫자</td><td>CPU 클럭(GHz)</td></tr>
+            <tr><td>#03</td><td>VRAM · RAM · 통합 메모리</td><td>바로 앞 책상 · 복도 건너 창고 · 벽을 튼 것</td><td>램=책상, 디스크=창고</td></tr>
+            <tr><td>#04</td><td>컨텍스트 윈도우</td><td>AI가 한 번에 볼 수 있는 양</td><td>고정 크기 버퍼(buffer)</td></tr>
+            <tr><td>#05</td><td>할루시네이션(환각)</td><td>그럴듯한 다음 말을 이어 쓴 결과</td><td>자동완성의 문장판</td></tr>
+            <tr><td>#06</td><td>RAG</td><td>목차(색인)를 뒤져 맞는 세 페이지만 올리기</td><td>사내 위키 Ctrl+F + 링크</td></tr>
+            <tr><td>#07</td><td>AI 에이전트</td><td>목표만 주면 혼자 검색·실행하는 비서</td><td>매크로·스크립트의 목표판</td></tr>
+            <tr><td>#08</td><td>API vs MCP</td><td>가게별 커스텀 주문 vs 표준 메뉴판</td><td>규격 단자(USB)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section" id="section-5">
+        <span class="t">그래서 내 상황엔 뭘 먼저 보나 — 선택 기준</span>
+      </h2>
+
+      <ul class="plain">
+        <li><strong>장비를 산다</strong>: TOPS 광고 숫자보다 <strong>용량 · 대역폭 · 실제 tok/s</strong> 세 가지를 묻습니다. 글·큰 모델은 맥 통합 메모리, 그림·영상 생성은 VRAM 큰 엔비디아 GPU예요.</li>
+        <li><strong>요금이 세게 나오거나 답이 느리다</strong>: 토큰이 요금 단위, tok/s가 속도입니다. 같은 말도 한국어가 영어보다 1.5~2배 더 든다는 것부터 확인하세요.</li>
+        <li><strong>AI가 잊거나 지어낸다</strong>: 컨텍스트 윈도우(핵심만 요약해 새 창) → 할루시네이션(숫자·날짜·출처는 원문 확인) → RAG(색인으로 찾고 출처 페이지 확인) 순서로 점검합니다.</li>
+        <li><strong>AI에게 일을 맡긴다</strong>: 웹 AI는 답만 주니 복붙·클릭은 내 몫입니다. 에이전트는 결제·삭제에 내 결재를 받게 잠그고, MCP 메뉴판은 꼭 쓸 기능만 올리세요.</li>
+      </ul>
+
+      <h2 class="section" id="section-6">
+        <span class="t">정리 — 이번 주에 하나만 해 볼 세 줄</span>
+      </h2>
+
+      <p>이번 주 여덟 개는 결국 세 가지 질문으로 모입니다. 장비는 무엇을 보고 사나(토큰·TOPS·VRAM), AI가 틀릴 땐 무엇으로 막나(컨텍스트·환각·RAG), 일은 어디까지 맡기나(에이전트·MCP).</p>
+
+      <ul class="plain">
+        <li>[ ] 내가 쓰는 AI나 노트북의 스펙에서 tok/s·대역폭·용량이 적혀 있는지 찾아보기</li>
+        <li>[ ] AI가 자신 있게 말한 숫자·날짜·출처 하나를 원문에서 확인해 보기</li>
+        <li>[ ] 연결한 앱이나 MCP 도구 중 이번 주에 안 쓴 것을 하나 꺼 두기</li>
+      </ul>
+
+      <p>다음 주에는 #09 <code>프롬프트 vs 파인튜닝</code>, #10 <code>파라미터(7B·70B)</code>가 이어집니다. ▶ 재생목록 <code>1분 AI 용어</code>: <a href="https://www.youtube.com/playlist?list=PLJeW9GEM43to" target="_blank" rel="noopener">www.youtube.com/playlist?list=PLJeW9GEM43to</a></p>
+
+      <h2 class="section" id="sources">
+        <span class="t">출처</span>
+      </h2>
+
+      <ul class="sources">
+        <li><span class="src-name">YouTube — <em>1분 AI 용어 #01 토큰과 tok/s, 45초 만에 정리 (한국어가 더 느린 이유)</em> (2026-12-31)</span> — <a href="https://www.youtube.com/shorts/5apam4iePIE" target="_blank" rel="noopener">www.youtube.com/shorts/5apam4iePIE</a></li>
+        <li><span class="src-name">YouTube — <em>1분 AI 용어 #02 노트북 NPU TOPS 큰데 왜 AI가 느릴까?</em> (2026-12-30)</span> — <a href="https://www.youtube.com/shorts/1hNA0SOI06c" target="_blank" rel="noopener">www.youtube.com/shorts/1hNA0SOI06c</a></li>
+        <li><span class="src-name">YouTube — <em>1분 AI 용어 #03 VRAM vs RAM vs 맥 통합 메모리, 45초 만에 정리</em> (2026-12-31)</span> — <a href="https://www.youtube.com/shorts/FKQe8yOaXkk" target="_blank" rel="noopener">www.youtube.com/shorts/FKQe8yOaXkk</a></li>
+        <li><span class="src-name">YouTube — <em>1분 AI 용어 #04 컨텍스트 윈도우가 뭐길래 AI가 자꾸 까먹을까?</em> (2027-01-01)</span> — <a href="https://www.youtube.com/shorts/OFpVb4tk0r4" target="_blank" rel="noopener">www.youtube.com/shorts/OFpVb4tk0r4</a></li>
+        <li><span class="src-name">YouTube — <em>1분 AI 용어 #05 이순신 장군이 잠수함을 개발했다고? AI 환각(할루시네이션)</em> (2027-01-01)</span> — <a href="https://www.youtube.com/shorts/cCA0GYb9H7Q" target="_blank" rel="noopener">www.youtube.com/shorts/cCA0GYb9H7Q</a></li>
+        <li><span class="src-name">YouTube — <em>1분 AI 용어 #06 RAG가 뭐길래 그냥 파일 첨부랑 다를까?</em> (2027-01-02)</span> — <a href="https://www.youtube.com/shorts/G66MGYqFHPY" target="_blank" rel="noopener">www.youtube.com/shorts/G66MGYqFHPY</a></li>
+        <li><span class="src-name">YouTube — <em>1분 AI 용어 #07 AI 에이전트가 뭐길래? 웹 ChatGPT랑 다른 점</em> (2026-12-31)</span> — <a href="https://www.youtube.com/shorts/H-Cd0N8GOo4" target="_blank" rel="noopener">www.youtube.com/shorts/H-Cd0N8GOo4</a></li>
+        <li><span class="src-name">YouTube — <em>1분 AI 용어 #08 API vs MCP 뭐가 다를까? 카페 주문으로 45초 정리</em> (2026-12-31)</span> — <a href="https://www.youtube.com/shorts/UXs7psD3LdA" target="_blank" rel="noopener">www.youtube.com/shorts/UXs7psD3LdA</a></li>
+        <li><span class="src-name">YouTube — 재생목록 <em>1분 AI 용어</em></span> — <a href="https://www.youtube.com/playlist?list=PLJeW9GEM43to" target="_blank" rel="noopener">www.youtube.com/playlist?list=PLJeW9GEM43to</a></li>
+        <li><span class="src-name">AI 낙서장 — <em>로컬 LLM, 직접 재 보니 — 개인은 클라우드, 로컬이 제값 하는 3곳</em> (2026-12-30)</span> — <a href="https://scalper86.github.io/posts/2026-12-30-afternoon/" target="_blank" rel="noopener">scalper86.github.io</a></li>
+        <li><span class="src-name">AI 낙서장 — <em>폐쇄망에서의 AI 활용 — 막힌 환경에서 개발자는 어떻게 써야 할까</em> (2026-12-29)</span> — <a href="https://scalper86.github.io/posts/2026-12-29-afternoon/" target="_blank" rel="noopener">scalper86.github.io</a></li>
+        <li><span class="src-name">AI 낙서장 — <em>이제 안 터뜨리고 굴리기 — 자율 에이전트를 운영 현장에 안전하게 붙이는 법</em> (2026-12-20)</span> — <a href="https://scalper86.github.io/posts/2026-12-20-sm-survival-2/" target="_blank" rel="noopener">scalper86.github.io</a></li>
+        <li><span class="src-name">AI 낙서장 — <em>MCP Code Mode &amp; 서브에이전트 912세션: 에이전트 토큰·비용이 새는 두 지점</em> (2026-12-16)</span> — <a href="https://scalper86.github.io/posts/2026-12-16-lunch/" target="_blank" rel="noopener">scalper86.github.io/posts/2026-12-16-lunch/</a></li>
+        <li><span class="src-name">AI 낙서장 — <em>AI 에이전트 26개 실운영기 · 고장 난 건 모델이 아니라 파일·권한·로그였다</em> (2027-01-02)</span> — <a href="https://scalper86.github.io/posts/2027-01-02-insight/" target="_blank" rel="noopener">scalper86.github.io</a></li>
+      </ul>
+
+      <p class="article-end">필요할 때 다시 꺼내 볼 수 있게, 다음 주 용어 총정리도 이어서 올리겠습니다.</p>
+
+      <div class="next-cta">
+        <a class="btn" href="../../">글 목록으로</a>
+        <a class="btn ghost" href="https://x.com/DevScalper" target="_blank" rel="noopener">X에서 이어보기</a>
+      </div>
+    </div>
+
+    <!-- post-cta:start -->
+    <aside class="post-cta-box" aria-label="새 글 알림 · 문의 안내">
+      <p class="post-cta-lead">새 글 알림이나 의견·문의는 <strong>X(@DevScalper) DM</strong> 또는 <strong>RSS</strong>로 편하게 받아보세요.</p>
+      <div class="post-cta-actions">
+        <a class="post-cta-btn primary" href="https://x.com/DevScalper" target="_blank" rel="noopener noreferrer">X(@DevScalper) 팔로우 · DM<span class="post-cta-arrow" aria-hidden="true">↗</span></a>
+        <a class="post-cta-btn ghost" href="../../feed.xml" target="_blank" rel="noopener"><svg class="post-cta-rss" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6.2" cy="17.8" r="1.5" fill="currentColor" stroke="none"/></svg>RSS 구독</a>
+      </div>
+    </aside>
+    <!-- post-cta:end -->
+
+    <!-- post-nav:start -->
+    <nav class="post-nav" aria-label="이전 글 · 다음 글">
+      <a class="post-nav-item prev" href="../2027-01-02-insight/">
+        <span class="post-nav-label">← 이전 글</span>
+        <span class="post-nav-title">AI 에이전트 26개 실운영기 — 고장 난 건 모델이 아니라 파일·권한·로그였다</span>
+        <span class="post-nav-date">2027.01.02 (토)</span>
+      </a>
+    </nav>
+    <div class="to-top-wrap">
+      <a class="to-top" href="#top">↑ 맨 위로</a>
+    </div>
+    <!-- post-nav:end -->
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>AI 낙서장 · Doodle AI — 개발자·빌더를 위한 AI 이슈 정리</span>
+    <span><a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="stage">
+    <button class="lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
+    <button class="lb-nav prev" type="button" id="lb-prev" aria-label="이전 이미지">‹</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav next" type="button" id="lb-next" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="lb-bar">
+    <span id="lb-count">1 / 4</span>
+    <span class="lb-dots" id="lb-dots"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var imgs = [
+    { src: "assets/01_cover.png", alt: "표지 — 주간 1분 AI 용어 총정리 #01~#08 — 이번 주 8개 용어, 세 갈래로 이어 보기" },
+    { src: "assets/02_card1.png", alt: "본문 카드 — ① 속도·메모리 — AI가 빠른지 보려면 세 숫자를 봅니다 (#01~#03)" },
+    { src: "assets/03_card2.png", alt: "본문 카드 — ② 한계·보강 — AI가 까먹고 지어낼 때 무엇을 확인하나 (#04~#06)" },
+    { src: "assets/04_card3.png", alt: "본문 카드 — ③ 실행·연결 — 답을 넘어 일을 맡기고 시스템을 붙이기 (#07~#08)" }
+  ];
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbDots = document.getElementById('lb-dots');
+  var cur = 0;
+
+  imgs.forEach(function (_, i) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    lbDots.appendChild(d);
+  });
+  var dots = lbDots.querySelectorAll('i');
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbImg.alt = imgs[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    dots.forEach(function (d, k) { d.className = k === cur ? 'on' : ''; });
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(parseInt(el.getAttribute('data-gallery'), 10) || 0);
+    });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+})();
+</script>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function sync() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.title = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
+    btn.setAttribute('aria-pressed', String(dark));
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0B1120' : '#FAF7F2');
+  }
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

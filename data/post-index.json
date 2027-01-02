@@ -1,7 +1,32 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 84,
+  "count": 85,
   "posts": [
+    {
+      "slug": "2027-01-02-afternoon",
+      "date": "2027-01-02",
+      "time": "16:30",
+      "category": "insight",
+      "title": "[2027.01.02] 오후 AI 가이드·포스팅 — 주간 1분 AI 용어 총정리 #01~#08 — 토큰·TOPS·VRAM·컨텍스트·환각·RAG·에이전트·MCP 한 장 정리",
+      "tags": [
+        "#AI가이드",
+        "#1분AI용어",
+        "#AI용어",
+        "#AI입문"
+      ],
+      "url": "https://scalper86.github.io/posts/2027-01-02-afternoon/",
+      "source_urls": [
+        "https://www.youtube.com/playlist?list=PLJeW9GEM43to",
+        "https://www.youtube.com/shorts/5apam4iePIE",
+        "https://www.youtube.com/shorts/1hNA0SOI06c",
+        "https://www.youtube.com/shorts/FKQe8yOaXkk",
+        "https://www.youtube.com/shorts/OFpVb4tk0r4",
+        "https://www.youtube.com/shorts/cCA0GYb9H7Q",
+        "https://www.youtube.com/shorts/G66MGYqFHPY",
+        "https://www.youtube.com/shorts/H-Cd0N8GOo4",
+        "https://www.youtube.com/shorts/UXs7psD3LdA"
+      ]
+    },
     {
       "slug": "2027-01-02-insight",
       "date": "2027-01-02",
