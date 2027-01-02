@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 용어 미니 위키 — 1분 AI 용어 사전 | AI 낙서장 · Doodle AI</title>
-<meta name="description" content="비개발자도 개발자와 회의할 때 바로 꺼내 쓰는 AI 용어 21개. 토큰·tok/s, NPU TOPS, VRAM·RAM, 컨텍스트 윈도우, 할루시네이션, RAG, AI 에이전트, API vs MCP, 프롬프트 vs 파인튜닝, 파라미터, 추론 모델, 양자화, 임베딩 & 벡터 DB를 한 줄 정의·일상 비유·실무 한 줄·1분 쇼츠와 함께 정리했습니다.">
+<meta name="description" content="비개발자도 개발자와 회의할 때 바로 꺼내 쓰는 AI 용어 9개. 토큰·tok/s, NPU TOPS, VRAM·RAM, 컨텍스트 윈도우, 할루시네이션, RAG, AI 에이전트, API vs MCP, 프롬프트 vs 파인튜닝을 한 줄 정의·일상 비유·실무 한 줄·1분 쇼츠와 함께 정리했습니다.">
 <meta name="theme-color" content="#FAF7F2">
 <link rel="canonical" href="https://scalper86.github.io/glossary/">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@DevScalper">
 <meta name="twitter:title" content="AI 용어 미니 위키 — 1분 AI 용어 사전">
-<meta name="twitter:description" content="비개발자도 개발자와 회의할 때 바로 쓰는 AI 용어 21개. 한 줄 정의·일상 비유·실무 한 줄과 1분 쇼츠 링크.">
+<meta name="twitter:description" content="비개발자도 개발자와 회의할 때 바로 쓰는 AI 용어 9개. 한 줄 정의·일상 비유·실무 한 줄과 1분 쇼츠 링크.">
 <meta name="twitter:image" content="https://scalper86.github.io/posts/2027-01-02-afternoon/assets/01_cover.png">
 <link rel="alternate" type="application/rss+xml" title="AI 낙서장 · Doodle AI RSS" href="https://scalper86.github.io/feed.xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -61,6 +61,7 @@
     background: var(--chip-bg); color: var(--muted);
     font-size: 13px; font-weight: 600; line-height: 1.45;
   }
+  .g-stat[hidden] { display: none; }
   .g-stat strong {
     color: var(--heading); font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
   }
@@ -239,9 +240,9 @@
         <a href="https://www.youtube.com/@ai-doodle-note" target="_blank" rel="noopener">1분 손그림 쇼츠</a>와 블로그 글로 이어집니다.
       </p>
       <ul class="g-stats" aria-label="수록 현황">
-        <li class="g-stat accent"><strong id="stat-total">21</strong> 수록 용어</li>
+        <li class="g-stat accent"><strong id="stat-total">9</strong> 수록 용어</li>
         <li class="g-stat"><strong id="stat-public">9</strong> 1분 AI 용어 공개</li>
-        <li class="g-stat"><strong id="stat-upcoming">4</strong> 공개 예정</li>
+        <li class="g-stat" id="stat-upcoming-wrap" hidden><strong id="stat-upcoming">0</strong> 공개 예정</li>
       </ul>
       <div class="g-hero-links">
         <a class="btn" href="https://www.youtube.com/playlist?list=PLJeW9GEM43to" target="_blank" rel="noopener">▶ 1분 AI 용어 재생목록</a>
@@ -280,7 +281,8 @@
 
 <script>
 /* AI 용어 미니 위키 — 데이터는 ../data/glossary.json 하나만 고치면 됩니다.
-   새 쇼츠·블로그가 나오면 해당 term의 shorts/post 항목을 채우거나 term을 추가하세요. */
+   화면에는 쇼츠가 공개된 용어(status 'public'/'published', shorts.url 있음, !hidden)만 노출합니다.
+   새 쇼츠가 나오면 해당 term의 shorts.url을 채우고 status를 'public'으로 바꾸면 바로 보입니다. */
 (function () {
   var DATA_URL = '../data/glossary.json';
   var grid = document.getElementById('glossary-grid');
@@ -292,6 +294,7 @@
 
   var terms = [];
   var catLabels = {};
+  var catOrder = [];
   var cardNodes = [];
   var cardTexts = [];
   var activeCat = 'all';
@@ -311,8 +314,16 @@
     return null;
   }
 
+  function isPublished(t) {
+    return !!t && !t.hidden && (t.status === 'public' || t.status === 'published');
+  }
+
+  function isVisible(t) {
+    return isPublished(t) && !!(t.shorts && typeof t.shorts.url === 'string' && t.shorts.url);
+  }
+
   function badgeLabel(t) {
-    if (t.status === 'public' && t.shorts) return t.shorts.no + ' · 쇼츠 공개';
+    if (isPublished(t) && t.shorts) return t.shorts.no + ' · 쇼츠 공개';
     if (t.status === 'upcoming' && t.shorts) return t.shorts.no + ' · 공개 예정';
     return '개념 노트';
   }
@@ -323,7 +334,7 @@
     card.setAttribute('data-category', t.category);
 
     var top = make('div', 'g-top');
-    var badgeCls = t.status === 'public' ? 'is-public' : (t.status === 'upcoming' ? 'is-upcoming' : 'is-note');
+    var badgeCls = isPublished(t) ? 'is-public' : (t.status === 'upcoming' ? 'is-upcoming' : 'is-note');
     top.appendChild(make('span', 'g-badge ' + badgeCls, badgeLabel(t)));
     top.appendChild(make('span', 'g-cat', catLabels[t.category] || ''));
     card.appendChild(top);
@@ -346,7 +357,7 @@
     card.appendChild(practical);
 
     var links = make('div', 'g-links');
-    if (t.status === 'public' && t.shorts) {
+    if (isPublished(t) && t.shorts) {
       var sUrl = safeUrl(t.shorts.url);
       if (sUrl) {
         var a = make('a', 'g-link is-shorts');
@@ -383,7 +394,11 @@
 
   function buildChips() {
     var cats = [{ id: 'all', label: '전체' }].concat(
-      Object.keys(catLabels).map(function (id) { return { id: id, label: catLabels[id] }; })
+      catOrder.map(function (id) { return { id: id, label: catLabels[id] }; })
+        .filter(function (c) {
+          // 보이는 용어가 0개인 카테고리 칩은 숨긴다
+          return terms.some(function (t) { return t.category === c.id; });
+        })
     );
     cats.forEach(function (c) {
       var n = c.id === 'all' ? terms.length : terms.filter(function (t) { return t.category === c.id; }).length;
@@ -428,14 +443,16 @@
 
   function fillStats() {
     var total = terms.length;
-    var pub = terms.filter(function (t) { return t.status === 'public'; }).length;
+    var pub = terms.filter(isPublished).length;
     var up = terms.filter(function (t) { return t.status === 'upcoming'; }).length;
     var st = document.getElementById('stat-total');
     var sp = document.getElementById('stat-public');
     var su = document.getElementById('stat-upcoming');
+    var sw = document.getElementById('stat-upcoming-wrap');
     if (st) st.textContent = String(total);
     if (sp) sp.textContent = String(pub);
     if (su) su.textContent = String(up);
+    if (sw) sw.hidden = up === 0; // 공개 예정 0건이면 배지 숨김
   }
 
   function showError() {
@@ -490,9 +507,14 @@
   }
 
   function init(data) {
-    terms = (data && data.terms) || [];
+    var allTerms = (data && data.terms) || [];
+    // 공개된 쇼츠가 있는 용어만 노출 (나머지는 JSON에 보존만 하고 화면에서 제외)
+    terms = allTerms.filter(isVisible);
     var cats = (data && data.meta && data.meta.categories) || [];
-    cats.forEach(function (c) { catLabels[c.id] = c.label; });
+    cats.forEach(function (c) { catLabels[c.id] = c.label; catOrder.push(c.id); });
+    Object.keys(catLabels).forEach(function (id) {
+      if (catOrder.indexOf(id) === -1) catOrder.push(id);
+    });
     buildChips();
     terms.forEach(function (t) {
       var card = buildCard(t);
