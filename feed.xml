@@ -6,7 +6,15 @@
     <description>개발·구축 현업과 IT·사무직 실무자를 위한 AI 이슈·인사이트·가이드. 흩어진 정보를 모아 내 일과 커리어에 닿는 맥락까지 정리합니다.</description>
     <language>ko</language>
     <atom:link href="https://scalper86.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 02 Jan 2027 07:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 10:30:00 +0900</lastBuildDate>
+    <item>
+      <title>AI 에이전트 26개 실운영기 — 고장 난 건 모델이 아니라 파일·권한·로그였다</title>
+      <link>https://scalper86.github.io/posts/2027-01-02-insight/</link>
+      <guid isPermaLink="true">https://scalper86.github.io/posts/2027-01-02-insight/</guid>
+      <pubDate>Sat, 02 Jan 2027 10:30:00 +0900</pubDate>
+      <category>인사이트</category>
+      <description>AI 에이전트 26개 3주 실운영기 — 고장 난 건 모델이 아니라 파일·권한·로그였다. iishnik의 Unite.AI 기고(12-11)와 Google Cloud Blog(12-12) 1,300+ 채점 실행·150회 통제 빌드를 묶어 파일 소유권, 병합 게이트, 실행 로그, 교훈 파일, 구글의 네 가지 통제, 오늘 Nuclei 사고와의 연결, 관리자 승인 규칙 네 칸, 언제 안 써도 되는지를 정리.</description>
+    </item>
     <item>
       <title>AI 레드팀이 제 회사 저장소를 뚫었다 — '서명된' Nuclei 템플릿 · 중국 첫 종합 AI법 초안 · Grok 5 베타 성적표와 약관</title>
       <link>https://scalper86.github.io/posts/2027-01-02-morning/</link>

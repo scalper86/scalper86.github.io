@@ -1,7 +1,36 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 83,
+  "count": 84,
   "posts": [
+    {
+      "slug": "2027-01-02-insight",
+      "date": "2027-01-02",
+      "time": "10:30",
+      "category": "insight",
+      "title": "[2027.01.02] 오전 AI 인사이트 — AI 에이전트 26개 실운영기 · 고장 난 건 모델이 아니라 파일·권한·로그였다",
+      "tags": [
+        "#AI인사이트",
+        "#AI에이전트",
+        "#멀티에이전트",
+        "#보안"
+      ],
+      "url": "https://scalper86.github.io/posts/2027-01-02-insight/",
+      "source_urls": [
+        "https://www.unite.ai/ko/running-26-ai-agents-in-production/",
+        "https://www.unite.ai/running-26-ai-agents-in-production/",
+        "https://martinfowler.com/articles/continuousIntegration.html",
+        "https://sre.google/sre-book/postmortem-culture/",
+        "https://developers.google.com/search/docs/essentials/spam-policies",
+        "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+        "https://github.com/GoogleCloudLabs/swarm-coordinator/tree/main/docs/technical-report",
+        "https://aitechjournal.org/google-cloud-multi-agent-coding-reliability-research/",
+        "https://www.anthropic.com/engineering/building-effective-agents",
+        "https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates",
+        "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing",
+        "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+        "https://github.com/projectdiscovery/nuclei/releases/tag/v3.12.0"
+      ]
+    },
     {
       "slug": "2027-01-02-morning",
       "date": "2027-01-02",
