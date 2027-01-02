@@ -1,7 +1,45 @@
 {
   "base_url": "https://scalper86.github.io",
-  "count": 82,
+  "count": 83,
   "posts": [
+    {
+      "slug": "2027-01-02-morning",
+      "date": "2027-01-02",
+      "time": "07:30",
+      "category": "ai",
+      "title": "[2027.01.02] AI 레드팀이 제 회사 저장소를 뚫었다 — '서명된' Nuclei 템플릿에 비밀번호 탈취 코드 · 중국 첫 종합 AI법 초안 · Grok 5 베타의 성적표와 약관",
+      "tags": [
+        "#AI이슈",
+        "#AI보안",
+        "#AI정책",
+        "#Grok"
+      ],
+      "url": "https://scalper86.github.io/posts/2027-01-02-morning/",
+      "source_urls": [
+        "https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates",
+        "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing",
+        "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+        "https://github.com/projectdiscovery/nuclei-templates/issues/19006",
+        "https://x.com/pdiscoveryio/status/2138892406829502831",
+        "https://github.com/projectdiscovery/nuclei/releases/tag/v3.12.0",
+        "https://labs.cloudsecurityalliance.org/research/csa-research-note-projectdiscovery-neo-agents-signed-nuclei/",
+        "http://www.npc.gov.cn/c2/c30834/202612/t20261228_459499.html",
+        "https://npcobserver.com/2026/12/31/china-ai-law-draft-npc/",
+        "https://zh.wikisource.org/wiki/中华人民共和国人工智能法（草案）",
+        "https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77",
+        "https://tsnmedia.org/china-ai-law-draft-text/",
+        "https://www.taipeitimes.com/News/biz/archives/2027/01/02/2003870474",
+        "https://natlawreview.com/article/chinas-draft-ai-law-and-intellectual-property-training-data-ai-output-and-open",
+        "https://chinaaidispatch.substack.com/p/open-weight-developers-get-a-liability",
+        "https://spacexsi.com/news/grok-5",
+        "https://spacexsi.com/legal/terms-of-service",
+        "https://spacexsi.com/legal/terms-of-service-enterprise",
+        "https://news.ycombinator.com/item?id=51149357",
+        "https://officechai.com/ai/spacexsis-consumer-terms-give-it-a-permanent-irrevocable-license-to-use-code-you-paste-into-grok-5-for-any-purpose/",
+        "https://i10x.ai/news/grok-terms-of-service-user-code-license-privacy",
+        "https://www.dataforge.co.nz/insights/daily-ai-news/2027-01-02/"
+      ]
+    },
     {
       "slug": "2027-01-01-afternoon",
       "date": "2027-01-01",
