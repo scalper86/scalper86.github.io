@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 용어 미니 위키 — 1분 AI 용어 사전 | AI 낙서장 · Doodle AI</title>
+<meta name="description" content="비개발자도 개발자와 회의할 때 바로 꺼내 쓰는 AI 용어 21개. 토큰·tok/s, NPU TOPS, VRAM·RAM, 컨텍스트 윈도우, 할루시네이션, RAG, AI 에이전트, API vs MCP, 프롬프트 vs 파인튜닝, 파라미터, 추론 모델, 양자화, 임베딩 & 벡터 DB를 한 줄 정의·일상 비유·실무 한 줄·1분 쇼츠와 함께 정리했습니다.">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="canonical" href="https://scalper86.github.io/glossary/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI 낙서장 · Doodle AI">
+<meta property="og:title" content="AI 용어 미니 위키 — 1분 AI 용어 사전">
+<meta property="og:description" content="토큰·TOPS·VRAM부터 RAG·에이전트·MCP·파인튜닝까지. 한 줄 정의, 일상 비유, 실무 한 줄, 1분 손그림 쇼츠와 블로그 글로 이어지는 AI 용어 사전.">
+<meta property="og:url" content="https://scalper86.github.io/glossary/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://scalper86.github.io/posts/2027-01-02-afternoon/assets/01_cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DevScalper">
+<meta name="twitter:title" content="AI 용어 미니 위키 — 1분 AI 용어 사전">
+<meta name="twitter:description" content="비개발자도 개발자와 회의할 때 바로 쓰는 AI 용어 21개. 한 줄 정의·일상 비유·실무 한 줄과 1분 쇼츠 링크.">
+<meta name="twitter:image" content="https://scalper86.github.io/posts/2027-01-02-afternoon/assets/01_cover.png">
+<link rel="alternate" type="application/rss+xml" title="AI 낙서장 · Doodle AI RSS" href="https://scalper86.github.io/feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t='light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+  /* ---------- AI 용어 미니 위키 (/glossary/) — 공유 style.css 위에 얹는 페이지 전용 스타일 ---------- */
+  :root {
+    --g-up-bg: #FFF3D0;
+    --g-up-fg: #8A5A00;
+    --g-up-line: #EBD9A8;
+    --g-analogy-bg: #FFFBF0;
+    --g-analogy-line: #F0DFA6;
+    --g-prac-bg: #FFF7F4;
+    --g-prac-line: #F5D3C8;
+    --g-prac-fg: #B23A22;
+    --g-prac-label: rgba(255, 128, 104, 0.18);
+  }
+  html[data-theme="dark"] {
+    --g-up-bg: rgba(255, 214, 70, 0.10);
+    --g-up-fg: #FFD646;
+    --g-up-line: rgba(255, 214, 70, 0.30);
+    --g-analogy-bg: rgba(255, 214, 70, 0.07);
+    --g-analogy-line: rgba(255, 214, 70, 0.20);
+    --g-prac-bg: rgba(255, 128, 104, 0.06);
+    --g-prac-line: rgba(255, 128, 104, 0.22);
+    --g-prac-fg: #FF9A86;
+    --g-prac-label: rgba(255, 128, 104, 0.16);
+  }
+
+  .glossary-hero { padding: 52px 0 26px; }
+  .g-stats {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin: 22px 0 0; padding: 0; list-style: none;
+  }
+  .g-stat {
+    display: inline-flex; align-items: baseline; gap: 7px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-soft); border-radius: 12px;
+    background: var(--chip-bg); color: var(--muted);
+    font-size: 13px; font-weight: 600; line-height: 1.45;
+  }
+  .g-stat strong {
+    color: var(--heading); font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .g-stat.accent strong { color: var(--cyan); }
+  .g-hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .g-hero-links .btn { text-decoration: none; }
+  .g-hero-links .btn.ghost:hover { background: var(--cyan-soft); }
+
+  .glossary-bar { margin-top: 4px; }
+  .glossary-bar .search-box { max-width: 350px; }
+  .chip .cnt { margin-left: 6px; font-size: 12px; font-weight: 700; opacity: 0.72; }
+  .chip[aria-pressed="true"] .cnt { opacity: 0.9; }
+
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding-bottom: 6px;
+    align-items: stretch;
+  }
+  .glossary-grid.is-empty { display: none; }
+
+  .g-card {
+    display: flex; flex-direction: column; gap: 11px;
+    padding: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--line-soft); border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    transition: border-color .18s, transform .18s, box-shadow .18s;
+    scroll-margin-top: 84px;
+  }
+  .g-card:hover {
+    border-color: var(--cyan); transform: translateY(-2px); box-shadow: var(--card-shadow-hover);
+  }
+  /* 해시 딥링크(#<term.id>)로 도착한 카드에 은은하게 한 번 번지는 하이라이트 */
+  .g-card.is-target { animation: g-card-target 2.4s ease-out 1; }
+  @keyframes g-card-target {
+    0%, 55% { border-color: var(--cyan); box-shadow: 0 0 0 4px var(--cyan-soft), var(--card-shadow-hover); }
+    100% { border-color: var(--line-soft); box-shadow: var(--card-shadow); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .g-card.is-target { animation: none; border-color: var(--cyan); }
+  }
+  .g-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .g-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.01em; line-height: 1.55;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .g-badge.is-public { color: var(--cyan); background: var(--cyan-soft); border-color: var(--line); }
+  .g-badge.is-upcoming { color: var(--g-up-fg); background: var(--g-up-bg); border-color: var(--g-up-line); }
+  .g-badge.is-note { color: var(--muted); background: var(--chip-bg); border-color: var(--line-soft); }
+  .g-cat { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
+
+  .g-name {
+    margin: 0; font-size: 20px; line-height: 1.36;
+    letter-spacing: -0.02em; font-weight: 800; color: var(--heading);
+  }
+  .g-name .g-en {
+    display: block; margin-top: 2px;
+    font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--muted);
+  }
+  .g-def { margin: 0; font-size: 15.5px; line-height: 1.62; color: var(--text); }
+
+  .g-box { padding: 10px 13px 11px; border-radius: 11px; }
+  .g-box p { margin: 0; font-size: 14.2px; line-height: 1.62; color: var(--text); }
+  .g-label {
+    display: inline-block; margin-bottom: 4px; padding: 1px 7px;
+    border-radius: 5px; font-size: 11px; font-weight: 800; letter-spacing: 0.05em;
+  }
+  .g-analogy {
+    background: var(--g-analogy-bg);
+    border: 1px solid var(--g-analogy-line);
+    border-left: 4px solid var(--yellow);
+  }
+  .g-analogy .g-label { color: #7A5200; background: rgba(255, 214, 70, 0.42); }
+  html[data-theme="dark"] .g-analogy .g-label { color: #FFD646; background: rgba(255, 214, 70, 0.16); }
+  .g-practical {
+    background: var(--g-prac-bg);
+    border: 1px solid var(--g-prac-line);
+    border-left: 4px solid var(--coral);
+  }
+  .g-practical .g-label { color: var(--g-prac-fg); background: var(--g-prac-label); }
+
+  .g-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+  .g-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 7px 12px; border: 1px solid var(--line-soft); border-radius: 9px;
+    background: var(--chip-bg); color: var(--text);
+    font-size: 13px; font-weight: 700; line-height: 1.38; letter-spacing: -0.01em;
+    transition: border-color .15s, background .15s, color .15s;
+  }
+  .g-link:hover { text-decoration: none; border-color: var(--cyan); color: var(--cyan); }
+  .g-link.is-shorts { color: var(--cyan); border-color: var(--line); background: var(--cyan-soft); }
+  .g-link.is-shorts:hover { border-color: var(--cyan); }
+  .g-link.is-upcoming { color: var(--muted); border-style: dashed; cursor: default; }
+  .g-link .g-dur { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .g-link .g-ico { font-size: 12px; }
+
+  .g-empty {
+    display: none; padding: 26px 8px 44px; text-align: center;
+    color: var(--muted); font-size: 14.5px;
+  }
+  .g-empty.is-on { display: block; }
+  .g-empty p { margin: 0 0 12px; }
+  .g-empty .chip { font-size: 13px; padding: 7px 14px; }
+
+  .g-fail { padding: 22px 0 40px; color: var(--muted); font-size: 14.5px; }
+
+  @media (max-width: 780px) {
+    .glossary-grid { grid-template-columns: 1fr; gap: 14px; }
+  }
+  @media (max-width: 720px) {
+    .glossary-hero { padding: 28px 0 16px; }
+    .glossary-hero .kicker { margin-bottom: 14px; }
+    .glossary-hero .rule-cyan { margin-top: 16px; }
+    .glossary-hero .lead { margin-top: 10px; font-size: 15px; line-height: 1.68; }
+    .g-stats { margin-top: 14px; gap: 6px; }
+    .g-stat { padding: 6px 10px; font-size: 12px; gap: 5px; }
+    .g-stat strong { font-size: 17px; }
+    .g-hero-links { margin-top: 12px; gap: 8px; }
+    .g-hero-links .btn { padding: 9px 14px; font-size: 13.5px; }
+    .g-hero-links .btn.ghost { display: none; }
+
+    .glossary-bar { padding-top: 0; margin-bottom: 8px; gap: 8px; }
+    .glossary-bar .filters {
+      flex-wrap: nowrap; width: 100%;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px; scrollbar-width: none;
+    }
+    .glossary-bar .filters::-webkit-scrollbar { display: none; }
+    .glossary-bar .chip { flex: none; padding: 7px 13px; font-size: 13px; }
+    .glossary-bar .search-box { flex: 1 1 100%; max-width: none; margin-left: 0; }
+    .result-count { margin-bottom: 10px; }
+
+    .g-card { padding: 17px 16px; }
+    .g-name { font-size: 18.5px; }
+    .g-def { font-size: 15px; }
+  }
+  @media (max-width: 560px) {
+    .head-links .nav-yt { display: none; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES0M6ZVTNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES0M6ZVTNZ');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">AI 낙서장<span class="dot">.</span> <small>Doodle AI</small></a>
+    <nav class="head-links">
+      <a href="../">← 블로그</a>
+      <a class="nav-yt" href="https://www.youtube.com/@ai-doodle-note" target="_blank" rel="noopener">YouTube ↗</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="다크 모드 전환" title="다크 모드 전환" aria-pressed="false">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero glossary-hero">
+    <div class="wrap">
+      <span class="kicker">1분 AI 용어 · Mini Wiki</span>
+      <h1>AI 용어, 회의 들어가기 전에<br><span class="accent">한 장으로 훑는 미니 위키.</span></h1>
+      <hr class="rule-cyan">
+      <p class="lead">
+        비개발자도 개발자와 회의할 때 바로 꺼내 쓰는 <strong>AI 용어 미니 위키</strong>예요.
+        한 줄 정의, 일상 비유, 실무에서 기억할 한 줄을 카드 한 장에 담았고,
+        <a href="https://www.youtube.com/@ai-doodle-note" target="_blank" rel="noopener">1분 손그림 쇼츠</a>와 블로그 글로 이어집니다.
+      </p>
+      <ul class="g-stats" aria-label="수록 현황">
+        <li class="g-stat accent"><strong id="stat-total">21</strong> 수록 용어</li>
+        <li class="g-stat"><strong id="stat-public">9</strong> 1분 AI 용어 공개</li>
+        <li class="g-stat"><strong id="stat-upcoming">4</strong> 공개 예정</li>
+      </ul>
+      <div class="g-hero-links">
+        <a class="btn" href="https://www.youtube.com/playlist?list=PLJeW9GEM43to" target="_blank" rel="noopener">▶ 1분 AI 용어 재생목록</a>
+        <a class="btn ghost" href="../">← 블로그 글 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="filter-bar glossary-bar">
+      <div class="filters" id="cat-filters" role="group" aria-label="카테고리 필터"></div>
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="glossary-search" placeholder="용어·영문·별칭 검색 (환각, MCP)" aria-label="용어 검색" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+    <p class="result-count" id="result-count" aria-live="polite">용어 불러오는 중…</p>
+
+    <section class="glossary-grid" id="glossary-grid" aria-label="AI 용어 목록"></section>
+    <div class="g-empty" id="empty-note" role="status">
+      <p>조건에 맞는 용어가 없습니다. 검색어를 바꾸거나 다른 카테고리를 골라 보세요.</p>
+      <button class="chip" type="button" id="reset-filters">검색·필터 초기화</button>
+    </div>
+    <noscript>
+      <p class="g-fail">이 용어 사전은 JavaScript로 <code>data/glossary.json</code>을 불러와 보여 줍니다. JavaScript를 켜거나 <a href="../data/glossary.json">glossary.json</a>을 직접 열어 보세요.</p>
+    </noscript>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>AI 낙서장 · Doodle AI — 개발·구축 현업과 IT·사무직 실무자를 위한 AI 정리 노트</span>
+    <span><a href="https://www.youtube.com/@ai-doodle-note" target="_blank" rel="noopener">YouTube @ai-doodle-note</a> · <a href="https://x.com/DevScalper" target="_blank" rel="noopener">X @DevScalper</a> · <a href="https://github.com/scalper86" target="_blank" rel="noopener">GitHub</a> · <a href="../feed.xml" title="RSS 피드">RSS</a></span>
+  </div>
+</footer>
+
+<script>
+/* AI 용어 미니 위키 — 데이터는 ../data/glossary.json 하나만 고치면 됩니다.
+   새 쇼츠·블로그가 나오면 해당 term의 shorts/post 항목을 채우거나 term을 추가하세요. */
+(function () {
+  var DATA_URL = '../data/glossary.json';
+  var grid = document.getElementById('glossary-grid');
+  var chipsWrap = document.getElementById('cat-filters');
+  var searchInput = document.getElementById('glossary-search');
+  var countEl = document.getElementById('result-count');
+  var emptyEl = document.getElementById('empty-note');
+  var resetBtn = document.getElementById('reset-filters');
+
+  var terms = [];
+  var catLabels = {};
+  var cardNodes = [];
+  var cardTexts = [];
+  var activeCat = 'all';
+
+  function make(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function safeUrl(url) {
+    if (typeof url !== 'string') return null;
+    if (/^https?:\/\//i.test(url)) return url;
+    if (url.charAt(0) === '/') return '..' + url;
+    if (url.indexOf('../') === 0) return url;
+    return null;
+  }
+
+  function badgeLabel(t) {
+    if (t.status === 'public' && t.shorts) return t.shorts.no + ' · 쇼츠 공개';
+    if (t.status === 'upcoming' && t.shorts) return t.shorts.no + ' · 공개 예정';
+    return '개념 노트';
+  }
+
+  function buildCard(t) {
+    var card = make('article', 'g-card');
+    card.id = t.id;
+    card.setAttribute('data-category', t.category);
+
+    var top = make('div', 'g-top');
+    var badgeCls = t.status === 'public' ? 'is-public' : (t.status === 'upcoming' ? 'is-upcoming' : 'is-note');
+    top.appendChild(make('span', 'g-badge ' + badgeCls, badgeLabel(t)));
+    top.appendChild(make('span', 'g-cat', catLabels[t.category] || ''));
+    card.appendChild(top);
+
+    var h = make('h2', 'g-name');
+    h.appendChild(document.createTextNode(t.name));
+    h.appendChild(make('span', 'g-en', t.name_en || ''));
+    card.appendChild(h);
+
+    card.appendChild(make('p', 'g-def', t.definition));
+
+    var analogy = make('div', 'g-box g-analogy');
+    analogy.appendChild(make('span', 'g-label', '일상 비유'));
+    analogy.appendChild(make('p', '', t.analogy));
+    card.appendChild(analogy);
+
+    var practical = make('div', 'g-box g-practical');
+    practical.appendChild(make('span', 'g-label', '실무 한 줄'));
+    practical.appendChild(make('p', '', t.practical));
+    card.appendChild(practical);
+
+    var links = make('div', 'g-links');
+    if (t.status === 'public' && t.shorts) {
+      var sUrl = safeUrl(t.shorts.url);
+      if (sUrl) {
+        var a = make('a', 'g-link is-shorts');
+        a.href = sUrl;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.title = t.shorts.title || '';
+        a.appendChild(make('span', 'g-ico', '▶'));
+        a.appendChild(document.createTextNode('1분 쇼츠 보기'));
+        if (t.shorts.length) a.appendChild(make('span', 'g-dur', t.shorts.length));
+        links.appendChild(a);
+      }
+    } else if (t.status === 'upcoming' && t.shorts) {
+      var up = make('span', 'g-link is-upcoming');
+      up.title = (t.shorts.title || '') + (t.shorts.release ? ' · ' + t.shorts.release + ' 공개 예정' : '');
+      up.appendChild(make('span', 'g-ico', '▶'));
+      up.appendChild(document.createTextNode('쇼츠 공개 예정'));
+      links.appendChild(up);
+    }
+    (t.posts || []).forEach(function (p) {
+      var pUrl = safeUrl(p.url);
+      if (!pUrl) return;
+      var pa = make('a', 'g-link');
+      pa.href = pUrl;
+      pa.title = p.label || '';
+      pa.appendChild(make('span', 'g-ico', '📄'));
+      pa.appendChild(document.createTextNode(p.label || '관련 블로그 글'));
+      links.appendChild(pa);
+    });
+    if (links.childNodes.length) card.appendChild(links);
+
+    return card;
+  }
+
+  function buildChips() {
+    var cats = [{ id: 'all', label: '전체' }].concat(
+      Object.keys(catLabels).map(function (id) { return { id: id, label: catLabels[id] }; })
+    );
+    cats.forEach(function (c) {
+      var n = c.id === 'all' ? terms.length : terms.filter(function (t) { return t.category === c.id; }).length;
+      var b = make('button', 'chip');
+      b.type = 'button';
+      b.setAttribute('data-filter', c.id);
+      b.setAttribute('aria-pressed', String(c.id === activeCat));
+      b.appendChild(document.createTextNode(c.label));
+      b.appendChild(make('span', 'cnt', String(n)));
+      b.addEventListener('click', function () {
+        activeCat = c.id;
+        apply();
+      });
+      chipsWrap.appendChild(b);
+    });
+  }
+
+  function apply() {
+    var raw = searchInput ? searchInput.value.trim() : '';
+    var tokens = raw.toLowerCase().split(/\s+/).filter(Boolean);
+    var shown = 0;
+    cardNodes.forEach(function (card, i) {
+      var t = terms[i];
+      var catHit = activeCat === 'all' || t.category === activeCat;
+      var textHit = tokens.every(function (tok) { return cardTexts[i].indexOf(tok) !== -1; });
+      var hit = catHit && textHit;
+      card.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    var total = terms.length;
+    grid.classList.toggle('is-empty', shown === 0);
+    emptyEl.classList.toggle('is-on', shown === 0);
+    Array.prototype.forEach.call(chipsWrap.querySelectorAll('.chip'), function (c) {
+      c.setAttribute('aria-pressed', String(c.getAttribute('data-filter') === activeCat));
+    });
+    if (countEl) {
+      countEl.textContent = (activeCat === 'all' && !tokens.length)
+        ? '총 ' + total + '개 용어'
+        : total + '개 중 ' + shown + '개 표시';
+    }
+  }
+
+  function fillStats() {
+    var total = terms.length;
+    var pub = terms.filter(function (t) { return t.status === 'public'; }).length;
+    var up = terms.filter(function (t) { return t.status === 'upcoming'; }).length;
+    var st = document.getElementById('stat-total');
+    var sp = document.getElementById('stat-public');
+    var su = document.getElementById('stat-upcoming');
+    if (st) st.textContent = String(total);
+    if (sp) sp.textContent = String(pub);
+    if (su) su.textContent = String(up);
+  }
+
+  function showError() {
+    if (countEl) countEl.textContent = '용어 데이터를 불러오지 못했습니다.';
+    var fail = make('p', 'g-fail');
+    fail.appendChild(document.createTextNode('용어 데이터를 불러오지 못했어요. 잠시 뒤 새로고침하거나 '));
+    var a = make('a', '', 'data/glossary.json');
+    a.href = '../data/glossary.json';
+    fail.appendChild(a);
+    fail.appendChild(document.createTextNode('을 직접 확인해 주세요.'));
+    grid.parentNode.insertBefore(fail, grid);
+  }
+
+  /* ---------- 해시 딥링크: /glossary/#<term.id> → 해당 카드로 스크롤 + 하이라이트 ---------- */
+  var highlightTimer = null;
+
+  function hashTargetCard() {
+    var raw = (window.location.hash || '').slice(1);
+    if (!raw) return null;
+    var id;
+    try { id = decodeURIComponent(raw); } catch (e) { id = raw; }
+    var el = document.getElementById(id);
+    if (!el && id.indexOf('term-') === 0) el = document.getElementById(id.slice(5)); // 옛 #term-<id> 형식도 허용
+    if (!el) return null;
+    for (var i = 0; i < cardNodes.length; i++) {
+      if (cardNodes[i] === el) return el;
+    }
+    return null;
+  }
+
+  function focusHash(smooth) {
+    var card = hashTargetCard();
+    if (!card) return;
+    if (card.style.display === 'none') {
+      activeCat = 'all';
+      if (searchInput) searchInput.value = '';
+      apply();
+    }
+    Array.prototype.forEach.call(grid.querySelectorAll('.g-card.is-target'), function (c) {
+      c.classList.remove('is-target');
+    });
+    void card.offsetWidth; // 애니메이션 재시작
+    card.classList.add('is-target');
+    if (highlightTimer) clearTimeout(highlightTimer);
+    highlightTimer = setTimeout(function () { card.classList.remove('is-target'); }, 2600);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      card.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' });
+    } catch (e) {
+      card.scrollIntoView();
+    }
+  }
+
+  function init(data) {
+    terms = (data && data.terms) || [];
+    var cats = (data && data.meta && data.meta.categories) || [];
+    cats.forEach(function (c) { catLabels[c.id] = c.label; });
+    buildChips();
+    terms.forEach(function (t) {
+      var card = buildCard(t);
+      grid.appendChild(card);
+      cardNodes.push(card);
+      var text = [
+        t.name, t.name_en, (t.aliases || []).join(' '),
+        t.definition, t.analogy, t.practical,
+        catLabels[t.category] || '',
+        t.shorts && t.shorts.no ? t.shorts.no : ''
+      ].join(' ').toLowerCase();
+      cardTexts.push(text);
+    });
+    fillStats();
+    apply();
+    if (window.location.hash) {
+      requestAnimationFrame(function () { focusHash(false); });
+    }
+  }
+
+  window.addEventListener('hashchange', function () { focusHash(true); });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', apply);
+    searchInput.addEventListener('search', apply);
+  }
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      activeCat = 'all';
+      if (searchInput) searchInput.value = '';
+      apply();
+    });
+  }
+
+  fetch(DATA_URL, { cache: 'no-cache' })
+    .then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(init)
+    .catch(function (err) {
+      if (window.console && console.error) console.error('[glossary] load failed:', err);
+      showError();
+    });
+})();
+</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function sync() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.title = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
+    btn.setAttribute('aria-pressed', String(dark));
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0B1120' : '#FAF7F2');
+  }
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

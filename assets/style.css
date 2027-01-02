@@ -933,6 +933,7 @@ html[data-theme="light"] .sources-head { color: #1A161A; }
   .post-card h2 { font-size: 17.5px; }
   .post-card p { display: none; }
   .head-links { gap: 12px; font-size: 13px; }
+  .head-links .nav-gloss { display: none; }
   .site-head .wrap { height: 56px; }
   .theme-toggle { width: 32px; height: 32px; font-size: 14px; }
   .post-nav { grid-template-columns: 1fr; margin-top: 32px; padding-top: 22px; }

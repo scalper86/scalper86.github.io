@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """sitemap.xml 자동 생성기.
 
-`posts/*/index.html` 을 훑어 sitemap.xml 을 다시 씁니다.
+`posts/*/index.html` 과 고정 페이지(`STATIC_PAGES`, 예: `/glossary/`)를 훑어 sitemap.xml 을 다시 씁니다.
 새 글을 올리기 전에 저장소 루트에서 아래처럼 실행하세요.
 
     python3 scripts/update_sitemap.py
@@ -14,6 +14,7 @@
 
 lastmod 규칙
     - 홈(/)        : 실행일(오늘) 날짜
+    - 고정 페이지  : STATIC_PAGES 에 적은 파일의 git 마지막 커밋일 (없으면 파일 수정일)
     - posts/<slug> : slug 앞 YYYY-MM-DD (없으면 index.html 의 git 마지막 커밋일, 그것도 없으면 파일 수정일)
 """
 
@@ -31,6 +32,12 @@ DEFAULT_BASE_URL = "https://scalper86.github.io"
 ROOT = Path(__file__).resolve().parent.parent
 
 DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})")
+
+# posts/*/index.html 처럼 자동 스캔되지 않는 고정 페이지 — 매 실행 시 sitemap 에 유지한다.
+# (URL 경로, lastmod 기준 파일(저장소 루트 기준 상대경로), priority)
+STATIC_PAGES: list[tuple[str, str, str]] = [
+    ("/glossary/", "glossary/index.html", "0.7"),
+]
 
 
 def post_date(slug: str, index_path: Path) -> str:
@@ -51,6 +58,24 @@ def post_date(slug: str, index_path: Path) -> str:
     except (OSError, subprocess.SubprocessError):
         pass
     return dt.date.fromtimestamp(index_path.stat().st_mtime).isoformat()
+
+
+def file_date(rel_path: str, file_path: Path) -> str:
+    """고정 파일의 마지막 수정일: git 마지막 커밋일 → 없으면 파일 수정일."""
+    try:
+        out = subprocess.run(
+            ["git", "log", "-1", "--format=%ad", "--date=short", "--", rel_path],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        value = out.stdout.strip()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            return value
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return dt.date.fromtimestamp(file_path.stat().st_mtime).isoformat()
 
 
 def collect_posts() -> list[tuple[str, str]]:
@@ -79,6 +104,17 @@ def build_sitemap(base_url: str, today: str | None = None) -> str:
         "    <priority>1.0</priority>",
         "  </url>",
     ]
+    for path, rel_file, priority in STATIC_PAGES:
+        file_path = ROOT / rel_file
+        if not file_path.is_file():
+            continue
+        lines += [
+            "  <url>",
+            f"    <loc>{escape(base + path)}</loc>",
+            f"    <lastmod>{file_date(rel_file, file_path)}</lastmod>",
+            f"    <priority>{priority}</priority>",
+            "  </url>",
+        ]
     for path, lastmod in collect_posts():
         lines += [
             "  <url>",
@@ -119,7 +155,8 @@ def main() -> int:
 
     out_path.write_text(xml, encoding="utf-8")
     count = xml.count("<loc>")
-    print(f"{out_path} 갱신 완료 — URL {count}개 (홈 1 + 포스트 {count - 1})")
+    static_count = sum(1 for _, rel, _ in STATIC_PAGES if (ROOT / rel).is_file())
+    print(f"{out_path} 갱신 완료 — URL {count}개 (홈 1 + 고정 페이지 {static_count} + 포스트 {count - 1 - static_count})")
     return 0
 
 
